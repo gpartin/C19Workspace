@@ -1,0 +1,65 @@
+import Lean.Util.CollectAxioms
+
+open Lean Elab Command
+
+namespace C19MigrationReview
+
+def lev : Level → String
+  | .zero => "0"
+  | .succ l => "s" ++ lev l
+  | .max a b => "m" ++ lev a ++ lev b
+  | .imax a b => "i" ++ lev a ++ lev b
+  | .param n => "p" ++ (toJson n.toString).compress
+  | .mvar _ => "?"
+
+def label (n : Name) := (toJson n.toString).compress
+
+def canonical : Expr → String
+  | .bvar i => "b" ++ toString i ++ ";"
+  | .sort u => "s" ++ lev u
+  | .const n us => "c" ++ label n ++ "[" ++ String.join (us.map lev) ++ "]"
+  | .app f x => "a" ++ canonical f ++ canonical x
+  | .lam _ a b i => "l" ++ reprStr i ++ canonical a ++ canonical b
+  | .forallE _ a b i => "f" ++ reprStr i ++ canonical a ++ canonical b
+  | .letE _ t v b _ => "t" ++ canonical t ++ canonical v ++ canonical b
+  | .lit (.natVal n) => "n" ++ toString n ++ ";"
+  | .lit (.strVal s) => "q" ++ (toJson s).compress
+  | .proj n i e => "r" ++ label n ++ toString i ++ ";" ++ canonical e
+  | .mdata _ e => canonical e
+  | .mvar _ | .fvar _ => "?"
+
+def tag : ConstantInfo → String
+  | .thmInfo _ => "theorem"
+  | .axiomInfo _ => "axiom"
+  | .defnInfo _ => "definition"
+  | .opaqueInfo _ => "opaque"
+  | .inductInfo _ => "inductive"
+  | .ctorInfo _ => "constructor"
+  | .recInfo _ => "recursor"
+  | .quotInfo _ => "quotient"
+
+-- INSTANCE_CHECKS
+set_option maxHeartbeats 0 in
+run_cmd do
+  let env ← getEnv
+  let some dest ← IO.getEnv "C19_EXPORT" | throwError "expected C19_EXPORT"
+  let some input ← IO.getEnv "C19_MODULES" | throwError "expected C19_MODULES"
+  let wanted := (← IO.FS.readFile input).splitOn "\n"
+  let handle ← IO.FS.Handle.mk dest .write
+  for h : idx in *...env.header.moduleNames.size do
+    let modName := env.header.moduleNames[idx]
+    unless wanted.contains modName.toString do continue
+    let data := env.header.moduleData[idx]!
+    handle.putStrLn (Json.arr #[toJson modName.toString]).compress
+    for n in data.constNames do
+      let some info := env.find? n | throwError "missing {n}"
+      let axs ← Lean.collectAxioms n
+      let normalized := canonical info.type
+      let adjusted := info.type
+      handle.putStrLn (Json.arr #[toJson modName.toString, toJson n.toString,
+        toJson (tag info), toJson (info.levelParams.map Name.toString), toJson normalized,
+        toJson (axs.map Name.toString), toJson (reprStr info.isUnsafe),
+        toJson (canonical adjusted)]).compress
+  handle.flush
+
+end C19MigrationReview
