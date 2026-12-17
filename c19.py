@@ -1,0 +1,276 @@
+"""C19 checkout manager. No remote writes. Python 3.10+."""
+import argparse
+import csv
+import hashlib
+import json
+import os
+from pathlib import Path
+import re
+import shutil
+import subprocess
+import sys
+import tempfile
+
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parent
+INDEX = HERE / "inventory"
+LOCK = json.loads((HERE / "projects.json").read_text())
+PROJECTS = LOCK["projects"]
+
+
+def git(folder, *args):
+    return subprocess.check_output(["git", "--no-optional-locks", "-C", folder, *args],
+                                   text=True, encoding="utf8").strip()
+
+
+def source(name):
+    folder = (ROOT / PROJECTS[name]["path"]).resolve()
+    if ROOT not in folder.parents or folder.name != name:
+        raise ValueError("invalid checkout " + name)
+    return folder
+
+
+def check_pin(folder, pin):
+    if not (folder / ".git").exists():
+        raise ValueError(f"missing checkout {folder}")
+    if git(folder, "rev-parse", "HEAD") != pin:
+        raise ValueError(f"revision mismatch {folder}")
+    if git(folder, "status", "--porcelain", "--untracked-files=normal"):
+        raise ValueError(f"local changes in {folder}")
+
+
+def checkout(name):
+    p = source(name)
+    sha = PROJECTS[name]["commit"]
+    if not p.exists():
+        p.parent.mkdir(exist_ok=True, parents=True)
+        subprocess.run(["git", "clone", "--no-checkout",
+                        f"https://github.com/gpartin/{name}.git", p], check=True)
+        git(p, "switch", "--detach", sha)
+    check_pin(p, sha)
+
+
+def overrides(name, cache):
+    p = source(name)
+    check_pin(p, PROJECTS[name]["commit"])
+    if (p / "lean-toolchain").read_text().strip() != LOCK["lean"]:
+        raise ValueError("This release needs its original toolchain")
+    packages = []
+    manifest = json.loads((p / "lake-manifest.json").read_text())
+    for d in manifest["packages"]:
+        dep = d["name"]
+        if d["type"] != "git" or not re.fullmatch("[a-f0-9]{40}", d["rev"]):
+            raise ValueError("unlocked dependency " + dep)
+        if dep == "mathlib" and d["rev"] != LOCK["mathlib"]:
+            raise ValueError("different mathlib revision")
+        if not re.fullmatch(r"[a-zA-Z0-9_-]+", dep):
+            raise ValueError("invalid dependency name")
+        q = source(dep) if dep in PROJECTS else (cache / dep).resolve()
+        if dep in PROJECTS and PROJECTS[dep]["commit"] != d["rev"]:
+            raise ValueError("dependency drift " + dep)
+        check_pin(q, d["rev"])
+        fields = {k: d[k] for k in ("name", "scope", "manifestFile", "configFile", "inherited")}
+        packages.append(dict(fields, type="path", dir=q.as_posix()))
+    return {"version": manifest["version"], "packages": packages}
+
+
+def cache_root():
+    if os.environ.get("C19_PACKAGES_ROOT"):
+        return Path(os.environ["C19_PACKAGES_ROOT"]).resolve()
+    local = HERE / "local/cache.txt"
+    if local.exists():
+        return Path(local.read_text().strip()).resolve()
+    return source("C19Core") / ".lake/packages"
+
+
+def link(name, dry_run=False):
+    p = source(name)
+    data = overrides(name, cache_root())
+    f = p / ".lake/package-overrides.json"
+    if f.exists() and json.loads(f.read_text()) != data:
+        raise ValueError(f"existing overrides differ in {p}")
+    if not dry_run and not f.exists():
+        f.parent.mkdir(exist_ok=True)
+        with f.open("x") as out:
+            json.dump(data, out, indent=2)
+    print("Checked", f)
+
+
+def compare_dark_energy():
+    name = "LeanDarkEnergyDerivation"
+    p = source(name)
+    sha = PROJECTS[name]["commit"]
+    text = git(p, "show", sha + ":LeanDarkEnergy/V37Substrate.lean")
+    comparison = (HERE / "comparison.lean.in").read_text()
+    if text.count("namespace LeanDarkEnergy.V37Substrate") != 1:
+        raise ValueError("unexpected V1 source")
+    with tempfile.TemporaryDirectory(prefix="c19-action-") as tmp:
+        cfg = Path(tmp) / "packages.json"
+        cfg.write_text(json.dumps(overrides("C19Core", cache_root())))
+        test = Path(tmp) / "ActionCheck.lean"
+        test.write_text("import C19Core.Action\n" + text + "\n" + comparison, encoding="utf8")
+        subprocess.run(["lake", "--packages=" + str(cfg), "env", "lean", test],
+                       cwd=source("C19Core"), check=True)
+
+
+def run_build(name, verify):
+    cache = cache_root()
+    data = overrides(name, cache)
+    p = source(name)
+    with tempfile.TemporaryDirectory(prefix="c19-") as tmp:
+        cfg = Path(tmp) / "packages.json"
+        cfg.write_text(json.dumps(data))
+        opt = "--packages=" + str(cfg)
+        env = dict(os.environ, C19_PACKAGES=str(cfg), PYTHONUTF8="1")
+        env.setdefault("LEAN_NUM_THREADS", "3")
+        def run(*args):
+            subprocess.run(args, cwd=p, check=True, env=env)
+        if not verify:
+            run("lake", opt, "build")
+        elif name in ("C19Core", "LeanGravityDerivation", "LeanMaxwellDerivation"):
+            run(sys.executable, "-B", "verify.py", opt)
+        elif name == "LeanDiracDerivation":
+            run(sys.executable, "-B", "scripts/verify_release.py")
+            run("lake", opt, "build", "FieldBridge")
+            run("lake", opt, "env", "lean", "FieldBridgeAudit.lean")
+        elif name == "LeanGaugeDerivation":
+            run(sys.executable, "-B", "verify.py")
+        elif name in ("LeanRedShiftDerivation", "LeanKleinGordonDerivation", "LeanSchrodingerDerivation"):
+            link(name)
+            run(sys.executable, "-B", "scripts/verify_release.py")
+        elif name in ("LeanMetricDerivation", "LeanLorentzInvariance"):
+            run("lake", opt, "build")
+            checks = ["Audit", "Review"] if name == "LeanMetricDerivation" else [
+                f"checks/Stage{i}" for i in range(1, 8)]
+            for check in checks:
+                run("lake", opt, "env", "lean", check + ".lean")
+        elif name == "C19FieldSectors":
+            run("lake", opt, "build")
+            for stage in [1, 2]:
+                run("lake", opt, "env", "lean", f"tools/Stage{stage}Audit.lean")
+        else:
+            raise ValueError("Use the upstream audit documented in this project's README")
+
+
+def validate():
+    for n, spec in PROJECTS.items():
+        source(n)
+        if not re.fullmatch("[a-f0-9]{40}", spec["commit"]):
+            raise ValueError(n)
+    for line in (INDEX / "SHA256SUMS").read_text().splitlines():
+        expected, filename = line.split("  ")
+        if hashlib.sha256((INDEX / filename).read_bytes()).hexdigest() != expected:
+            raise ValueError("inventory changed " + filename)
+    with (INDEX / "locations.csv").open(encoding="utf8") as f:
+        locations = list(csv.DictReader(f))
+    with (INDEX / "ownership.csv").open(encoding="utf8") as f:
+        intended = list(csv.DictReader(f))
+    if sorted(r["previous_source"] for r in locations) != sorted(r["pinned_source"] for r in intended):
+        raise ValueError("Incomplete migration index")
+    for row in locations:
+        spec = PROJECTS[row["project"]]
+        if "/blob/" + spec["commit"] + "/" not in row["pinned_source"]:
+            raise ValueError("stale link " + row["pinned_source"])
+    print("Registry and public source inventory OK")
+
+
+def scaffold(name, dry_run=False):
+    if not name or not re.fullmatch("Lean[A-Z][A-Za-z0-9]+", name) or name in PROJECTS:
+        raise ValueError("choose a new Lean project name")
+    p = ROOT / "Derivations" / name
+    if p.exists() or p.is_symlink() or p.resolve().parent != ROOT / "Derivations":
+        raise ValueError("existing or external destination")
+    sha = PROJECTS["C19Core"]["commit"]
+    print(p, sha)
+    if dry_run:
+        return
+    p.mkdir(parents=True)
+    (p / "lean-toolchain").write_text(LOCK["lean"] + "\n")
+    (p / ".gitignore").write_text(".lake/\n")
+    (p / "lakefile.toml").write_text(
+        f'name = "{name}"\ndefaultTargets = ["{name}"]\n\n[[lean_lib]]\nname = "{name}"\n'
+        f'\n[[require]]\nname = "C19Core"\ngit = "https://github.com/gpartin/C19Core.git"\nrev = "{sha}"\n')
+    (p / (name + ".lean")).write_text('import C19Core\n')
+    subprocess.run(["git", "init", "-b", "main", p], check=True)
+
+
+def main():
+    a = argparse.ArgumentParser(description=__doc__)
+    a.add_argument("command", choices=["new","compare","link","status","doctor","disk","clone","build","verify",
+                                      "search","validate","cleanup","upgrade","leanpool"])
+    a.add_argument("target", nargs="?")
+    a.add_argument("--dry-run", action="store_true")
+    args = a.parse_args()
+    cmd, target = args.command, args.target
+    if cmd == "new":
+        scaffold(target, args.dry_run)
+        return
+    if cmd == "compare":
+        compare_dark_energy()
+        return
+    if cmd == "validate":
+        validate()
+        return
+    if cmd == "search":
+        for fn in ["locations", "modules"]:
+            with (INDEX / (fn + ".csv")).open(encoding="utf8") as f:
+                for r in csv.DictReader(f):
+                    if (target or "").casefold() in " ".join(r.values()).casefold():
+                        print(r["project"], r.get("pinned_source", r.get("path")))
+        return
+    if args.dry_run and cmd not in ("link","new","clone","cleanup","upgrade"):
+        a.error("dry-run applies to setup and planning commands only")
+    if cmd == "leanpool":
+        print((HERE / "LEANPOOL.md").read_text())
+        return
+    if cmd in ("disk", "cleanup"):
+        print("Free GiB", round(shutil.disk_usage(ROOT).free / 2**30, 2))
+        for n in PROJECTS:
+            d = source(n) / ".lake/build"
+            if d.is_dir():
+                print(n, sum(q.stat().st_size for q in d.rglob("*") if q.is_file()) // 2**20, "MiB")
+        print("Read-only inventory. No data deleted.")
+        return
+    if cmd == "upgrade":
+        print("Target", LOCK["lean"], LOCK["mathlib"])
+        for n, spec in PROJECTS.items():
+            if spec["lane"] != "shared":
+                print(n, spec["lane"], "retain until a separate compatibility audit passes")
+        return
+    if cmd in ("verify", "build") and target is None:
+        a.error("specify one project")
+    if target and target not in PROJECTS:
+        a.error("unknown project")
+    failures = 0
+    for n in ([target] if target else PROJECTS):
+        p = source(n)
+        spec = PROJECTS[n]
+        if cmd == "link":
+            if spec["lane"] == "shared":
+                link(n, args.dry_run)
+            continue
+        if cmd == "clone":
+            if args.dry_run:
+                print(p, spec["commit"])
+            else:
+                checkout(n)
+        elif cmd in ("verify", "build"):
+            if spec["lane"] != "shared":
+                a.error("review the original project's release instructions")
+            run_build(n, cmd == "verify")
+        else:
+            try:
+                check_pin(p, spec["commit"])
+                if cmd == "doctor" and spec["lane"] == "shared":
+                    cache = cache_root()
+                    overrides(n, cache)
+                print(n, spec["lane"], spec["commit"][:12], "OK")
+            except (ValueError, subprocess.CalledProcessError) as e:
+                failures += 1
+                print(n, e)
+    if failures:
+        raise SystemExit(1)
+
+
+if __name__ == "__main__":
+    main()

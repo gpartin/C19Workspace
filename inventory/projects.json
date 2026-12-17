@@ -1,0 +1,739 @@
+{
+  "C19FieldSectors": {
+    "branches": 6,
+    "commits": 7,
+    "config_blobs": {
+      "LICENSE": "7f2902ddedb7e2bd9216ab954331f319529772ae",
+      "lake-manifest.json": "0744f97faa7d843c689324b25060a37e0b6d633b",
+      "lakefile.toml": "fc58e97456b470e0b95cc427e078b23ed9dc48e6",
+      "lean-toolchain": "acc704ffe6eefbbe8ec09452a276202748aac923"
+    },
+    "lean_files": 30,
+    "main": "04d1a57326b30c368095cc8e95f18757ae48890e",
+    "nonmain_lean_blobs": 16,
+    "packages": {
+      "Cli": [
+        "2842b9871b04862f944c032e34052cb9448ccb71",
+        true
+      ],
+      "LeanDiracDerivation": [
+        "b9a928a71746a23a154c91f3211110e12fe18a22",
+        false
+      ],
+      "LeanSearchClient": [
+        "95e037bfdc31d3916ac615446847fb01960e2719",
+        true
+      ],
+      "Qq": [
+        "786b7acdca7eb4e9c76c5d1d5bd810e7e5c56334",
+        true
+      ],
+      "aesop": [
+        "75d936c7af167cc93fac0d31237682fc2204591d",
+        true
+      ],
+      "batteries": [
+        "ed9b316aabe389fec1ef43c3326ab48c7e59be42",
+        true
+      ],
+      "importGraph": [
+        "10930f8138f0462dbd744a91fc03a16fae0e046f",
+        true
+      ],
+      "mathlib": [
+        "065356127b1dc0016f66b7283ce0ce2c4055aa55",
+        false
+      ],
+      "plausible": [
+        "e50948299c4dc4a4c21b1c34b6a6a4fddc19f912",
+        true
+      ],
+      "proofwidgets": [
+        "4c70ac059693669e5756e32a7a94b57ee1e99dc5",
+        true
+      ]
+    },
+    "tags": 1,
+    "toolchains": {
+      "lean-toolchain": "leanprover/lean4:v4.35.0-rc2"
+    },
+    "tracked_files": 41
+  },
+  "LeanDarkEnergyDerivation": {
+    "branches": 1,
+    "commits": 1,
+    "config_blobs": {
+      "LICENSE": "4ed02ae412f9e7a8e9d305be882edb36c44096ee",
+      "lake-manifest.json": "9d3595609f507f9b7c61678a91107161d231e36b",
+      "lakefile.toml": "3dea11e5a2b62f48e3da459cd9e820f1ea8aeac0",
+      "lean-toolchain": "c474505ea4de210c7dc595becdd6cc08394ae29c"
+    },
+    "lean_files": 155,
+    "main": "af82ee47ec9f202b9628c8d51abd2cb74ddcc3f0",
+    "nonmain_lean_blobs": 0,
+    "packages": {
+      "Cli": [
+        "2842b9871b04862f944c032e34052cb9448ccb71",
+        true
+      ],
+      "LeanSearchClient": [
+        "95e037bfdc31d3916ac615446847fb01960e2719",
+        true
+      ],
+      "Qq": [
+        "786b7acdca7eb4e9c76c5d1d5bd810e7e5c56334",
+        true
+      ],
+      "aesop": [
+        "75d936c7af167cc93fac0d31237682fc2204591d",
+        true
+      ],
+      "batteries": [
+        "ed9b316aabe389fec1ef43c3326ab48c7e59be42",
+        true
+      ],
+      "importGraph": [
+        "10930f8138f0462dbd744a91fc03a16fae0e046f",
+        true
+      ],
+      "mathlib": [
+        "065356127b1dc0016f66b7283ce0ce2c4055aa55",
+        false
+      ],
+      "plausible": [
+        "e50948299c4dc4a4c21b1c34b6a6a4fddc19f912",
+        true
+      ],
+      "proofwidgets": [
+        "4c70ac059693669e5756e32a7a94b57ee1e99dc5",
+        true
+      ]
+    },
+    "tags": 0,
+    "toolchains": {
+      "lean-toolchain": "leanprover/lean4:v4.35.0-rc2"
+    },
+    "tracked_files": 164
+  },
+  "LeanDiracDerivation": {
+    "branches": 28,
+    "commits": 37,
+    "config_blobs": {
+      "LICENSE": "17371b9c560359133d4cfa993e6b952c089f1ba1",
+      "LICENSE-CC0": "0e259d42c996742e9e3cba14c677129b2c1b6311",
+      "LICENSING.md": "2971853c0808d5e47a2c5a5a32a78c74aaac5d78",
+      "lake-manifest.json": "8e3417d9f6add765ac794fac329cd17fad946546",
+      "lakefile.lean": "b938bcebdd7d1733d9c347459467761bf73fc7b3",
+      "lean-toolchain": "acc704ffe6eefbbe8ec09452a276202748aac923"
+    },
+    "lean_files": 94,
+    "main": "b8e8807cbb5661446389094e208c5684befb2c74",
+    "nonmain_lean_blobs": 391,
+    "packages": {
+      "Cli": [
+        "2842b9871b04862f944c032e34052cb9448ccb71",
+        true
+      ],
+      "LeanSearchClient": [
+        "95e037bfdc31d3916ac615446847fb01960e2719",
+        true
+      ],
+      "Qq": [
+        "786b7acdca7eb4e9c76c5d1d5bd810e7e5c56334",
+        true
+      ],
+      "aesop": [
+        "75d936c7af167cc93fac0d31237682fc2204591d",
+        true
+      ],
+      "batteries": [
+        "ed9b316aabe389fec1ef43c3326ab48c7e59be42",
+        true
+      ],
+      "importGraph": [
+        "10930f8138f0462dbd744a91fc03a16fae0e046f",
+        true
+      ],
+      "mathlib": [
+        "065356127b1dc0016f66b7283ce0ce2c4055aa55",
+        false
+      ],
+      "plausible": [
+        "e50948299c4dc4a4c21b1c34b6a6a4fddc19f912",
+        true
+      ],
+      "proofwidgets": [
+        "4c70ac059693669e5756e32a7a94b57ee1e99dc5",
+        true
+      ]
+    },
+    "tags": 10,
+    "toolchains": {
+      "lean-toolchain": "leanprover/lean4:v4.35.0-rc2"
+    },
+    "tracked_files": 116
+  },
+  "LeanGaugeDerivation": {
+    "branches": 2,
+    "commits": 1,
+    "config_blobs": {
+      "LICENSE": "7f2902ddedb7e2bd9216ab954331f319529772ae",
+      "lake-manifest.json": "77bef72c88889575d3a8aab8e94fdfd74f996469",
+      "lakefile.lean": "a61a0b5fe1db23a5728d9f5ec6ccecda25bdf500",
+      "lean-toolchain": "acc704ffe6eefbbe8ec09452a276202748aac923"
+    },
+    "lean_files": 37,
+    "main": "e48eb1187de34bd8cd3a44634bce118365b20ee6",
+    "nonmain_lean_blobs": 0,
+    "packages": {
+      "Cli": [
+        "2842b9871b04862f944c032e34052cb9448ccb71",
+        true
+      ],
+      "LeanDiracDerivation": [
+        "b8e8807cbb5661446389094e208c5684befb2c74",
+        false
+      ],
+      "LeanSearchClient": [
+        "95e037bfdc31d3916ac615446847fb01960e2719",
+        true
+      ],
+      "Qq": [
+        "786b7acdca7eb4e9c76c5d1d5bd810e7e5c56334",
+        true
+      ],
+      "aesop": [
+        "75d936c7af167cc93fac0d31237682fc2204591d",
+        true
+      ],
+      "batteries": [
+        "ed9b316aabe389fec1ef43c3326ab48c7e59be42",
+        true
+      ],
+      "importGraph": [
+        "10930f8138f0462dbd744a91fc03a16fae0e046f",
+        true
+      ],
+      "mathlib": [
+        "065356127b1dc0016f66b7283ce0ce2c4055aa55",
+        true
+      ],
+      "plausible": [
+        "e50948299c4dc4a4c21b1c34b6a6a4fddc19f912",
+        true
+      ],
+      "proofwidgets": [
+        "4c70ac059693669e5756e32a7a94b57ee1e99dc5",
+        true
+      ]
+    },
+    "tags": 0,
+    "toolchains": {
+      "lean-toolchain": "leanprover/lean4:v4.35.0-rc2"
+    },
+    "tracked_files": 50
+  },
+  "LeanHiggsSelfCouplingDerivation": {
+    "branches": 1,
+    "commits": 1,
+    "config_blobs": {},
+    "lean_files": 0,
+    "main": "451d833f671b8da36f9ec0a478998ca0e468c33c",
+    "nonmain_lean_blobs": 0,
+    "packages": {},
+    "tags": 0,
+    "toolchains": {},
+    "tracked_files": 1
+  },
+  "LeanKleinGordonDerivation": {
+    "branches": 24,
+    "commits": 26,
+    "config_blobs": {
+      "LICENSE": "17371b9c560359133d4cfa993e6b952c089f1ba1",
+      "LICENSE-CC0": "0e259d42c996742e9e3cba14c677129b2c1b6311",
+      "LICENSING.md": "2971853c0808d5e47a2c5a5a32a78c74aaac5d78",
+      "lake-manifest.json": "b84c491ab804f13f29e9cd0c395da4ea86322c70",
+      "lakefile.lean": "8ab8f773f47841eda5c4935e79e6f0acced050ba",
+      "lean-toolchain": "00f848359b1cdaf7c12cd6b7acc5b4364752e154"
+    },
+    "lean_files": 32,
+    "main": "f7175e54e59c65d28dc6b5bf060a4d36f8ea74c8",
+    "nonmain_lean_blobs": 40,
+    "packages": {
+      "Cli": [
+        "50810f72af7618bee62fe9800dc26e806c188703",
+        true
+      ],
+      "LeanSearchClient": [
+        "4fb58e749ef3fc0395fe274f6cab70c2ea85f1c9",
+        true
+      ],
+      "Qq": [
+        "ff055a2fcc835935e0ae607339b455a5f5896b4b",
+        true
+      ],
+      "aesop": [
+        "66ff77cf0c4c898799e4b94d14db55f7a02d0c5a",
+        true
+      ],
+      "batteries": [
+        "b4b25a3886a16daacaf6615c2eea7170a6e8f458",
+        true
+      ],
+      "importGraph": [
+        "8370c640afcd1cc3fb1cb9bf1560cc66eafee5e0",
+        true
+      ],
+      "mathlib": [
+        "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+        false
+      ],
+      "plausible": [
+        "054b228ce0ac61d767c6e71ba73a24728f191b72",
+        true
+      ],
+      "proofwidgets": [
+        "2f0f3520daeac2d9310ff25b7a877a0e5cdaa203",
+        true
+      ]
+    },
+    "tags": 2,
+    "toolchains": {
+      "lean-toolchain": "leanprover/lean4:v4.36.0"
+    },
+    "tracked_files": 89
+  },
+  "LeanKleinGordonLax": {
+    "branches": 1,
+    "commits": 1,
+    "config_blobs": {
+      "LICENSE": "d645695673349e3947e8e5ae42332d0ac3164cd7",
+      "concepts/lakefile.toml": "507a9c6a36c4daaa84d1e5ae95c57719f7ee6fc5",
+      "concepts/lean-toolchain": "025e59548e48cf71f2744154e2890beefe30a258",
+      "proofs/lakefile.toml": "a0944d1d3c1be30f1c292409222dc6086ac4b3d5",
+      "proofs/lean-toolchain": "025e59548e48cf71f2744154e2890beefe30a258"
+    },
+    "lean_files": 4,
+    "main": "d216e639e4f9dfec6806c2cd64fab5bd2a0722c0",
+    "nonmain_lean_blobs": 0,
+    "packages": {},
+    "tags": 0,
+    "toolchains": {
+      "concepts/lean-toolchain": "leanprover/lean4:v4.33.0",
+      "proofs/lean-toolchain": "leanprover/lean4:v4.33.0"
+    },
+    "tracked_files": 12
+  },
+  "LeanKleinGordonPalomar": {
+    "branches": 1,
+    "commits": 1,
+    "config_blobs": {
+      "LICENSE": "0e259d42c996742e9e3cba14c677129b2c1b6311",
+      "lake-manifest.json": "824b580a56ae7bdb72704f660696f2caa929670b",
+      "lakefile.toml": "4752cc1e2014e88184b0bd25f2d1725473dfc0c1",
+      "lean-toolchain": "c474505ea4de210c7dc595becdd6cc08394ae29c"
+    },
+    "lean_files": 2,
+    "main": "957ed546c7d6de1c88dc82eb6ce85d9c3124ee9d",
+    "nonmain_lean_blobs": 0,
+    "packages": {
+      "Cli": [
+        "2842b9871b04862f944c032e34052cb9448ccb71",
+        true
+      ],
+      "LeanSearchClient": [
+        "95e037bfdc31d3916ac615446847fb01960e2719",
+        true
+      ],
+      "Qq": [
+        "786b7acdca7eb4e9c76c5d1d5bd810e7e5c56334",
+        true
+      ],
+      "aesop": [
+        "75d936c7af167cc93fac0d31237682fc2204591d",
+        true
+      ],
+      "batteries": [
+        "ed9b316aabe389fec1ef43c3326ab48c7e59be42",
+        true
+      ],
+      "importGraph": [
+        "10930f8138f0462dbd744a91fc03a16fae0e046f",
+        true
+      ],
+      "mathlib": [
+        "065356127b1dc0016f66b7283ce0ce2c4055aa55",
+        false
+      ],
+      "plausible": [
+        "e50948299c4dc4a4c21b1c34b6a6a4fddc19f912",
+        true
+      ],
+      "proofwidgets": [
+        "4c70ac059693669e5756e32a7a94b57ee1e99dc5",
+        true
+      ]
+    },
+    "tags": 0,
+    "toolchains": {
+      "lean-toolchain": "leanprover/lean4:v4.35.0-rc2"
+    },
+    "tracked_files": 11
+  },
+  "LeanLorentzInvariance": {
+    "branches": 13,
+    "commits": 13,
+    "config_blobs": {
+      "lake-manifest.json": "7bc35bc243d510a8a352d5862c1b09830b098223",
+      "lakefile.toml": "6dde668949d7cc5f0278f3c295e5acb43994763c",
+      "lean-toolchain": "acc704ffe6eefbbe8ec09452a276202748aac923"
+    },
+    "lean_files": 25,
+    "main": "d0a4fd9c02bff098701bf6b23828dcaa974e6596",
+    "nonmain_lean_blobs": 43,
+    "packages": {
+      "C19FieldSectors": [
+        "04d1a57326b30c368095cc8e95f18757ae48890e",
+        false
+      ],
+      "Cli": [
+        "2842b9871b04862f944c032e34052cb9448ccb71",
+        true
+      ],
+      "LeanDiracDerivation": [
+        "b9a928a71746a23a154c91f3211110e12fe18a22",
+        true
+      ],
+      "LeanSearchClient": [
+        "95e037bfdc31d3916ac615446847fb01960e2719",
+        true
+      ],
+      "Qq": [
+        "786b7acdca7eb4e9c76c5d1d5bd810e7e5c56334",
+        true
+      ],
+      "aesop": [
+        "75d936c7af167cc93fac0d31237682fc2204591d",
+        true
+      ],
+      "batteries": [
+        "ed9b316aabe389fec1ef43c3326ab48c7e59be42",
+        true
+      ],
+      "importGraph": [
+        "10930f8138f0462dbd744a91fc03a16fae0e046f",
+        true
+      ],
+      "mathlib": [
+        "065356127b1dc0016f66b7283ce0ce2c4055aa55",
+        true
+      ],
+      "plausible": [
+        "e50948299c4dc4a4c21b1c34b6a6a4fddc19f912",
+        true
+      ],
+      "proofwidgets": [
+        "4c70ac059693669e5756e32a7a94b57ee1e99dc5",
+        true
+      ]
+    },
+    "tags": 0,
+    "toolchains": {
+      "lean-toolchain": "leanprover/lean4:v4.35.0-rc2"
+    },
+    "tracked_files": 49
+  },
+  "LeanMetricDerivation": {
+    "branches": 1,
+    "commits": 1,
+    "config_blobs": {
+      "AUDIT-LICENSE": "7f2902ddedb7e2bd9216ab954331f319529772ae",
+      "LICENSE": "7f2902ddedb7e2bd9216ab954331f319529772ae",
+      "lake-manifest.json": "96597005c1cd2082075cb7e5a7f2a5672ba3be3c",
+      "lakefile.lean": "ee47a485ca0feef6db69b06e7791939b8922f45c",
+      "lean-toolchain": "acc704ffe6eefbbe8ec09452a276202748aac923"
+    },
+    "lean_files": 41,
+    "main": "8b01b216ff3f9ea58f01e04bce61d60f05f3f103",
+    "nonmain_lean_blobs": 0,
+    "packages": {
+      "Cli": [
+        "2842b9871b04862f944c032e34052cb9448ccb71",
+        true
+      ],
+      "LeanDiracDerivation": [
+        "b8e8807cbb5661446389094e208c5684befb2c74",
+        true
+      ],
+      "LeanGaugeDerivation": [
+        "e48eb1187de34bd8cd3a44634bce118365b20ee6",
+        false
+      ],
+      "LeanSearchClient": [
+        "95e037bfdc31d3916ac615446847fb01960e2719",
+        true
+      ],
+      "Qq": [
+        "786b7acdca7eb4e9c76c5d1d5bd810e7e5c56334",
+        true
+      ],
+      "aesop": [
+        "75d936c7af167cc93fac0d31237682fc2204591d",
+        true
+      ],
+      "batteries": [
+        "ed9b316aabe389fec1ef43c3326ab48c7e59be42",
+        true
+      ],
+      "importGraph": [
+        "10930f8138f0462dbd744a91fc03a16fae0e046f",
+        true
+      ],
+      "mathlib": [
+        "065356127b1dc0016f66b7283ce0ce2c4055aa55",
+        true
+      ],
+      "plausible": [
+        "e50948299c4dc4a4c21b1c34b6a6a4fddc19f912",
+        true
+      ],
+      "proofwidgets": [
+        "4c70ac059693669e5756e32a7a94b57ee1e99dc5",
+        true
+      ]
+    },
+    "tags": 1,
+    "toolchains": {
+      "lean-toolchain": "leanprover/lean4:v4.35.0-rc2"
+    },
+    "tracked_files": 49
+  },
+  "LeanRedShiftDerivation": {
+    "branches": 16,
+    "commits": 17,
+    "config_blobs": {
+      "LICENSE": "17371b9c560359133d4cfa993e6b952c089f1ba1",
+      "LICENSE-CC0": "0e259d42c996742e9e3cba14c677129b2c1b6311",
+      "LICENSING.md": "2971853c0808d5e47a2c5a5a32a78c74aaac5d78",
+      "lake-manifest.json": "39126b4cab37ee667f78a8c99226cb7aabb00ca5",
+      "lakefile.lean": "5393ea25a900c92b842563b07ed610b2f59e9ae0",
+      "lean-toolchain": "43f49ac9aefd0ce69ce5693e135e38724a79f583"
+    },
+    "lean_files": 17,
+    "main": "9f434af3ce2c3507bae2a510430e590436f931ea",
+    "nonmain_lean_blobs": 24,
+    "packages": {
+      "Cli": [
+        "6130a47896ce867c6a4a55373441e59e565bad0f",
+        true
+      ],
+      "LeanSearchClient": [
+        "5f4d51b81cbd3f6b32b156bfad9056621a040404",
+        true
+      ],
+      "Qq": [
+        "92c15be17b7caf78c2ad767ec40f89052d908d81",
+        true
+      ],
+      "aesop": [
+        "3448c0bcc5ce01b2d1546e483ec3620e32df3d0e",
+        true
+      ],
+      "batteries": [
+        "4488d40d070b9700d4d5a6aa342f0d40c31b2a2d",
+        true
+      ],
+      "importGraph": [
+        "16f02aa7642864af59f1ff0e384a015994db9118",
+        true
+      ],
+      "mathlib": [
+        "0df444a360eaa60ab8c11dca51a86af692955474",
+        false
+      ],
+      "plausible": [
+        "b7eb3304aeae834b12dda98993a37f6a41f6f0bb",
+        true
+      ],
+      "proofwidgets": [
+        "4be2e3d5087eeb272cf5a8853b8f9dd025ef5957",
+        true
+      ]
+    },
+    "tags": 1,
+    "toolchains": {
+      "lean-toolchain": "leanprover/lean4:v4.33.1"
+    },
+    "tracked_files": 58
+  },
+  "LeanRedShiftPalomar": {
+    "branches": 1,
+    "commits": 1,
+    "config_blobs": {
+      "LICENSE": "0e259d42c996742e9e3cba14c677129b2c1b6311",
+      "lake-manifest.json": "bc1d91b7d89754555d466e7cec461954e29ab3a1",
+      "lakefile.toml": "8ae74d8608c09c880f1acbefbeb902c3ef372084",
+      "lean-toolchain": "acc704ffe6eefbbe8ec09452a276202748aac923"
+    },
+    "lean_files": 2,
+    "main": "1fda57deeec99a6e467da0694e282efa4c5382bb",
+    "nonmain_lean_blobs": 0,
+    "packages": {
+      "Cli": [
+        "2842b9871b04862f944c032e34052cb9448ccb71",
+        true
+      ],
+      "LeanSearchClient": [
+        "95e037bfdc31d3916ac615446847fb01960e2719",
+        true
+      ],
+      "Qq": [
+        "786b7acdca7eb4e9c76c5d1d5bd810e7e5c56334",
+        true
+      ],
+      "aesop": [
+        "75d936c7af167cc93fac0d31237682fc2204591d",
+        true
+      ],
+      "batteries": [
+        "ed9b316aabe389fec1ef43c3326ab48c7e59be42",
+        true
+      ],
+      "importGraph": [
+        "10930f8138f0462dbd744a91fc03a16fae0e046f",
+        true
+      ],
+      "mathlib": [
+        "065356127b1dc0016f66b7283ce0ce2c4055aa55",
+        false
+      ],
+      "plausible": [
+        "e50948299c4dc4a4c21b1c34b6a6a4fddc19f912",
+        true
+      ],
+      "proofwidgets": [
+        "4c70ac059693669e5756e32a7a94b57ee1e99dc5",
+        true
+      ]
+    },
+    "tags": 0,
+    "toolchains": {
+      "lean-toolchain": "leanprover/lean4:v4.35.0-rc2"
+    },
+    "tracked_files": 12
+  },
+  "LeanSchrodingerDerivation": {
+    "branches": 3,
+    "commits": 4,
+    "config_blobs": {
+      "LICENSE": "17371b9c560359133d4cfa993e6b952c089f1ba1",
+      "LICENSE-CC0": "0e259d42c996742e9e3cba14c677129b2c1b6311",
+      "LICENSING.md": "2971853c0808d5e47a2c5a5a32a78c74aaac5d78",
+      "lake-manifest.json": "abb5655c3cbd59fbf0d2cc4048cbe1ef8ab7d9d8",
+      "lakefile.lean": "766f194142662ad2516feb88ff6fa877e25b4322",
+      "lean-toolchain": "a8afa7d1b02d96f0671eba854a8dc4b416beb473"
+    },
+    "lean_files": 17,
+    "main": "e3adb8dae55dc6b6a192ba1bfb391829d4f78d98",
+    "nonmain_lean_blobs": 4,
+    "packages": {
+      "Cli": [
+        "6130a47896ce867c6a4a55373441e59e565bad0f",
+        true
+      ],
+      "LeanSearchClient": [
+        "5f4d51b81cbd3f6b32b156bfad9056621a040404",
+        true
+      ],
+      "Qq": [
+        "92c15be17b7caf78c2ad767ec40f89052d908d81",
+        true
+      ],
+      "aesop": [
+        "3448c0bcc5ce01b2d1546e483ec3620e32df3d0e",
+        true
+      ],
+      "batteries": [
+        "4488d40d070b9700d4d5a6aa342f0d40c31b2a2d",
+        true
+      ],
+      "importGraph": [
+        "16f02aa7642864af59f1ff0e384a015994db9118",
+        true
+      ],
+      "mathlib": [
+        "0df444a360eaa60ab8c11dca51a86af692955474",
+        false
+      ],
+      "plausible": [
+        "b7eb3304aeae834b12dda98993a37f6a41f6f0bb",
+        true
+      ],
+      "proofwidgets": [
+        "4be2e3d5087eeb272cf5a8853b8f9dd025ef5957",
+        true
+      ]
+    },
+    "tags": 1,
+    "toolchains": {
+      "lean-toolchain": "leanprover/lean4:v4.33.1"
+    },
+    "tracked_files": 71
+  },
+  "LeanSchrodingerPalomar": {
+    "branches": 1,
+    "commits": 1,
+    "config_blobs": {
+      "LICENSE": "0e259d42c996742e9e3cba14c677129b2c1b6311",
+      "lake-manifest.json": "b270cc35e472fa373c94567e31b7874f2560bcb3",
+      "lakefile.toml": "e086b06cac46add5e17a5d62b7ec4ddce07f3a50",
+      "lean-toolchain": "acc704ffe6eefbbe8ec09452a276202748aac923"
+    },
+    "lean_files": 2,
+    "main": "bb837a7e7d12660704db514091590741db442c11",
+    "nonmain_lean_blobs": 0,
+    "packages": {
+      "Cli": [
+        "2842b9871b04862f944c032e34052cb9448ccb71",
+        true
+      ],
+      "LeanSearchClient": [
+        "95e037bfdc31d3916ac615446847fb01960e2719",
+        true
+      ],
+      "Qq": [
+        "786b7acdca7eb4e9c76c5d1d5bd810e7e5c56334",
+        true
+      ],
+      "aesop": [
+        "75d936c7af167cc93fac0d31237682fc2204591d",
+        true
+      ],
+      "batteries": [
+        "ed9b316aabe389fec1ef43c3326ab48c7e59be42",
+        true
+      ],
+      "importGraph": [
+        "10930f8138f0462dbd744a91fc03a16fae0e046f",
+        true
+      ],
+      "mathlib": [
+        "065356127b1dc0016f66b7283ce0ce2c4055aa55",
+        false
+      ],
+      "plausible": [
+        "e50948299c4dc4a4c21b1c34b6a6a4fddc19f912",
+        true
+      ],
+      "proofwidgets": [
+        "4c70ac059693669e5756e32a7a94b57ee1e99dc5",
+        true
+      ]
+    },
+    "tags": 0,
+    "toolchains": {
+      "lean-toolchain": "leanprover/lean4:v4.35.0-rc2"
+    },
+    "tracked_files": 11
+  }
+}

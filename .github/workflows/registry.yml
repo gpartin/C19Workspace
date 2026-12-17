@@ -1,0 +1,12 @@
+name: Check workspace registry
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  registry:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - run: python3 test_c19.py
+      - run: python3 c19.py clone --dry-run
+      - run: python3 c19.py new LeanExample --dry-run

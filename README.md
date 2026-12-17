@@ -1,0 +1,115 @@
+# C19 proof workspace
+
+Use this repository to locate results, check revisions and build related Lean
+projects against one Mathlib installation. Each mathematical project has its own
+Git history, test entry point and review. A project can build from its own
+Lake manifest without the workspace or LeanPool.
+
+[Current pins](projects.json) | [Original source search](ProofIndex.html) |
+[Current declaration locations](inventory/locations.csv) | [LeanPool handoff](LEANPOOL.md)
+
+## Start with a clean workspace
+
+Use Git, elan and Python 3.10 or later. From an empty parent directory run
+
+```sh
+git clone https://github.com/gpartin/C19Workspace.git Workspace
+python Workspace/c19.py validate
+python Workspace/c19.py clone --dry-run
+python Workspace/c19.py clone
+cd Core/C19Core
+lake exe cache get
+lake build
+cd ../..
+python Workspace/c19.py doctor
+python Workspace/c19.py link
+python Workspace/c19.py verify C19Core
+python Workspace/c19.py compare
+```
+
+The clone command checks out pinned commits with detached HEADs. It leaves
+existing directories alone and reports drift. Create a topic branch before
+editing. The shared lane targets Lean 4.36.0 and Mathlib
+`fc4f59e577feb1a4956671bc04ac18aaaf8cd842`. The reference for the toolchain
+is recorded in projects.json. Use a clean commit for each dependency.
+The CLI checks out no LeanPool repository.
+
+By default the shared package directory is Core/C19Core/.lake/packages.
+For an existing cache set C19_PACKAGES_ROOT or put its absolute path in
+Workspace/local/cache.txt. The directory contains mathlib, batteries and the
+other pinned packages. `link` writes local .lake/package-overrides.json files
+only for the shared lane. It rejects conflicting overrides and mismatched
+commits. It never overwrites the portable manifests. When upgrading, review
+and retire obsolete local override files before re-linking. Ordinary Lake
+builds can read changed sibling worktrees. Run doctor again before release.
+
+## Where proofs live
+
+| Directory under the workspace parent | Responsibility |
+| --- | --- |
+| Core/C19Core | V3.7 fields, action, independent stationarity, first variation, unrestricted force, centered step and optional stencil/incident imports |
+| Derivations/LeanDiracDerivation | Dirac chain, historical reference action and FieldBridge |
+| Derivations/LeanMaxwellDerivation | Axial wave, readout and its Maxwell limit |
+| Derivations/LeanGravityDerivation | Weak clock response, Green function and inverse-distance limit. Two-body motion remains outside the result |
+| Integration/C19FieldSectors | Legacy import paths, simultaneous statement of separate sector results and distinct-launch obstruction |
+| Derivations/LeanGaugeDerivation | Gauge geometry, phase current, charge and obstructions |
+| Derivations/LeanMetricDerivation | Optical metric and boundary checks |
+| Derivations/LeanLorentzInvariance | Seven stages, importing the action and the two free-wave descriptions directly |
+| Derivations/LeanKleinGordonDerivation, LeanSchrodingerDerivation, LeanRedShiftDerivation | Independent theorem chains on the shared compiler. Their assumptions stay local |
+| Derivations/LeanDarkEnergyDerivation | Immutable V1 snapshot. The comparison command checks its finite action and periodic geometry on the shared compiler. The original full release keeps its own toolchain |
+| Derivations/LeanHiggsSelfCouplingDerivation | Reserved upstream repository with no proof target |
+| Submissions/Palomar and Submissions/Lax | Four independent distributions with their own pins and checks |
+
+## Find, verify and extend
+
+- `python Workspace/c19.py search substrate_action` finds pinned locations.
+  Download ProofIndex.html and open it locally for a wider search of the
+  14 original repository snapshots. These are lexical matches. See the source
+  theorem for section variables and assumptions.
+- `status` checks all 17 sibling checkouts. `doctor` also checks dependencies.
+  `verify LeanMetricDerivation` runs its project-specific proof checks.
+  `build LeanMetricDerivation` uses the normal default target.
+- `compare` loads the exact Dark Energy V1 substrate file by Git revision into
+  a temporary proof with [the action comparison](comparison.lean.in) adapted
+  from [C19FieldSectors](https://github.com/gpartin/C19FieldSectors/blob/04d1a57326b30c368095cc8e95f18757ae48890e/LeanEinstein/Stage2/FreeDiracSector.lean).
+  The equality is before linearization. This does not recheck the cosmological
+  inference or reproduce the full V1 release.
+- `disk` and `cleanup --dry-run` report local build sizes without deleting
+  anything. `upgrade` reports version boundaries. `new LeanExample --dry-run`
+  previews a fresh sibling library with the current Core pin. Omit --dry-run
+  to initialize it locally. Run Lake in that directory to obtain a manifest.
+  Review and register the new project after verification.
+- `python Workspace/test_c19.py` exercises local safeguards. `leanpool`
+  prints the review procedure. No command pushes, publishes, or posts.
+
+## Migration record
+
+The pre-migration index covers 115 refs and 458 main-tree Lean files.
+[Source ownership](inventory/ownership.csv) records the original 205 selections.
+[Locations](inventory/locations.csv) records all 205 destinations, including
+162 in Core. The 19 phase-current declarations stay with Gauge, 14 carrier
+definitions with Dark Energy, four component/force results with Metric, five
+action adapters with Lorentz and one action comparison with Dirac. Keep
+sector hypotheses at their source until an independent generalization is
+proved. The compiled stationarity and component-force formulations have
+separate proof roots. See [the framework](https://github.com/gpartin/C19Core/blob/42fa2f292425e150ec916830c7422ad3d5ef5d6b/FRAMEWORK.md)
+for the exact equations, conventions and authority hashes.
+
+The integration audit checked 36 named results. All 26 historical
+LeanEinstein submodules also built individually. Each consumer's verifier
+runs in its own repository. A successful integration build alone does not
+check unrelated downstream proofs. The source index and its SHA-256 file
+preserve links to earlier evidence. Neither declaration counts nor matching
+names constitute proof equivalence.
+
+## Review order and rollback
+
+Review Core first, then Maxwell, Gravity and Dirac. Review Gauge before Metric,
+and Dirac before the integration and Lorentz changes. The three standalone
+equation projects can be reviewed independently. See [migration PRs](REVIEWS.md).
+The workspace pins reviewed branch commits even while a PR is open. Re-pin
+after a squash or rebase. Do not delete a branch holding a pinned commit.
+Keep a copy of projects.json for each verified cohort. To replay an older
+cohort, check it out in a separate parent directory and clone from its pins.
+The original main revisions remain in [inventory/projects.json](inventory/projects.json).
+Never apply a bulk Lake update across the historical submissions.

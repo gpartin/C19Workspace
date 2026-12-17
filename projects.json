@@ -1,0 +1,92 @@
+{
+  "lean": "leanprover/lean4:v4.36.0",
+  "mathlib": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+  "leanpool_reference": "a864a6194e66b814518e0100f6bb29105097700e",
+  "projects": {
+    "C19FieldSectors": {
+      "path": "Integration/C19FieldSectors",
+      "commit": "1ea6b88d7c27e7138bc4f3d5024a7514aa56e0e2",
+      "lane": "shared"
+    },
+    "LeanDarkEnergyDerivation": {
+      "path": "Derivations/LeanDarkEnergyDerivation",
+      "commit": "af82ee47ec9f202b9628c8d51abd2cb74ddcc3f0",
+      "lane": "original"
+    },
+    "LeanDiracDerivation": {
+      "path": "Derivations/LeanDiracDerivation",
+      "commit": "88320fa6e5e5be5f8333c09e674867fc4c8947a1",
+      "lane": "shared"
+    },
+    "LeanGaugeDerivation": {
+      "path": "Derivations/LeanGaugeDerivation",
+      "commit": "4a767cd083b7b983f7473f0bc54ae13b73ea259c",
+      "lane": "shared"
+    },
+    "LeanHiggsSelfCouplingDerivation": {
+      "path": "Derivations/LeanHiggsSelfCouplingDerivation",
+      "commit": "451d833f671b8da36f9ec0a478998ca0e468c33c",
+      "lane": "placeholder"
+    },
+    "LeanKleinGordonDerivation": {
+      "path": "Derivations/LeanKleinGordonDerivation",
+      "commit": "f7175e54e59c65d28dc6b5bf060a4d36f8ea74c8",
+      "lane": "shared"
+    },
+    "LeanKleinGordonLax": {
+      "path": "Submissions/Lax/LeanKleinGordonLax",
+      "commit": "d216e639e4f9dfec6806c2cd64fab5bd2a0722c0",
+      "lane": "submission"
+    },
+    "LeanKleinGordonPalomar": {
+      "path": "Submissions/Palomar/LeanKleinGordonPalomar",
+      "commit": "957ed546c7d6de1c88dc82eb6ce85d9c3124ee9d",
+      "lane": "submission"
+    },
+    "LeanLorentzInvariance": {
+      "path": "Derivations/LeanLorentzInvariance",
+      "commit": "28ca148a23578ee13a33a2361e66f0ac59302737",
+      "lane": "shared"
+    },
+    "LeanMetricDerivation": {
+      "path": "Derivations/LeanMetricDerivation",
+      "commit": "ee2378ca9609f456bfb98a5c049532940e2e3827",
+      "lane": "shared"
+    },
+    "LeanRedShiftDerivation": {
+      "path": "Derivations/LeanRedShiftDerivation",
+      "commit": "510e1fc2a8a8cfb85add10bae7402656ac25ad76",
+      "lane": "shared"
+    },
+    "LeanRedShiftPalomar": {
+      "path": "Submissions/Palomar/LeanRedShiftPalomar",
+      "commit": "1fda57deeec99a6e467da0694e282efa4c5382bb",
+      "lane": "submission"
+    },
+    "LeanSchrodingerDerivation": {
+      "path": "Derivations/LeanSchrodingerDerivation",
+      "commit": "00c785ff9a4a099c701440bd21feb0866a31b449",
+      "lane": "shared"
+    },
+    "LeanSchrodingerPalomar": {
+      "path": "Submissions/Palomar/LeanSchrodingerPalomar",
+      "commit": "bb837a7e7d12660704db514091590741db442c11",
+      "lane": "submission"
+    },
+    "C19Core": {
+      "path": "Core/C19Core",
+      "commit": "42fa2f292425e150ec916830c7422ad3d5ef5d6b",
+      "lane": "shared"
+    },
+    "LeanMaxwellDerivation": {
+      "path": "Derivations/LeanMaxwellDerivation",
+      "commit": "d097c32c77979b0fdd37470f9c70de91e99d6f5a",
+      "lane": "shared"
+    },
+    "LeanGravityDerivation": {
+      "path": "Derivations/LeanGravityDerivation",
+      "commit": "dc23a2b0e899feb807e326cf0e5ec1b8f2194670",
+      "lane": "shared"
+    }
+  }
+}

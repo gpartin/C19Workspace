@@ -1,0 +1,26 @@
+-- Adapted from C19FieldSectors at 04d1a57326b30c368095cc8e95f18757ae48890e
+namespace C19Core.Comparison
+noncomputable section
+open LeanDirac LeanDarkEnergy
+def state {S : Type} (q : LeanDirac.State S) : V37Substrate.State S := ⟨q.psi,q.chi⟩
+def velocity {S : Type} (v : LeanDirac.Velocity S) : V37Substrate.Velocity S := ⟨v.psiDot,v.chiDot⟩
+def lattice {S : Type} (g : LeanDirac.C19Lattice S) : V37Substrate.C19Lattice S :=
+  ⟨g.neighbor,g.neighbor_reverse⟩
+
+/-- Equality before linearization, for every state, velocity and reciprocal
+C19 geometry, including both directed energy sums and the radial well. -/
+theorem action_agrees {S : Type} [Fintype S] (q : LeanDirac.State S)
+    (v : LeanDirac.Velocity S) (g : LeanDirac.C19Lattice S) :
+    V37Substrate.action (lattice g) (state q) (velocity v)=
+      normalizedSubstrateC19Lagrangian q v g := by
+  rw [normalized_substrate_action_uses_equal_grade_kinetic_weight]
+  rfl
+
+theorem periodic_geometry (L : ℕ) :
+    lattice (periodicC19Geometry L)=V37Substrate.periodicC19Geometry L := rfl
+
+end
+end C19Core.Comparison
+
+#print axioms C19Core.Comparison.action_agrees
+#print axioms C19Core.Comparison.periodic_geometry
