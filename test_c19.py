@@ -41,5 +41,67 @@ class Registry(unittest.TestCase):
             self.assertEqual(f.read_text(), "{}")
 
 
+class Publication(unittest.TestCase):
+    def test_owner_map(self):
+        import publication as p
+        pairs = json.loads((c19.HERE / "publication.json").read_text())
+        self.assertEqual(len(pairs), 9)
+        self.assertEqual(len(set(pairs.values())), 9)
+        self.assertLessEqual(set(pairs.values()), c19.PROJECTS.keys())
+        self.assertEqual(pairs["C19FieldSectors"], "LeanGravityDerivation")
+        for path in ("../Test.lean", "/Test.lean", "A/../../Test.lean", "B.json"):
+            with self.assertRaises(ValueError):
+                p.lean_path(path)
+
+    def test_reconstruction(self):
+        import publication as p
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / "publication").mkdir()
+            raw = b"def x := 1\n"
+            (root / "X.lean").write_bytes(raw)
+            name = "LeanPool/P/X.lean"
+            delta = b"--- a/LeanPool/P/X.lean\n+++ b/LeanPool/P/X.lean\n@@ -1 +1 @@\n-def x := 1\n+def x := 2\n"
+            (root / "publication/edition.diff").write_bytes(delta)
+            item = dict(file=name, source="X.lean", input=p.digest(raw),
+                        output=p.digest(b"def x := 2\n"), role="proof")
+            spec = dict(project="P", patch=p.digest(delta), modules=[item])
+            for key in ("input", "output"):
+                with patch.dict(item, {key: "invalid"}), self.assertRaises(ValueError):
+                    p.assemble(root / "bad", [(root, spec)])
+            with patch.dict(spec, patch="invalid"), self.assertRaises(ValueError):
+                p.assemble(root / "bad", [(root, spec)])
+            with self.assertRaises(ValueError):
+                p.assemble(root / "bad", [(root, spec)] * 2)
+            self.assertFalse((root / "bad").exists())
+            p.assemble(root / "ok", [(root, spec)])
+            self.assertEqual((root / "ok" / name).read_bytes(), b"def x := 2\n")
+
+    def test_declarations(self):
+        import publication_check as pc
+        with TemporaryDirectory() as tmp:
+            x, y, csv = [Path(tmp) / z for z in ("left", "right", "report")]
+            wanted = {"X": ("owner", "project", "digest")}
+            term = ["X", "x", "theorem", [], "t", ["propext"], "false", ""]
+            rows = [["X"], term]
+
+            def put(file, data):
+                file.write_text("".join(json.dumps(z) + "\n" for z in data))
+
+            put(x, rows)
+            for invalid in ([], [["X"]], rows + [["X"]], rows + [term]):
+                put(y, invalid)
+                with self.assertRaises(ValueError):
+                    pc.compare(x, y, wanted, csv)
+            for i, v in [(2, "axiom"), (3, ["u"]), (4, "other"), (5, ["sorryAx"]),
+                         (5, ["Quot.sound"]), (6, "true")]:
+                put(y, [["X"], term[:i] + [v] + term[i + 1:]])
+                with self.assertRaises(ValueError):
+                    pc.compare(x, y, wanted, csv)
+            put(y, rows)
+            pc.compare(x, y, wanted, csv)
+            self.assertIn("equal", csv.read_text())
+
+
 if __name__ == "__main__":
     unittest.main()

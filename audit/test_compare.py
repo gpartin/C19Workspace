@@ -48,6 +48,13 @@ class ComparisonTests(unittest.TestCase):
         self.assertNotEqual(compare.normalize("_private.Old.Path.0.X.y"),
                             compare.normalize("_private.New.Path.0.Z.y"))
 
+    def test_public_names_are_exact(self):
+        name = compare.EXPOSED[0]
+        self.assertEqual(compare.published("_private.X.0." + name), name)
+        self.assertEqual(compare.published('c"_private.X.0.' + name + '"['), 'c"' + name + '"[')
+        for other in (name + "b", name + ".x", "Elsewhere.W"):
+            self.assertNotEqual(compare.published("_private.X.0." + other), other)
+
     def test_ambiguous_short_name(self):
         with self.assertRaises(ValueError):
             compare.select({"M": [("A.f",), ("B.f",)]}, "M", "f")

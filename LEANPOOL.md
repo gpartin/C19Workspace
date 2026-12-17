@@ -1,30 +1,49 @@
 # LeanPool handoff
 
-The project registry tracks **upstream source ownership**. LeanPool curates
-its own downstream copies. Review its [contribution guide](https://github.com/LeanPool/lean-pool/blob/a864a6194e66b814518e0100f6bb29105097700e/CONTRIBUTING.md)
-and [current project tree](https://github.com/LeanPool/lean-pool/tree/main/LeanPool)
-before proposing a change.
+The proposed catalog maps each project to one proof owner. The five original project identifiers stay in use. Four extra entries require curator review. The proposal preserves old import paths and the combined sector theorem. Separate listings and scoring are LeanPool decisions.
 
-1. Look up the existing LeanPool theorem and compare statements, premises,
-   provenance and imports. Reuse an existing project for an incremental
-   proof. A Git repository split creates no entitlement to a new project card.
-2. The pool already contains substrate action, variation and gauge dynamics
-   in LatticeDiracDerivation. C19FieldSectors already contains the three
-   sector results. Avoid submitting the same content again. A new upstream
-   home need not move a downstream file. Preserve original attribution,
-   license, AI provenance and exact commit links.
-3. Prepare a small delta against a fixed upstream revision. Keep theorem names
-   and assumptions stable. Exclude workspace paths, caches, manifests from
-   unrelated projects, generated binaries and research scratch files.
-4. Build the affected modules with the pool's exact options. Reproduce quality,
-   style, lint, card and import-index checks in the full checkout before
-   submission. Compare dependency and compile-cost changes. A targeted kernel
-   check covers only its import closure.
-5. Give the owner the diff, base revision, proof reports, proposed text and
-   any outstanding checks. Submission is a separate owner decision.
+| LeanPool module | Owner repository |
+| --- | --- |
+| C19Core | C19Core |
+| C19Gauge | LeanGaugeDerivation |
+| C19OpticalMetric | LeanMetricDerivation |
+| C19Maxwell | LeanMaxwellDerivation |
+| LatticeDiracDerivation | LeanDiracDerivation |
+| C19FieldSectors | LeanGravityDerivation |
+| C19FreeWaveLorentz | LeanLorentzInvariance |
+| C19Pulse | LeanDarkEnergyDerivation |
+| KleinGordonDerivation | LeanKleinGordonDerivation |
 
-For genuinely new work, the pool reviews mathematical significance, originality
-and proof quality individually. Its contribution guide describes imports below
-1,000 lines of original Lean as exceptional. No acceptance, score or separate
-listing is assumed. Never duplicate a proof or alter its ownership solely
-to change a ranking.
+The legacy C19FieldSectors package provides integration and compatibility for older clients. Its historic catalog identifier stays attached to the inverse-distance result. The package has no separate proposed card. C19Workspace coordinates builds and has no card.
+
+## Verify the owner sources
+
+Use the pinned checkouts from the [workspace instructions](README.md). From the parent of Workspace, choose a new output directory and run
+
+```sh
+python Workspace/publication.py assemble Publication
+cd Publication
+lake build C19Publication
+```
+
+Each repository supplies native files, a reviewed publication patch, source and result hashes, attribution and licenses in its publication directory. Assembly uses Git to apply these patches in a temporary directory. It checks the 246 implementation modules and nine necessary forwarding imports. LeanPool is a module prefix in this build. No LeanPool repository or network access to LeanPool is required. Lake still needs the locked Mathlib dependencies. Build the native libraries separately to avoid loading two implementations under the same declaration names.
+
+## Compare against the proposed local checkout
+
+Use a checkout containing the proposed changes. The base commit in projects.json identifies the accepted snapshot before restructuring. From the same parent run
+
+```sh
+python Workspace/publication.py assemble Comparison --pool PoolReview
+cd PoolReview
+lake build LeanPool.C19Core.Imports LeanPool.C19Gauge.Imports LeanPool.C19OpticalMetric.Imports LeanPool.C19Maxwell.Imports LeanPool.LatticeDiracDerivation.Imports LeanPool.C19FieldSectors.Imports LeanPool.C19FreeWaveLorentz.Imports LeanPool.C19Pulse.Imports LeanPool.KleinGordonDerivation.Imports
+cd ..
+python Workspace/publication_check.py Publication PoolReview declarations.csv
+```
+
+Use fresh builds of the exact checked sources. The checker compares the assembled source bytes with normalized line endings, then exports declarations from each build in a separate Lean process. It checks both directions for missing modules and declarations, compares types, universe parameters, safety and axiom dependencies and rejects unapproved axioms. The proof bodies are covered by the source comparison.
+
+One generated theorem, KleinGordonFormal.potentialTangent.eq_1, can spell the nested Dual abbreviation differently. The [Lean checker](audit/Dual.lean.in) expands this one abbreviation. Lean.Kernel.isDefEq checks the entire type before the comparison can use that expansion. The report retains both original type hashes. All other declarations require a direct signature match. The [migration audit](audit/README.md) checks historical native names separately.
+
+The equality claim covers the publication implementation. Catalog metadata, challenge wrappers, compatibility submissions and historic research remain in their respective repositories. The native APIs preserve older interfaces. The reviewed optical limit has the native alias speedLimitEventually. Keep the licenses, historical author credits, AI disclosures and exact source links when changing pins.
+
+Before requesting review, check the [contribution guide](https://github.com/LeanPool/lean-pool/blob/3bd5a9a3fa55fc75099ac90a48da4cafe8e08151/CONTRIBUTING.md), run the registry, formalization, import index, quality, lint and challenge checks and compare the accepted theorem inventory. Give the owner the local diff and review reports. Submission requires separate approval.
