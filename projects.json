@@ -45,12 +45,12 @@
     },
     "LeanLorentzInvariance": {
       "path": "Derivations/LeanLorentzInvariance",
-      "commit": "aed98c958852c50e9c5e7e0088d728d301327890",
+      "commit": "ba1c66eb7764d62e64ec71a0d7cdf13090886ab1",
       "lane": "shared"
     },
     "LeanMetricDerivation": {
       "path": "Derivations/LeanMetricDerivation",
-      "commit": "ee2378ca9609f456bfb98a5c049532940e2e3827",
+      "commit": "a019e3a76543bca1a612f7807443cf86ab775ef9",
       "lane": "shared"
     },
     "LeanRedShiftDerivation": {
