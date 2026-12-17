@@ -5,7 +5,7 @@
   "projects": {
     "C19FieldSectors": {
       "path": "Integration/C19FieldSectors",
-      "commit": "34aec22ed64eefd1da6036b797392b114913926f",
+      "commit": "c099487f0c91faddb242539acdfcc6f17c121903",
       "lane": "shared"
     },
     "LeanDarkEnergyDerivation": {
@@ -45,7 +45,7 @@
     },
     "LeanLorentzInvariance": {
       "path": "Derivations/LeanLorentzInvariance",
-      "commit": "6f1aac2b5d2d97b99544b831b947ca263cca7d71",
+      "commit": "30e72d0c6faf72ab2dbebbf6e42c11bc5113acc3",
       "lane": "shared"
     },
     "LeanMetricDerivation": {
@@ -80,7 +80,7 @@
     },
     "LeanMaxwellDerivation": {
       "path": "Derivations/LeanMaxwellDerivation",
-      "commit": "cf286dd640731f6266bc4b017abcd0c9f0197813",
+      "commit": "8ba1c40fa36fa88d01a8c658680f2f33d920c64f",
       "lane": "shared"
     },
     "LeanGravityDerivation": {

@@ -26,7 +26,7 @@ cd Publication
 lake build C19Publication
 ```
 
-Each repository supplies native files, a reviewed publication patch, source and result hashes, attribution and licenses in its publication directory. Assembly uses Git to apply these patches in a temporary directory. It checks the 246 implementation modules and nine necessary forwarding imports. LeanPool is a module prefix in this build. No LeanPool repository or network access to LeanPool is required. Lake still needs the locked Mathlib dependencies. Build the native libraries separately to avoid loading two implementations under the same declaration names.
+Each repository supplies native files, a reviewed publication patch, source and result hashes, attribution and licenses in its publication directory. Assembly uses Git to apply these patches in a temporary directory. It checks the 255 implementation modules and nine necessary forwarding imports. LeanPool is a module prefix in this build. No LeanPool repository or network access to LeanPool is required. Lake still needs the locked Mathlib dependencies. Build the native libraries separately to avoid loading two implementations under the same declaration names.
 
 ## Compare against the proposed local checkout
 
