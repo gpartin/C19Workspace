@@ -4,7 +4,7 @@ This review covers all seven repositories whose production sources or toolchains
 
 ## Compiled comparison
 
-All **2,978** named declarations matched, with identical foundation sets. There were 2,956 direct matches and 22 matches after checking the Mathlib instance changes. All 239 original production modules and 281 current modules were inspected. There were 7,769 original and 7,763 current compiled entries including compiler-generated helpers. Lean can regenerate auxiliaries, so the entry count is separate from the named proof inventory.
+All **2,978** named declarations matched, with identical foundation sets. The current pins have 2,938 direct matches, 22 matches after checking Mathlib instance changes and 18 matches after accounting for five private definitions becoming public and the declarations that use them. The original migration had 2,956 direct matches. The visibility comparison recognizes only the exact names in EXPOSED in compare.py. It retains both original and current hashes in checked.csv. All 239 original production modules and 281 current modules were inspected. There were 7,769 original and 7,763 current compiled entries including compiler-generated helpers. Lean can regenerate auxiliaries, so the entry count is separate from the named proof inventory.
 
 | Before | Original production modules | Named declarations |
 | --- | ---: | ---: |

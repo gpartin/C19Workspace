@@ -1,0 +1,10 @@
+-- Lake and the LeanPool plugin can print this auto-generated equation
+-- with a nested Dual either folded or unfolded. Check the entire type.
+open KleinGordonFormal in
+example : Dual (Dual Real) = TrivSqZeroExt (Dual Real) (Dual Real) := rfl
+
+def unfoldNestedDual (ty : Expr) : Expr :=
+  let once := mkApp (mkConst ``KleinGordonFormal.Dual) (mkConst ``Real)
+  let twice := mkApp (mkConst ``KleinGordonFormal.Dual) once
+  let expanded := mkApp2 (mkConst ``TrivSqZeroExt [.zero, .zero]) once once
+  ty.replace fun e => if e == twice then some expanded else none

@@ -78,10 +78,32 @@ def select(index, module, short):
     return matches[0]
 
 
-def fingerprint(row, bridge=False):
+# These five definitions were made public in the reviewed owner libraries.
+# Translate only these exact private names, including references in dependents.
+EXPOSED = (
+    "LeanEinstein.FlatClock.RunningBody.W",
+    "LeanEinstein.c19AxisSwap",
+    "LeanEinstein.Stage2.CorkscrewMaxwell.h",
+    "LeanEinstein.Stage2.CorkscrewMaxwell.F",
+    "LeanEinstein.Stage2.CorkscrewMaxwell.shift",
+)
+
+
+def published(text):
+    text = normalize(text)
+    for public in EXPOSED:
+        private = "_private." + public
+        if text == private:
+            return public
+        text = text.replace('c"' + private + '"[', 'c"' + public + '"[')
+    return text
+
+
+def fingerprint(row, bridge=False, visibility=False):
     name, kind, params, raw, axioms, unsafe, adjusted = row
     ty = adjusted if bridge else raw
-    data = json.dumps([normalize(name), kind, params, normalize(ty), unsafe])
+    canonical = published if visibility else normalize
+    data = json.dumps([canonical(name), kind, params, canonical(ty), unsafe])
     return hashlib.sha256(data.encode()).hexdigest()
 
 
@@ -111,13 +133,16 @@ def compare(folder):
                 raise ValueError("Duplicate mapping " + repr(pair))
             handled.add(pair)
             issues = []
-            if fingerprint(a) != fingerprint(b) and fingerprint(a, True) != fingerprint(b, True):
+            match = next((label for bridge, visibility, label in (
+                (False, False, "direct"), (True, False, "instance bridge"),
+                (False, True, "visibility"), (True, True, "visibility + instance bridge")
+            ) if fingerprint(a, bridge, visibility) == fingerprint(b, bridge, visibility)), "")
+            if not match:
                 issues.append("signature")
             if a[4] != b[4]:
                 issues.append("axioms")
             if a[5] != "false" or b[5] != "false":
                 issues.append("unsafe")
-            match = "direct" if fingerprint(a) == fingerprint(b) else "instance bridge"
             result = "+".join(issues) or match
             w.writerow([a[0], b[0], fingerprint(a), fingerprint(b),
                         fingerprint(a, True), fingerprint(b, True), " ".join(a[4]), " ".join(b[4]), result])

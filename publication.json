@@ -1,0 +1,11 @@
+{
+  "LatticeDiracDerivation": "LeanDiracDerivation",
+  "C19FieldSectors": "LeanGravityDerivation",
+  "C19Core": "C19Core",
+  "C19Gauge": "LeanGaugeDerivation",
+  "C19OpticalMetric": "LeanMetricDerivation",
+  "C19Maxwell": "LeanMaxwellDerivation",
+  "C19Pulse": "LeanDarkEnergyDerivation",
+  "C19FreeWaveLorentz": "LeanLorentzInvariance",
+  "KleinGordonDerivation": "LeanKleinGordonDerivation"
+}

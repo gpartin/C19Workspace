@@ -1,0 +1,13 @@
+name = "C19Publication"
+defaultTargets = ["C19Publication"]
+
+[[lean_lib]]
+name = "C19Publication"
+roots = ["C19Publication", "LeanPool"]
+globs = ["C19Publication", "LeanPool.+"]
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
