@@ -142,10 +142,16 @@ def run_build(name, verify):
             run("lake", opt, "build")
             checks = ["Audit", "Review"] if name == "LeanMetricDerivation" else [
                 f"checks/Stage{i}" for i in range(1, 8)]
+            if name == "LeanLorentzInvariance":
+                checks.append("checks/LegacyVacuumSectorChecks")
             for check in checks:
                 run("lake", opt, "env", "lean", check + ".lean")
         elif name == "C19FieldSectors":
-            run("lake", opt, "build")
+            run("lake", opt, "build", "C19FieldSectors", "LeanEinstein",
+                "LeanEinstein.Corkscrew", "LeanEinstein.ApprovedLight",
+                "LeanEinstein.Stage2.CorkscrewMaxwell")
+            for client in ("Corkscrew", "ApprovedLight", "CorkscrewMaxwell"):
+                run("lake", opt, "env", "lean", f"tools/Legacy{client}.lean")
             for stage in [1, 2]:
                 run("lake", opt, "env", "lean", f"tools/Stage{stage}Audit.lean")
         else:

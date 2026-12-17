@@ -1,0 +1,20 @@
+-- Use only in the two lanes that import the affected analysis definitions.
+noncomputable abbrev realContinuous : ContinuousENorm ℝ := inferInstance
+noncomputable abbrev complexPoly : PolynormableSpace ℝ ℂ := inferInstance
+
+-- Check the data carried by the instance independently of its factory.
+example (x : ℝ) : ‖x‖ₑ = ENNReal.ofReal ‖x‖ := by rw [Real.enorm_eq_ofReal_abs, Real.norm_eq_abs]
+example (x y : PolynormableSpace ℝ ℂ) : x = y := by cases x; cases y; rfl
+
+def replaceInstances (env : Environment) (ty : Expr) : Expr :=
+  ty.replace fun e =>
+    if !e.isApp || e.hasLooseBVars then none else
+    let candidate := match e.getAppFn.constName?.map Name.toString with
+      | some "SeminormedAddGroup.toContinuousENorm"
+      | some "ESeminormedAddMonoid.toContinuousENorm" => some ``realContinuous
+      | some "instPolynormableSpace"
+      | some "instPolynormableSpaceOfIsNormableSpace" => some ``complexPoly
+      | _ => none
+    candidate.bind fun n =>
+      let v := mkConst n
+      if let .ok true := Lean.Kernel.isDefEq env {} e v then some v else none

@@ -5,7 +5,7 @@ projects against one Mathlib installation. Each mathematical project has its own
 Git history, test entry point and review. A project can build from its own
 Lake manifest without the workspace or LeanPool.
 
-[Current pins](projects.json) | [Original source search](ProofIndex.html) |
+[Migration audit](audit/README.md) | [Current pins](projects.json) | [Original source search](ProofIndex.html) |
 [Current declaration locations](inventory/locations.csv) | [LeanPool handoff](LEANPOOL.md)
 
 ## Start with a clean workspace
