@@ -4,13 +4,14 @@ on:
     branches: [main]
   schedule:
     - cron: '17 * * * *'
+  workflow_call:
   workflow_dispatch:
   repository_dispatch:
     types: [c19-proof-push]
 permissions:
   contents: read
 concurrency:
-  group: c19-public-discovery
+  group: c19-public-discovery-${{ github.repository == 'gpartin/C19Workspace' && 'central' || github.run_id }}
   cancel-in-progress: false
 jobs:
   discover:
@@ -19,6 +20,8 @@ jobs:
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
+          repository: gpartin/C19Workspace
+          ref: main
           persist-credentials: false
       - name: Validate workspace and scan for unregistered public projects
         env:
@@ -27,14 +30,21 @@ jobs:
           python3 c19.py validate
           gh api --paginate --slurp 'users/gpartin/repos?per_page=100&type=owner' | jq 'add' > "$RUNNER_TEMP/repos.json"
           python3 c19.py coverage --inventory "$RUNNER_TEMP/repos.json"
-      - uses: actions/cache/restore@27d5ce7f107fe9357f9df03efb73ab90386fccae
+      - if: github.repository == 'gpartin/C19Workspace'
+        uses: actions/cache/restore@27d5ce7f107fe9357f9df03efb73ab90386fccae
         with:
           path: local/research/public.json.gz
           key: proof-index-v1-${{ github.run_id }}-${{ github.run_attempt }}
           restore-keys: proof-index-v1-
       - name: Index public default branches as data only
+        env:
+          C19_BEFORE: ${{ github.event.before }}
         run: |
-          python3 c19.py scan --mode public --refresh
+          if [[ "$GITHUB_REPOSITORY" == gpartin/C19Workspace ]]; then
+            python3 c19.py scan --mode public --refresh
+          else
+            python3 -m research.push
+          fi
           python3 c19.py issues --mode public --cached > local/research/open-questions.txt
           python3 -c 'import html,pathlib; print("<pre>"+html.escape(pathlib.Path("local/research/public-changes.md").read_text()[:40000])+"</pre>")' >> "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
@@ -47,7 +57,8 @@ jobs:
             local/research/open-questions.txt
           if-no-files-found: error
           retention-days: 7
-      - uses: actions/cache/save@27d5ce7f107fe9357f9df03efb73ab90386fccae
+      - if: github.repository == 'gpartin/C19Workspace'
+        uses: actions/cache/save@27d5ce7f107fe9357f9df03efb73ab90386fccae
         with:
           path: local/research/public.json.gz
           key: proof-index-v1-${{ github.run_id }}-${{ github.run_attempt }}

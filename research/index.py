@@ -41,6 +41,8 @@ def validate_needs(items, registered):
         if not re.fullmatch(r"[A-Za-z0-9-]+", item["id"]) or item["id"] in seen:
             raise ValueError("Invalid or duplicate problem ID " + item["id"])
         seen.add(item["id"])
+        if item.get("kind", "open") not in ("open", "extension"):
+            raise ValueError("Invalid question kind " + item["id"])
         if item["project"] not in registered or item["source"] not in registered[item["project"]]:
             raise ValueError("Missing source for " + item["id"])
         if not isinstance(item.get("topics"), list) or not item["topics"] or set(item["topics"]) - PATTERNS.keys():
@@ -216,8 +218,8 @@ def rank(rows, query, tags=(), target="", limit=12, external=False, proofs=False
         exact = q and (title == q or title.split(".")[-1] == q)
         overlap = need.intersection(r["topics"])
         hints = need.intersection(r["hints"]) - overlap
-        hit = tokens.intersection(words(r["name"] + " " + (r["summary"] if r["description"] != "generated guide" else "")).split())
-        matches = tokens.intersection(words(r["signature"]).split())
+        hit = tokens.intersection(r["_title"] if "_title" in r else words(r["name"] + " " + (r["summary"] if r["description"] != "generated guide" else "")).split())
+        matches = tokens.intersection(r["_text"] if "_text" in r else words(r["signature"]).split())
         score = (200 if exact else 45 if q and q in title else 0)
         score += len(overlap)*10 + len(hints)*3 + len(hit)*4 + len(matches)
         if not score:
@@ -245,15 +247,21 @@ def rank(rows, query, tags=(), target="", limit=12, external=False, proofs=False
     return results
 
 
-def build(mode="local", previous=None):
+def build(mode="local", previous=None, *, pushed=None):
     rows, modules, projects, register = [], [], {}, {}
     needs = [dict(q) for q in BOOK["needs"]]
+    private = LOCAL / "extra-needs.json"
+    if mode == "local" and private.exists():
+        needs.extend(json.loads(private.read_text(encoding="utf8")))
     handoffs = []
     registry = dict(PROJECTS)
     if mode == "local":
         registry.update({key: dict(commit="", lane="local") for key in EXTRAS})
     for name, spec in sorted(registry.items()):
-        sha, files, dirty = snapshot(name, mode)
+        if pushed and mode != "public":
+            raise ValueError("Push comparison requires the public view")
+        sha, files, dirty = (snapshot(name, mode, pushed[1]) if pushed and name == pushed[0]
+                             else snapshot(name, mode))
         # Downstream V3 pins a sibling outside Lake. Read its verifier as data.
         if name == "LeanDarkMatterDerivation" and "V3/verify.py" in files:
             match = re.search(r'\(lens,\s*"([a-f0-9]{40})"', files["V3/verify.py"])
@@ -304,9 +312,15 @@ def build(mode="local", previous=None):
         proj["imports"] = sorted({q for m in modules if m["project"] == n for q in m["providers"]})
     old = {r["key"]: r["fingerprint"] for r in (previous or {}).get("rows", [])}
     for r in rows:
+        if pushed and r["project"] != pushed[0]:
+            r["change"] = ""
+            continue
         r["change"] = ("new" if r["key"] not in old else "changed" if old[r["key"]] != r["fingerprint"]
                        else "") if previous is not None else ""
         old.pop(r["key"], None)
+    for r in rows:
+        r["_title"] = set(words(r["name"] + " " + (r["summary"] if r["description"] != "generated guide" else "")).split())
+        r["_text"] = set(words(r["signature"]).split())
     for need in needs:
         n = need["project"]
         need["url"] = link(n, projects[n]["sha"], need["source"], mode == "local")
@@ -316,6 +330,8 @@ def build(mode="local", previous=None):
         need["matches"] = rank(rows, need["question"], need["topics"], n, 9, True, True)
         need["alerts"] = [h for h in rank(rows, need["question"], need["topics"], n,
                                       len(rows), True, True, only_changed=True) if h["score"] >= 20]
+    for r in rows:
+        del r["_title"], r["_text"]
     return dict(mode=mode, projects=projects, rows=rows, modules=modules, needs=needs,
                 aliases=BOOK["aliases"], duplicates=duplicates(rows), removed=sorted(old))
 

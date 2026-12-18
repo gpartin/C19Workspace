@@ -55,7 +55,7 @@ The search combines exact symbol matches, tokenized names, mathematical terms, d
 
 ## Adding a discovery or a new question
 
-Keep [catalog.json](catalog.json) under review. It records action scopes, aliases, a small set of hand-written descriptions and the initial open questions. Each producer can also add a root `research-needs.json` file with an array like
+Keep [catalog.json](catalog.json) under review. It records action scopes, aliases, a small set of hand-written descriptions and the [reviewed research inventory](../RESEARCH_QUESTIONS.md). Refresh the inventory with `python -m research.inventory` after changing the catalog. Use `kind` equal to `open` for a tracked problem or `extension` for a scope boundary. Local-only questions in ignored `local/research/extra-needs.json` use the same array format and are excluded from the public and pinned views. Each producer can also add a root `research-needs.json` file with an array like
 
 ```json
 [
@@ -79,6 +79,8 @@ For a new repository add its real GitHub name, checkout location and complete re
 
 [Discovery workflow](../.github/workflows/discovery.yml) runs on the workspace default branch, hourly, on manual dispatch and on a `c19-proof-push` repository dispatch. It checks public coverage, restores the previous index, reads public source as data and uploads only the public HTML, JSON, change report and open question list. The job summary highlights changed candidates. If the cache is evicted, the next scan establishes a new baseline. Simultaneous events can coalesce. This is a latest-default-branch index, not an archive of every intermediate commit.
 
-GitHub does not deliver sibling push events to a workspace workflow automatically. Immediate delivery requires an owner-side dispatch or an existing authorized integration. [Optional sender](notify.yml.example) uses a secret scoped to dispatch to C19Workspace. Do not commit credentials. Without a sender, default-branch changes are seen on the next successful scheduled or manual refresh after the workflow is enabled on main. No automation writes to providers or LeanPool.
+Each registered owner calls the same read-only workflow on pushes to main with [this caller](notify.yml.example) at `.github/workflows/c19-discovery.yml`. It compares the two event commits in that repository, searches the other public projects and posts a notice, job summary and downloadable report in the owner's Actions run. These are GitHub Actions notices. There is no personal token, external messaging service or automatic closure of a research question. If the old revision is unavailable, the job warns and produces a snapshot. Only central runs update the shared comparison cache. The central dashboard catches up on the hourly run or a manual refresh. No automation writes to providers or LeanPool.
+
+When adding an owner, include the caller, record its reviewed revision and a disposition in `catalog.json`, and confirm that its Actions run succeeds. Use the public revision for a public question. Check private work against its own revision before publication.
 
 Run `python -m unittest research.test_discovery`, `python test_c19.py` and `python audit/test_compare.py` for local tests.

@@ -66,9 +66,13 @@ def eligible(path):
                 part.startswith(".") or part in ("build", "node_modules") for part in Path(path).parts)
 
 
-def snapshot(name, mode):
+def snapshot(name, mode, revision=None):
     repo = MIRROR / name if mode == "public" else checkout(name)
     ref = PROJECTS[name]["commit"] if mode == "pinned" else ("HEAD" if mode == "local" else "refs/heads/catalog")
+    if revision is not None:
+        if mode != "public" or not re.fullmatch("[0-9a-f]{40}", revision):
+            raise ValueError("Invalid public revision")
+        ref = revision
     sha = git(repo, "rev-parse", ref + "^{commit}").decode().strip()
     blobs = listing(repo, sha)
     dirty = set()

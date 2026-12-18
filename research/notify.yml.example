@@ -1,14 +1,10 @@
-# Optional owner-side delivery. Install only in repositories opting in.
-name: Notify C19Workspace
+name: C19 proof discovery
 on:
   push:
     branches: [main]
-permissions: {}
+permissions:
+  contents: read
 jobs:
-  notify:
-    runs-on: ubuntu-latest
-    steps:
-      - name: Request public discovery
-        env:
-          GH_TOKEN: ${{ secrets.C19_WORKSPACE_DISPATCH }}
-        run: gh api --method POST repos/gpartin/C19Workspace/dispatches -f event_type=c19-proof-push
+  discover:
+    if: github.repository_owner == 'gpartin'
+    uses: gpartin/C19Workspace/.github/workflows/discovery.yml@main

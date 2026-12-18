@@ -65,7 +65,7 @@ return flags(r)+'<h2>'+esc(r.name)+'</h2>'+projectLink(r.project)+'<small>'+esc(
 '<h3>References</h3><small>Matched within indexed projects. Compiled types and proof terms take priority. Source-only links are lexical candidates.</small>'+
 ['uses','usedBy'].map((k,i)=>'<details><summary>'+(i?'Referenced by':'Uses')+' · '+r[k].length+'</summary>'+r[k].map(ref).join('')+'</details>').join('')}
 function problem(n){
-return tag(n.id)+'<h2>'+esc(n.question)+'</h2>'+projectLink(n.project)+'<p>'+esc(n.gap)+'</p>'+link(n.url,'Source and scope')+
+return tag(n.id)+tag(n.kind||'open')+'<h2>'+esc(n.question)+'</h2>'+projectLink(n.project)+'<p>'+esc(n.gap)+'</p>'+link(n.url,'Source and scope')+
 flow('Prior results',n.prior.map(ref).join(''))+'<h3>Candidate providers</h3><small>Ranked by overlapping concepts. Check the displayed conditions.</small>'+
 [...new Map([...n.matches,...n.alerts].map(h=>[h.id,h])).values()].map(h=>'<div class="flow">'+ref(h.id)+'<p>'+h.reason.map(t=>tag(t)).join('')+'</p>'+esc(rows[h.id].boundary||rows[h.id].summary)+'</div>').join('')}
 function project(n){
@@ -95,7 +95,7 @@ let hits=r.topics.filter(t=>tags.includes(t)).length, literal=name.includes(q)?1
 let base=literal+hits*12+terms.filter(t=>r.hay.includes(t)).length*2;
 return base?base+(r.description==='curated'?7:0):0}
 if(tab===5)list=rows.filter(r=>ok(r)&&r.impact&&(!q||score(r)>0)).sort((a,b)=>b.impact-a.impact);
-else if(tab===1)list=d.needs.filter(n=>(!owner||owner===n.project)&&[n.id,n.question,n.gap,...n.topics].join(' ').toLowerCase().includes(q));
+else if(tab===1)list=d.needs.filter(n=>(!owner||owner===n.project)&&[n.id,n.kind||'open',n.question,n.gap,...n.topics].join(' ').toLowerCase().includes(q));
 else if(tab===2)list=Object.keys(projects).filter(n=>(!owner||owner===n)&&(n+' '+projects[n].scope).toLowerCase().includes(q)).sort((a,b)=>projects[b].count-projects[a].count);
 else if(tab===3)list=d.duplicates.filter(g=>g.some(i=>(!owner||rows[i].project===owner)&&rows[i].hay.includes(q)));
 else list=rows.filter(r=>ok(r)&&(tab!==4||r.change)).map(r=>[score(r),r]).filter(([s])=>!q||s>0).sort((a,b)=>b[0]-a[0]).map(a=>a[1]);
@@ -103,7 +103,7 @@ page=Math.max(0,Math.min(page,Math.ceil(list.length/per)-1));
 let start=page*per;
 $('count').innerHTML='<span>'+list.length.toLocaleString()+(list.length===1?' match':' matches')+(tab===4?' · '+d.removed.length+' absent':'')+'</span><span><button data-page="-1" '+(!page?'disabled':'')+'>Previous</button> &nbsp; '+(page+1)+' &nbsp; <button data-page="1" '+(start+per>=list.length?'disabled':'')+'>Next</button></span>';
 $('list').innerHTML=list.slice(start,start+per).map((r,i)=>{
-let [title,sub,badge]=tab===1?[r.question,r.id+' · '+pretty(r.project),tag(r.alerts.length+' changes',r.alerts.length?'green':'')]:tab===2?[r,projects[r].count+' results · '+projects[r].imports.length+' imports · '+projects[r].dirty.length+' edits',tag(projects[r].lane)]:tab===3?[rows[r[0]].name,unique(r.map(k=>pretty(rows[k].project))).join(' / '),tag(r.length+' declarations')]:[r.name,pretty(r.project)+' · '+r.file,(tab===5?tag(r.impact+' related questions','green'):'')+flags(r)];
+let [title,sub,badge]=tab===1?[r.question,r.id+' · '+(r.kind||'open')+' · '+pretty(r.project),tag(r.alerts.length+' changes',r.alerts.length?'green':'')]:tab===2?[r,projects[r].count+' results · '+projects[r].imports.length+' imports · '+projects[r].dirty.length+' edits',tag(projects[r].lane)]:tab===3?[rows[r[0]].name,unique(r.map(k=>pretty(rows[k].project))).join(' / '),tag(r.length+' declarations')]:[r.name,pretty(r.project)+' · '+r.file,(tab===5?tag(r.impact+' related questions','green'):'')+flags(r)];
 return '<button class="item" data-i="'+(start+i)+'">'+badge+'<br><b>'+esc(title)+'</b><small>'+esc(sub)+'</small></button>'}).join('');
 select(start)}
 function go(t){tab=t;page=0;$('q').value='';$('owner').value='';$('filter').value='';render()}

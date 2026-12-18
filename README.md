@@ -12,7 +12,7 @@ The [publication verifier](LEANPOOL.md) reconstructs the reviewed Lean sources f
 
 ## Before starting a proof
 
-Use the [live proof explorer and discovery guide](research/README.md).
+Use the [live proof explorer and discovery guide](research/README.md) and [research question inventory](RESEARCH_QUESTIONS.md).
 `c19.py before` scans current working trees including uncommitted Lean work.
 Run it before writing a new proof or reopening a stage. Use `NEW` for a
 proposed derivation. Source search is independent of the LeanPool publication export.

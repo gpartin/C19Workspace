@@ -12,6 +12,21 @@ from research.parse import parse
 
 
 class DiscoveryTests(unittest.TestCase):
+    def test_review_and_public_register(self):
+        from research.inventory import render
+        self.assertEqual(render(), (index.BASE / "RESEARCH_QUESTIONS.md").read_text(encoding="utf8"))
+        self.assertEqual(set(index.BOOK["review"]), set(sources.PROJECTS))
+
+    def test_push_revision_and_baseline(self):
+        from research import push
+        with self.assertRaises(ValueError):
+            push.revision("C19Core", "--unexpected")
+        self.assertEqual(push.baseline("C19Core", "0"*40), {"rows": []})
+        with patch.object(push, "revision"), patch.object(push, "snapshot",
+                return_value=("a"*40, {"A.lean": "theorem exampleA : True := by trivial"}, set())):
+            snapshot = push.baseline("C19Core", "a"*40)
+            self.assertEqual(snapshot["rows"][0]["key"], "C19Core/A.lean#exampleA")
+
     def test_namespaces_comments_strings_context(self):
         imports, rows = parse('''import A
 public import B
@@ -100,6 +115,11 @@ end B''')
             data["LeanLensingDerivation"]["Proof.lean"] += "\ntheorem inwardSurvival : True := by trivial"
             current = index.build("public", old)
             self.assertIn("inwardSurvival", changes(current))
+            with patch.object(index, "snapshot", lambda n, m, *args: fake(n, m)):
+                prior = {"rows": [r for r in old["rows"] if r["project"] == "LeanLensingDerivation"]}
+                pushed = index.build("public", prior, pushed=("LeanLensingDerivation", "a"*40))
+                self.assertEqual([r["name"] for r in pushed["rows"] if r["change"]], ["inwardSurvival"])
+                self.assertFalse(pushed["removed"])
             self.assertIn("Need a common history", before(current, need["project"], "Q"))
             self.assertEqual(current["projects"][need["project"]]["imports"], ["LeanLensingDerivation"])
             rows = current["rows"]

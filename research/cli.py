@@ -89,7 +89,7 @@ def changes(d):
     for n in d["needs"]:
         hits = n["alerts"]
         if hits:
-            report += [f"## {n['id']} · {n['question']}", n["gap"]]
+            report += [f"## {n['id']} · {n.get('kind', 'open')} · {n['question']}", n["gap"]]
             report.extend(card(d, d["rows"][h["id"]]) for h in hits)
     if d["removed"]:
         report += ["## Removed or renamed"] + ["- " + k for k in d["removed"]]
@@ -193,7 +193,7 @@ def main(argv):
         print(text, "\n\nSaved", path)
     if command == "issues":
         for n in d["needs"]:
-            print(n["id"], n["project"], n["question"], "\n ", n["gap"])
+            print(n["id"], n.get("kind", "open"), n["project"], n["question"], "\n ", n["gap"])
             for h in n["matches"][:3]:
                 print("   ", d["rows"][h["id"]]["name"], h["reason"])
     if command in ("search", "impact"):

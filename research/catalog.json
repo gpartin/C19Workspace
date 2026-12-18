@@ -335,7 +335,8 @@
       ],
       "known": [
         "Dent.Dynamic.no_floor"
-      ]
+      ],
+      "kind": "open"
     },
     {
       "id": "DM-ANGLE",
@@ -351,7 +352,8 @@
       ],
       "known": [
         "DarkMatterReview.combinedSurplus"
-      ]
+      ],
+      "kind": "open"
     },
     {
       "id": "LENS-TURN",
@@ -365,7 +367,8 @@
         "transport",
         "radiation"
       ],
-      "known": []
+      "known": [],
+      "kind": "open"
     },
     {
       "id": "DE-SHIFT",
@@ -379,7 +382,8 @@
         "radiation",
         "persistence"
       ],
-      "known": []
+      "known": [],
+      "kind": "open"
     },
     {
       "id": "GR-MOTION",
@@ -392,7 +396,8 @@
         "clock",
         "transport"
       ],
-      "known": []
+      "known": [],
+      "kind": "open"
     },
     {
       "id": "GAUGE-CHARGE",
@@ -405,7 +410,8 @@
         "dirac",
         "clock"
       ],
-      "known": []
+      "known": [],
+      "kind": "open"
     },
     {
       "id": "DIRAC-LOCAL",
@@ -418,7 +424,8 @@
         "transport",
         "action"
       ],
-      "known": []
+      "known": [],
+      "kind": "open"
     },
     {
       "id": "KG-DATA",
@@ -430,7 +437,8 @@
         "waves",
         "continuum"
       ],
-      "known": []
+      "known": [],
+      "kind": "open"
     },
     {
       "id": "RH-RATE",
@@ -444,7 +452,973 @@
       ],
       "known": [
         "LeanRHDerivation.rate_comparison"
-      ]
+      ],
+      "kind": "open"
+    },
+    {
+      "project": "C19FieldSectors",
+      "id": "FIELD-JOINT",
+      "kind": "extension",
+      "source": "results/stage2/THREE_SECTORS.md",
+      "topics": [
+        "action",
+        "radiation",
+        "dirac",
+        "gravity"
+      ],
+      "question": "Which sector readouts can coexist on one nontrivial preparation?",
+      "gap": "Respect the obstruction for the tested data. Separate launches do not establish coexistence."
+    },
+    {
+      "project": "LeanDarkEnergyDerivation",
+      "id": "DE-FRACTIONS",
+      "kind": "extension",
+      "source": "README.md",
+      "topics": [
+        "redshift",
+        "geometry",
+        "transport"
+      ],
+      "question": "Can internal observations select the matter and vacuum fractions without supplying the ratio?",
+      "gap": "Distinguish counting directions and conditional inference from dynamical selection."
+    },
+    {
+      "project": "LeanDarkEnergyDerivation",
+      "id": "DE-RECEIVER",
+      "kind": "extension",
+      "source": "README.md",
+      "topics": [
+        "clock",
+        "redshift",
+        "radiation"
+      ],
+      "question": "Can a receiver using only the material field resolve the shift?",
+      "gap": "Derive the timing signal from accessible field data with a local reference."
+    },
+    {
+      "project": "LeanDarkEnergyDerivation",
+      "id": "DE-RANGE",
+      "kind": "extension",
+      "source": "README.md",
+      "topics": [
+        "clock",
+        "redshift",
+        "continuum"
+      ],
+      "question": "Does the finite pulse result extend to large distances and changing apparent acceleration?",
+      "gap": "Control the distance and frequency readouts together over a family of separations."
+    },
+    {
+      "project": "LeanDarkEnergyDerivation",
+      "id": "DE-COSMOLOGY",
+      "kind": "extension",
+      "source": "README.md",
+      "topics": [
+        "continuum",
+        "redshift",
+        "metric"
+      ],
+      "question": "Which large-scale cosmological observables would distinguish this mechanism?",
+      "gap": "Obtain independently calibrated predictions before comparison to observations."
+    },
+    {
+      "project": "LeanDiracDerivation",
+      "id": "DIRAC-COPY",
+      "kind": "extension",
+      "source": "docs/CLAIMS.md",
+      "topics": [
+        "dirac",
+        "geometry"
+      ],
+      "question": "Can native dynamics distinguish the two rank-four sectors?",
+      "gap": "Derive a selection or demonstrate operational equivalence without dropping a copy."
+    },
+    {
+      "project": "LeanDiracDerivation",
+      "id": "DIRAC-STABILITY",
+      "kind": "extension",
+      "source": "docs/CLAIMS.md",
+      "topics": [
+        "persistence",
+        "dirac",
+        "transport"
+      ],
+      "question": "If localized data exist, do they remain stable in free motion?",
+      "gap": "Control deformation and energy loss for the coupled fields."
+    },
+    {
+      "project": "LeanDiracDerivation",
+      "id": "DIRAC-COUPLING",
+      "kind": "extension",
+      "source": "docs/CLAIMS.md",
+      "topics": [
+        "dirac",
+        "current",
+        "radiation"
+      ],
+      "question": "What interaction would make the free modes electrically charged?",
+      "gap": "Connect the free sector to an independently measured and normalized source."
+    },
+    {
+      "project": "LeanDiracDerivation",
+      "id": "DIRAC-EXCHANGE",
+      "kind": "extension",
+      "source": "docs/CLAIMS.md",
+      "topics": [
+        "dirac",
+        "current"
+      ],
+      "question": "Do two excitations exhibit fermionic exchange and exclusion?",
+      "gap": "One-particle spin data leave the many-particle rule undetermined."
+    },
+    {
+      "project": "LeanDiracDerivation",
+      "id": "DIRAC-MAGNETIC",
+      "kind": "extension",
+      "source": "docs/CLAIMS.md",
+      "topics": [
+        "dirac",
+        "radiation",
+        "current"
+      ],
+      "question": "What magnetic moment and anomaly would a probe measure?",
+      "gap": "Derive the response to applied fields and separate leading and higher-order terms."
+    },
+    {
+      "project": "LeanDiracDerivation",
+      "id": "DIRAC-UNITS",
+      "kind": "extension",
+      "source": "docs/CLAIMS.md",
+      "topics": [
+        "dirac",
+        "energy",
+        "clock"
+      ],
+      "question": "Can the absolute mass scale be predicted independently?",
+      "gap": "Identify an independent scale and an experimental test without using the electron mass as its own prediction."
+    },
+    {
+      "project": "LeanDiracDerivation",
+      "id": "DIRAC-DATA",
+      "kind": "extension",
+      "source": "docs/CLAIMS.md",
+      "topics": [
+        "dirac",
+        "continuum",
+        "waves"
+      ],
+      "question": "Which general initial data converge to free Dirac evolution on a fixed time interval?",
+      "gap": "Control reconstruction and high-frequency errors in the declared scaling regime."
+    },
+    {
+      "project": "LeanDiracDerivation",
+      "id": "DIRAC-FRAME",
+      "kind": "extension",
+      "source": "docs/PROOF_CHAIN.md",
+      "topics": [
+        "dirac",
+        "geometry",
+        "transport"
+      ],
+      "question": "Does a varying native orientation produce a physical frame connection?",
+      "gap": "Derive the orientation choice and distinguish changes of basis from interactions."
+    },
+    {
+      "project": "LeanGaugeDerivation",
+      "id": "GAUGE-CURRENT",
+      "kind": "extension",
+      "source": "NOETHER.md",
+      "topics": [
+        "current",
+        "radiation"
+      ],
+      "question": "When can the measured source agree with the phase current?",
+      "gap": "Respect the conjugation counterexample. Identify admissible data or an independently justified readout."
+    },
+    {
+      "project": "LeanGaugeDerivation",
+      "id": "GAUGE-BOUNDARY",
+      "kind": "extension",
+      "source": "NOETHER.md",
+      "topics": [
+        "current",
+        "geometry"
+      ],
+      "question": "Can a region support nonzero net charge with compensating boundary flux?",
+      "gap": "Account for the zero total divergence on a periodic domain."
+    },
+    {
+      "project": "LeanGaugeDerivation",
+      "id": "GAUGE-SOURCE",
+      "kind": "extension",
+      "source": "FACE_FIELDS.md",
+      "topics": [
+        "radiation",
+        "current",
+        "action"
+      ],
+      "question": "Which contributions to the face source are due to moving matter?",
+      "gap": "Separate the signal that survives with zero matter before claiming a sourced field law."
+    },
+    {
+      "project": "LeanGaugeDerivation",
+      "id": "GAUGE-LINK",
+      "kind": "extension",
+      "source": "DYNAMICS.md",
+      "topics": [
+        "action",
+        "transport",
+        "current"
+      ],
+      "question": "Can link interactions be recovered from the two native fields?",
+      "gap": "Distinguish an independent link model from a derived observable of the original action."
+    },
+    {
+      "project": "LeanKleinGordonDerivation",
+      "id": "KG-RECONSTRUCT",
+      "kind": "extension",
+      "source": "docs/CLAIM_BOUNDARY.md",
+      "topics": [
+        "continuum",
+        "waves"
+      ],
+      "question": "How does lattice reconstruction converge at fixed physical resolution?",
+      "gap": "Supply interpolation and time-uniform error estimates beyond individual modes."
+    },
+    {
+      "project": "LeanKleinGordonDerivation",
+      "id": "KG-NONLINEAR",
+      "kind": "extension",
+      "source": "docs/CLAIM_BOUNDARY.md",
+      "topics": [
+        "action",
+        "waves",
+        "persistence"
+      ],
+      "question": "For how long do nonlinear trajectories shadow the transverse limit?",
+      "gap": "Bound backreaction as amplitude and spacing change."
+    },
+    {
+      "project": "LeanKleinGordonDerivation",
+      "id": "KG-STAR",
+      "kind": "extension",
+      "source": "docs/CLAIM_BOUNDARY.md",
+      "topics": [
+        "geometry",
+        "action"
+      ],
+      "question": "Does the shared finite action specialize to this incident-star variation?",
+      "gap": "Check the C19Core definitions and multiplicities before adding a bridge."
+    },
+    {
+      "project": "LeanKleinGordonDerivation",
+      "id": "KG-BRANCH",
+      "kind": "extension",
+      "source": "docs/CLAIM_BOUNDARY.md",
+      "topics": [
+        "radiation",
+        "waves",
+        "transport"
+      ],
+      "question": "Which other background branches carry propagating modes?",
+      "gap": "Account for the zero-background control and compare the Maxwell branch assumptions."
+    },
+    {
+      "project": "LeanKleinGordonDerivation",
+      "id": "KG-OBSERVE",
+      "kind": "extension",
+      "source": "docs/CLAIM_BOUNDARY.md",
+      "topics": [
+        "clock",
+        "waves",
+        "continuum"
+      ],
+      "question": "Can material clocks and rulers calibrate this dispersion relation?",
+      "gap": "Derive an operational scale independent of coordinate units."
+    },
+    {
+      "project": "LeanKleinGordonDerivation",
+      "id": "KG-QUANTA",
+      "kind": "extension",
+      "source": "docs/CLAIM_BOUNDARY.md",
+      "topics": [
+        "waves",
+        "current",
+        "energy"
+      ],
+      "question": "Can these classical modes be given an interacting quantum particle interpretation?",
+      "gap": "Supply the quantization and observable rules separately from the wave equation."
+    },
+    {
+      "project": "LeanLorentzInvariance",
+      "id": "LORENTZ-CLASS",
+      "kind": "extension",
+      "source": "docs/Stage7.md",
+      "topics": [
+        "continuum",
+        "metric"
+      ],
+      "question": "What is the largest class of observables with the stated covariance?",
+      "gap": "Give explicit inclusion criteria consistent with finite-lattice obstructions."
+    },
+    {
+      "project": "LeanLorentzInvariance",
+      "id": "LORENTZ-PROBE",
+      "kind": "extension",
+      "source": "docs/Stage3.md",
+      "topics": [
+        "waves",
+        "transport",
+        "clock"
+      ],
+      "question": "Can an inhabitant excite and detect the excluded modes?",
+      "gap": "Construct an internal preparation and readout with adequate resolution."
+    },
+    {
+      "project": "LeanLorentzInvariance",
+      "id": "LORENTZ-DATA",
+      "kind": "extension",
+      "source": "docs/Stage7.md",
+      "topics": [
+        "waves",
+        "continuum"
+      ],
+      "question": "Do finite-region measurements converge for more general data?",
+      "gap": "Control boundary effects and reconstruction at fixed physical scales."
+    },
+    {
+      "project": "LeanLorentzInvariance",
+      "id": "LORENTZ-MOVING",
+      "kind": "extension",
+      "source": "docs/Stage6.md",
+      "topics": [
+        "transport",
+        "clock",
+        "waves"
+      ],
+      "question": "Can freely moving sources and receivers implement the timing protocol?",
+      "gap": "Derive emission, detection and tail errors from material fields."
+    },
+    {
+      "project": "LeanLorentzInvariance",
+      "id": "LORENTZ-INTERACTION",
+      "kind": "extension",
+      "source": "docs/Stage7.md",
+      "topics": [
+        "action",
+        "clock",
+        "metric"
+      ],
+      "question": "Do interacting clocks and rulers transform consistently?",
+      "gap": "Prove covariance of their measured ratios including backreaction."
+    },
+    {
+      "project": "LeanMetricDerivation",
+      "id": "METRIC-DETECT",
+      "kind": "extension",
+      "source": "DERIVATION.md",
+      "topics": [
+        "clock",
+        "metric",
+        "waves"
+      ],
+      "question": "Can a material detector realize the ranging protocol?",
+      "gap": "Derive the observed events and clock readings on the same preparation."
+    },
+    {
+      "project": "LeanMetricDerivation",
+      "id": "METRIC-SYNC",
+      "kind": "extension",
+      "source": "REVIEW.md",
+      "topics": [
+        "clock",
+        "metric",
+        "geometry"
+      ],
+      "question": "What justifies isotropic ranging and reciprocal one-way travel times?",
+      "gap": "Separate synchronization conventions from measured round trips."
+    },
+    {
+      "project": "LeanMetricDerivation",
+      "id": "METRIC-UNIVERSAL",
+      "kind": "extension",
+      "source": "README.md",
+      "topics": [
+        "metric",
+        "gravity",
+        "transport"
+      ],
+      "question": "Do different signals and freely moving massive probes infer one metric?",
+      "gap": "Compare branches and derive probe paths rather than assigning geodesics."
+    },
+    {
+      "project": "LeanMetricDerivation",
+      "id": "METRIC-PACKET",
+      "kind": "extension",
+      "source": "DERIVATION.md",
+      "topics": [
+        "waves",
+        "continuum",
+        "metric"
+      ],
+      "question": "Does the metric readout survive finite boundaries and nonlinear packet evolution?",
+      "gap": "Control the mode reconstruction and packet limit."
+    },
+    {
+      "project": "LeanRedShiftDerivation",
+      "id": "RS-ACTION",
+      "kind": "extension",
+      "source": "docs/CLAIMS.md",
+      "topics": [
+        "clock",
+        "action",
+        "redshift"
+      ],
+      "question": "Does the complete action variation reproduce the executable clock update?",
+      "gap": "Check the precise action version and normalization before reusing C19Core."
+    },
+    {
+      "project": "LeanRedShiftDerivation",
+      "id": "RS-SOURCE",
+      "kind": "extension",
+      "source": "docs/CLAIMS.md",
+      "topics": [
+        "persistence",
+        "waves",
+        "clock"
+      ],
+      "question": "Can a freely evolving source form and maintain the reference signal?",
+      "gap": "Control source stability and release without a held emitter."
+    },
+    {
+      "project": "LeanRedShiftDerivation",
+      "id": "RS-TRAVEL",
+      "kind": "extension",
+      "source": "docs/CLAIMS.md",
+      "topics": [
+        "radiation",
+        "transport",
+        "redshift"
+      ],
+      "question": "Does a released wave retain the predicted frequency on arrival?",
+      "gap": "Account for propagation, mode selection and detector response."
+    },
+    {
+      "project": "LeanRedShiftDerivation",
+      "id": "RS-POTENTIAL",
+      "kind": "extension",
+      "source": "docs/CLAIMS.md",
+      "topics": [
+        "gravity",
+        "energy",
+        "redshift"
+      ],
+      "question": "Does measured source energy generate the needed terrestrial potential difference?",
+      "gap": "Derive both clock environments from the source."
+    },
+    {
+      "project": "LeanRedShiftDerivation",
+      "id": "RS-CALIBRATION",
+      "kind": "extension",
+      "source": "docs/CLAIMS.md",
+      "topics": [
+        "clock",
+        "metric",
+        "redshift"
+      ],
+      "question": "Can independent physical units yield a quantitative gravitational redshift prediction?",
+      "gap": "Fix time and length scales and specify the regime of comparison to relativity."
+    },
+    {
+      "project": "LeanSchrodingerDerivation",
+      "id": "SCH-PACKET",
+      "kind": "extension",
+      "source": "docs/CLAIM_BOUNDARY.md",
+      "topics": [
+        "waves",
+        "continuum"
+      ],
+      "question": "Can a general position-space wavefunction be reconstructed from the mode result?",
+      "gap": "Prove superposition and convergence to the spatial evolution equation."
+    },
+    {
+      "project": "LeanSchrodingerDerivation",
+      "id": "SCH-ERROR",
+      "kind": "extension",
+      "source": "docs/CLAIM_BOUNDARY.md",
+      "topics": [
+        "continuum",
+        "waves",
+        "energy"
+      ],
+      "question": "How large is the correction for a low-momentum band over finite time?",
+      "gap": "Control accumulated phase error beyond a single mode."
+    },
+    {
+      "project": "LeanSchrodingerDerivation",
+      "id": "SCH-POTENTIAL",
+      "kind": "extension",
+      "source": "docs/CLAIM_BOUNDARY.md",
+      "topics": [
+        "action",
+        "waves",
+        "gravity"
+      ],
+      "question": "Can an effective potential be derived on a varying substrate?",
+      "gap": "Control the additional gradient and coupling terms."
+    },
+    {
+      "project": "LeanSchrodingerDerivation",
+      "id": "SCH-BORN",
+      "kind": "extension",
+      "source": "docs/CLAIM_BOUNDARY.md",
+      "topics": [
+        "current",
+        "clock",
+        "waves"
+      ],
+      "question": "Can a material detector give a probability interpretation to the wavefunction?",
+      "gap": "Relate the conserved quantity to measurement statistics and the Born rule."
+    },
+    {
+      "project": "LeanSchrodingerDerivation",
+      "id": "SCH-DIRAC",
+      "kind": "extension",
+      "source": "docs/CLAIM_BOUNDARY.md",
+      "topics": [
+        "dirac",
+        "energy",
+        "continuum"
+      ],
+      "question": "Can the free Dirac result discharge the mass-shell assumption directly?",
+      "gap": "Match branches, parameters and the limiting procedure."
+    },
+    {
+      "project": "LeanMaxwellDerivation",
+      "id": "MAX-SELECT",
+      "kind": "extension",
+      "source": "RADIATION.md",
+      "topics": [
+        "radiation",
+        "geometry"
+      ],
+      "question": "What selects the prepared radiation modes and face readout?",
+      "gap": "Determine whether selection or uniqueness follows from the dynamics."
+    },
+    {
+      "project": "LeanMaxwellDerivation",
+      "id": "MAX-CHARGE",
+      "kind": "extension",
+      "source": "RADIATION.md",
+      "topics": [
+        "radiation",
+        "current",
+        "action"
+      ],
+      "question": "Can charged matter generate the measured field and respond to it?",
+      "gap": "Compare the Gauge source and current definitions on the same branch."
+    },
+    {
+      "project": "LeanMaxwellDerivation",
+      "id": "MAX-PACKETS",
+      "kind": "extension",
+      "source": "RADIATION.md",
+      "topics": [
+        "radiation",
+        "waves",
+        "continuum"
+      ],
+      "question": "Which arbitrary packet superpositions obey the four field equations?",
+      "gap": "Control cross terms, data constraints and convergence beyond prepared modes."
+    },
+    {
+      "project": "LeanMaxwellDerivation",
+      "id": "MAX-MEDIUM",
+      "kind": "extension",
+      "source": "RADIATION.md",
+      "topics": [
+        "radiation",
+        "transport",
+        "redshift"
+      ],
+      "question": "How does radiation propagate on varying live backgrounds?",
+      "gap": "Bound mode conversion and reciprocal response along the trajectory."
+    },
+    {
+      "project": "LeanMaxwellDerivation",
+      "id": "MAX-BALANCE",
+      "kind": "extension",
+      "source": "RADIATION.md",
+      "topics": [
+        "energy",
+        "radiation",
+        "current"
+      ],
+      "question": "When do the radiation energy and momentum agree with native conservation laws?",
+      "gap": "Compare the measured flux with action currents and the finite-step energy balance."
+    },
+    {
+      "project": "LeanMaxwellDerivation",
+      "id": "MAX-UNITS",
+      "kind": "extension",
+      "source": "RADIATION.md",
+      "topics": [
+        "radiation",
+        "clock",
+        "continuum"
+      ],
+      "question": "Can internal standards determine the measured propagation speed and field units?",
+      "gap": "Separate lattice normalization from an independent physical calibration."
+    },
+    {
+      "project": "LeanGravityDerivation",
+      "id": "GR-TWO",
+      "kind": "extension",
+      "source": "README.md",
+      "topics": [
+        "gravity",
+        "transport",
+        "action"
+      ],
+      "question": "Can two live bodies generate and respond to each other's field?",
+      "gap": "Derive mutual acceleration including backreaction rather than a prescribed source."
+    },
+    {
+      "project": "LeanGravityDerivation",
+      "id": "GR-MASS",
+      "kind": "extension",
+      "source": "README.md",
+      "topics": [
+        "gravity",
+        "energy",
+        "clock"
+      ],
+      "question": "Does the source mass inferred with clocks agree with independently measured inertia?",
+      "gap": "Use a common calibration for the source, probe and inverse-distance limit."
+    },
+    {
+      "project": "LeanGravityDerivation",
+      "id": "GR-FIELD",
+      "kind": "extension",
+      "source": "README.md",
+      "topics": [
+        "metric",
+        "gravity",
+        "continuum"
+      ],
+      "question": "Which dynamical field equation describes the inferred geometry beyond the static limit?",
+      "gap": "Derive the time-dependent source law and its domain before a relativistic identification."
+    },
+    {
+      "project": "LeanDarkMatterDerivation",
+      "id": "DM-BULK",
+      "kind": "open",
+      "source": "V3/PERSISTENCE.md",
+      "topics": [
+        "radiation",
+        "deflection",
+        "persistence"
+      ],
+      "question": "Does the main escaping pulse keep an inward excess after separation?",
+      "gap": "Track the captured fraction, exchange and remaining matter on both histories."
+    },
+    {
+      "project": "LeanDarkMatterDerivation",
+      "id": "DM-DETECT",
+      "kind": "open",
+      "source": "V3/PERSISTENCE.md",
+      "topics": [
+        "deflection",
+        "clock",
+        "gravity"
+      ],
+      "question": "Can separated material detectors measure a calibrated surplus angle?",
+      "gap": "Compare outgoing directions and the matter calibration under fixed-scale refinement."
+    },
+    {
+      "project": "LeanDarkMatterDerivation",
+      "id": "DM-TRAIN",
+      "kind": "extension",
+      "source": "V3/SUBSEQUENT.md",
+      "topics": [
+        "radiation",
+        "persistence",
+        "deflection"
+      ],
+      "question": "Do later pulses on a common history show a consistent excess?",
+      "gap": "Handle overlap and probe backreaction beyond isolated delays."
+    },
+    {
+      "project": "LeanDarkMatterDerivation",
+      "id": "DM-WIDTH",
+      "kind": "extension",
+      "source": "RECOVERY_SCALE.md",
+      "topics": [
+        "depression",
+        "persistence",
+        "geometry"
+      ],
+      "question": "How does recovery vary across intermediate depression widths?",
+      "gap": "Determine the range of any scaling law under matched preparations."
+    },
+    {
+      "project": "LeanDarkMatterDerivation",
+      "id": "DM-CLOCK",
+      "kind": "extension",
+      "source": "CLOCK_INFERENCE.md",
+      "topics": [
+        "clock",
+        "surplus",
+        "energy"
+      ],
+      "question": "How robust is the inferred excess to kinetic changes and timing error?",
+      "gap": "Bound the estimator uncertainty on a changing background."
+    },
+    {
+      "project": "LeanDarkMatterDerivation",
+      "id": "DM-CONTROL",
+      "kind": "extension",
+      "source": "RELOADING.md",
+      "topics": [
+        "gravity",
+        "energy",
+        "surplus"
+      ],
+      "question": "Can a dynamical ordinary-matter control isolate the excess during replenishment?",
+      "gap": "Track transfer and residual energy on matched preparations."
+    },
+    {
+      "project": "LeanDarkMatterDerivation",
+      "id": "DM-RESIDUAL",
+      "kind": "extension",
+      "source": "POINT_LAUNCH.md",
+      "topics": [
+        "depression",
+        "transport",
+        "energy"
+      ],
+      "question": "Which late responses survive after a localized disturbance clears the region?",
+      "gap": "Separate local recovery from energy returning through neighboring bonds."
+    },
+    {
+      "project": "LeanDarkMatterDerivation",
+      "id": "DM-HALO",
+      "kind": "open",
+      "source": "V3/PERSISTENCE.md",
+      "topics": [
+        "gravity",
+        "surplus",
+        "persistence"
+      ],
+      "question": "Can a lasting halo be inferred beyond the demonstrated transient?",
+      "gap": "Establish a sustained regional profile and its operational signature."
+    },
+    {
+      "project": "LeanLensingDerivation",
+      "id": "LENS-REFINE",
+      "kind": "open",
+      "source": "STAGES.md",
+      "topics": [
+        "continuum",
+        "radiation",
+        "deflection"
+      ],
+      "question": "Does transported packet energy converge to the phase prediction on the occupied history?",
+      "gap": "Control update error, mode conversion and concentration jointly."
+    },
+    {
+      "project": "LeanLensingDerivation",
+      "id": "LENS-DETECT",
+      "kind": "open",
+      "source": "STAGES.md",
+      "topics": [
+        "clock",
+        "deflection",
+        "transport"
+      ],
+      "question": "Can separated internal detectors recover an outgoing direction?",
+      "gap": "Derive readings from the surviving packet and account for losses."
+    },
+    {
+      "project": "LeanLensingDerivation",
+      "id": "LENS-BOUND",
+      "kind": "extension",
+      "source": "SURVIVING_BOUNDS.md",
+      "topics": [
+        "waves",
+        "persistence",
+        "deflection"
+      ],
+      "question": "Can the perturbation bounds be made uniform through late times?",
+      "gap": "Ensure that the measurement aperture retains a nonvanishing fraction."
+    },
+    {
+      "project": "LeanLensingDerivation",
+      "id": "LENS-PASSAGE",
+      "kind": "extension",
+      "source": "PASSAGE.md",
+      "topics": [
+        "waves",
+        "transport",
+        "geometry"
+      ],
+      "question": "When is the main signal clear of the interaction region?",
+      "gap": "Control support and tails beyond first passage."
+    },
+    {
+      "project": "LeanLensingDerivation",
+      "id": "LENS-WAKE",
+      "kind": "extension",
+      "source": "WAKE.md",
+      "topics": [
+        "depression",
+        "persistence",
+        "deflection"
+      ],
+      "question": "How does the wake affect subsequent signals on one history?",
+      "gap": "Separate residual source response from the first signal's backreaction."
+    },
+    {
+      "project": "LeanLensingDerivation",
+      "id": "LENS-FLUX",
+      "kind": "extension",
+      "source": "ACCUMULATION.md",
+      "topics": [
+        "energy",
+        "deflection",
+        "radiation"
+      ],
+      "question": "What fixes the sign of the cumulative turn when all outgoing energy is included?",
+      "gap": "Control the forward denominator and the later contributions."
+    },
+    {
+      "project": "LeanLensingDerivation",
+      "id": "LENS-INTERFACE",
+      "kind": "extension",
+      "source": "LENSING.md",
+      "topics": [
+        "radiation",
+        "transport",
+        "action"
+      ],
+      "question": "What transmission and reflection follow at a substrate interface?",
+      "gap": "Derive the interface conditions in the chosen branch."
+    },
+    {
+      "project": "leanrhdetivation",
+      "id": "RH-LAYERS",
+      "kind": "open",
+      "source": "docs/PLAN.md",
+      "topics": [
+        "arithmetic",
+        "geometry"
+      ],
+      "question": "Can a nontrivial three-layer relation improve the divisibility estimate?",
+      "gap": "Exclude the unrestricted axis equivalence and include the construction cost."
+    },
+    {
+      "project": "leanrhdetivation",
+      "id": "RH-GLOBAL",
+      "kind": "extension",
+      "source": "docs/PLAN.md",
+      "topics": [
+        "arithmetic"
+      ],
+      "question": "Does a local gain transfer to all heights with compatible reference data?",
+      "gap": "Prove uniformity and check the final implication independently."
+    },
+    {
+      "project": "leanrhdetivation",
+      "id": "RH-COST",
+      "kind": "extension",
+      "source": "docs/PLAN.md",
+      "topics": [
+        "arithmetic"
+      ],
+      "question": "Does the route simplify the final proof relative to a direct argument?",
+      "gap": "Compare the full dependency and proof cost at the same endpoint."
     }
-  ]
+  ],
+  "review": {
+    "C19FieldSectors": {
+      "rev": "3e9f781b37f6a937cfb42485d315f9dc7d0ee862",
+      "note": "Integration example. See the Dirac, Maxwell and Gravity repositories for individual sector results."
+    },
+    "LeanDarkEnergyDerivation": {
+      "rev": "73db6ea3b9c780cd033b687035e1cc6f7b4d5ef6",
+      "note": ""
+    },
+    "LeanDiracDerivation": {
+      "rev": "048ad50bef8cf21e2ed0ba891741978e5773aac0",
+      "note": ""
+    },
+    "LeanGaugeDerivation": {
+      "rev": "a9a868ee7a49285af2ce17a9f0ef033fce7096a0",
+      "note": ""
+    },
+    "LeanHiggsSelfCouplingDerivation": {
+      "rev": "451d833f671b8da36f9ec0a478998ca0e468c33c",
+      "note": "Placeholder. No published proof or research plan to index."
+    },
+    "LeanKleinGordonDerivation": {
+      "rev": "5b8ef2049de051de1cc1fd6b3923d59c04eb6bad",
+      "note": ""
+    },
+    "LeanKleinGordonLax": {
+      "rev": "d216e639e4f9dfec6806c2cd64fab5bd2a0722c0",
+      "note": "Submission copy. Follow LeanKleinGordonDerivation for questions."
+    },
+    "LeanKleinGordonPalomar": {
+      "rev": "957ed546c7d6de1c88dc82eb6ce85d9c3124ee9d",
+      "note": "Submission copy. Follow LeanKleinGordonDerivation for questions."
+    },
+    "LeanLorentzInvariance": {
+      "rev": "8c0168da2a701d08319b22479d9c6154c29e561b",
+      "note": ""
+    },
+    "LeanMetricDerivation": {
+      "rev": "ed19e2fac148b7965cc1a0b5616c5c2bb2269afa",
+      "note": ""
+    },
+    "LeanRedShiftDerivation": {
+      "rev": "2b9842f1bd321231dc2a561df3aa7c76b695800d",
+      "note": ""
+    },
+    "LeanRedShiftPalomar": {
+      "rev": "1fda57deeec99a6e467da0694e282efa4c5382bb",
+      "note": "Submission copy. Follow LeanRedShiftDerivation for questions."
+    },
+    "LeanSchrodingerDerivation": {
+      "rev": "f3b3d52aa2ef8b1ba14242edd8955649f8db3d9f",
+      "note": ""
+    },
+    "LeanSchrodingerPalomar": {
+      "rev": "bb837a7e7d12660704db514091590741db442c11",
+      "note": "Submission copy. Follow LeanSchrodingerDerivation for questions."
+    },
+    "C19Core": {
+      "rev": "edc4d59074486ad276a240424a91db78acee6cb8",
+      "note": "Shared definitions and results. Applications are indexed with the derivation that needs them."
+    },
+    "LeanMaxwellDerivation": {
+      "rev": "d4ab557b3198b0dcfeecaeae29c3d7bf5f3066e2",
+      "note": ""
+    },
+    "LeanGravityDerivation": {
+      "rev": "0872d33dbe997411b4640e3de76908e18e0d1e1b",
+      "note": ""
+    },
+    "LeanDarkMatterDerivation": {
+      "rev": "6e72565d5a38cbeaca9dd5982748ff7f70b381cc",
+      "note": ""
+    },
+    "LeanLensingDerivation": {
+      "rev": "a68cf38ca3828ce098abd86531d625df909d4758",
+      "note": ""
+    },
+    "leanrhdetivation": {
+      "rev": "03fc0704e7e024985036788ef97f327de2b4f4d6",
+      "note": "Separate arithmetic project. Its questions do not assert a physical result."
+    }
+  }
 }
