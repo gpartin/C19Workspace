@@ -1242,7 +1242,7 @@
     {
       "project": "LeanLensingDerivation",
       "id": "LENS-BOUND",
-      "kind": "extension",
+      "kind": "open",
       "source": "SURVIVING_BOUNDS.md",
       "topics": [
         "waves",
@@ -1255,7 +1255,7 @@
     {
       "project": "LeanLensingDerivation",
       "id": "LENS-PASSAGE",
-      "kind": "extension",
+      "kind": "open",
       "source": "PASSAGE.md",
       "topics": [
         "waves",
@@ -1281,7 +1281,7 @@
     {
       "project": "LeanLensingDerivation",
       "id": "LENS-FLUX",
-      "kind": "extension",
+      "kind": "open",
       "source": "ACCUMULATION.md",
       "topics": [
         "energy",
@@ -1294,7 +1294,7 @@
     {
       "project": "LeanLensingDerivation",
       "id": "LENS-INTERFACE",
-      "kind": "extension",
+      "kind": "open",
       "source": "LENSING.md",
       "topics": [
         "radiation",
@@ -1337,6 +1337,71 @@
       ],
       "question": "Does the route simplify the final proof relative to a direct argument?",
       "gap": "Compare the full dependency and proof cost at the same endpoint."
+    },
+    {
+      "project": "LeanDarkMatterDerivation",
+      "id": "DM-LAYER3",
+      "kind": "open",
+      "source": "V2_STAGES.md",
+      "topics": [
+        "energy",
+        "clock",
+        "surplus"
+      ],
+      "question": "Does the original one-site clock estimate exceed the actual energy at layer three?",
+      "gap": "Use that exact history. The collective comparison and later layer-37 witness use different data."
+    },
+    {
+      "project": "LeanDarkMatterDerivation",
+      "id": "DM-REGION",
+      "kind": "extension",
+      "source": "STAGE2_SIGNAL.md",
+      "topics": [
+        "depression",
+        "clock",
+        "continuum"
+      ],
+      "question": "How does the finite dent measurement scale at fixed physical resolution?",
+      "gap": "Construct an internal measurement and control its continuum error for the stated spatial profile."
+    },
+    {
+      "project": "LeanLensingDerivation",
+      "id": "LENS-REFERENCE",
+      "kind": "open",
+      "source": "RED_TEAM.md",
+      "topics": [
+        "persistence",
+        "waves",
+        "energy"
+      ],
+      "question": "Are the local force and centered displacement costs summable over all times on the two-plane reference?",
+      "gap": "Bound the zero-source history first, then the source differences or their signed cancellation."
+    },
+    {
+      "project": "LeanLensingDerivation",
+      "id": "LENS-FORWARD",
+      "kind": "open",
+      "source": "SURVIVING_BOUNDS.md",
+      "topics": [
+        "radiation",
+        "energy",
+        "transport"
+      ],
+      "question": "Is total forward transmission positive and finite for the actual pulse?",
+      "gap": "Prove the denominator bound independently of a transverse sign test."
+    },
+    {
+      "project": "LeanLensingDerivation",
+      "id": "LENS-RETURN",
+      "kind": "open",
+      "source": "SURVIVING_BOUNDS.md",
+      "topics": [
+        "radiation",
+        "deflection",
+        "geometry"
+      ],
+      "question": "How much of the outgoing signal can return through a finite aperture?",
+      "gap": "Control missed energy and return flow before interpreting a far-field angle."
     }
   ],
   "review": {

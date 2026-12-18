@@ -1,9 +1,11 @@
 """Read Git snapshots without checking out or executing a provider's code."""
 import concurrent.futures
 import json
+import os
 from pathlib import Path
 import re
 import subprocess
+import time
 
 BASE = Path(__file__).resolve().parents[1]
 LOCAL = BASE / "local" / "research"
@@ -17,7 +19,23 @@ for alias, entry in EXTRAS.items():
 
 
 def git(repo, *args):
-    return subprocess.check_output(["git", "--no-optional-locks", "-c", "core.safecrlf=false", "-C", str(repo), *args])
+    cmd = ["git", "--no-optional-locks", "-c", "core.safecrlf=false", "-C", str(repo)]
+    if args[0] != "fetch":
+        return subprocess.check_output([*cmd, *args])
+    # Use Git's transport timeout so it can release its own locks before retry.
+    cmd.extend(["-c", "http.lowSpeedLimit=1", "-c", "http.lowSpeedTime=45", *args])
+    # A connection can stall before Git's low-speed timer starts. Bound the
+    # entire fetch process group on the hosted Ubuntu runner as well.
+    if os.getenv("GITHUB_ACTIONS") == "true" and os.getenv("RUNNER_OS") == "Linux":
+        cmd = ["timeout", "--kill-after=5s", "60s", *cmd]
+    for attempt in range(3):
+        try:
+            return subprocess.check_output(cmd)
+        except subprocess.CalledProcessError:
+            if attempt == 2:
+                raise
+            print(f"Retrying public fetch of {repo.name} after attempt {attempt + 1}", flush=True)
+            time.sleep(2 ** attempt)
 
 
 def checkout(name):
