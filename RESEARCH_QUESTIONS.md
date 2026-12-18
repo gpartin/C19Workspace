@@ -1,6 +1,6 @@
 # Research questions across C19 repositories
 
-Reviewed 20 repositories. The register tracks **15 open questions** and **63 possible extensions**.
+Reviewed 20 repositories. The register tracks **23 open questions** and **60 possible extensions**.
 
 Open marks a tracked question or a stated next step. Extension marks a question suggested by the limits of a result. Neither label commits the author to a research program. A negative result can settle a question. Check the linked assumptions before reuse.
 
@@ -11,7 +11,7 @@ Links record the reviewed revisions. The [live workflow](https://github.com/gpar
 | [C19Core](#c19core) | 0 | 0 |
 | [C19FieldSectors](#c19fieldsectors) | 0 | 1 |
 | [LeanDarkEnergyDerivation](#leandarkenergyderivation) | 1 | 4 |
-| [LeanDarkMatterDerivation](#leandarkmatterderivation) | 5 | 5 |
+| [LeanDarkMatterDerivation](#leandarkmatterderivation) | 6 | 6 |
 | [LeanDiracDerivation](#leandiracderivation) | 1 | 8 |
 | [LeanGaugeDerivation](#leangaugederivation) | 1 | 4 |
 | [LeanGravityDerivation](#leangravityderivation) | 1 | 3 |
@@ -19,7 +19,7 @@ Links record the reviewed revisions. The [live workflow](https://github.com/gpar
 | [LeanKleinGordonDerivation](#leankleingordonderivation) | 1 | 6 |
 | [LeanKleinGordonLax](#leankleingordonlax) | 0 | 0 |
 | [LeanKleinGordonPalomar](#leankleingordonpalomar) | 0 | 0 |
-| [LeanLensingDerivation](#leanlensingderivation) | 3 | 5 |
+| [LeanLensingDerivation](#leanlensingderivation) | 10 | 1 |
 | [LeanLorentzInvariance](#leanlorentzinvariance) | 0 | 5 |
 | [LeanMaxwellDerivation](#leanmaxwellderivation) | 0 | 6 |
 | [LeanMetricDerivation](#leanmetricderivation) | 0 | 4 |
@@ -69,11 +69,15 @@ Integration example. See the Dirac, Maxwell and Gravity repositories for individ
 
 - [DM-HALO](https://github.com/gpartin/LeanDarkMatterDerivation/blob/6e72565d5a38cbeaca9dd5982748ff7f70b381cc/V3/PERSISTENCE.md) · Open · **Can a lasting halo be inferred beyond the demonstrated transient?** Establish a sustained regional profile and its operational signature.
 
+- [DM-LAYER3](https://github.com/gpartin/LeanDarkMatterDerivation/blob/6e72565d5a38cbeaca9dd5982748ff7f70b381cc/V2_STAGES.md) · Open · **Does the original one-site clock estimate exceed the actual energy at layer three?** Use that exact history. The collective comparison and later layer-37 witness use different data.
+
 - [DM-PERSIST](https://github.com/gpartin/LeanDarkMatterDerivation/blob/6e72565d5a38cbeaca9dd5982748ff7f70b381cc/README.md) · Open · **Can a maintained matter distribution sustain a positive regional surplus and inward acceleration?** A finite compact launch has a no-floor obstruction. Need a common evolving history with sustained loading.
 
 - [DM-CLOCK](https://github.com/gpartin/LeanDarkMatterDerivation/blob/6e72565d5a38cbeaca9dd5982748ff7f70b381cc/CLOCK_INFERENCE.md) · Extension · **How robust is the inferred excess to kinetic changes and timing error?** Bound the estimator uncertainty on a changing background.
 
 - [DM-CONTROL](https://github.com/gpartin/LeanDarkMatterDerivation/blob/6e72565d5a38cbeaca9dd5982748ff7f70b381cc/RELOADING.md) · Extension · **Can a dynamical ordinary-matter control isolate the excess during replenishment?** Track transfer and residual energy on matched preparations.
+
+- [DM-REGION](https://github.com/gpartin/LeanDarkMatterDerivation/blob/6e72565d5a38cbeaca9dd5982748ff7f70b381cc/STAGE2_SIGNAL.md) · Extension · **How does the finite dent measurement scale at fixed physical resolution?** Construct an internal measurement and control its continuum error for the stated spatial profile.
 
 - [DM-RESIDUAL](https://github.com/gpartin/LeanDarkMatterDerivation/blob/6e72565d5a38cbeaca9dd5982748ff7f70b381cc/POINT_LAUNCH.md) · Extension · **Which late responses survive after a localized disturbance clears the region?** Separate local recovery from energy returning through neighboring bonds.
 
@@ -169,19 +173,25 @@ Submission copy. Follow LeanKleinGordonDerivation for questions.
 
 [Reviewed revision a68cf38ca](https://github.com/gpartin/LeanLensingDerivation/tree/a68cf38ca3828ce098abd86531d625df909d4758)
 
+- [LENS-BOUND](https://github.com/gpartin/LeanLensingDerivation/blob/a68cf38ca3828ce098abd86531d625df909d4758/SURVIVING_BOUNDS.md) · Open · **Can the perturbation bounds be made uniform through late times?** Ensure that the measurement aperture retains a nonvanishing fraction.
+
 - [LENS-DETECT](https://github.com/gpartin/LeanLensingDerivation/blob/a68cf38ca3828ce098abd86531d625df909d4758/STAGES.md) · Open · **Can separated internal detectors recover an outgoing direction?** Derive readings from the surviving packet and account for losses.
+
+- [LENS-FLUX](https://github.com/gpartin/LeanLensingDerivation/blob/a68cf38ca3828ce098abd86531d625df909d4758/ACCUMULATION.md) · Open · **What fixes the sign of the cumulative turn when all outgoing energy is included?** Control the forward denominator and the later contributions.
+
+- [LENS-FORWARD](https://github.com/gpartin/LeanLensingDerivation/blob/a68cf38ca3828ce098abd86531d625df909d4758/SURVIVING_BOUNDS.md) · Open · **Is total forward transmission positive and finite for the actual pulse?** Prove the denominator bound independently of a transverse sign test.
+
+- [LENS-INTERFACE](https://github.com/gpartin/LeanLensingDerivation/blob/a68cf38ca3828ce098abd86531d625df909d4758/LENSING.md) · Open · **What transmission and reflection follow at a substrate interface?** Derive the interface conditions in the chosen branch.
+
+- [LENS-PASSAGE](https://github.com/gpartin/LeanLensingDerivation/blob/a68cf38ca3828ce098abd86531d625df909d4758/PASSAGE.md) · Open · **When is the main signal clear of the interaction region?** Control support and tails beyond first passage.
+
+- [LENS-REFERENCE](https://github.com/gpartin/LeanLensingDerivation/blob/a68cf38ca3828ce098abd86531d625df909d4758/RED_TEAM.md) · Open · **Are the local force and centered displacement costs summable over all times on the two-plane reference?** Bound the zero-source history first, then the source differences or their signed cancellation.
 
 - [LENS-REFINE](https://github.com/gpartin/LeanLensingDerivation/blob/a68cf38ca3828ce098abd86531d625df909d4758/STAGES.md) · Open · **Does transported packet energy converge to the phase prediction on the occupied history?** Control update error, mode conversion and concentration jointly.
 
+- [LENS-RETURN](https://github.com/gpartin/LeanLensingDerivation/blob/a68cf38ca3828ce098abd86531d625df909d4758/SURVIVING_BOUNDS.md) · Open · **How much of the outgoing signal can return through a finite aperture?** Control missed energy and return flow before interpreting a far-field angle.
+
 - [LENS-TURN](https://github.com/gpartin/LeanLensingDerivation/blob/a68cf38ca3828ce098abd86531d625df909d4758/STAGES.md) · Open · **What is the final inward turn of the escaping carrier?** Prove survival of transported signal and a uniform outgoing bound. A local impulse alone is insufficient.
-
-- [LENS-BOUND](https://github.com/gpartin/LeanLensingDerivation/blob/a68cf38ca3828ce098abd86531d625df909d4758/SURVIVING_BOUNDS.md) · Extension · **Can the perturbation bounds be made uniform through late times?** Ensure that the measurement aperture retains a nonvanishing fraction.
-
-- [LENS-FLUX](https://github.com/gpartin/LeanLensingDerivation/blob/a68cf38ca3828ce098abd86531d625df909d4758/ACCUMULATION.md) · Extension · **What fixes the sign of the cumulative turn when all outgoing energy is included?** Control the forward denominator and the later contributions.
-
-- [LENS-INTERFACE](https://github.com/gpartin/LeanLensingDerivation/blob/a68cf38ca3828ce098abd86531d625df909d4758/LENSING.md) · Extension · **What transmission and reflection follow at a substrate interface?** Derive the interface conditions in the chosen branch.
-
-- [LENS-PASSAGE](https://github.com/gpartin/LeanLensingDerivation/blob/a68cf38ca3828ce098abd86531d625df909d4758/PASSAGE.md) · Extension · **When is the main signal clear of the interaction region?** Control support and tails beyond first passage.
 
 - [LENS-WAKE](https://github.com/gpartin/LeanLensingDerivation/blob/a68cf38ca3828ce098abd86531d625df909d4758/WAKE.md) · Extension · **How does the wake affect subsequent signals on one history?** Separate residual source response from the first signal's backreaction.
 

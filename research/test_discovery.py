@@ -12,6 +12,24 @@ from research.parse import parse
 
 
 class DiscoveryTests(unittest.TestCase):
+    @patch.dict(sources.os.environ, GITHUB_ACTIONS="true", RUNNER_OS="Linux")
+    def test_fetch_retry_is_bounded_and_read_errors_are_immediate(self):
+        err = subprocess.CalledProcessError(1, "git")
+        with patch.object(sources.time, "sleep"), patch.object(subprocess, "check_output") as call:
+            call.side_effect = [err, b"ok"]
+            self.assertEqual(sources.git(Path("owner"), "fetch", "origin"), b"ok")
+            self.assertIn("http.lowSpeedTime=45", call.call_args.args[0])
+            self.assertEqual(call.call_args.args[0][:4], ["timeout", "--kill-after=5s", "60s", "git"])
+            call.reset_mock()
+            call.side_effect = err
+            with self.assertRaises(subprocess.CalledProcessError):
+                sources.git(Path("owner"), "fetch", "origin")
+            self.assertEqual(call.call_count, 3)
+            call.reset_mock()
+            with self.assertRaises(subprocess.CalledProcessError):
+                sources.git(Path("owner"), "ls-tree", "HEAD")
+            self.assertEqual(call.call_count, 1)
+
     def test_review_and_public_register(self):
         from research.inventory import render
         self.assertEqual(render(), (index.BASE / "RESEARCH_QUESTIONS.md").read_text(encoding="utf8"))
