@@ -228,6 +228,25 @@ end B''')
         self.assertFalse(index.rank([row], "sustained bending", ["persistence", "deflection"],
                                     external=True, proofs=True, only_changed=True))
 
+    def test_bridge_module_and_pin(self):
+        self.assertTrue(sources.eligible("Bridge/lake-manifest.json"))
+        projects = {name: {"commit":"a"*40, "lane":"shared"}
+                    for name in ("C19Core", "LeanKleinGordonDerivation")}
+        pin = {"name":"C19Core", "rev":"a"*40}
+        def snapshot(name, mode):
+            files = {} if name == "C19Core" else {
+                "Bridge/lake-manifest.json":json.dumps({"packages":[pin]}),
+                "Bridge/KGBridge.lean":"namespace KGBridge\ntheorem lifted : True := by trivial\nend KGBridge"}
+            return "a"*40, files, set()
+        with patch.object(index, "PROJECTS", projects), patch.object(index, "snapshot", snapshot), \
+                patch.dict(index.BOOK, {"needs": []}):
+            d = index.build("public")
+            self.assertEqual(d["rows"][0]["module"], "KGBridge")
+            self.assertTrue(d["projects"]["LeanKleinGordonDerivation"]["handoffs"][0]["match"])
+            pin["rev"] = "main"
+            with self.assertRaisesRegex(ValueError, "Invalid downstream pin"):
+                index.build("public")
+
     def test_snapshot_separation_and_extra_pins(self):
         projects = {n: {"commit": "a"*40, "lane": "shared"}
                     for n in ("LeanLensingDerivation", "LeanDarkMatterDerivation")}

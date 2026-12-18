@@ -7,7 +7,7 @@ import re
 import subprocess
 import tempfile
 
-from research.sources import BASE, LOCAL, checkout, snapshot
+from research.sources import BASE, LOCAL, DOWNSTREAM, checkout, snapshot
 
 
 def digest(files):
@@ -30,17 +30,19 @@ def collect(name):
     root = checkout(name)
     sha, files, dirty = snapshot(name, "local")
     roots = list(paths(root))
-    if (root / 'Packets/lake-manifest.json').exists():
-        roots.extend(paths(root / 'Packets'))
+    for folder in DOWNSTREAM:
+        if (root / folder / 'lake-manifest.json').exists():
+            roots.extend(paths(root / folder))
     compiled = {}
     for file in files:
         if not file.endswith(".lean") or file == "lakefile.lean":
             continue
         mod = file[:-5].replace("/", ".")
         obj = roots[0] / Path(file).with_suffix(".olean")
-        if file.startswith("Packets/"):
-            mod = mod.removeprefix("Packets.")
-            obj = root / "Packets/.lake/build/lib/lean" / Path(file[8:]).with_suffix(".olean")
+        folder, _, local_file = file.partition("/")
+        if folder in DOWNSTREAM and local_file:
+            mod = mod.removeprefix(folder + ".")
+            obj = root / folder / ".lake/build/lib/lean" / Path(local_file).with_suffix(".olean")
         if file.startswith("V3/") and name == "LeanDarkMatterDerivation":
             mod = mod[3:]
             obj = root / "V3/.lake" / (mod + ".olean")

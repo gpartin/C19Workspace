@@ -7,6 +7,8 @@ import re
 import subprocess
 import time
 
+DOWNSTREAM = ("Packets", "Bridge")
+MANIFESTS = tuple(f"{folder}/lake-manifest.json" for folder in DOWNSTREAM)
 BASE = Path(__file__).resolve().parents[1]
 LOCAL = BASE / "local" / "research"
 PROJECTS = json.loads((BASE / "projects.json").read_text(encoding="utf8"))["projects"]
@@ -80,7 +82,7 @@ def listing(repo, ref):
 
 def eligible(path):
     return (path.endswith((".lean", ".md")) or
-            path in ("Packets/lake-manifest.json", "lean-toolchain", "lake-manifest.json", "research-needs.json", "V3/verify.py")) and not any(
+            path in (*MANIFESTS, "lean-toolchain", "lake-manifest.json", "research-needs.json", "V3/verify.py")) and not any(
                 part.startswith(".") or part in ("build", "node_modules") for part in Path(path).parts)
 
 

@@ -57,9 +57,11 @@ The search combines exact symbol matches, tokenized names, mathematical terms, d
 
 For each question the scorer searches the stated goal, its missing implication and mathematical terms. It separates binder text from the conclusion, normalizes notation, weights uncommon terms, and looks for patterns such as finite sums, bounds and spectral identities. These are source-text heuristics. Inspect the displayed hypotheses before reusing a result. The search does not unify Lean terms or establish that assumptions hold.
 
-The owner result section shows an [application](applications.json) only when its owner declaration is present in the scanned view. Inspect the object status and the stated scope. The packet libraries live in downstream Lake packages inside each owner. Their provider pins appear separately from the root dependencies. A local proof can precede the public branch or publication pin.
+The owner result section shows an [application](applications.json) only when its owner declaration is present in the scanned view. Inspect the object status and the stated scope. The packet libraries and action comparisons live in downstream Lake packages inside each owner, under `Packets/` or `Bridge/`. Their provider pins appear separately from the root dependencies. A local proof can precede the public branch or publication pin.
 
 Local scans also show previously reviewed outside declarations from the private question review when their fingerprints still match. These links are separate from the automatic score. A matching declaration can have changed upstream dependencies. Repeat the consumer check after a revision change.
+
+The downstream action comparisons distinguish a positive transfer from an obstruction. `KGBridge.periodic_variation` matches the complete finite potential variation for the declared periodic lift. `ClockBridge.flat` excludes the historical small radial clock argument for the v40.5 vacuum. Neither result settles the material detector on a populated history.
 
 ### Ranking benchmark
 

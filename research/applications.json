@@ -10,13 +10,43 @@
     "The amplitudes and spatial phases are fixed across the comparison."
   ],
   "SCH-PACKET": [
-    "SchrodingerPackets.packet",
-    "Pointwise limit and free equation for finite mode sums.",
-    "Extension to general wavefunctions remains open."
+    "SchrodingerPackets.infiniteEquation",
+    "Pointwise spectral reconstruction for absolutely summable amplitudes. The free equation requires finite derivative moments.",
+    "General square-integrable initial states remain open."
   ],
   "MAX-PACKETS": [
-    "MaxwellPackets.lightBand",
-    "Finite scalar light recurrence and small-band phase error.",
-    "The summed vector readout and nonlinear superposition remain open."
+    "MaxwellPackets.compatible",
+    "Finite transverse sums give both sampled fields and all four continuum equations. Native evolution requires density 361 or zero at every force evaluation.",
+    "Infinite packets and general matter backgrounds are outside the classification."
+  ],
+  "KG-RECONSTRUCT": [
+    "KleinGordonFormal.reconstruction_converges",
+    "Lower-corner reconstruction of position and staggered velocity on a fixed horizon for uniformly Lipschitz sampled references.",
+    "No fixed mass scaling or instantaneous velocity identification."
+  ],
+  "KG-DATA": [
+    "KleinGordonFormal.no_uniform_spike_limit",
+    "A bounded single-site datum defeats uniform reconstruction even at initial time. Vanishing initial tails transfer by stability.",
+    "Integral norms require separate arguments."
+  ],
+  "LORENTZ-DATA": [
+    "LeanLorentz.aperture_frame",
+    "Matched observation bins with window mismatch and summable tails. Convergence requires vanishing chart and tail budgets.",
+    "Independent unmatched events and arbitrary fixed boosts are outside this estimate."
+  ],
+  "DIRAC-DATA": [
+    "LeanDirac.positive_packet_convergence",
+    "Continuous-time positive spectral readouts with summable amplitude caps converge in the long-wave regime on bounded time intervals.",
+    "General centered-time and fixed nonzero physical momentum data remain open."
+  ],
+  "KG-STAR": [
+    "KGBridge.periodic_variation",
+    "C19Core global potential yields the local derivative on the periodic lift, including coincident neighbors.",
+    "The one-site self-loop case is excluded. This is a potential derivative, not a kinetic clock proof."
+  ],
+  "RS-ACTION": [
+    "ClockBridge.flat",
+    "Historical uniform radial clock variation. Its positive squared frequency cannot be reused for the flat v40.5 vacuum.",
+    "The complete material clock update on a populated state is open."
   ]
 }

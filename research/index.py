@@ -10,7 +10,7 @@ from urllib.parse import quote
 
 from research import compiler, relevance
 from research.parse import parse, NAME
-from research.sources import BASE, PROJECTS, LOCAL, EXTRAS, checkout, snapshot
+from research.sources import BASE, DOWNSTREAM, MANIFESTS, PROJECTS, LOCAL, EXTRAS, checkout, snapshot
 
 BOOK = json.loads((BASE / "research/catalog.json").read_text(encoding="utf8"))
 APPLICATIONS = json.loads((BASE / "research/applications.json").read_text(encoding="utf8"))
@@ -63,8 +63,12 @@ def link(project, sha, file, dirty=False):
 
 
 def action(name, file):
+    if file.startswith("Bridge/") and name == "LeanRedShiftDerivation":
+        return "Historical radial clock compared with the v40.5 vacuum"
+    if file.startswith("Bridge/") and name == "LeanKleinGordonDerivation":
+        return "v40.5 periodic potential and incident variation"
     if file.startswith("Packets/"):
-        return "Free spectral and finite packet results · check branch and scaling assumptions"
+        return "Free spectral and packet results · check branch and scaling assumptions"
     if name in EXTRAS:
         return "Local research copy of " + EXTRAS[name]["owner"] + " · check branch"
     if name == "LeanDiracDerivation":
@@ -297,12 +301,13 @@ def build(mode="local", previous=None, *, pushed=None):
             if not match:
                 raise ValueError("Review the changed V3 lensing pin format")
             handoffs.append((name, "V3/verify.py", "LeanLensingDerivation", match[1]))
-        packet_manifest = "Packets/lake-manifest.json"
-        if packet_manifest in files:
+        for packet_manifest in MANIFESTS:
+            if packet_manifest not in files:
+                continue
             for dep in json.loads(files[packet_manifest])["packages"]:
                 if dep["name"] in PROJECTS and dep["name"] != name:
                     if not re.fullmatch("[0-9a-f]{40}", dep.get("rev","")):
-                        raise ValueError("Invalid packet pin in " + name)
+                        raise ValueError("Invalid downstream pin in " + name)
                     handoffs.append((name, packet_manifest, dep["name"], dep["rev"]))
         if name in EXTRAS:
             # Local research siblings are searchable but never public providers.
@@ -324,8 +329,9 @@ def build(mode="local", previous=None, *, pushed=None):
             if not file.endswith(".lean"):
                 continue
             mod = file[:-5].replace("/", ".")
-            if mod.startswith("Packets.") and mod != "Packets.Audit":
-                mod = mod.removeprefix("Packets.")
+            folder, _, member = mod.partition(".")
+            if folder in DOWNSTREAM and member and member != "Audit":
+                mod = member
             if file.startswith("V3/") and name == "LeanDarkMatterDerivation":
                 mod = mod[3:]
             imports, decls = parse(text)
