@@ -10,6 +10,21 @@ Lake manifest without the workspace or LeanPool.
 
 The [publication verifier](LEANPOOL.md) reconstructs the reviewed Lean sources from nine independent owner repositories. It can also compare them against a local catalog checkout, declaration by declaration.
 
+## Before starting a proof
+
+Use the [live proof explorer and discovery guide](research/README.md) and [research question inventory](RESEARCH_QUESTIONS.md).
+`c19.py before` scans current working trees including uncommitted Lean work.
+Run it before writing a new proof or reopening a stage. Use `NEW` for a
+proposed derivation. Source search is independent of the LeanPool publication export.
+
+```sh
+python -X utf8 c19.py scan --mode public --refresh
+python -X utf8 c19.py scan
+python -X utf8 c19.py before LeanDarkMatterDerivation DM-ANGLE
+python -X utf8 c19.py search weakPersistence
+python -X utf8 c19.py impact DarkMatterReview.combinedSurplus
+```
+
 ## Start with a clean workspace
 
 Use Git, elan and Python 3.10 or later. From an empty parent directory run
@@ -59,16 +74,19 @@ builds can read changed sibling worktrees. Run doctor again before release.
 | Derivations/LeanLorentzInvariance | Seven stages, importing the action and the two free-wave descriptions directly |
 | Derivations/LeanKleinGordonDerivation, LeanSchrodingerDerivation, LeanRedShiftDerivation | Independent theorem chains on the shared compiler. Their assumptions stay local |
 | Derivations/LeanDarkEnergyDerivation | Immutable V1 snapshot. The comparison command checks its finite action and periodic geometry on the shared compiler. The original full release keeps its own toolchain |
+| Derivations/LeanDarkMatterDerivation | Local and regional clock inference, transient surplus and separate V3 optical trials |
+| Derivations/LeanLensingDerivation | Light deflection and propagation on stated preparations. V3 Dark Matter has a separate research revision requirement |
+| Derivations/leanrhdetivation | Public GitHub spelling for LeanRHDerivation. C19 directional sampling and divisibility bounds |
 | Derivations/LeanHiggsSelfCouplingDerivation | Reserved upstream repository with no proof target |
 | Submissions/Palomar and Submissions/Lax | Four independent distributions with their own pins and checks |
 
 ## Find, verify and extend
 
-- `python Workspace/c19.py search substrate_action` finds pinned locations.
+- `python Workspace/c19.py archive substrate_action` finds historical migration locations.
   Download ProofIndex.html and open it locally for a wider search of the
   14 original repository snapshots. These are lexical matches. See the source
   theorem for section variables and assumptions.
-- `status` checks all 17 sibling checkouts. `doctor` also checks dependencies.
+- `status` checks all 20 registered checkouts. `doctor` also checks dependencies.
   `verify LeanMetricDerivation` runs its project-specific proof checks.
   `build LeanMetricDerivation` uses the normal default target.
 - `compare` loads the exact Dark Energy V1 substrate file by Git revision into

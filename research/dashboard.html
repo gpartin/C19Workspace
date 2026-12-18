@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>C19 · Proof explorer</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f2f5f8;color:#182f45;font:15px/1.48 'Segoe UI',system-ui,sans-serif}
+header{background:#112c40;color:white;padding:24px max(4vw,24px) 0}main{margin:auto;max-width:1800px;padding:22px max(4vw,24px)}
+.brand,.bar,nav,.row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.brand{justify-content:space-between}
+.logo{font-size:16px;letter-spacing:1.5px;font-weight:700;color:#86e2cb}.logo b{border:1px solid;border-radius:6px;padding:5px 8px;margin-right:10px}
+h1{font-size:29px;letter-spacing:-.8px;margin:0 0 4px}h2{font-size:20px;line-height:1.3;margin:6px 0 12px;overflow-wrap:anywhere}h3{font-size:15px;margin:17px 0 6px}
+p{margin:6px 0 12px}small,.muted{color:#4c6378;font-size:13px}header small{color:#c3d6e1}
+nav{gap:26px;margin-top:19px}button,input,select{font:inherit;color:inherit}button,a,select{cursor:pointer}
+button{background:transparent;border:0;text-align:left;padding:0}nav button{padding:11px 0;border-bottom:3px solid transparent;color:#cae0eb;font-weight:500}nav .active{color:white;border-color:#59d5bc}
+a,.link{color:#066a74;text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:18px}.stat,.panel{background:white;border:1px solid #d8e2ea;border-radius:10px}
+.stat{padding:14px 19px}.stat b{font-size:25px;margin-right:9px;font-variant-numeric:tabular-nums}.stat:hover,.item:hover{background:#f6fbfb}
+select,input,.btn{background:white;border:1px solid #c4d2dd;border-radius:7px;padding:9px 12px;max-width:100%}input{flex:1;min-width:220px}.btn:hover{background:#eef5fb}
+.bar{margin-bottom:13px}.warn{background:#fff5dc;color:#754d00;border-radius:7px;padding:9px 13px;font-size:14px;margin-bottom:14px}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:17px;align-items:start}
+.panel{overflow:hidden;overflow-wrap:anywhere}.side{padding:21px;max-height:74vh;overflow:auto;position:sticky;top:10px}
+.item{width:100%;display:block;padding:13px 18px;border-top:1px solid #e0e8ee;overflow-wrap:anywhere}.selected{background:#ebf7f4;box-shadow:inset 4px 0 #168676}
+.item b{font-size:15px}.item small{display:block;margin-top:3px}.head{padding:12px 18px;display:flex;justify-content:space-between;gap:10px;align-items:center;background:#fafcfd}
+.tag{display:inline-block;border-radius:5px;color:#245882;background:#e9f1fa;padding:3px 7px;font-size:12px;margin:2px 5px 3px 0}
+.green{color:#075d50;background:#dff5ef}.amber{color:#844a07;background:#fff0d7}
+pre{font:13px/1.55 Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere;background:#f3f6fa;padding:14px;border-radius:8px;max-height:320px;overflow:auto}
+details{margin:12px 0}summary{cursor:pointer;font-weight:600}.ref{display:block;padding:6px 0;overflow-wrap:anywhere}
+footer{padding:20px 0;color:#526a7c;font-size:13px}.flow{padding:11px 12px;background:#f1f7f8;border-radius:8px;margin-top:9px}
+:focus-visible{outline:3px solid #2ba596;outline-offset:2px}
+@media(max-width:920px){.grid{grid-template-columns:1fr}.side{position:static;max-height:none}.stats{grid-template-columns:1fr 1fr}.stat b{display:block}nav{gap:12px}select{max-width:100%}main{padding:16px}.bar>*{width:100%}.item{padding:11px}.panel:first-child{max-height:48vh;overflow:auto}}
+</style></head>
+<body><header><div class="brand"><div class="logo"><b>C19</b>RESEARCH LIBRARY</div><small id="mode"></small></div>
+<nav id="nav"></nav></header><main>
+<div class="stats" id="stats"></div><div id="warnings"></div>
+<div class="bar"><input type="search" id="q" placeholder="Search a theorem, a physical concept, or a Lean type" aria-label="Search">
+<select id="owner" aria-label="Project"><option value="">All projects</option></select>
+<select id="filter" aria-label="Evidence filter"><option value="">All declarations</option><option value="proof">Theorems and lemmas</option><option value="object">Compiled type available</option><option value="negative">Possible obstructions</option><option value="dirty">Local edits</option><option value="flag">Review required</option></select>
+<button class="btn" id="clear">Reset</button></div>
+<div class="grid"><section class="panel"><div class="head" id="count" aria-live="polite">Loading the local index…</div><div id="list"></div></section>
+<article id="detail" class="side panel"></article></div>
+<footer>Source discovery is provisional. A compiled type describes an installed Lean object. Before reuse, verify the exact revision, assumptions and application in the receiving project. Candidate links do not certify implications.</footer>
+</main>
+<script>
+const $=id=>document.getElementById(id), esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let d, rows, projects, list=[],tab=0,selected=0,page=0,per=30;
+const names=['Proof search','Open questions','Project map','Similar statements','Changes','Reuse opportunities'];
+const tag=(x,c='')=>'<span class="tag '+c+'">'+esc(x)+'</span>';
+const pretty=n=>n.replace(/^Lean/,'').replace(/Derivation$/,'').replace(/([a-z])([A-Z])/g,'$1 $2').replace(/^leanrhdetivation$/,'Riemann hypothesis');
+const link=(url,text)=>'<a href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">'+esc(text)+'</a>';
+const ref=i=>'<button class="link ref" data-id="'+i+'">'+esc(rows[i].name)+'</button><small>'+esc(rows[i].project)+'</small>';
+const projectLink=n=>'<button class="link ref" data-proj="'+esc(n)+'">'+esc(n)+'</button>';
+const flow=(label,content)=>'<div class="flow"><b>'+esc(label)+'</b>'+ (content||'<p class="muted">None indexed</p>')+'</div>';
+const flags=r=>tag(r.status==='object'?'Compiled type':r.status==='source'?'Source only':r.status,r.status==='object'?'green':r.status==='source'?'':'amber')+(r.private?tag('private','amber'):'')+(r.dirty?tag('edited','amber'):'')+(r.negative?tag('possible obstruction','amber'):'')+(r.change?tag(r.change,'green'):'');
+const normalize=s=>s.replace(/([a-z])([A-Z])/g,'$1 $2').toLowerCase().replace(/[^\p{L}\p{N}]+/gu,' ').trim();
+const unique=a=>[...new Set(a)];
+function show(r){
+const p=projects[r.project];
+return flags(r)+'<h2>'+esc(r.name)+'</h2>'+projectLink(r.project)+'<small>'+esc(r.module)+' · '+esc(r.kind)+' · line '+r.line+'</small><p>'+esc(r.summary)+'</p><small>'+esc(r.description)+' · '+esc(r.action)+'</small>'+
+(r.boundary?'<div class="warn">'+esc(r.boundary)+'</div>':'')+
+(p.dirty.length?'<p>'+tag('Workspace changes','amber')+'Check the current source against installed objects.</p>':'')+
+'<p>'+r.topics.map(x=>tag(x)).join('')+'</p>'+
+'<div class="row">'+link(r.url,d.mode==='local'?'Open local file':'Open source')+'<small>'+esc(p.sha.slice(0,12))+' · '+esc(p.lean)+'</small></div>'+
+(r.type?'<h3>Elaborated Lean type</h3><pre>'+esc(r.type)+'</pre><small>Foundations: '+esc(r.axioms.join(', ')||'none')+'</small>':'')+
+'<details '+(r.type?'':'open')+'><summary>Source declaration and section context</summary><pre>'+esc([r.context,r.signature].filter(Boolean).join('\n'))+'</pre></details>'+
+'<h3>Open questions with a related result</h3>'+(d.needs.filter(n=>n.prior.includes(r.id)||[...n.matches,...n.alerts].some(h=>h.id===r.id)).map(n=>'<button class="link ref" data-need="'+esc(n.id)+'">'+esc(n.id+' · '+n.question)+'</button>').join('')||'<small>None in the shortlist</small>')+
+'<h3>References</h3><small>Matched within indexed projects. Compiled types and proof terms take priority. Source-only links are lexical candidates.</small>'+
+['uses','usedBy'].map((k,i)=>'<details><summary>'+(i?'Referenced by':'Uses')+' · '+r[k].length+'</summary>'+r[k].map(ref).join('')+'</details>').join('')}
+function problem(n){
+return tag(n.id)+tag(n.kind||'open')+'<h2>'+esc(n.question)+'</h2>'+projectLink(n.project)+'<p>'+esc(n.gap)+'</p>'+link(n.url,'Source and scope')+
+flow('Prior results',n.prior.map(ref).join(''))+'<h3>Candidate providers</h3><small>Ranked by overlapping concepts. Check the displayed conditions.</small>'+
+[...new Map([...n.matches,...n.alerts].map(h=>[h.id,h])).values()].map(h=>'<div class="flow">'+ref(h.id)+'<p>'+h.reason.map(t=>tag(t)).join('')+'</p>'+esc(rows[h.id].boundary||rows[h.id].summary)+'</div>').join('')}
+function project(n){
+const p=projects[n], downstream=Object.keys(projects).filter(k=>projects[k].imports.includes(n)),pins=Object.entries(p.dependencies);
+return tag(p.lane)+'<h2>'+esc(n)+'</h2><p>'+esc(p.scope)+'</p><small>'+esc(p.lean)+'</small><pre>'+esc(p.sha)+'</pre>'+
+(p.pin&&p.sha!==p.pin?'<div class="warn">Different build pin · '+esc(p.pin.slice(0,12))+'</div>':'')+
+'<p>'+p.files+' files · '+p.count+' theorems and lemmas · '+p.evidence+' compiled type matches · '+p.dirty.length+' edited files</p>'+
+'<button class="btn" data-search="'+esc(n)+'">Browse declarations</button>'+
+flow('Imported owner modules →',p.imports.map(projectLink).join(''))+flow('← Imported by',downstream.map(projectLink).join(''))+
+flow('Lake pins',pins.map(([x,v])=>projectLink(x)+tag(v.slice(0,12),projects[x]?.sha===v?'green':'amber')).join(''))+
+p.handoffs.map(h=>flow('Additional required revision',projectLink(h.project)+tag(h.required.slice(0,12),h.match?'green':'amber'))).join('')}
+function select(i){
+selected=i;
+document.querySelectorAll('.item').forEach(el=>el.classList.toggle('selected',Number(el.dataset.i)===i));
+let a=list[i];$('detail').innerHTML=!a?'<h2>No matches</h2><p>Try another term or clear filters.</p>':tab===1?problem(a):tab===2?project(a):tab===3?'<h2>Similar source signatures</h2><p>Compare hypotheses, notations, local definitions and units before merging.</p>'+a.map(k=>ref(k)+'<pre>'+esc(rows[k].context+'\n'+rows[k].signature)+'</pre>').join(''):show(a);
+$('detail').scrollTop=0}
+function render(){
+let q=$('q').value.trim().toLowerCase(), owner=$('owner').value,f=$('filter').value;
+$('filter').hidden=[1,2,3].includes(tab);
+$('nav').innerHTML=names.map((x,i)=>'<button data-tab="'+i+'" class="'+(tab===i?'active':'')+'">'+x+'</button>').join('');
+let terms=normalize(q).split(' ').filter(x=>x.length>1), tags=Object.keys(d.aliases).filter(k=>[k,...d.aliases[k]].some(t=>(' '+normalize(q)+' ').includes(' '+normalize(t)+' ')));
+function ok(r){return (!owner||r.project===owner)&&(!f||(f==='proof'&&['theorem','lemma'].includes(r.kind))||(f==='object'&&r.type)||(f==='negative'&&r.negative)||(f==='dirty'&&r.dirty)||(f==='flag'&&!['source','object'].includes(r.status)))}
+function score(r){
+let name=r.name.toLowerCase();if(!q)return (r.description==='curated'?12:0)+(['theorem','lemma'].includes(r.kind)?5:0)+(r.dirty?0:1);
+if(name===q||name.split('.').pop()===q)return 1000;
+let hits=r.topics.filter(t=>tags.includes(t)).length, literal=name.includes(q)?100:r.hay.includes(q)?42:0;
+let base=literal+hits*12+terms.filter(t=>r.hay.includes(t)).length*2;
+return base?base+(r.description==='curated'?7:0):0}
+if(tab===5)list=rows.filter(r=>ok(r)&&r.impact&&(!q||score(r)>0)).sort((a,b)=>b.impact-a.impact);
+else if(tab===1)list=d.needs.filter(n=>(!owner||owner===n.project)&&[n.id,n.kind||'open',n.question,n.gap,...n.topics].join(' ').toLowerCase().includes(q));
+else if(tab===2)list=Object.keys(projects).filter(n=>(!owner||owner===n)&&(n+' '+projects[n].scope).toLowerCase().includes(q)).sort((a,b)=>projects[b].count-projects[a].count);
+else if(tab===3)list=d.duplicates.filter(g=>g.some(i=>(!owner||rows[i].project===owner)&&rows[i].hay.includes(q)));
+else list=rows.filter(r=>ok(r)&&(tab!==4||r.change)).map(r=>[score(r),r]).filter(([s])=>!q||s>0).sort((a,b)=>b[0]-a[0]).map(a=>a[1]);
+page=Math.max(0,Math.min(page,Math.ceil(list.length/per)-1));
+let start=page*per;
+$('count').innerHTML='<span>'+list.length.toLocaleString()+(list.length===1?' match':' matches')+(tab===4?' · '+d.removed.length+' absent':'')+'</span><span><button data-page="-1" '+(!page?'disabled':'')+'>Previous</button> &nbsp; '+(page+1)+' &nbsp; <button data-page="1" '+(start+per>=list.length?'disabled':'')+'>Next</button></span>';
+$('list').innerHTML=list.slice(start,start+per).map((r,i)=>{
+let [title,sub,badge]=tab===1?[r.question,r.id+' · '+(r.kind||'open')+' · '+pretty(r.project),tag(r.alerts.length+' changes',r.alerts.length?'green':'')]:tab===2?[r,projects[r].count+' results · '+projects[r].imports.length+' imports · '+projects[r].dirty.length+' edits',tag(projects[r].lane)]:tab===3?[rows[r[0]].name,unique(r.map(k=>pretty(rows[k].project))).join(' / '),tag(r.length+' declarations')]:[r.name,pretty(r.project)+' · '+r.file,(tab===5?tag(r.impact+' related questions','green'):'')+flags(r)];
+return '<button class="item" data-i="'+(start+i)+'">'+badge+'<br><b>'+esc(title)+'</b><small>'+esc(sub)+'</small></button>'}).join('');
+select(start)}
+function go(t){tab=t;page=0;$('q').value='';$('owner').value='';$('filter').value='';render()}
+document.addEventListener('click',e=>{
+let el=e.target.closest('button');if(!el)return;let a=el.dataset;
+if(a.tab!==undefined)go(+a.tab);
+if(a.i!==undefined)select(+a.i);
+if(a.page){page+=Number(a.page);render()}
+if(a.id){go(0);$('q').value=rows[a.id].name;render();let i=list.indexOf(rows[a.id]);page=Math.floor(i/per);render();select(i)}
+if(a.proj||a.search){go(a.proj?2:0);$('owner').value=a.proj||a.search;render()}
+if(a.need){go(1);$('q').value=a.need;render()}
+if(el.id==='clear')go(tab)
+if(window.innerWidth<=920&&(a.i||a.id||a.need||a.proj))$('detail').scrollIntoView()})
+async function main(){
+const stream=new Blob([Uint8Array.from(atob('__DATA__'),c=>c.charCodeAt(0))]).stream().pipeThrough(new DecompressionStream('gzip'));
+d=await new Response(stream).json();rows=d.rows;projects=d.projects;
+for(const n of d.needs)for(const h of n.matches)rows[h.id].impact=(rows[h.id].impact||0)+1;
+for(let r of rows)r.hay=[r.name,r.module,r.signature,r.type,r.summary,r.context,r.boundary].join(' ').toLowerCase();
+$('mode').textContent=d.mode.toUpperCase()+' SNAPSHOT   /   '+rows.length.toLocaleString()+' declarations';
+$('owner').innerHTML+=Object.keys(projects).map(n=>'<option>'+esc(n)+'</option>').join('');
+$('stats').innerHTML=[[Object.keys(projects).length,'Checkouts',2],[rows.filter(r=>['theorem','lemma'].includes(r.kind)).length,'Theorems & lemmas',0],[d.needs.length,'Open questions',1],[d.duplicates.length,'Signature groups',3]].map(([v,l,t])=>'<button class="stat" data-tab="'+t+'"><b>'+v.toLocaleString()+'</b> '+l+'</button>').join('');
+$('warnings').innerHTML=Object.entries(projects).flatMap(([n,p])=>p.handoffs.filter(h=>!h.match).map(h=>'<div class="warn">'+esc(n+' · '+h.file+' needs '+h.project+' at '+h.required.slice(0,12)+'. This view has '+h.found.slice(0,12)+'.')+'</div>')).join('');
+for(let key of ['q','owner','filter'])$(key).addEventListener('input',()=>{page=0;render()});go(0)}
+main().catch(e=>$('count').textContent='Cannot load snapshot. Use a current browser with gzip support. '+e.message)
+</script></body></html>

@@ -1,0 +1,359 @@
+"""Build a discovery index. Neither suggestions nor equal source text establish reuse."""
+from collections import defaultdict
+import gzip
+import hashlib
+import json
+import os
+import re
+import tempfile
+from urllib.parse import quote
+
+from research import compiler
+from research.parse import parse, NAME
+from research.sources import BASE, PROJECTS, LOCAL, EXTRAS, checkout, snapshot
+
+BOOK = json.loads((BASE / "research/catalog.json").read_text(encoding="utf8"))
+PROOFS = ("theorem", "lemma")
+SAFE = {"propext", "Quot.sound", "Classical.choice"}
+BOUND = re.compile(r"\b(?:counterexample|obstruction|impossible|no go|cannot|fails|failure|no floor|negative control|no such)\b")
+
+
+def words(s):
+    s = re.sub(r"([a-z])([A-Z])", r"\1 \2", s)
+    return re.sub(r"[\W_]+", " ", s.lower()).strip()
+
+
+PATTERNS = {k: re.compile(r"\b(?:" + "|".join(re.escape(words(x)) for x in [k, *xs]) + r")\b")
+            for k, xs in BOOK["aliases"].items()}
+
+
+def topics(text):
+    plain = words(text)
+    return sorted(k for k, pattern in PATTERNS.items() if pattern.search(plain))
+
+
+def validate_needs(items, registered):
+    seen = set()
+    for item in items:
+        if not isinstance(item, dict) or not all(isinstance(item.get(k), str) and item[k].strip()
+                for k in ("id", "project", "question", "gap", "source")):
+            raise ValueError(f"Incomplete research need: {item}")
+        if not re.fullmatch(r"[A-Za-z0-9-]+", item["id"]) or item["id"] in seen:
+            raise ValueError("Invalid or duplicate problem ID " + item["id"])
+        seen.add(item["id"])
+        if item.get("kind", "open") not in ("open", "extension"):
+            raise ValueError("Invalid question kind " + item["id"])
+        if item["project"] not in registered or item["source"] not in registered[item["project"]]:
+            raise ValueError("Missing source for " + item["id"])
+        if not isinstance(item.get("topics"), list) or not item["topics"] or set(item["topics"]) - PATTERNS.keys():
+            raise ValueError("Invalid topics for " + item["id"])
+        if not isinstance(item.get("known", []), list) or not all(isinstance(s, str) for s in item.get("known", [])):
+            raise ValueError("Invalid existing results for " + item["id"])
+
+
+def label(text):
+    return hashlib.sha256(text.encode()).hexdigest()
+
+
+def link(project, sha, file, dirty=False):
+    if dirty or project in EXTRAS:
+        return (checkout(project) / file).as_uri()
+    return "https://github.com/gpartin/" + project + "/blob/" + sha + "/" + quote(file)
+
+
+def action(name, file):
+    if name in EXTRAS:
+        return "Local research copy of " + EXTRAS[name]["owner"] + " · check branch"
+    if name == "LeanDiracDerivation":
+        if file.startswith("FieldBridge"):
+            return "v40.5 · FieldBridge comparison"
+        return "Dirac reference · check the action bridge"
+    if PROJECTS[name]["lane"] == "submission":
+        return "Submission copy · check its source assumptions"
+    return BOOK["families"][name]
+
+
+def brief(row):
+    if row["summary"]:
+        return row["summary"]
+    phrase = words(row["name"].split(".")[-1])
+    if row["kind"] not in PROOFS:
+        return row["kind"].capitalize() + " of " + phrase
+    # A mechanical gloss must never become an unreviewed scientific assertion.
+    signature = row["signature"]
+    # Only describe the outer form. Do not paraphrase nested conclusions as facts.
+    depth = 0
+    for i, ch in enumerate(signature):
+        if ch in "([{⟨⦃":
+            depth += 1
+        elif ch in ")]}⟩⦄":
+            depth -= 1
+        elif not depth and ch == ":":
+            conclusion = signature[i+1:].strip()
+            break
+    else:
+        conclusion = ""
+    if conclusion.startswith("∃"):
+        form = "Proves existence under the stated assumptions"
+    elif conclusion.startswith("∀ᶠ"):
+        form = "Establishes an eventual or neighborhood condition"
+    elif conclusion.startswith("∀"):
+        form = "Gives a rule for every input satisfying the stated conditions"
+    elif conclusion.startswith(("¬", "Not ")):
+        form = "Rules out a condition under the stated assumptions"
+    elif "↔" in conclusion:
+        form = "Includes a two-way implication"
+    elif "→" in conclusion:
+        form = "Includes a conditional implication"
+    elif any(mark in conclusion for mark in ("≤", "≥", " < ", " > ")):
+        form = "Includes a quantitative comparison"
+    elif " = " in conclusion:
+        form = "Includes an equality"
+    else:
+        form = "States a result"
+    return form + " concerning " + phrase + " in " + words(row["module"].split(".")[-1]) + "."
+
+
+def annotate(row, obj):
+    fact = BOOK["facts"].get(row["name"])
+    row["boundary"] = ""
+    if fact:
+        row["summary"], row["boundary"] = fact[:2]
+    row["description"] = "curated" if fact else ("source" if row["summary"] else "generated guide")
+    row["summary"] = brief(row)
+    row["status"] = "source"
+    row["type"] = ""
+    row["axioms"] = []
+    row["refs"] = []
+    if obj:
+        row["type"], row["axioms"], row["refs"] = obj
+        row["status"] = "object" if set(row["axioms"]) <= SAFE else "check axioms"
+    if row["placeholder"] or row["kind"] == "axiom":
+        row["status"] = "placeholder" if row["placeholder"] else "axiom"
+    base = row["name"].split(".")[-1] + (" " + row["summary"] if row["description"] != "generated guide" else "")
+    row["negative"] = bool((fact and len(fact) > 2 and fact[2] == "counterexample")
+                           or BOUND.search(words(base)))
+    row["topics"] = topics(base + " " + row["signature"] + " " + row["context"])
+    row["hints"] = topics(row["module"].split(".")[-1] + " " + row["name"])
+    row["key"] = row["project"] + "/" + row["file"] + "#" + row["name"]
+    row["fingerprint"] = label(row["context"] + "\n" + row["signature"] + "\n" + row["tokens"])
+    row["uses"] = []
+    row["usedBy"] = []
+
+
+def connect(rows, modules):
+    full, short, by_module = defaultdict(list), defaultdict(list), defaultdict(list)
+    for mod in modules:
+        by_module[mod["module"]].append(mod)
+    for i, row in enumerate(rows):
+        row["id"] = i
+        full[row["name"]].append(i)
+        short[row["name"].split(".")[-1]].append(i)
+    imports = {}
+    for mod in modules:
+        hits = set()
+        for imp in mod["imports"]:
+            options = by_module.get(imp, [])
+            if mod["project"] not in EXTRAS:
+                options = [x for x in options if x["project"] not in EXTRAS]
+            same = [x for x in options if x["project"] == mod["project"]]
+            if len(same or options) == 1:
+                hit = (same or options)[0]
+                hits.add((hit["project"], hit["module"]))
+        imports[(mod["project"], mod["module"])] = hits
+        mod["providers"] = sorted({n for n, _ in hits if n != mod["project"]})
+    for i, row in enumerate(rows):
+        scope = (row["project"], row["module"])
+        token_text = row.pop("tokens")
+        refs = row.pop("refs")
+        compiled = bool(row["type"])
+        for ref in sorted(set(refs if compiled else re.findall(NAME, token_text))):
+            candidates = full.get(ref, []) if compiled or "." in ref else short.get(ref, [])
+            if row["project"] not in EXTRAS:
+                candidates = [k for k in candidates if rows[k]["project"] not in EXTRAS]
+            elif any(rows[k]["project"] == row["project"] for k in candidates):
+                candidates = [k for k in candidates if rows[k]["project"] == row["project"]]
+            if not compiled:
+                candidates = [k for k in candidates if
+                              (rows[k]["project"], rows[k]["module"]) in imports[scope] | {scope}]
+            if len(candidates) != 1 or candidates[0] == i:
+                continue
+            k = candidates[0]
+            row["uses"].append(k)
+            rows[k]["usedBy"].append(i)
+    return full
+
+
+def owner(name):
+    return EXTRAS.get(name, {}).get("owner", name)
+
+
+def duplicates(rows):
+    clusters = defaultdict(list)
+    for r in rows:
+        if r["kind"] not in PROOFS:
+            continue
+        # Candidate signatures only. Names, notations and implicit context still need review.
+        body = re.sub(r"^(?:theorem|lemma)\s+" + NAME, "", r["signature"])
+        norm = " ".join((r["context"] + " " + body).split())
+        if len(norm) > 16:
+            clusters[norm].append(r["id"])
+    return [ids for ids in clusters.values() if len({owner(rows[i]["project"]) for i in ids}) > 1]
+
+
+def rank(rows, query, tags=(), target="", limit=12, external=False, proofs=False, only_changed=False):
+    tokens = set(words(query).split()) - {"the", "a", "an", "in", "for", "at", "of", "to", "is", "with",
+                                          "can", "does", "from", "on", "how", "and", "our", "we", "it"}
+    need = set(tags or topics(query))
+    q = query.casefold().strip()
+    scores = []
+    for r in rows:
+        if only_changed and not r["change"]:
+            continue
+        if external and owner(r["project"]) == owner(target):
+            continue
+        if proofs and (r["kind"] not in PROOFS or r["status"] in ("placeholder", "check axioms") or r["private"]):
+            continue
+        title = r["name"].casefold()
+        exact = q and (title == q or title.split(".")[-1] == q)
+        overlap = need.intersection(r["topics"])
+        hints = need.intersection(r["hints"]) - overlap
+        hit = tokens.intersection(r["_title"] if "_title" in r else words(r["name"] + " " + (r["summary"] if r["description"] != "generated guide" else "")).split())
+        matches = tokens.intersection(r["_text"] if "_text" in r else words(r["signature"]).split())
+        score = (200 if exact else 45 if q and q in title else 0)
+        score += len(overlap)*10 + len(hints)*3 + len(hit)*4 + len(matches)
+        if not score:
+            continue
+        score += 20 * (r["description"] == "curated") + 2 * (r["kind"] in PROOFS)
+        score -= 8 * (PROJECTS.get(r["project"], {}).get("lane") == "submission")
+        if external and not overlap and len(hit) < 2:
+            continue
+        if r["project"] in EXTRAS:
+            score -= 1
+        scores.append((-score, r["id"], sorted(overlap | hints)))
+    results, counts, seen = [], defaultdict(int), set()
+    for neg, i, why in sorted(scores):
+        n = owner(rows[i]["project"])
+        identity = (n, rows[i]["name"], rows[i]["fingerprint"])
+        if external and identity in seen:
+            continue
+        seen.add(identity)
+        if external and not only_changed and counts[n] >= 3:
+            continue
+        results.append({"id": i, "reason": why, "score": -neg})
+        counts[n] += 1
+        if len(results) == limit:
+            break
+    return results
+
+
+def build(mode="local", previous=None, *, pushed=None):
+    rows, modules, projects, register = [], [], {}, {}
+    needs = [dict(q) for q in BOOK["needs"]]
+    private = LOCAL / "extra-needs.json"
+    if mode == "local" and private.exists():
+        needs.extend(json.loads(private.read_text(encoding="utf8")))
+    handoffs = []
+    registry = dict(PROJECTS)
+    if mode == "local":
+        registry.update({key: dict(commit="", lane="local") for key in EXTRAS})
+    for name, spec in sorted(registry.items()):
+        if pushed and mode != "public":
+            raise ValueError("Push comparison requires the public view")
+        sha, files, dirty = (snapshot(name, mode, pushed[1]) if pushed and name == pushed[0]
+                             else snapshot(name, mode))
+        # Downstream V3 pins a sibling outside Lake. Read its verifier as data.
+        if name == "LeanDarkMatterDerivation" and "V3/verify.py" in files:
+            match = re.search(r'\(lens,\s*"([a-f0-9]{40})"', files["V3/verify.py"])
+            if not match:
+                raise ValueError("Review the changed V3 lensing pin format")
+            handoffs.append((name, "V3/verify.py", "LeanLensingDerivation", match[1]))
+        if name in EXTRAS:
+            # Local research siblings are searchable but never public providers.
+            files = {p: t for p, t in files.items() if p != "research-needs.json"}
+        register[name] = set(files)
+        extra = json.loads(files.get("research-needs.json", "[]"))
+        for item in extra:
+            if item.get("project") != name:
+                raise ValueError("Wrong owner of " + item["id"])
+            needs.append(item)
+        evidence = compiler.overlay(name, files) if mode == "local" else {}
+        deps = json.loads(files.get("lake-manifest.json", "{}")).get("packages", [])
+        project = dict(sha=sha, pin=spec["commit"], lane=spec["lane"], scope=action(name, ""),
+                       dirty=sorted(dirty), files=0, count=0, evidence=0, imports=[],
+                       lean=files.get("lean-toolchain", "").strip(),
+                       dependencies={d["name"]: d.get("rev", "path") for d in deps if d["name"] in PROJECTS})
+        projects[name] = project
+        for file, text in sorted(files.items()):
+            if not file.endswith(".lean"):
+                continue
+            mod = file[:-5].replace("/", ".")
+            if file.startswith("V3/") and name == "LeanDarkMatterDerivation":
+                mod = mod[3:]
+            imports, decls = parse(text)
+            modules.append(dict(project=name, module=mod, file=file, imports=imports))
+            project["files"] += 1
+            for row in decls:
+                row.update(project=name, module=mod, file=file, action=action(name, file),
+                           url=link(name, sha, file, mode == "local") + "#L" + str(row["line"]),
+                           dirty=file in dirty)
+                annotate(row, evidence.get((file, row["name"])))
+                project["count"] += row["kind"] in PROOFS
+                project["evidence"] += bool(row["type"])
+                rows.append(row)
+    validate_needs(needs, register)
+    names = connect(rows, modules)
+    for proj in projects.values():
+        proj["handoffs"] = []
+    for project, path, name, sha in handoffs:
+        projects[project]["handoffs"].append(dict(file=path, project=name, required=sha,
+                                            found=projects[name]["sha"], match=projects[name]["sha"] == sha))
+    for n, proj in projects.items():
+        proj["imports"] = sorted({q for m in modules if m["project"] == n for q in m["providers"]})
+    old = {r["key"]: r["fingerprint"] for r in (previous or {}).get("rows", [])}
+    for r in rows:
+        if pushed and r["project"] != pushed[0]:
+            r["change"] = ""
+            continue
+        r["change"] = ("new" if r["key"] not in old else "changed" if old[r["key"]] != r["fingerprint"]
+                       else "") if previous is not None else ""
+        old.pop(r["key"], None)
+    for r in rows:
+        r["_title"] = set(words(r["name"] + " " + (r["summary"] if r["description"] != "generated guide" else "")).split())
+        r["_text"] = set(words(r["signature"]).split())
+    for need in needs:
+        n = need["project"]
+        need["url"] = link(n, projects[n]["sha"], need["source"], mode == "local")
+        need["prior"] = [i for k in need.get("known", []) for i in names.get(k, []) if rows[i]["project"] == n]
+        if len(need["prior"]) != len(need.get("known", [])):
+            raise ValueError("Missing or ambiguous prior result for " + need["id"])
+        need["matches"] = rank(rows, need["question"], need["topics"], n, 9, True, True)
+        need["alerts"] = [h for h in rank(rows, need["question"], need["topics"], n,
+                                      len(rows), True, True, only_changed=True) if h["score"] >= 20]
+    for r in rows:
+        del r["_title"], r["_text"]
+    return dict(mode=mode, projects=projects, rows=rows, modules=modules, needs=needs,
+                aliases=BOOK["aliases"], duplicates=duplicates(rows), removed=sorted(old))
+
+
+def publish(path, blob):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with tempfile.NamedTemporaryFile(dir=path.parent, delete=False) as out:
+        out.write(blob)
+    os.replace(out.name, path)
+
+
+def encode(data):
+    return gzip.compress(json.dumps(data, ensure_ascii=False, separators=(",", ":")).encode(),
+                         compresslevel=5, mtime=0)
+
+
+def load(mode):
+    path = LOCAL / (mode + ".json.gz")
+    return json.loads(gzip.decompress(path.read_bytes())) if path.exists() else None
+
+
+def generate(mode):
+    data = build(mode, load(mode))
+    publish(LOCAL / (mode + ".json.gz"), encode(data))
+    return data

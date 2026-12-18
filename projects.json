@@ -87,6 +87,21 @@
       "path": "Derivations/LeanGravityDerivation",
       "commit": "dc0c63d353f2d241147eff7d3fd59e23cf5a8c4d",
       "lane": "shared"
+    },
+    "LeanDarkMatterDerivation": {
+      "path": "Derivations/LeanDarkMatterDerivation",
+      "commit": "6e72565d5a38cbeaca9dd5982748ff7f70b381cc",
+      "lane": "shared"
+    },
+    "LeanLensingDerivation": {
+      "path": "Derivations/LeanLensingDerivation",
+      "commit": "a68cf38ca3828ce098abd86531d625df909d4758",
+      "lane": "shared"
+    },
+    "leanrhdetivation": {
+      "path": "Derivations/leanrhdetivation",
+      "commit": "03fc0704e7e024985036788ef97f327de2b4f4d6",
+      "lane": "shared"
     }
   }
 }

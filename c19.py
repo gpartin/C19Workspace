@@ -127,8 +127,14 @@ def run_build(name, verify):
             subprocess.run(args, cwd=p, check=True, env=env)
         if not verify:
             run("lake", opt, "build")
-        elif name in ("C19Core", "LeanGravityDerivation", "LeanMaxwellDerivation"):
+        elif name == "leanrhdetivation":
+            run("lake", opt, "build", "LeanRHDerivation", "C19Core.Stationarity")
+            run("lake", opt, "env", "lean", "-DwarningAsError=true", "Audit.lean")
+        elif name in ("C19Core", "LeanGravityDerivation", "LeanMaxwellDerivation",
+                      "LeanDarkMatterDerivation", "LeanLensingDerivation"):
             run(sys.executable, "-B", "verify.py", opt)
+            if name == "LeanDarkMatterDerivation":
+                print("Base audit only. V3 has a separate lensing pin and V3/verify.py.")
         elif name == "LeanDiracDerivation":
             run(sys.executable, "-B", "scripts/verify_release.py")
             run("lake", opt, "build", "FieldBridge")
@@ -191,6 +197,7 @@ def scaffold(name, dry_run=False):
     if dry_run:
         return
     p.mkdir(parents=True)
+    (p / "AGENTS.md").write_text((HERE / "research/AGENTS.in").read_text(encoding="utf8"), encoding="utf8")
     (p / "lean-toolchain").write_text(LOCK["lean"] + "\n")
     (p / ".gitignore").write_text(".lake/\n")
     (p / "lakefile.toml").write_text(
@@ -201,9 +208,16 @@ def scaffold(name, dry_run=False):
 
 
 def main():
-    a = argparse.ArgumentParser(description=__doc__)
+    if len(sys.argv) > 1 and sys.argv[1] in {
+            "scan", "search", "before", "impact", "issues", "dashboard", "inspect", "coverage"}:
+        from research.cli import main as research_main
+        if hasattr(sys.stdout, "reconfigure"):
+            sys.stdout.reconfigure(encoding="utf8")
+        research_main(sys.argv[1:])
+        return
+    a = argparse.ArgumentParser(description=__doc__, epilog="Live registry: scan, search, before, impact, issues, dashboard, inspect, coverage. Use COMMAND --help.")
     a.add_argument("command", choices=["new","compare","link","status","doctor","disk","clone","build","verify",
-                                      "search","validate","cleanup","upgrade","leanpool"])
+                                      "archive","validate","cleanup","upgrade","leanpool"])
     a.add_argument("target", nargs="?")
     a.add_argument("--dry-run", action="store_true")
     args = a.parse_args()
@@ -217,7 +231,7 @@ def main():
     if cmd == "validate":
         validate()
         return
-    if cmd == "search":
+    if cmd == "archive":
         for fn in ["locations", "modules"]:
             with (INDEX / (fn + ".csv")).open(encoding="utf8") as f:
                 for r in csv.DictReader(f):

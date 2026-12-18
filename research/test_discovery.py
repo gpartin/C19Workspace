@@ -1,0 +1,188 @@
+import gzip
+import json
+from pathlib import Path
+import subprocess
+from tempfile import TemporaryDirectory
+import unittest
+from unittest.mock import patch
+
+from research import compiler, index, sources
+from research.cli import before, changes
+from research.parse import parse
+
+
+class DiscoveryTests(unittest.TestCase):
+    def test_review_and_public_register(self):
+        from research.inventory import render
+        self.assertEqual(render(), (index.BASE / "RESEARCH_QUESTIONS.md").read_text(encoding="utf8"))
+        self.assertEqual(set(index.BOOK["review"]), set(sources.PROJECTS))
+
+    def test_push_revision_and_baseline(self):
+        from research import push
+        with self.assertRaises(ValueError):
+            push.revision("C19Core", "--unexpected")
+        self.assertEqual(push.baseline("C19Core", "0"*40), {"rows": []})
+        with patch.object(push, "revision"), patch.object(push, "snapshot",
+                return_value=("a"*40, {"A.lean": "theorem exampleA : True := by trivial"}, set())):
+            snapshot = push.baseline("C19Core", "a"*40)
+            self.assertEqual(snapshot["rows"][0]["key"], "C19Core/A.lean#exampleA")
+
+    def test_namespaces_comments_strings_context(self):
+        imports, rows = parse('''import A
+public import B
+namespace A
+noncomputable section
+variable {x : Nat}
+/- theorem fake /- end -/ -/
+def s := r#"lemma fake2 : Prop"#
+/-- A real statement. -/
+@[simp] private theorem t (h : x = 1) :
+    x = 1 := by exact h
+end
+end A
+namespace B
+lemma u : True := by sorry
+end B''')
+        self.assertEqual(imports, ["A", "B"])
+        self.assertEqual([r["name"] for r in rows], ["A.s", "A.t", "B.u"])
+        self.assertIn("variable", rows[1]["context"])
+        self.assertTrue(rows[1]["private"])
+        self.assertFalse(rows[1]["placeholder"])
+        self.assertTrue(rows[2]["placeholder"])
+        self.assertEqual(rows[1]["summary"], "A real statement.")
+        self.assertNotIn("exact h", rows[1]["signature"])
+        self.assertEqual(rows[2]["context"], "")
+
+    def test_nested_delimiter(self):
+        _, rows = parse("theorem w (x : Nat := 2) : x = x := by rfl")
+        self.assertEqual(rows[0]["signature"], "theorem w (x : Nat := 2) : x = x")
+
+    def test_actual_git_snapshot_without_checkout_changes(self):
+        with TemporaryDirectory() as tmp:
+            p = Path(tmp)
+            def git(*args):
+                return subprocess.check_output(["git", "-C", str(p), *args]).decode().strip()
+            git("init", "-q")
+            f = p / "Test.lean"
+            f.write_text("theorem first : True := by trivial\n")
+            git("add", "Test.lean")
+            git("-c", "user.name=Local Test", "-c", "user.email=test@example.invalid",
+                "-c", "commit.gpgsign=false", "commit", "-qm", "fixture")
+            rev = git("rev-parse", "HEAD")
+            f.write_text("theorem next : True := by trivial\n")
+            (p / "More.lean").write_text("import Test")
+            (p / ".lake").mkdir()
+            (p / ".lake/cache.lean").write_text("invalid")
+            with patch.object(sources, "checkout", return_value=p), \
+                    patch.dict(sources.PROJECTS, {"Test": {"commit": rev}}):
+                _, pinned, _ = sources.snapshot("Test", "pinned")
+                _, local, dirty = sources.snapshot("Test", "local")
+            self.assertIn("first", pinned["Test.lean"])
+            self.assertIn("next", local["Test.lean"])
+            self.assertEqual(dirty, {"Test.lean", "More.lean"})
+            self.assertEqual(len(local), 2)
+            self.assertEqual(git("rev-parse", "HEAD"), rev)
+
+    def test_digest_invalidation(self):
+        with TemporaryDirectory() as tmp, patch.object(compiler, "LOCAL", Path(tmp)):
+            p = Path(tmp) / "objects"
+            p.mkdir()
+            files = {"A.lean": "lemma x : True := trivial"}
+            (p / "A.json").write_text(json.dumps({"digest": compiler.digest(files),
+                "modules": {"A": "A.lean"}, "entries": [["A", "x", "True", [], []]]}))
+            self.assertTrue(compiler.overlay("A", files))
+            self.assertFalse(compiler.overlay("A", {"A.lean": "changed"}))
+
+    def test_owner_mismatch_and_ambiguous_matches(self):
+        with self.assertRaises(ValueError):
+            index.validate_needs([dict(id="Q", project="Bad", question="goal",
+                source="README.md", gap="missing", topics=["gravity"])], {})
+
+    def test_multirepo_alerts_and_preflight(self):
+        projects = {n: {"commit": "a"*40, "lane": "shared"}
+                    for n in ("LeanLensingDerivation", "LeanDarkMatterDerivation")}
+        need = dict(id="Q", project="LeanDarkMatterDerivation", question="lasting bending",
+                    source="README.md", gap="Need a common history", topics=["deflection", "persistence"])
+        data = {
+            "LeanLensingDerivation": {"Proof.lean": "namespace P\ntheorem old : True := by trivial\nend P"},
+            "LeanDarkMatterDerivation": {"README.md": "goal",
+                "Goal.lean": "import Proof\nnamespace D\nlemma test : True := P.old\nend D"}}
+        def fake(n, mode):
+            return "a"*40, dict(data[n]), set()
+        with patch.object(index, "PROJECTS", projects), patch.object(index, "EXTRAS", {}), \
+                patch.dict(index.BOOK, {"needs": [need]}), patch.object(index, "snapshot", fake):
+            old = index.build("public")
+            data["LeanLensingDerivation"]["Proof.lean"] += "\ntheorem inwardSurvival : True := by trivial"
+            current = index.build("public", old)
+            self.assertIn("inwardSurvival", changes(current))
+            with patch.object(index, "snapshot", lambda n, m, *args: fake(n, m)):
+                prior = {"rows": [r for r in old["rows"] if r["project"] == "LeanLensingDerivation"]}
+                pushed = index.build("public", prior, pushed=("LeanLensingDerivation", "a"*40))
+                self.assertEqual([r["name"] for r in pushed["rows"] if r["change"]], ["inwardSurvival"])
+                self.assertFalse(pushed["removed"])
+            self.assertIn("Need a common history", before(current, need["project"], "Q"))
+            self.assertEqual(current["projects"][need["project"]]["imports"], ["LeanLensingDerivation"])
+            rows = current["rows"]
+            self.assertEqual([rows[i]["name"] for i in rows[0]["uses"]], ["P.old"])
+            self.assertEqual(len(current["duplicates"]), 0)
+            self.assertEqual(json.loads(gzip.decompress(index.encode(current))), current)
+            replay = index.build("public", current)
+            self.assertFalse(replay["needs"][0]["alerts"])
+            data["LeanLensingDerivation"]["Proof.lean"] = "theorem z : True := by trivial"
+            self.assertTrue(index.build("public", current)["removed"])
+
+    def test_aliases_and_limits(self):
+        self.assertIn("gravity", index.topics("1/r"))
+        self.assertIn("deflection", index.topics("inwardHeading"))
+        self.assertIn("depression", index.topics("chi dent"))
+        self.assertIn("deflection", index.topics("light bending"))
+
+    def test_forbidden_axioms_and_private_results(self):
+        _, rows = parse("private lemma t : True := by trivial\nlemma u : True := by trivial")
+        for i, r in enumerate(rows):
+            r.update(module="M", project="C19Core", file="M.lean", id=i)
+            index.annotate(r, ("True", ["sorryAx"] if i else [], []))
+        self.assertEqual(rows[1]["status"], "check axioms")
+        self.assertFalse(index.rank(rows, "True", proofs=True))
+
+    def test_last_new_item_and_no_match_on_replay(self):
+        row = dict(name="Detector.inwardSurvival", signature="theorem inwardSurvival : True",
+                   summary="Detector response", id=0, description="source", kind="theorem",
+                   project="LeanLensingDerivation", private=False, status="source", hints=[],
+                   topics=["persistence", "deflection"], fingerprint="sample", change="new")
+        self.assertTrue(index.rank([row], "sustained bending", ["persistence", "deflection"],
+                                   external=True, proofs=True, only_changed=True))
+        row["change"] = ""
+        self.assertFalse(index.rank([row], "sustained bending", ["persistence", "deflection"],
+                                    external=True, proofs=True, only_changed=True))
+
+    def test_snapshot_separation_and_extra_pins(self):
+        projects = {n: {"commit": "a"*40, "lane": "shared"}
+                    for n in ("LeanLensingDerivation", "LeanDarkMatterDerivation")}
+        visited = []
+        def fake(n, mode):
+            visited.append(n)
+            self.assertEqual(mode, "public")
+            return "a"*40, ({"V3/verify.py": '(lens, "' + 'b'*40 + '", "M")',
+                            "V3/One.lean": "theorem visible : True := by trivial"}
+                           if n == "LeanDarkMatterDerivation" else {}), set()
+        with patch.object(index, "PROJECTS", projects), patch.object(index, "snapshot", fake), \
+                patch.dict(index.EXTRAS, {"Unreleased": {"owner": "LeanLensingDerivation"}}), \
+                patch.dict(index.BOOK, {"needs": []}), patch.object(compiler, "overlay") as overlay:
+            public = index.build("public")
+            self.assertNotIn("Unreleased", visited)
+            self.assertNotIn("file://", json.dumps(public))
+            self.assertFalse(public["projects"]["LeanDarkMatterDerivation"]["handoffs"][0]["match"])
+            overlay.assert_not_called()
+
+    def test_checkout_aliases_do_not_imply_duplicates(self):
+        rows = [dict(name="theorem", id=i, kind="theorem", context="", project=n,
+                     signature="theorem same : 123456789012345 = 123456789012345")
+                for i, n in enumerate(["A", "B"])]
+        self.assertEqual(index.duplicates(rows), [[0, 1]])
+        with patch.dict(index.EXTRAS, {"B": {"owner": "A"}}):
+            self.assertFalse(index.duplicates(rows))
+
+
+if __name__ == "__main__":
+    unittest.main()
