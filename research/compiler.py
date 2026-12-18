@@ -30,12 +30,17 @@ def collect(name):
     root = checkout(name)
     sha, files, dirty = snapshot(name, "local")
     roots = list(paths(root))
+    if (root / 'Packets/lake-manifest.json').exists():
+        roots.extend(paths(root / 'Packets'))
     compiled = {}
     for file in files:
         if not file.endswith(".lean") or file == "lakefile.lean":
             continue
         mod = file[:-5].replace("/", ".")
         obj = roots[0] / Path(file).with_suffix(".olean")
+        if file.startswith("Packets/"):
+            mod = mod.removeprefix("Packets.")
+            obj = root / "Packets/.lake/build/lib/lean" / Path(file[8:]).with_suffix(".olean")
         if file.startswith("V3/") and name == "LeanDarkMatterDerivation":
             mod = mod[3:]
             obj = root / "V3/.lake" / (mod + ".olean")

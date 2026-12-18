@@ -1,0 +1,22 @@
+{
+  "SCH-DIRAC": [
+    "SchrodingerPackets.handoff",
+    "Positive free C19 branch at mass 19 using spectral momentum.",
+    "General varying mass is outside this result."
+  ],
+  "SCH-ERROR": [
+    "SchrodingerPackets.bandBound",
+    "Finite scaled phase sums on bounded time and kinetic bands.",
+    "The amplitudes and spatial phases are fixed across the comparison."
+  ],
+  "SCH-PACKET": [
+    "SchrodingerPackets.packet",
+    "Pointwise limit and free equation for finite mode sums.",
+    "Extension to general wavefunctions remains open."
+  ],
+  "MAX-PACKETS": [
+    "MaxwellPackets.lightBand",
+    "Finite scalar light recurrence and small-band phase error.",
+    "The summed vector readout and nonlinear superposition remain open."
+  ]
+}

@@ -6,7 +6,7 @@ from tempfile import TemporaryDirectory
 import unittest
 from unittest.mock import patch
 
-from research import compiler, index, sources
+from research import compiler, index, sources, relevance
 from research.cli import before, changes
 from research.parse import parse
 
@@ -148,6 +148,60 @@ end B''')
             self.assertFalse(replay["needs"][0]["alerts"])
             data["LeanLensingDerivation"]["Proof.lean"] = "theorem z : True := by trivial"
             self.assertTrue(index.build("public", current)["removed"])
+
+    def test_hypotheses_and_conclusions_are_distinct(self):
+        statement = "theorem t {G : Type} (h : ∀ (a : G), Input a) : Output G"
+        lhs, rhs = relevance.split_type(statement)
+        self.assertIn("Input", lhs)
+        self.assertEqual(rhs.strip(), "Output G")
+        req = relevance.intent("Is the reservoir bounded?", "")
+        candidate = relevance.features("transport", "", "theorem transport (h : Slack) : Reservoir ≤ cap", "", "")
+        assumption = relevance.features("transport", "", "theorem transport (h : Reservoir ≤ cap) : Slack", "", "")
+        result, why = relevance.relevance(candidate, req, {})
+        self.assertGreater(result, relevance.relevance(assumption, req, {})[0])
+        self.assertTrue(any(r.startswith("result ") for r in why))
+
+    def test_unrelated_search_terms_and_gap(self):
+        rows = []
+        for i, name in enumerate(["base", "extension"]):
+            sig = ["theorem base : Flow", "theorem extension : Flux ≤ aperture"][i]
+            row = dict(id=i, name=name, summary="", signature=sig, module="Test", file="Test.lean",
+                       private=False, project="C19Core", kind="theorem", context="", tokens="", placeholder=False)
+            index.annotate(row, None)
+            rows.append(row)
+        weights = relevance.weights(rows)
+        self.assertEqual(index.rank(rows, "Flow", idf=weights)[0]["id"], 0)
+        self.assertEqual(index.rank(rows, "measuring", gap="bounded aperture flux", idf=weights)[0]["id"], 1)
+        self.assertFalse(index.rank(rows, "thermometer", idf=weights))
+        self.assertEqual(index.rank(rows, "base", idf=weights)[0]["id"], 0)
+
+    def test_review_cannot_hide_changes_or_leak_into_public(self):
+        row = dict(id=0, name="tool", key="k", project="C19Core", kind="theorem",
+                   private=False, status="object", fingerprint="first")
+        need = dict(project="LeanGravityDerivation", id="A", prior=[])
+        with TemporaryDirectory() as tmp, patch.object(index, "LOCAL", Path(tmp)):
+            folder = Path(tmp)/"question-review"
+            folder.mkdir()
+            (folder/"review-keyed.json").write_text('{"A":["P",["k"],"test"]}')
+            (folder/"evidence.json").write_text('{"k":{"fingerprint":"first"}}')
+            index.reviewed_results("local", [row], [need])
+            self.assertEqual(need["reviewed"], [0])
+            index.reviewed_results("public", [row], [need])
+            self.assertFalse(need["reviewed"])
+            row["fingerprint"]="changed"
+            index.reviewed_results("local", [row], [need])
+            self.assertFalse(need["reviewed"])
+
+    def test_owner_application_requires_visible_declaration(self):
+        need = dict(project="LeanSchrodingerDerivation", id="SCH-ERROR", prior=[])
+        row = dict(id=0, name="SchrodingerPackets.bandBound", key="b", project=need["project"],
+                   kind="theorem", private=False, status="check axioms")
+        index.reviewed_results("public", [row], [need])
+        self.assertNotIn("application", need)
+        row["status"]="object"
+        index.reviewed_results("local", [row], [need])
+        self.assertEqual(need["application"]["id"], 0)
+        self.assertEqual(need["prior"], [0])
 
     def test_aliases_and_limits(self):
         self.assertIn("gravity", index.topics("1/r"))

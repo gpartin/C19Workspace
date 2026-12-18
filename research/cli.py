@@ -5,7 +5,7 @@ import json
 from pathlib import Path
 import re
 
-from research import compiler
+from research import compiler, relevance
 from research.index import PROOFS, encode, generate, load, publish, rank, topics
 from research.sources import BASE, LOCAL, PROJECTS, EXTRAS, refresh
 
@@ -28,9 +28,11 @@ def before(d, target, goal, top=6):
     need = next((n for n in d["needs"] if n["id"].lower() == goal.lower()), None)
     if need and need["project"] != target:
         raise ValueError("This problem belongs to " + need["project"])
+    gap = need["gap"] if need else ""
     question = need["question"] if need else goal
     tags = need["topics"] if need else topics(question)
-    rows = d["rows"]
+    rows = [dict(r) for r in d["rows"]]
+    idf = relevance.weights(rows)
     project = d["projects"].get(target, dict(sha="new project", handoffs=[], lean="", scope="", dependencies={}))
     report = [f"# Proof discovery for {target}", "", question, "",
               f"View: {d['mode']}. {len(d['projects'])} checkouts. Target {project['sha']}.",
@@ -39,8 +41,11 @@ def before(d, target, goal, top=6):
         report.append(f"- {hand['file']} requires {hand['project']} @ {hand['required']}. "
                       + ("Revision present. Check local edits." if hand['match'] else
                          "Revision differs from this snapshot. Do not substitute the branch tip."))
+    if need and need.get("application"):
+        app = need["application"]
+        report += [app["scope"], app["limit"]]
     known = list(need["prior"] if need else [])
-    for hit in rank(rows, question, tags, limit=len(rows), proofs=True):
+    for hit in rank(rows, question, tags, gap=gap, idf=idf, limit=len(rows), proofs=True):
         r = rows[hit["id"]]
         if r["project"] == target and r["id"] not in known:
             known.append(r["id"])
@@ -48,7 +53,7 @@ def before(d, target, goal, top=6):
             break
     report.extend([card(d, rows[i]) for i in known] or ["No candidate found. This is not a nonexistence proof."])
     report.extend(["", "## Other providers and compatibility checks"])
-    matches = rank(rows, question, tags, target, top, True, True)
+    matches = rank(rows, question, tags, target, top, True, True, gap=gap, idf=idf)
     for hit in matches:
         r = rows[hit["id"]]
         source = d["projects"][r["project"]]
@@ -69,7 +74,7 @@ def before(d, target, goal, top=6):
     if not matches:
         report.append("No external match. Try another formulation.")
     report += ["", "## Counterexamples and scope limits"]
-    negatives = [rows[h["id"]] for h in rank(rows, question, tags, limit=len(rows), proofs=True)
+    negatives = [rows[h["id"]] for h in rank(rows, question, tags, gap=gap, idf=idf, limit=len(rows), proofs=True)
                  if rows[h["id"]]["negative"]][:4]
     report.extend([card(d, r) for r in negatives] or ["No indexed obstruction found."])
     report += ["", "## Missing implication", need["gap"] if need else
@@ -184,7 +189,7 @@ def main(argv):
                     text += f"\n- {hand['project']} needs {hand['required']}. Public snapshot has {hand['found']}.\n"
             need = next((n for n in d["needs"] if n["id"] == args.terms[1].upper()), None)
             query = need["question"] if need else " ".join(args.terms[1:])
-            hits = rank(public["rows"], query, need["topics"] if need else (), target, args.limit, True, True)
+            hits = rank(public["rows"], query, need["topics"] if need else (), target, args.limit, True, True, gap=need["gap"] if need else "", idf=relevance.weights(public["rows"]))
             text += "\n".join(card(public, public["rows"][hit["id"]]) for hit in hits)
         else:
             text += "\n\nPublic coverage unavailable. Run scan --mode public --refresh when online."
@@ -194,6 +199,9 @@ def main(argv):
     if command == "issues":
         for n in d["needs"]:
             print(n["id"], n.get("kind", "open"), n["project"], n["question"], "\n ", n["gap"])
+            if n.get("application"):
+                a = n["application"]
+                print(" Owner result:", d["rows"][a["id"]]["name"], a["scope"], a["limit"])
             for h in n["matches"][:3]:
                 print("   ", d["rows"][h["id"]]["name"], h["reason"])
     if command in ("search", "impact"):
@@ -211,6 +219,8 @@ def main(argv):
             else:
                 counts = Counter(d["rows"][i]["project"] for i in r["usedBy"])
                 print(" Direct references (object or lexical):", dict(counts))
+                print(" Owner questions:", [n["id"] for n in d["needs"] if r["id"] in n["prior"]])
+                print(" Reviewed references:", [n["id"] for n in d["needs"] if r["id"] in n.get("reviewed", [])])
                 print(" Candidate problems:", [n["id"] for n in d["needs"]
                       if any(x["id"] == r["id"] for x in n["matches"])])
                 for i in r["usedBy"][:args.limit]:

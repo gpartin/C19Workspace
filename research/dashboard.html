@@ -61,12 +61,13 @@ return flags(r)+'<h2>'+esc(r.name)+'</h2>'+projectLink(r.project)+'<small>'+esc(
 '<div class="row">'+link(r.url,d.mode==='local'?'Open local file':'Open source')+'<small>'+esc(p.sha.slice(0,12))+' · '+esc(p.lean)+'</small></div>'+
 (r.type?'<h3>Elaborated Lean type</h3><pre>'+esc(r.type)+'</pre><small>Foundations: '+esc(r.axioms.join(', ')||'none')+'</small>':'')+
 '<details '+(r.type?'':'open')+'><summary>Source declaration and section context</summary><pre>'+esc([r.context,r.signature].filter(Boolean).join('\n'))+'</pre></details>'+
-'<h3>Open questions with a related result</h3>'+(d.needs.filter(n=>n.prior.includes(r.id)||[...n.matches,...n.alerts].some(h=>h.id===r.id)).map(n=>'<button class="link ref" data-need="'+esc(n.id)+'">'+esc(n.id+' · '+n.question)+'</button>').join('')||'<small>None in the shortlist</small>')+
+'<h3>Open questions with a related result</h3>'+(d.needs.filter(n=>n.prior.includes(r.id)||(n.reviewed||[]).includes(r.id)||[...n.matches,...n.alerts].some(h=>h.id===r.id)).map(n=>'<button class="link ref" data-need="'+esc(n.id)+'">'+esc(n.id+' · '+n.question)+'</button>').join('')||'<small>None in the shortlist</small>')+
 '<h3>References</h3><small>Matched within indexed projects. Compiled types and proof terms take priority. Source-only links are lexical candidates.</small>'+
 ['uses','usedBy'].map((k,i)=>'<details><summary>'+(i?'Referenced by':'Uses')+' · '+r[k].length+'</summary>'+r[k].map(ref).join('')+'</details>').join('')}
 function problem(n){
 return tag(n.id)+tag(n.kind||'open')+'<h2>'+esc(n.question)+'</h2>'+projectLink(n.project)+'<p>'+esc(n.gap)+'</p>'+link(n.url,'Source and scope')+
-flow('Prior results',n.prior.map(ref).join(''))+'<h3>Candidate providers</h3><small>Ranked by overlapping concepts. Check the displayed conditions.</small>'+
+(n.application?'<h3>Owner result</h3><p>'+esc(n.application.scope)+' '+esc(n.application.limit)+'</p>':'')+
+flow('Prior results',n.prior.map(ref).join(''))+(n.reviewed?.length?flow('Previously reviewed outside results',n.reviewed.map(ref).join('')):'')+'<h3>Candidate providers</h3><small>Ranked by mathematical terms, hypotheses and conclusions. Check the displayed conditions.</small>'+
 [...new Map([...n.matches,...n.alerts].map(h=>[h.id,h])).values()].map(h=>'<div class="flow">'+ref(h.id)+'<p>'+h.reason.map(t=>tag(t)).join('')+'</p>'+esc(rows[h.id].boundary||rows[h.id].summary)+'</div>').join('')}
 function project(n){
 const p=projects[n], downstream=Object.keys(projects).filter(k=>projects[k].imports.includes(n)),pins=Object.entries(p.dependencies);

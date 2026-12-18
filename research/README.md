@@ -53,6 +53,24 @@ The Lean driver imports the existing local objects and reads the full types, col
 
 The search combines exact symbol matches, tokenized names, mathematical terms, declared aliases and scope notes. Type and proof references use unique resolved names where compiled evidence exists. Other references are lexical suggestions restricted to the same module or unambiguous direct imports. Shared names may be omitted. The project map distinguishes source imports, Lake pins and extra verifier pins. Similar signatures normalize whitespace and remove declaration names. Compare namespaces, hypotheses and bodies before consolidating. Generated guides describe the outer form and identifier only. Curated notes and source comments have separate labels. Never treat them as a verified translation.
 
+## How to interpret results
+
+For each question the scorer searches the stated goal, its missing implication and mathematical terms. It separates binder text from the conclusion, normalizes notation, weights uncommon terms, and looks for patterns such as finite sums, bounds and spectral identities. These are source-text heuristics. Inspect the displayed hypotheses before reusing a result. The search does not unify Lean terms or establish that assumptions hold.
+
+The owner result section shows an [application](applications.json) only when its owner declaration is present in the scanned view. Inspect the object status and the stated scope. The packet libraries live in downstream Lake packages inside each owner. Their provider pins appear separately from the root dependencies. A local proof can precede the public branch or publication pin.
+
+Local scans also show previously reviewed outside declarations from the private question review when their fingerprints still match. These links are separate from the automatic score. A matching declaration can have changed upstream dependencies. Repeat the consumer check after a revision change.
+
+### Ranking benchmark
+
+From the workspace with the original private review snapshots, run
+
+```sh
+python -m research.benchmark local/research/question-review
+```
+
+The replay searches 110 questions, keeping the original limits of nine local and twelve public results. It scores a question as a hit if either list contains a declaration selected in the review. The old ranking hit 10 questions. The revised ranking hit 20, retained the 10 previous hits and retrieved the key provider lemmas for the four packet applications. The review was used during development. This measures regression coverage on those examples, not proof accuracy or performance on unseen questions. The answer list is read only after ranking. Neither the private benchmark nor its evidence files are needed by the public workflow.
+
 ## Adding a discovery or a new question
 
 Keep [catalog.json](catalog.json) under review. It records action scopes, aliases, a small set of hand-written descriptions and the [reviewed research inventory](../RESEARCH_QUESTIONS.md). Refresh the inventory with `python -m research.inventory` after changing the catalog. Use `kind` equal to `open` for a tracked problem or `extension` for a scope boundary. Local-only questions in ignored `local/research/extra-needs.json` use the same array format and are excluded from the public and pinned views. Each producer can also add a root `research-needs.json` file with an array like

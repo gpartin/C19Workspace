@@ -8,11 +8,12 @@ import re
 import tempfile
 from urllib.parse import quote
 
-from research import compiler
+from research import compiler, relevance
 from research.parse import parse, NAME
 from research.sources import BASE, PROJECTS, LOCAL, EXTRAS, checkout, snapshot
 
 BOOK = json.loads((BASE / "research/catalog.json").read_text(encoding="utf8"))
+APPLICATIONS = json.loads((BASE / "research/applications.json").read_text(encoding="utf8"))
 PROOFS = ("theorem", "lemma")
 SAFE = {"propext", "Quot.sound", "Classical.choice"}
 BOUND = re.compile(r"\b(?:counterexample|obstruction|impossible|no go|cannot|fails|failure|no floor|negative control|no such)\b")
@@ -62,6 +63,8 @@ def link(project, sha, file, dirty=False):
 
 
 def action(name, file):
+    if file.startswith("Packets/"):
+        return "Free spectral and finite packet results · check branch and scaling assumptions"
     if name in EXTRAS:
         return "Local research copy of " + EXTRAS[name]["owner"] + " · check branch"
     if name == "LeanDiracDerivation":
@@ -201,9 +204,9 @@ def duplicates(rows):
     return [ids for ids in clusters.values() if len({owner(rows[i]["project"]) for i in ids}) > 1]
 
 
-def rank(rows, query, tags=(), target="", limit=12, external=False, proofs=False, only_changed=False):
-    tokens = set(words(query).split()) - {"the", "a", "an", "in", "for", "at", "of", "to", "is", "with",
-                                          "can", "does", "from", "on", "how", "and", "our", "we", "it"}
+def rank(rows, query, tags=(), target="", limit=12, external=False, proofs=False, only_changed=False, *, gap="", idf=None):
+    request = relevance.intent(query, gap, target)
+    terms = request[0] | request[1] | request[2]
     need = set(tags or topics(query))
     q = query.casefold().strip()
     scores = []
@@ -218,19 +221,20 @@ def rank(rows, query, tags=(), target="", limit=12, external=False, proofs=False
         exact = q and (title == q or title.split(".")[-1] == q)
         overlap = need.intersection(r["topics"])
         hints = need.intersection(r["hints"]) - overlap
-        hit = tokens.intersection(r["_title"] if "_title" in r else words(r["name"] + " " + (r["summary"] if r["description"] != "generated guide" else "")).split())
-        matches = tokens.intersection(r["_text"] if "_text" in r else words(r["signature"]).split())
-        score = (200 if exact else 45 if q and q in title else 0)
-        score += len(overlap)*10 + len(hints)*3 + len(hit)*4 + len(matches)
-        if not score:
+        fields = r.get("_fields") or relevance.features_for(r)
+        lexical = any(not terms.isdisjoint(f) for f in fields)
+        if not (exact or lexical or overlap or hints or (q and q in title)):
             continue
-        score += 20 * (r["description"] == "curated") + 2 * (r["kind"] in PROOFS)
+        math_score, reasons = relevance.relevance(fields, request, idf or {}) if lexical else (0, [])
+        if external and not (exact or overlap or math_score >= 7):
+            continue
+        score = (1000 if exact else 45 if q and q in title else 0)
+        score += round(math_score) + len(overlap)*9 + len(hints)*2
+        score += 3 * (r["description"] == "curated") + 2 * (r["kind"] in PROOFS)
         score -= 8 * (PROJECTS.get(r["project"], {}).get("lane") == "submission")
-        if external and not overlap and len(hit) < 2:
-            continue
         if r["project"] in EXTRAS:
             score -= 1
-        scores.append((-score, r["id"], sorted(overlap | hints)))
+        scores.append((-score, r["id"], sorted(overlap | hints) + reasons))
     results, counts, seen = [], defaultdict(int), set()
     for neg, i, why in sorted(scores):
         n = owner(rows[i]["project"])
@@ -245,6 +249,31 @@ def rank(rows, query, tags=(), target="", limit=12, external=False, proofs=False
         if len(results) == limit:
             break
     return results
+
+
+def reviewed_results(mode, rows, needs):
+    """Keep human-reviewed leads and owner applications out of blind ranking."""
+    by_key = {r["key"]:r for r in rows if r["kind"] in PROOFS and not r["private"]
+              and r["status"] in ("source","object")}
+    folder = LOCAL / "question-review"
+    review, evidence = {}, {}
+    if mode == "local" and (folder / "review-keyed.json").is_file() and (folder / "evidence.json").is_file():
+        review, evidence = [json.loads((folder / f).read_text(encoding="utf8"))
+                            for f in ("review-keyed.json", "evidence.json")]
+    for need in needs:
+        need["reviewed"] = []
+        if need["id"] in review:
+            for key in review[need["id"]][1]:
+                r = by_key.get(key)
+                if r and r["fingerprint"] == evidence.get(key,{}).get("fingerprint") and (
+                        owner(r["project"]) != owner(need["project"])):
+                    need["reviewed"].append(r["id"])
+        app = APPLICATIONS.get(need["id"])
+        if app:
+            hits = [r for r in by_key.values() if r["name"] == app[0] and r["project"] == need["project"]]
+            if len(hits) == 1:
+                need["application"] = dict(id=hits[0]["id"], scope=app[1], limit=app[2])
+                need["prior"] = list(dict.fromkeys([hits[0]["id"], *need["prior"]]))
 
 
 def build(mode="local", previous=None, *, pushed=None):
@@ -268,6 +297,13 @@ def build(mode="local", previous=None, *, pushed=None):
             if not match:
                 raise ValueError("Review the changed V3 lensing pin format")
             handoffs.append((name, "V3/verify.py", "LeanLensingDerivation", match[1]))
+        packet_manifest = "Packets/lake-manifest.json"
+        if packet_manifest in files:
+            for dep in json.loads(files[packet_manifest])["packages"]:
+                if dep["name"] in PROJECTS and dep["name"] != name:
+                    if not re.fullmatch("[0-9a-f]{40}", dep.get("rev","")):
+                        raise ValueError("Invalid packet pin in " + name)
+                    handoffs.append((name, packet_manifest, dep["name"], dep["rev"]))
         if name in EXTRAS:
             # Local research siblings are searchable but never public providers.
             files = {p: t for p, t in files.items() if p != "research-needs.json"}
@@ -288,6 +324,8 @@ def build(mode="local", previous=None, *, pushed=None):
             if not file.endswith(".lean"):
                 continue
             mod = file[:-5].replace("/", ".")
+            if mod.startswith("Packets.") and mod != "Packets.Audit":
+                mod = mod.removeprefix("Packets.")
             if file.startswith("V3/") and name == "LeanDarkMatterDerivation":
                 mod = mod[3:]
             imports, decls = parse(text)
@@ -318,20 +356,19 @@ def build(mode="local", previous=None, *, pushed=None):
         r["change"] = ("new" if r["key"] not in old else "changed" if old[r["key"]] != r["fingerprint"]
                        else "") if previous is not None else ""
         old.pop(r["key"], None)
-    for r in rows:
-        r["_title"] = set(words(r["name"] + " " + (r["summary"] if r["description"] != "generated guide" else "")).split())
-        r["_text"] = set(words(r["signature"]).split())
+    idf = relevance.weights(rows)
     for need in needs:
         n = need["project"]
         need["url"] = link(n, projects[n]["sha"], need["source"], mode == "local")
         need["prior"] = [i for k in need.get("known", []) for i in names.get(k, []) if rows[i]["project"] == n]
         if len(need["prior"]) != len(need.get("known", [])):
             raise ValueError("Missing or ambiguous prior result for " + need["id"])
-        need["matches"] = rank(rows, need["question"], need["topics"], n, 9, True, True)
+        need["matches"] = rank(rows, need["question"], need["topics"], n, 9, True, True, gap=need["gap"], idf=idf)
         need["alerts"] = [h for h in rank(rows, need["question"], need["topics"], n,
-                                      len(rows), True, True, only_changed=True) if h["score"] >= 20]
+                                      len(rows), True, True, only_changed=True, gap=need["gap"], idf=idf) if h["score"] >= 20]
+    reviewed_results(mode, rows, needs)
     for r in rows:
-        del r["_title"], r["_text"]
+        del r["_fields"]
     return dict(mode=mode, projects=projects, rows=rows, modules=modules, needs=needs,
                 aliases=BOOK["aliases"], duplicates=duplicates(rows), removed=sorted(old))
 

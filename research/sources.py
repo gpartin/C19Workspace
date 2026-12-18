@@ -80,7 +80,7 @@ def listing(repo, ref):
 
 def eligible(path):
     return (path.endswith((".lean", ".md")) or
-            path in ("lean-toolchain", "lake-manifest.json", "research-needs.json", "V3/verify.py")) and not any(
+            path in ("Packets/lake-manifest.json", "lean-toolchain", "lake-manifest.json", "research-needs.json", "V3/verify.py")) and not any(
                 part.startswith(".") or part in ("build", "node_modules") for part in Path(path).parts)
 
 
