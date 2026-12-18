@@ -1,0 +1,450 @@
+{
+  "families": {
+    "C19Core": "v40.5 · FlatV37 shared action",
+    "C19FieldSectors": "v40.5 · legacy integration and aliases",
+    "LeanDarkMatterDerivation": "v40.5 · prepared histories and clock inference",
+    "LeanDarkEnergyDerivation": "v40.5 · independent V1 action comparison",
+    "LeanLensingDerivation": "v40.5 · optical response on specified backgrounds",
+    "LeanDiracDerivation": "Mixed · historical reference and v40.5 FieldBridge",
+    "LeanGaugeDerivation": "v40.5 · gauge and phase sector",
+    "LeanMetricDerivation": "v40.5 · optical metric, chosen clock and frame",
+    "LeanRedShiftDerivation": "Independent redshift release · check root action",
+    "LeanKleinGordonDerivation": "v40.5 · transverse branch",
+    "LeanMaxwellDerivation": "v40.5 · prepared radiation",
+    "LeanSchrodingerDerivation": "c40 · conditional mass-shell handoff",
+    "LeanGravityDerivation": "v40.5 · weak static calibration",
+    "LeanLorentzInvariance": "v40.5 · specified branches and limiting regime",
+    "LeanHiggsSelfCouplingDerivation": "Reserved · no registered proof",
+    "leanrhdetivation": "C19 directional arithmetic · no physical identification"
+  },
+  "aliases": {
+    "deflection": [
+      "gravitational lensing",
+      "light bending",
+      "inward",
+      "turning",
+      "sideways",
+      "bend",
+      "deflection",
+      "heading",
+      "turn",
+      "impulse",
+      "angular",
+      "ray",
+      "keeps inward",
+      "optical response",
+      "transverse momentum"
+    ],
+    "persistence": [
+      "persistence",
+      "survival",
+      "surviving",
+      "survives",
+      "sustained",
+      "trailing",
+      "long time",
+      "decay",
+      "delayed",
+      "asymptotic",
+      "reversal",
+      "late",
+      "wing",
+      "tail",
+      "permanent",
+      "no floor"
+    ],
+    "depression": [
+      "chi",
+      "χ",
+      "dent",
+      "depression",
+      "deficit",
+      "recovery",
+      "relaxation",
+      "wake",
+      "axial",
+      "substrate memory",
+      "dip",
+      "depressed"
+    ],
+    "gravity": [
+      "gravity",
+      "gravitation",
+      "gravitational",
+      "source strength",
+      "newton",
+      "inverse square",
+      "inverse distance",
+      "1/r",
+      "green function",
+      "poisson",
+      "radial",
+      "acceleration",
+      "attraction",
+      "orbit",
+      "halo"
+    ],
+    "surplus": [
+      "extra matter",
+      "dark matter",
+      "inferred mass",
+      "surplus",
+      "overestimate",
+      "excess",
+      "bias",
+      "regional",
+      "static estimate",
+      "underestimate",
+      "static inference",
+      "apparent mass",
+      "missing mass",
+      "ratio band"
+    ],
+    "energy": [
+      "energy",
+      "ledger",
+      "kinetic",
+      "hamiltonian",
+      "stored",
+      "power",
+      "cost",
+      "balance",
+      "density",
+      "potential"
+    ],
+    "clock": [
+      "clock",
+      "material record",
+      "observer",
+      "inference",
+      "readout",
+      "detector",
+      "beats",
+      "timing",
+      "receiver",
+      "ranging",
+      "phase rate",
+      "elapsed",
+      "ticks"
+    ],
+    "redshift": [
+      "red shift",
+      "redshift",
+      "frequency shift",
+      "phase shift",
+      "cosmological",
+      "expansion",
+      "blueshift",
+      "shift ratio",
+      "doppler",
+      "dark energy",
+      "recession"
+    ],
+    "radiation": [
+      "maxwell",
+      "radiation",
+      "light",
+      "carrier",
+      "optical",
+      "electromagnetic",
+      "wavevector",
+      "photon",
+      "polarization",
+      "vacuum wave",
+      "pulse",
+      "beam"
+    ],
+    "transport": [
+      "flux",
+      "transport",
+      "motion",
+      "speed",
+      "propagation",
+      "momentum",
+      "displacement",
+      "crossing",
+      "arrival",
+      "travel",
+      "causal"
+    ],
+    "current": [
+      "conserved current",
+      "charge",
+      "electrical",
+      "electric",
+      "current",
+      "noether",
+      "continuity",
+      "gauge",
+      "u1",
+      "u 1",
+      "phase symmetry"
+    ],
+    "dirac": [
+      "dirac",
+      "electron",
+      "spinor",
+      "fermion",
+      "clifford",
+      "spin",
+      "positron",
+      "rest mass",
+      "mass shell",
+      "brillouin"
+    ],
+    "waves": [
+      "klein gordon",
+      "kg",
+      "dispersion",
+      "schrodinger",
+      "schrödinger",
+      "slow envelope",
+      "fourier",
+      "frequency",
+      "long wave",
+      "symbol",
+      "wave equation",
+      "eigenmode"
+    ],
+    "continuum": [
+      "continuum",
+      "low momentum",
+      "limit",
+      "remainder",
+      "convergence",
+      "error bound",
+      "asymptotic",
+      "scaling",
+      "refinement"
+    ],
+    "metric": [
+      "metric",
+      "cone",
+      "lorentz",
+      "boost",
+      "proper time",
+      "tensor",
+      "frame",
+      "invariance",
+      "ruler"
+    ],
+    "action": [
+      "action",
+      "euler lagrange",
+      "variation",
+      "force",
+      "stationarity",
+      "stencil",
+      "kinetic normalization",
+      "potential",
+      "equation of motion",
+      "recurrence",
+      "centered step",
+      "verlet",
+      "first variation"
+    ],
+    "geometry": [
+      "geometry",
+      "cubic",
+      "c19",
+      "cube",
+      "lattice",
+      "face",
+      "edge",
+      "neighbour",
+      "neighbor",
+      "weighted",
+      "stencil",
+      "directional"
+    ],
+    "arithmetic": [
+      "divisibility",
+      "divisor",
+      "riemann",
+      "determinant",
+      "gcd",
+      "minor",
+      "integer sampling",
+      "arithmetic"
+    ]
+  },
+  "facts": {
+    "Dent.Dynamic.no_floor": [
+      "For finite initial support the total signed error cannot stay above any fixed positive floor indefinitely.",
+      "Finite initial support and a growing box containing the rim. This is an obstruction to persistence.",
+      "counterexample"
+    ],
+    "Dent.Dynamic.opposite": [
+      "Two preparations can give the same source readings with opposite regional errors.",
+      "Two different histories at one sample. This does not compare consecutive samples of one history."
+    ],
+    "Dent.Dynamic.clocks": [
+      "Material intensities and interference readings recover instantaneous radial loading.",
+      "Needs the calibrated material record."
+    ],
+    "Dent.Dynamic.audit": [
+      "Reconstruct native site energy from the specified clock and beat measurements.",
+      "Calibrated free history with the prescribed transverse embedding."
+    ],
+    "Dent.Inference.zero_tail": [
+      "At fixed finite time a local launch contributes no additional asymptotic inverse-distance coefficient.",
+      "Does not exclude a finite-distance reading.",
+      "counterexample"
+    ],
+    "DarkMatterReview.combinedSurplus": [
+      "One compact preparation gives a transient regional overestimate and three inward optical readings in separate trials.",
+      "Axial chi starts at 19. Layer 37 was selected. This does not prove a persistent halo or an outgoing angle."
+    ],
+    "DarkMatterReview.regionalSurplus": [
+      "A static estimator exceeds the same region’s forward energy at layer 37.",
+      "Sufficiently weak positive compact launches. Neither signal has a nonzero lower bound."
+    ],
+    "DentOptics.Delay.Center.centralDelays": [
+      "Three separate probes have inward first-contact readings on one prepared material history.",
+      "The probes are separate trials. First contact is not a distant angle."
+    ],
+    "LightDeflection.Dynamic.Flyby.Modes.weakPersistence": [
+      "Relates persistence of inward heading to surviving signal in a moving part of the wave.",
+      "Requires the two-site launch on a populated background and a linear cut speed between zero and two. It cannot directly cover the compact dark matter history."
+    ],
+    "LeanEinstein.Wave.every_wavevector": [
+      "Construct radiation in arbitrary nonzero propagation directions.",
+      "Prepared vacuum family. Propagation through an evolving populated background needs its own argument."
+    ],
+    "LeanDirac.complete_dirac_derivation": [
+      "Derive the free linearized Dirac description and its scoped consequences.",
+      "Check the action bridge before reuse. Nonlinear localization and interacting charge remain separate questions."
+    ],
+    "LeanRHDerivation.rate_comparison": [
+      "Compare divisibility rates for the declared arithmetic construction.",
+      "An arithmetic comparison, without a proof of the Riemann hypothesis."
+    ]
+  },
+  "needs": [
+    {
+      "id": "DM-PERSIST",
+      "project": "LeanDarkMatterDerivation",
+      "question": "Can a maintained matter distribution sustain a positive regional surplus and inward acceleration?",
+      "gap": "A finite compact launch has a no-floor obstruction. Need a common evolving history with sustained loading.",
+      "source": "README.md",
+      "topics": [
+        "surplus",
+        "persistence",
+        "gravity",
+        "depression"
+      ],
+      "known": [
+        "Dent.Dynamic.no_floor"
+      ]
+    },
+    {
+      "id": "DM-ANGLE",
+      "project": "LeanDarkMatterDerivation",
+      "question": "Does a residual chi dent yield an outgoing deflection beyond a matched source control?",
+      "gap": "Transfer from three first-contact trials to escaping radiation. Keep the same preparation and distinguish the optical and energy measurements.",
+      "source": "V3/SURPLUS.md",
+      "topics": [
+        "deflection",
+        "persistence",
+        "radiation",
+        "depression"
+      ],
+      "known": [
+        "DarkMatterReview.combinedSurplus"
+      ]
+    },
+    {
+      "id": "LENS-TURN",
+      "project": "LeanLensingDerivation",
+      "question": "What is the final inward turn of the escaping carrier?",
+      "gap": "Prove survival of transported signal and a uniform outgoing bound. A local impulse alone is insufficient.",
+      "source": "STAGES.md",
+      "topics": [
+        "deflection",
+        "persistence",
+        "transport",
+        "radiation"
+      ],
+      "known": []
+    },
+    {
+      "id": "DE-SHIFT",
+      "project": "LeanDarkEnergyDerivation",
+      "question": "Does a sustained Maxwell carrier redshift relative to material clocks?",
+      "gap": "A finite pulse phase comparison does not establish sustained optical frequency change.",
+      "source": "README.md",
+      "topics": [
+        "clock",
+        "redshift",
+        "radiation",
+        "persistence"
+      ],
+      "known": []
+    },
+    {
+      "id": "GR-MOTION",
+      "project": "LeanGravityDerivation",
+      "question": "Does the inverse-distance clock response imply orbital acceleration of a freely moving probe?",
+      "gap": "Connect the static estimator to a dynamical trajectory in calibrated internal units.",
+      "source": "README.md",
+      "topics": [
+        "gravity",
+        "clock",
+        "transport"
+      ],
+      "known": []
+    },
+    {
+      "id": "GAUGE-CHARGE",
+      "project": "LeanGaugeDerivation",
+      "question": "Can the phase current be identified with physical electric charge?",
+      "gap": "Derive the operational coupling and a material detector response.",
+      "source": "README.md",
+      "topics": [
+        "current",
+        "dirac",
+        "clock"
+      ],
+      "known": []
+    },
+    {
+      "id": "DIRAC-LOCAL",
+      "project": "LeanDiracDerivation",
+      "question": "Can the free electron sector be realized by nonlinear localized transport?",
+      "gap": "Identify a common action and prove localization and source-free transport beyond linearization.",
+      "source": "README.md",
+      "topics": [
+        "dirac",
+        "transport",
+        "action"
+      ],
+      "known": []
+    },
+    {
+      "id": "KG-DATA",
+      "project": "LeanKleinGordonDerivation",
+      "question": "Can transverse long-wave convergence be extended to arbitrary initial data?",
+      "gap": "Control the remainder beyond the currently scoped mode families.",
+      "source": "README.md",
+      "topics": [
+        "waves",
+        "continuum"
+      ],
+      "known": []
+    },
+    {
+      "id": "RH-RATE",
+      "project": "leanrhdetivation",
+      "question": "Can C19 directional sampling reduce an arithmetic proof obligation?",
+      "gap": "A divisibility rate comparison alone does not establish the target theorem.",
+      "source": "README.md",
+      "topics": [
+        "arithmetic",
+        "geometry"
+      ],
+      "known": [
+        "LeanRHDerivation.rate_comparison"
+      ]
+    }
+  ]
+}

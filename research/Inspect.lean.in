@@ -1,0 +1,30 @@
+import Lean
+-- IMPORTS
+open Lean Elab Command
+
+-- Read the installed environment. This does not check a new proof.
+set_option pp.fullNames true in
+set_option maxHeartbeats 0 in
+run_cmd do
+  let env ← getEnv
+  let some dest ← IO.getEnv "C19_REPORT" | throwError "C19_REPORT is missing"
+  let file ← IO.FS.Handle.mk dest .write
+  let modules : Array String := #[ -- MODULES
+  ]
+  for h : i in *...env.header.moduleNames.size do
+    let mod := env.header.moduleNames[i]
+    unless modules.contains mod.toString do continue
+    for n in env.header.moduleData[i]!.constNames do
+      let some info := env.find? n | throwError "Missing {n}"
+      unless info.isTheorem && !(privateToUserName n).isInternal do continue
+      let type ← liftTermElabM do return (← Meta.ppExpr info.type).pretty
+      let axs ← Lean.collectAxioms n
+      let refs := (info.value? (allowOpaque := true)).map (·.getUsedConstants) |>.getD #[]
+      let relevant := (info.type.getUsedConstants ++ refs).filter fun ref =>
+        match env.getModuleIdxFor? ref with
+        | some idx => let owner := env.header.moduleNames[idx.toNat]!
+                      !owner.toString.startsWith "Mathlib" && !(privateToUserName ref).isInternal
+        | none => false
+      file.putStrLn <| (Json.arr #[toJson mod.toString, toJson (privateToUserName n).toString, toJson type,
+        toJson (axs.map Name.toString), toJson (relevant.map (fun ref => (privateToUserName ref).toString))]).compress
+  file.flush
