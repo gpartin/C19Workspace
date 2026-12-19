@@ -60,6 +60,42 @@ commits. It never overwrites the portable manifests. When upgrading, review
 and retire obsolete local override files before re-linking. Ordinary Lake
 builds can read changed sibling worktrees. Run doctor again before release.
 
+### Reproduce the updated derivations
+
+The top-level commits in `projects.json` select the owner checkouts. Some
+downstream manifests still import an earlier commit. For those exact
+`dependency_pins`, `clone` makes a separate detached local clone under
+`Workspace/local/dependencies/<project>/<commit>`. Run the full clone
+before linking. The checked-out parent supplies the local package in each
+Bridge or Packets manifest. Both `doctor` and `link` check the separate
+pins. Any other revision or dirty dependency fails verification.
+
+Run these commands from the workspace parent after the setup above.
+
+```sh
+python Workspace/c19.py verify LeanDiracDerivation
+python Workspace/c19.py verify LeanMaxwellDerivation
+python Workspace/c19.py verify LeanKleinGordonDerivation
+python Workspace/c19.py verify LeanRedShiftDerivation
+python Workspace/c19.py verify LeanSchrodingerDerivation
+python Workspace/c19.py verify LeanMetricDerivation
+python Workspace/c19.py verify LeanLorentzInvariance
+```
+
+These checks include both bridge packages, both packet packages and the
+aperture and material pickup audits. Dark Energy keeps its original
+Lean 4.35.0-rc2 toolchain and Mathlib lock. To populate that separate
+cache and verify V1 and the action bridge, run
+
+```sh
+(cd Derivations/LeanDarkEnergyDerivation && lake exe cache get)
+python Workspace/c19.py verify LeanDarkEnergyDerivation
+```
+
+Set `C19_DARK_ENERGY_PACKAGES` to reuse an existing matching packages
+directory instead of downloading that cache. The verifier checks each
+dependency against the owner's manifest before running.
+
 ## Where proofs live
 
 | Directory under the workspace parent | Responsibility |
@@ -73,7 +109,7 @@ builds can read changed sibling worktrees. Run doctor again before release.
 | Derivations/LeanMetricDerivation | Optical metric and boundary checks |
 | Derivations/LeanLorentzInvariance | Seven stages, importing the action and the two free-wave descriptions directly |
 | Derivations/LeanKleinGordonDerivation, LeanSchrodingerDerivation, LeanRedShiftDerivation | Independent theorem chains on the shared compiler. Their assumptions stay local |
-| Derivations/LeanDarkEnergyDerivation | Immutable V1 snapshot. The comparison command checks its finite action and periodic geometry on the shared compiler. The original full release keeps its own toolchain |
+| Derivations/LeanDarkEnergyDerivation | Preserved V1 snapshot, action bridge and delayed receiver. The comparison command checks its finite action and periodic geometry on the shared compiler. The original full release keeps its own toolchain |
 | Derivations/LeanDarkMatterDerivation | Local and regional clock inference, transient surplus and separate V3 optical trials |
 | Derivations/LeanLensingDerivation | Light deflection and propagation on stated preparations. V3 Dark Matter has a separate research revision requirement |
 | Derivations/leanrhdetivation | Public GitHub spelling for LeanRHDerivation. C19 directional sampling and divisibility bounds |

@@ -30,6 +30,36 @@ class Registry(unittest.TestCase):
                     c19.link("C19Core")
                 self.assertFalse((p / ".lake").exists())
 
+    def test_separate_locked_dependencies(self):
+        with TemporaryDirectory() as tmp, patch.object(c19, "HERE", Path(tmp)):
+            for name, pins in c19.LOCK["dependency_pins"].items():
+                current = c19.PROJECTS[name]["commit"]
+                self.assertEqual(c19.dependency(name, current), c19.source(name))
+                for pin in pins:
+                    path = c19.dependency(name, pin)
+                    self.assertEqual(path, Path(tmp) / "local/dependencies" / name / pin)
+                    self.assertNotEqual(path, c19.source(name))
+                with self.assertRaises(ValueError):
+                    c19.dependency(name, "0"*40)
+
+    def test_only_the_declared_parent_can_be_a_local_package(self):
+        with TemporaryDirectory() as tmp, patch.object(c19, "ROOT", Path(tmp)), \
+                patch.object(c19, "check_pin"):
+            name = "LeanRedShiftDerivation"
+            folder, parent = c19.COMPANIONS[name]
+            p = c19.source(name)
+            (p / folder).mkdir(parents=True)
+            (p / "lean-toolchain").write_text(c19.LOCK["lean"])
+            f = p / folder / "lake-manifest.json"
+            for dep, directory in [(parent, "../other"), ("mathlib", ".."), (parent, "..")]:
+                pkg = dict(name=dep, type="path", dir=directory)
+                f.write_text(json.dumps(dict(version="1.3.0", packages=[pkg])))
+                if dep == parent and directory == "..":
+                    self.assertEqual(c19.overrides(name, p, companion=True)["packages"], [])
+                else:
+                    with self.assertRaises(ValueError):
+                        c19.overrides(name, p, companion=True)
+
     def test_existing_override_untouched(self):
         with TemporaryDirectory() as tmp, patch.object(c19, "ROOT", Path(tmp)), \
                 patch.object(c19, "overrides", return_value={"packages": []}):
