@@ -203,6 +203,18 @@ end B''')
         self.assertEqual(need["application"]["id"], 0)
         self.assertEqual(need["prior"], [0])
 
+    def test_only_local_review_can_link_local_application(self):
+        row = dict(id=4, name="Example.step", key="s", project="Example",
+                   kind="theorem", private=False, status="object")
+        with TemporaryDirectory() as d, patch.object(index, "LOCAL", Path(d)):
+            (Path(d) / "extra-applications.json").write_text(json.dumps({
+                "PRIVATE": ["Example.step", "local equivalence", "finite"]}))
+            for mode in ("public", "pinned", "local"):
+                need = dict(project="Example", id="PRIVATE", prior=[])
+                index.reviewed_results(mode, [row], [need])
+                self.assertEqual("application" in need, mode == "local")
+            self.assertEqual(need["application"]["id"], 4)
+
     def test_aliases_and_limits(self):
         self.assertIn("gravity", index.topics("1/r"))
         self.assertIn("deflection", index.topics("inwardHeading"))

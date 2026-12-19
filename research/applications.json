@@ -48,5 +48,35 @@
     "ClockBridge.flat",
     "Historical uniform radial clock variation. Its positive squared frequency cannot be reused for the flat v40.5 vacuum.",
     "The complete material clock update on a populated state is open."
+  ],
+  "KG-BRANCH": [
+    "KleinGordonFormal.Spring.vacuum_step",
+    "The transverse chi spring supports centered waves at radius 19. The zero state's squared frequency is negative throughout this branch.",
+    "This tangent result does not classify arbitrary populated backgrounds."
+  ],
+  "MAX-BALANCE": [
+    "LeanEinstein.Wave.joint_limit",
+    "On an exact single carrier, native site energy and centered momentum are invariant and converge after rescaling to the summed Maxwell quadratures.",
+    "No general nonlinear energy or momentum current for interacting packets."
+  ],
+  "KG-NONLINEAR": [
+    "KleinGordonFormal.Shadow.finite_shadow",
+    "Real orthogonal native histories admit a finite-horizon position and velocity error bound in terms of Psi amplitude and live chi displacement.",
+    "Propagation of the amplitude bounds from initial data alone remains open."
+  ],
+  "MAX-SELECT": [
+    "LeanEinstein.Wave.hands_unselected",
+    "Two preparations have opposite signed electric readings despite identical site energies, bias and centered momentum.",
+    "This excludes selection by those quantities alone. Mode preparation and the choice of readout remain open."
+  ],
+  "MAX-MEDIUM": [
+    "LeanEinstein.Wave.unchanged_carrier",
+    "Three matching full chi layers of the exact vacuum carrier force bounded middle-layer Psi to vanish. The radial test includes reciprocal bond loading.",
+    "A changed chi history could support the same optical readout. Propagation on general backgrounds remains open."
+  ],
+  "METRIC-DETECT": [
+    "LeanMetric.LocalTensor.clock_on_orbit",
+    "On the exact uniform orbit, adjacent longitudinal Psi samples at a known step recover the absolute radius divided by 19.",
+    "The transverse phase test is for one linearized mode. A material round trip on the same nonlinear preparation remains open."
   ]
 }
