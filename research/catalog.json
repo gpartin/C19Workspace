@@ -397,7 +397,15 @@
         "clock",
         "transport"
       ],
-      "known": [],
+      "known": [
+        "LeanNewton.readout",
+        "LeanNewton.measured_slope",
+        "LeanNewton.preparation_slope",
+        "LeanNewton.far_release",
+        "LeanNewton.source_calibration",
+        "LeanNewton.contrast",
+        "LeanNewton.radial_limit"
+      ],
       "kind": "open"
     },
     {
