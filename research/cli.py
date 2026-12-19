@@ -44,6 +44,9 @@ def before(d, target, goal, top=6):
     if need and need.get("application"):
         app = need["application"]
         report += [app["scope"], app["limit"]]
+    if need and need.get("local_followup"):
+        followup = need["local_followup"]
+        report += ["", "**Local follow-up**", followup["scope"], followup["limit"], ""]
     known = list(need["prior"] if need else [])
     for hit in rank(rows, question, tags, gap=gap, idf=idf, limit=len(rows), proofs=True):
         r = rows[hit["id"]]
@@ -202,6 +205,9 @@ def main(argv):
             if n.get("application"):
                 a = n["application"]
                 print(" Owner result:", d["rows"][a["id"]]["name"], a["scope"], a["limit"])
+            if n.get("local_followup"):
+                a = n["local_followup"]
+                print(" Local follow-up:", d["rows"][a["id"]]["name"], a["scope"], a["limit"])
             for h in n["matches"][:3]:
                 print("   ", d["rows"][h["id"]]["name"], h["reason"])
     if command in ("search", "impact"):

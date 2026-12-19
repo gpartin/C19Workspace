@@ -107,6 +107,8 @@ Run `python -m unittest research.test_discovery`, `python test_c19.py` and `pyth
 
 ### Downstream proof results
 
+When a local proof extends a result already registered for a question, use the same question ID in the local mapping. After a local scan, `before` with that ID and `issues` show the additional result and its limits alongside the shared result. Both declarations appear in the owner's prior work. If the follow-up is absent from the checkout, the shared result remains available. An entry records a reviewed lead. A proof still needs to compile where it will be applied.
+
 Use `research/applications.json` for reviewed owner results. Machine-specific checkouts can keep the same mapping in ignored `local/research/extra-applications.json`. Local additions do not override shared entries or enter public and pinned dashboards. Run the owner's verifier before inspection. Separate `ActionBridge/` consumers may place their compiled modules and pinned comparison dependencies in `.lake/action-bridge`. Inspection reads that directory without modifying the released Lake environment.
 
 The spring result concerns a transverse chi tangent. The two-quadrature comparison is for a single exact carrier. The nonlinear estimate requires finite-interval amplitude bounds. The metric clock uses a known sampling step on a rotating background. The restriction on a vacuum carrier requires three complete chi layers and bounded Psi. Each is a scoped result and leaves more general data open.
