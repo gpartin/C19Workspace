@@ -1,6 +1,6 @@
 # Research questions across C19 repositories
 
-Reviewed 20 repositories. The register contains **23 tracked questions** and **60 possible extensions**.
+Reviewed 21 repositories. The register contains **23 tracked questions** and **60 possible extensions**.
 
 **9 answered in scope, 16 partial, 58 without a reviewed application here.** The categories below describe how each question entered the register. The proof links describe progress on the pinned revisions. An entry without a proof link means the review has no linked application. Search results alone never close an item.
 
@@ -14,7 +14,7 @@ Links record the reviewed revisions. The [live workflow](https://github.com/gpar
 | [LeanDarkMatterDerivation](#leandarkmatterderivation) | 6 | 6 |
 | [LeanDiracDerivation](#leandiracderivation) | 1 | 8 |
 | [LeanGaugeDerivation](#leangaugederivation) | 1 | 4 |
-| [LeanGravityDerivation](#leangravityderivation) | 1 | 3 |
+| [LeanGravityDerivation](#leangravityderivation) | 0 | 3 |
 | [LeanHiggsSelfCouplingDerivation](#leanhiggsselfcouplingderivation) | 0 | 0 |
 | [LeanKleinGordonDerivation](#leankleingordonderivation) | 1 | 6 |
 | [LeanKleinGordonLax](#leankleingordonlax) | 0 | 0 |
@@ -23,6 +23,7 @@ Links record the reviewed revisions. The [live workflow](https://github.com/gpar
 | [LeanLorentzInvariance](#leanlorentzinvariance) | 0 | 5 |
 | [LeanMaxwellDerivation](#leanmaxwellderivation) | 0 | 6 |
 | [LeanMetricDerivation](#leanmetricderivation) | 0 | 4 |
+| [LeanNewtonDerivation](#leannewtonderivation) | 1 | 0 |
 | [LeanRedShiftDerivation](#leanredshiftderivation) | 0 | 5 |
 | [LeanRedShiftPalomar](#leanredshiftpalomar) | 0 | 0 |
 | [leanrhdetivation](#leanrhdetivation) | 2 | 2 |
@@ -156,9 +157,6 @@ Integration example. See the Dirac, Maxwell and Gravity repositories for individ
 ## LeanGravityDerivation
 
 [Reviewed revision dc0c63d35](https://github.com/gpartin/LeanGravityDerivation/tree/dc0c63d353f2d241147eff7d3fd59e23cf5a8c4d)
-
-- [GR-MOTION](https://github.com/gpartin/LeanGravityDerivation/blob/dc0c63d353f2d241147eff7d3fd59e23cf5a8c4d/README.md) · Tracked · **Does the inverse-distance clock response imply orbital acceleration of a freely moving probe?**
-  Connect the static estimator to a dynamical trajectory in calibrated internal units.
 
 - [GR-FIELD](https://github.com/gpartin/LeanGravityDerivation/blob/dc0c63d353f2d241147eff7d3fd59e23cf5a8c4d/README.md) · Extension · **Which dynamical field equation describes the inferred geometry beyond the static limit?**
   Derive the time-dependent source law and its domain before a relativistic identification.
@@ -305,6 +303,13 @@ Submission copy. Follow LeanKleinGordonDerivation for questions.
 
 - [METRIC-UNIVERSAL](https://github.com/gpartin/LeanMetricDerivation/blob/78c2e905633ab54fa332d88a42b35d6fb9e3e9d6/README.md) · Extension · **Do different signals and freely moving massive probes infer one metric?**
   Compare branches and derive probe paths rather than assigning geodesics.
+
+## LeanNewtonDerivation
+
+[Reviewed revision 67c9bc4b4](https://github.com/gpartin/LeanNewtonDerivation/tree/67c9bc4b4597ee916459d38b4c2ce861e90a985e)
+
+- [GR-MOTION](https://github.com/gpartin/LeanNewtonDerivation/blob/67c9bc4b4597ee916459d38b4c2ce861e90a985e/STAGES.md) · Tracked · **Does the inverse-distance clock response imply orbital acceleration of a freely moving probe?**
+  Connect the clock gradient to localized probe motion in the same populated history and control release-phase dependence.
 
 ## LeanRedShiftDerivation
 

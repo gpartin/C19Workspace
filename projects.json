@@ -102,6 +102,11 @@
       "path": "Derivations/leanrhdetivation",
       "commit": "03fc0704e7e024985036788ef97f327de2b4f4d6",
       "lane": "shared"
+    },
+    "LeanNewtonDerivation": {
+      "path": "Derivations/LeanNewtonDerivation",
+      "commit": "67c9bc4b4597ee916459d38b4c2ce861e90a985e",
+      "lane": "shared"
     }
   },
   "dependency_pins": {
