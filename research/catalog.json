@@ -12,6 +12,7 @@
     "LeanKleinGordonDerivation": "v40.5 · transverse branch",
     "LeanMaxwellDerivation": "v40.5 · prepared radiation",
     "LeanSchrodingerDerivation": "c40 · conditional mass-shell handoff",
+    "LeanNewtonDerivation": "v40.5 - material release and Newtonian motion",
     "LeanGravityDerivation": "v40.5 · weak static calibration",
     "LeanLorentzInvariance": "v40.5 · specified branches and limiting regime",
     "LeanHiggsSelfCouplingDerivation": "Reserved · no registered proof",
@@ -387,10 +388,10 @@
     },
     {
       "id": "GR-MOTION",
-      "project": "LeanGravityDerivation",
+      "project": "LeanNewtonDerivation",
       "question": "Does the inverse-distance clock response imply orbital acceleration of a freely moving probe?",
-      "gap": "Connect the static estimator to a dynamical trajectory in calibrated internal units.",
-      "source": "README.md",
+      "gap": "Connect the clock gradient to localized probe motion in the same populated history and control release-phase dependence.",
+      "source": "STAGES.md",
       "topics": [
         "gravity",
         "clock",
@@ -1467,6 +1468,10 @@
     },
     "LeanMaxwellDerivation": {
       "rev": "880d86a25bf6af6e7746e4ba72f451f371d12b4a",
+      "note": ""
+    },
+    "LeanNewtonDerivation": {
+      "rev": "67c9bc4b4597ee916459d38b4c2ce861e90a985e",
       "note": ""
     },
     "LeanGravityDerivation": {

@@ -103,6 +103,7 @@ dependency against the owner's manifest before running.
 | Core/C19Core | V3.7 fields, action, independent stationarity, first variation, unrestricted force, centered step and optional stencil/incident imports |
 | Derivations/LeanDiracDerivation | Dirac chain, historical reference action and FieldBridge |
 | Derivations/LeanMaxwellDerivation | Axial wave, readout and its Maxwell limit |
+| Derivations/LeanNewtonDerivation | GR-MOTION, material release and the Newtonian test-body limit. Imports LeanGravityDerivation and C19Core |
 | Derivations/LeanGravityDerivation | Weak clock response, Green function and inverse-distance limit. Two-body motion remains outside the result |
 | Integration/C19FieldSectors | Legacy import paths, simultaneous statement of separate sector results and distinct-launch obstruction |
 | Derivations/LeanGaugeDerivation | Gauge geometry, phase current, charge and obstructions |
@@ -122,7 +123,7 @@ dependency against the owner's manifest before running.
   Download ProofIndex.html and open it locally for a wider search of the
   14 original repository snapshots. These are lexical matches. See the source
   theorem for section variables and assumptions.
-- `status` checks all 20 registered checkouts. `doctor` also checks dependencies.
+- `status` checks all 21 registered checkouts. `doctor` also checks dependencies.
   `verify LeanMetricDerivation` runs its project-specific proof checks.
   `build LeanMetricDerivation` uses the normal default target.
 - `compare` loads the exact Dark Energy V1 substrate file by Git revision into
