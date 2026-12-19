@@ -1,5 +1,7 @@
 # LeanPool handoff
 
+See the [19 December readiness review](READINESS_20261219.md) for the live card mapping and new proof coverage. The proposal and reconstruction below describe the previous edition. Metric and Gauge are currently attributed under LatticeDiracDerivation.
+
 The proposed catalog maps each project to one proof owner. The five original project identifiers stay in use. Four extra entries require curator review. The proposal preserves old import paths and the combined sector theorem. Separate listings and scoring are LeanPool decisions.
 
 | LeanPool module | Owner repository |

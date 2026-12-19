@@ -42,6 +42,20 @@ class DiscoveryTests(unittest.TestCase):
         self.assertEqual(render(), (index.BASE / "RESEARCH_QUESTIONS.md").read_text(encoding="utf8"))
         self.assertEqual(set(index.BOOK["review"]), set(sources.PROJECTS))
 
+    def test_reviewed_results_match_owner_and_pin(self):
+        from research.inventory import render
+        text = render()
+        by_id = {q["id"]: q for q in index.BOOK["needs"]}
+        for key, result in index.BOOK["reviewed_results"].items():
+            name = by_id[key]["project"]
+            pin = sources.PROJECTS[name]["commit"]
+            self.assertEqual(index.BOOK["review"][name]["rev"], pin)
+            self.assertIn(f"/{name}/blob/{pin}/{result['path']}#L{result['line']}", text)
+            decl, scope, limit = index.APPLICATIONS[key]
+            self.assertIn(f"[`{decl}`]", text)
+            self.assertIn(scope, text)
+            self.assertIn(limit, text)
+
     def test_push_revision_and_baseline(self):
         from research import push
         with self.assertRaises(ValueError):
