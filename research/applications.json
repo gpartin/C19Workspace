@@ -108,5 +108,10 @@
     "LeanLorentz.Pickup.resolve",
     "The next Psi paired with the earlier local chi distinguishes parallel and orthogonal transverse preparations on an explicit periodic probe. A contrast greater than twice the error is necessary and sufficient for nonoverlapping readings.",
     "Single-step aligned excitation in the shared update. Resolving free mode propagation or boost failure with a moving apparatus remains open."
+  ],
+  "DE-RECEIVER": [
+    "LeanDarkEnergy.Station.CircularSector.Pulse.Pickup.ordered",
+    "A calibrated downstream material reading recovers the two ordered phase shifts of the prepared finite V1 pulses.",
+    "Requires the incident calibration and an initially blank downstream site. The populated receiver uses a different preparation and delay."
   ]
 }
