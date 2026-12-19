@@ -1406,19 +1406,19 @@
   ],
   "review": {
     "C19FieldSectors": {
-      "rev": "3e9f781b37f6a937cfb42485d315f9dc7d0ee862",
+      "rev": "c099487f0c91faddb242539acdfcc6f17c121903",
       "note": "Integration example. See the Dirac, Maxwell and Gravity repositories for individual sector results."
     },
     "LeanDarkEnergyDerivation": {
-      "rev": "73db6ea3b9c780cd033b687035e1cc6f7b4d5ef6",
+      "rev": "5784648612342c54cf701dff215f066fd07ae6b1",
       "note": ""
     },
     "LeanDiracDerivation": {
-      "rev": "048ad50bef8cf21e2ed0ba891741978e5773aac0",
+      "rev": "3dea633b9ffa47e35a7635211b951ea493977ada",
       "note": ""
     },
     "LeanGaugeDerivation": {
-      "rev": "a9a868ee7a49285af2ce17a9f0ef033fce7096a0",
+      "rev": "f6de20bd2b62e6c4960f279b0f2e3745242ec32e",
       "note": ""
     },
     "LeanHiggsSelfCouplingDerivation": {
@@ -1426,7 +1426,7 @@
       "note": "Placeholder. No published proof or research plan to index."
     },
     "LeanKleinGordonDerivation": {
-      "rev": "5b8ef2049de051de1cc1fd6b3923d59c04eb6bad",
+      "rev": "9b1b2a559751765e9b89bbc8450436ecde3aa734",
       "note": ""
     },
     "LeanKleinGordonLax": {
@@ -1438,15 +1438,15 @@
       "note": "Submission copy. Follow LeanKleinGordonDerivation for questions."
     },
     "LeanLorentzInvariance": {
-      "rev": "8c0168da2a701d08319b22479d9c6154c29e561b",
+      "rev": "94c3efda9308da76dadab1518737b65802139dff",
       "note": ""
     },
     "LeanMetricDerivation": {
-      "rev": "ed19e2fac148b7965cc1a0b5616c5c2bb2269afa",
+      "rev": "78c2e905633ab54fa332d88a42b35d6fb9e3e9d6",
       "note": ""
     },
     "LeanRedShiftDerivation": {
-      "rev": "2b9842f1bd321231dc2a561df3aa7c76b695800d",
+      "rev": "7a3df8881670cc77863dac6bbc0edf25d2ff9031",
       "note": ""
     },
     "LeanRedShiftPalomar": {
@@ -1454,7 +1454,7 @@
       "note": "Submission copy. Follow LeanRedShiftDerivation for questions."
     },
     "LeanSchrodingerDerivation": {
-      "rev": "f3b3d52aa2ef8b1ba14242edd8955649f8db3d9f",
+      "rev": "27c3d0b032cb0b7c6a372ef8279217545df042cf",
       "note": ""
     },
     "LeanSchrodingerPalomar": {
@@ -1462,19 +1462,19 @@
       "note": "Submission copy. Follow LeanSchrodingerDerivation for questions."
     },
     "C19Core": {
-      "rev": "edc4d59074486ad276a240424a91db78acee6cb8",
+      "rev": "256162ba4119650411258c4776638458ad21a481",
       "note": "Shared definitions and results. Applications are indexed with the derivation that needs them."
     },
     "LeanMaxwellDerivation": {
-      "rev": "d4ab557b3198b0dcfeecaeae29c3d7bf5f3066e2",
+      "rev": "880d86a25bf6af6e7746e4ba72f451f371d12b4a",
       "note": ""
     },
     "LeanGravityDerivation": {
-      "rev": "0872d33dbe997411b4640e3de76908e18e0d1e1b",
+      "rev": "dc0c63d353f2d241147eff7d3fd59e23cf5a8c4d",
       "note": ""
     },
     "LeanDarkMatterDerivation": {
-      "rev": "6e72565d5a38cbeaca9dd5982748ff7f70b381cc",
+      "rev": "7e39d6cb78cd8f28081eee98d1e8ddc877c4dcce",
       "note": ""
     },
     "LeanLensingDerivation": {
@@ -1484,6 +1484,133 @@
     "leanrhdetivation": {
       "rev": "03fc0704e7e024985036788ef97f327de2b4f4d6",
       "note": "Separate arithmetic project. Its questions do not assert a physical result."
+    }
+  },
+  "reviewed_results": {
+    "KG-DATA": {
+      "path": "KleinGordonFormal/Core/KleinGordon022Integrated.lean",
+      "line": 284,
+      "status": "answered in scope"
+    },
+    "DE-RECEIVER": {
+      "path": "LeanDarkEnergy/PulsePickup.lean",
+      "line": 205,
+      "status": "answered in scope"
+    },
+    "DIRAC-DATA": {
+      "path": "LeanDirac/SpectralTails.lean",
+      "line": 213,
+      "status": "partial"
+    },
+    "KG-RECONSTRUCT": {
+      "path": "KleinGordonFormal/Core/KleinGordon015Reconstruction.lean",
+      "line": 54,
+      "status": "answered in scope"
+    },
+    "KG-NONLINEAR": {
+      "path": "KleinGordonFormal/Core/KleinGordon020SmallData.lean",
+      "line": 258,
+      "status": "answered in scope"
+    },
+    "KG-STAR": {
+      "path": "Bridge/KGBridge.lean",
+      "line": 178,
+      "status": "answered in scope"
+    },
+    "KG-BRANCH": {
+      "path": "KleinGordonFormal/Core/KleinGordon017Spring.lean",
+      "line": 222,
+      "status": "partial"
+    },
+    "KG-OBSERVE": {
+      "path": "KleinGordonFormal/Core/KleinGordon023Calibration.lean",
+      "line": 147,
+      "status": "partial"
+    },
+    "LORENTZ-PROBE": {
+      "path": "LeanLorentz/MaterialPickup.lean",
+      "line": 104,
+      "status": "partial"
+    },
+    "LORENTZ-DATA": {
+      "path": "LeanLorentz/Aperture.lean",
+      "line": 53,
+      "status": "partial"
+    },
+    "METRIC-DETECT": {
+      "path": "LeanMetric/Echo.lean",
+      "line": 155,
+      "status": "partial"
+    },
+    "METRIC-SYNC": {
+      "path": "LeanMetric/Synchronization.lean",
+      "line": 49,
+      "status": "partial"
+    },
+    "METRIC-PACKET": {
+      "path": "LeanMetric/PacketReadout.lean",
+      "line": 16,
+      "status": "partial"
+    },
+    "RS-ACTION": {
+      "path": "Bridge/ClockBridge.lean",
+      "line": 75,
+      "status": "partial"
+    },
+    "RS-SOURCE": {
+      "path": "Bridge/Reading405.lean",
+      "line": 49,
+      "status": "partial"
+    },
+    "RS-TRAVEL": {
+      "path": "Bridge/Arrival405.lean",
+      "line": 153,
+      "status": "partial"
+    },
+    "SCH-PACKET": {
+      "path": "Packets/SchrodingerPackets.lean",
+      "line": 157,
+      "status": "partial"
+    },
+    "SCH-ERROR": {
+      "path": "Packets/SchrodingerPackets.lean",
+      "line": 45,
+      "status": "answered in scope"
+    },
+    "SCH-DIRAC": {
+      "path": "Packets/SchrodingerPackets.lean",
+      "line": 24,
+      "status": "answered in scope"
+    },
+    "MAX-SELECT": {
+      "path": "LeanMaxwellDerivation/Selection.lean",
+      "line": 16,
+      "status": "partial"
+    },
+    "MAX-PACKETS": {
+      "path": "Packets/MaxwellPackets.lean",
+      "line": 350,
+      "status": "answered in scope"
+    },
+    "MAX-MEDIUM": {
+      "path": "Packets/MaxwellPackets.lean",
+      "line": 480,
+      "status": "partial"
+    },
+    "MAX-BALANCE": {
+      "path": "Packets/MaxwellPackets/Balance.lean",
+      "line": 259,
+      "status": "partial"
+    },
+    "LORENTZ-MOVING": {
+      "path": "LeanLorentz/MovingFringe.lean",
+      "line": 196,
+      "status": "partial"
+    },
+    "DM-CLOCK": {
+      "path": "LeanDarkMatterDerivation/ClockTolerance.lean",
+      "line": 112,
+      "status": "answered in scope"
     }
   }
 }

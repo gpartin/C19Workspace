@@ -262,11 +262,10 @@ def reviewed_results(mode, rows, needs):
     by_key = {r["key"]:r for r in rows if r["kind"] in PROOFS and not r["private"]
               and r["status"] in ("source","object")}
     folder = LOCAL / "question-review"
-    applications = APPLICATIONS.copy()
+    supplements = {}
     local_apps = LOCAL / "extra-applications.json"
     if mode == "local" and local_apps.is_file():
-        for goal, spec in json.loads(local_apps.read_text(encoding="utf8")).items():
-            applications.setdefault(goal, spec)
+        supplements = json.loads(local_apps.read_text(encoding="utf8"))
     review, evidence = {}, {}
     if mode == "local" and (folder / "review-keyed.json").is_file() and (folder / "evidence.json").is_file():
         review, evidence = [json.loads((folder / f).read_text(encoding="utf8"))
@@ -279,11 +278,18 @@ def reviewed_results(mode, rows, needs):
                 if r and r["fingerprint"] == evidence.get(key,{}).get("fingerprint") and (
                         owner(r["project"]) != owner(need["project"])):
                     need["reviewed"].append(r["id"])
-        app = applications.get(need["id"])
-        if app:
+        # A newer owner result can extend a published one. Keep both in
+        # discovery, even when they answer the same registered question.
+        for app in (APPLICATIONS.get(need["id"]), supplements.get(need["id"])):
+            if not app:
+                continue
             hits = [r for r in by_key.values() if r["name"] == app[0] and r["project"] == need["project"]]
             if len(hits) == 1:
-                need["application"] = dict(id=hits[0]["id"], scope=app[1], limit=app[2])
+                result = dict(id=hits[0]["id"], scope=app[1], limit=app[2])
+                if "application" not in need:
+                    need["application"] = result
+                elif result["id"] != need["application"]["id"]:
+                    need["local_followup"] = result
                 need["prior"] = list(dict.fromkeys([hits[0]["id"], *need["prior"]]))
 
 

@@ -42,6 +42,20 @@ class DiscoveryTests(unittest.TestCase):
         self.assertEqual(render(), (index.BASE / "RESEARCH_QUESTIONS.md").read_text(encoding="utf8"))
         self.assertEqual(set(index.BOOK["review"]), set(sources.PROJECTS))
 
+    def test_reviewed_results_match_owner_and_pin(self):
+        from research.inventory import render
+        text = render()
+        by_id = {q["id"]: q for q in index.BOOK["needs"]}
+        for key, result in index.BOOK["reviewed_results"].items():
+            name = by_id[key]["project"]
+            pin = sources.PROJECTS[name]["commit"]
+            self.assertEqual(index.BOOK["review"][name]["rev"], pin)
+            self.assertIn(f"/{name}/blob/{pin}/{result['path']}#L{result['line']}", text)
+            decl, scope, limit = index.APPLICATIONS[key]
+            self.assertIn(f"[`{decl}`]", text)
+            self.assertIn(scope, text)
+            self.assertIn(limit, text)
+
     def test_push_revision_and_baseline(self):
         from research import push
         with self.assertRaises(ValueError):
@@ -209,6 +223,30 @@ end B''')
         index.reviewed_results("local", [row], [need])
         self.assertEqual(need["application"]["id"], 0)
         self.assertEqual(need["prior"], [0])
+
+    def test_local_followup_preserves_published_result(self):
+        def row(i, name):
+            return dict(id=i, name=name, key=name, project="Example", kind="theorem",
+                        private=False, status="object")
+        old, new = row(0, "Example.old"), row(1, "Example.new")
+        with TemporaryDirectory() as d, patch.object(index, "LOCAL", Path(d)), \
+                patch.object(index, "APPLICATIONS", {"Q": [old["name"], "old", "limit"]}):
+            (Path(d) / "extra-applications.json").write_text(json.dumps({
+                "Q": [new["name"], "new", "restricted"]}))
+            for mode, rows, expect in [
+                ("public", [old, new], False), ("pinned", [old, new], False),
+                ("local", [old], False), ("local", [old, dict(new, private=True)], False),
+                ("local", [old, dict(new, status="check axioms")], False),
+                ("local", [old, dict(new, project="Other")], False),
+                ("local", [old, new], True),
+            ]:
+                need = dict(project="Example", id="Q", prior=[0])
+                index.reviewed_results(mode, rows, [need])
+                self.assertEqual(need["application"]["id"], 0)
+                self.assertEqual(need["prior"], [1, 0] if expect else [0])
+                self.assertEqual("local_followup" in need, expect)
+                if expect:
+                    self.assertEqual(need["local_followup"]["limit"], "restricted")
 
     def test_only_local_review_can_link_local_application(self):
         row = dict(id=4, name="Example.step", key="s", project="Example",

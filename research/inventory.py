@@ -1,5 +1,5 @@
 """Render the reviewed public research register. Never reads private worktrees."""
-from research.index import BOOK, BASE, PROJECTS, validate_needs
+from research.index import APPLICATIONS, BOOK, BASE, PROJECTS, validate_needs
 import re
 
 
@@ -9,17 +9,23 @@ def render():
         raise ValueError("Review every project when changing the registry")
     validate_needs(needs, {n: {q["source"] for q in needs if q["project"] == n} for n in review})
     count = sum(q["kind"] == "open" for q in needs)
+    results = BOOK["reviewed_results"]
+    if not results.keys() <= {q["id"] for q in needs}:
+        raise ValueError("Review references an unknown research ID")
+    answered = sum(r["status"] == "answered in scope" for r in results.values())
     out = ["# Research questions across C19 repositories", "",
-           f"Reviewed {len(review)} repositories. The register tracks **{count} open questions** "
+           f"Reviewed {len(review)} repositories. The register contains **{count} tracked questions** "
            f"and **{len(needs)-count} possible extensions**.", "",
-           "Open marks a tracked question or a stated next step. Extension marks a question suggested "
-           "by the limits of a result. Neither label commits the author to a research program. "
-           "A negative result can settle a question. Check the linked assumptions before reuse.", "",
+           f"**{answered} answered in scope, {len(results)-answered} partial, "
+           f"{len(needs)-len(results)} without a reviewed application here.** "
+           "The categories below describe how each question entered the register. "
+           "The proof links describe progress on the pinned revisions. An entry without a proof link "
+           "means the review has no linked application. Search results alone never close an item.", "",
            "Links record the reviewed revisions. The [live workflow](https://github.com/gpartin/C19Workspace/actions/workflows/discovery.yml) "
            "searches current public branches, including additional owner questions in research-needs.json. "
            "Matches require review. To revise this list, edit [the catalog](research/catalog.json) "
            "and run `python -m research.inventory`.", "",
-           "| Repository | Open | Extensions |", "|---|---:|---:|"]
+           "| Repository | Tracked | Extensions |", "|---|---:|---:|"]
     sections = []
     for name in sorted(review, key=str.lower):
         rev = review[name]["rev"]
@@ -36,7 +42,19 @@ def render():
             sections += ["", note]
         for q in qs:
             url = root + "/blob/" + rev + "/" + q["source"]
-            sections += ["", f"- [{q['id']}]({url}) · {q['kind'].capitalize()} · **{q['question']}** {q['gap']}"]
+            key = q["id"]
+            label = "Tracked" if q["kind"] == "open" else "Extension"
+            sections += ["", f"- [{key}]({url}) · {label} · **{q['question']}**"]
+            if key in results:
+                r = results[key]
+                if r["status"] not in ("answered in scope", "partial") or r["line"] < 1:
+                    raise ValueError("Invalid review for " + key)
+                decl, scope, limit = APPLICATIONS[key]
+                link = f"{root}/blob/{rev}/{r['path']}#L{r['line']}"
+                sections += [f"  **{r['status'].capitalize()}.** [`{decl}`]({link}) "
+                             f"{scope} {limit}"]
+            else:
+                sections += ["  " + q["gap"]]
     return "\n".join(out + sections) + "\n"
 
 
