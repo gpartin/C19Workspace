@@ -78,5 +78,25 @@
     "LeanMetric.LocalTensor.clock_on_orbit",
     "On the exact uniform orbit, adjacent longitudinal Psi samples at a known step recover the absolute radius divided by 19.",
     "The transverse phase test is for one linearized mode. A material round trip on the same nonlinear preparation remains open."
+  ],
+  "RS-SOURCE": [
+    "Carrier405.stationary_control",
+    "A freely evolving v40.5 material train sustains equal phase increments and unit endpoint ratio at arbitrary sites and times. A distinct plane release has an exact first arrival at every positive axial displacement.",
+    "The train is prepared everywhere. The finite-width release is infinite transversely. Formation and sustained emission from a compact source remain open."
+  ],
+  "RS-TRAVEL": [
+    "Carrier405.local_comparison",
+    "On the same free v40.5 plane release the first signal increment per local material increment is above one half at the source and strictly between zero and one half at the adjacent receiver.",
+    "A first-interval comparison excludes automatic rate preservation. It does not establish sustained packet behavior or gravitational redshift."
+  ],
+  "METRIC-SYNC": [
+    "LeanMetric.Timing.reciprocal_iff",
+    "A reciprocal timing table with identical closed-trip readings exists exactly when triangles based at one station agree in both directions. Radar is insensitive to one-way clock offsets.",
+    "Additive times on a complete network. A direction-independent limiting radar ruler still requires a common outer mode and the specified return-time law."
+  ],
+  "METRIC-PACKET": [
+    "LeanMetric.LocalTensor.packet_bound",
+    "The weighted mode spread and sample errors control a coherent packet reading relative to the first sample magnitude. The companion clock estimate identifies the residual scaling required for calibration.",
+    "Actual nonlinear and boundary errors are not supplied by the estimate. Near cancellation can defeat phase recovery."
   ]
 }

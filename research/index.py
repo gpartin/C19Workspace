@@ -64,6 +64,8 @@ def link(project, sha, file, dirty=False):
 
 def action(name, file):
     if file.startswith("Bridge/") and name == "LeanRedShiftDerivation":
+        if file.endswith("405.lean"):
+            return "v40.5 axial material carrier and pulse on the infinite lattice"
         return "Historical radial clock compared with the v40.5 vacuum"
     if file.startswith("Bridge/") and name == "LeanKleinGordonDerivation":
         return "v40.5 periodic potential and incident variation"

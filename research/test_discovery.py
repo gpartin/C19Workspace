@@ -12,6 +12,13 @@ from research.parse import parse
 
 
 class DiscoveryTests(unittest.TestCase):
+    def test_redshift_companion_respects_action_scope(self):
+        project = "LeanRedShiftDerivation"
+        self.assertIn("Historical", index.action(project, "Bridge/ClockBridge.lean"))
+        for module in ("Axial", "Train", "Reading", "Release", "Arrival"):
+            tag = index.action(project, f"Bridge/{module}405.lean")
+            self.assertTrue(tag.startswith("v40.5 axial"))
+
     @patch.dict(sources.os.environ, GITHUB_ACTIONS="true", RUNNER_OS="Linux")
     def test_fetch_retry_is_bounded_and_read_errors_are_immediate(self):
         err = subprocess.CalledProcessError(1, "git")
