@@ -1,0 +1,117 @@
+{
+  "SCH-DIRAC": [
+    "SchrodingerPackets.handoff",
+    "Positive free C19 branch at mass 19 using spectral momentum.",
+    "General varying mass is outside this result."
+  ],
+  "SCH-ERROR": [
+    "SchrodingerPackets.bandBound",
+    "Finite scaled phase sums on bounded time and kinetic bands.",
+    "The amplitudes and spatial phases are fixed across the comparison."
+  ],
+  "SCH-PACKET": [
+    "SchrodingerPackets.infiniteEquation",
+    "Pointwise spectral reconstruction for absolutely summable amplitudes. The free equation requires finite derivative moments.",
+    "General square-integrable initial states remain open."
+  ],
+  "MAX-PACKETS": [
+    "MaxwellPackets.compatible",
+    "Finite transverse sums give both sampled fields and all four continuum equations. Native evolution requires density 361 or zero at every force evaluation.",
+    "Infinite packets and general matter backgrounds are outside the classification."
+  ],
+  "KG-RECONSTRUCT": [
+    "KleinGordonFormal.reconstruction_converges",
+    "Lower-corner reconstruction of position and staggered velocity on a fixed horizon for uniformly Lipschitz sampled references.",
+    "No fixed mass scaling or instantaneous velocity identification."
+  ],
+  "KG-DATA": [
+    "KleinGordonFormal.no_uniform_spike_limit",
+    "A bounded single-site datum defeats uniform reconstruction even at initial time. Vanishing initial tails transfer by stability.",
+    "Integral norms require separate arguments."
+  ],
+  "LORENTZ-DATA": [
+    "LeanLorentz.aperture_frame",
+    "Matched observation bins with window mismatch and summable tails. Convergence requires vanishing chart and tail budgets.",
+    "Independent unmatched events and arbitrary fixed boosts are outside this estimate."
+  ],
+  "DIRAC-DATA": [
+    "LeanDirac.positive_packet_convergence",
+    "Continuous-time positive spectral readouts with summable amplitude caps converge in the long-wave regime on bounded time intervals.",
+    "General centered-time and fixed nonzero physical momentum data remain open."
+  ],
+  "KG-STAR": [
+    "KGBridge.periodic_variation",
+    "C19Core global potential yields the local derivative on the periodic lift, including coincident neighbors.",
+    "The one-site self-loop case is excluded. This is a potential derivative, not a kinetic clock proof."
+  ],
+  "RS-ACTION": [
+    "ClockBridge.flat",
+    "Historical uniform radial clock variation. Its positive squared frequency cannot be reused for the flat v40.5 vacuum.",
+    "The complete material clock update on a populated state is open."
+  ],
+  "KG-BRANCH": [
+    "KleinGordonFormal.Spring.vacuum_step",
+    "The transverse chi spring supports centered waves at radius 19. The zero state's squared frequency is negative throughout this branch.",
+    "This tangent result does not classify arbitrary populated backgrounds."
+  ],
+  "MAX-BALANCE": [
+    "LeanEinstein.Wave.joint_limit",
+    "On an exact single carrier, native site energy and centered momentum are invariant and converge after rescaling to the summed Maxwell quadratures.",
+    "No general nonlinear energy or momentum current for interacting packets."
+  ],
+  "KG-NONLINEAR": [
+    "KleinGordonFormal.Shadow.finite_shadow",
+    "Real orthogonal native histories admit a finite-horizon position and velocity error bound in terms of Psi amplitude and live chi displacement.",
+    "Propagation of the amplitude bounds from initial data alone remains open."
+  ],
+  "MAX-SELECT": [
+    "LeanEinstein.Wave.hands_unselected",
+    "Two preparations have opposite signed electric readings despite identical site energies, bias and centered momentum.",
+    "This excludes selection by those quantities alone. Mode preparation and the choice of readout remain open."
+  ],
+  "MAX-MEDIUM": [
+    "LeanEinstein.Wave.unchanged_carrier",
+    "Three matching full chi layers of the exact vacuum carrier force bounded middle-layer Psi to vanish. The radial test includes reciprocal bond loading.",
+    "A changed chi history could support the same optical readout. Propagation on general backgrounds remains open."
+  ],
+  "METRIC-DETECT": [
+    "LeanMetric.LocalTensor.clock_on_orbit",
+    "On the exact uniform orbit, adjacent longitudinal Psi samples at a known step recover the absolute radius divided by 19.",
+    "The transverse phase test is for one linearized mode. A material round trip on the same nonlinear preparation remains open."
+  ],
+  "RS-SOURCE": [
+    "Carrier405.stationary_control",
+    "A freely evolving v40.5 material train sustains equal phase increments and unit endpoint ratio at arbitrary sites and times. A distinct plane release has an exact first arrival at every positive axial displacement.",
+    "The train is prepared everywhere. The finite-width release is infinite transversely. Formation and sustained emission from a compact source remain open."
+  ],
+  "RS-TRAVEL": [
+    "Carrier405.local_comparison",
+    "On the same free v40.5 plane release the first signal increment per local material increment is above one half at the source and strictly between zero and one half at the adjacent receiver.",
+    "A first-interval comparison excludes automatic rate preservation. It does not establish sustained packet behavior or gravitational redshift."
+  ],
+  "METRIC-SYNC": [
+    "LeanMetric.Timing.reciprocal_iff",
+    "A reciprocal timing table with identical closed-trip readings exists exactly when triangles based at one station agree in both directions. Radar is insensitive to one-way clock offsets.",
+    "Additive times on a complete network. A direction-independent limiting radar ruler still requires a common outer mode and the specified return-time law."
+  ],
+  "METRIC-PACKET": [
+    "LeanMetric.LocalTensor.packet_bound",
+    "The weighted mode spread and sample errors control a coherent packet reading relative to the first sample magnitude. The companion clock estimate identifies the residual scaling required for calibration.",
+    "Actual nonlinear and boundary errors are not supplied by the estimate. Near cancellation can defeat phase recovery."
+  ],
+  "KG-OBSERVE": [
+    "KleinGordonFormal.LocalScale.recover_symbol",
+    "Three material samples at each of two centers on one coupled update recover the C19 spatial symbol after correcting for the measured amplitude. The common step cancels.",
+    "A prepared flat reference and cosine crest probe local curvature. Sustained time standards, ranging and absolute units remain open."
+  ],
+  "LORENTZ-PROBE": [
+    "LeanLorentz.Pickup.resolve",
+    "The next Psi paired with the earlier local chi distinguishes parallel and orthogonal transverse preparations on an explicit periodic probe. A contrast greater than twice the error is necessary and sufficient for nonoverlapping readings.",
+    "Single-step aligned excitation in the shared update. Resolving free mode propagation or boost failure with a moving apparatus remains open."
+  ],
+  "DE-RECEIVER": [
+    "LeanDarkEnergy.Station.CircularSector.Pulse.Pickup.ordered",
+    "A calibrated downstream material reading recovers the two ordered phase shifts of the prepared finite V1 pulses.",
+    "Requires the incident calibration and an initially blank downstream site. The populated receiver uses a different preparation and delay."
+  ]
+}

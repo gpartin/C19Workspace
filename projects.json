@@ -10,12 +10,12 @@
     },
     "LeanDarkEnergyDerivation": {
       "path": "Derivations/LeanDarkEnergyDerivation",
-      "commit": "a17b8326a6982231586fd0cad19fa6befad17b45",
+      "commit": "5784648612342c54cf701dff215f066fd07ae6b1",
       "lane": "original"
     },
     "LeanDiracDerivation": {
       "path": "Derivations/LeanDiracDerivation",
-      "commit": "ea8060a4994a36c8b0f7c457f859759a680bc1de",
+      "commit": "3dea633b9ffa47e35a7635211b951ea493977ada",
       "lane": "shared"
     },
     "LeanGaugeDerivation": {
@@ -30,7 +30,7 @@
     },
     "LeanKleinGordonDerivation": {
       "path": "Derivations/LeanKleinGordonDerivation",
-      "commit": "f9d90a57d891ddec4bdc9008cab667f95ed7ff86",
+      "commit": "8f95cd2f90ab8be4a49c8abb18753efbdd2d090f",
       "lane": "shared"
     },
     "LeanKleinGordonLax": {
@@ -45,17 +45,17 @@
     },
     "LeanLorentzInvariance": {
       "path": "Derivations/LeanLorentzInvariance",
-      "commit": "30e72d0c6faf72ab2dbebbf6e42c11bc5113acc3",
+      "commit": "5a55407bc4d10ce2a0c003ae04e6a5e04006bdbd",
       "lane": "shared"
     },
     "LeanMetricDerivation": {
       "path": "Derivations/LeanMetricDerivation",
-      "commit": "baecb6ed73140d018e817291b609d29e85c48594",
+      "commit": "7aac8420597fbd95f4bb634f20727d88bd528c0d",
       "lane": "shared"
     },
     "LeanRedShiftDerivation": {
       "path": "Derivations/LeanRedShiftDerivation",
-      "commit": "510e1fc2a8a8cfb85add10bae7402656ac25ad76",
+      "commit": "7a3df8881670cc77863dac6bbc0edf25d2ff9031",
       "lane": "shared"
     },
     "LeanRedShiftPalomar": {
@@ -65,7 +65,7 @@
     },
     "LeanSchrodingerDerivation": {
       "path": "Derivations/LeanSchrodingerDerivation",
-      "commit": "00c785ff9a4a099c701440bd21feb0866a31b449",
+      "commit": "27c3d0b032cb0b7c6a372ef8279217545df042cf",
       "lane": "shared"
     },
     "LeanSchrodingerPalomar": {
@@ -80,7 +80,7 @@
     },
     "LeanMaxwellDerivation": {
       "path": "Derivations/LeanMaxwellDerivation",
-      "commit": "8ba1c40fa36fa88d01a8c658680f2f33d920c64f",
+      "commit": "3ef660b428be718007af61f89d39d5c2a59b4309",
       "lane": "shared"
     },
     "LeanGravityDerivation": {
@@ -103,5 +103,22 @@
       "commit": "03fc0704e7e024985036788ef97f327de2b4f4d6",
       "lane": "shared"
     }
+  },
+  "dependency_pins": {
+    "LeanDiracDerivation": [
+      "ea8060a4994a36c8b0f7c457f859759a680bc1de"
+    ],
+    "LeanKleinGordonDerivation": [
+      "f9d90a57d891ddec4bdc9008cab667f95ed7ff86"
+    ],
+    "LeanLorentzInvariance": [
+      "30e72d0c6faf72ab2dbebbf6e42c11bc5113acc3"
+    ],
+    "LeanMetricDerivation": [
+      "baecb6ed73140d018e817291b609d29e85c48594"
+    ],
+    "LeanMaxwellDerivation": [
+      "8ba1c40fa36fa88d01a8c658680f2f33d920c64f"
+    ]
   }
 }

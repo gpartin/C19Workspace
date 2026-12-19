@@ -53,6 +53,26 @@ The Lean driver imports the existing local objects and reads the full types, col
 
 The search combines exact symbol matches, tokenized names, mathematical terms, declared aliases and scope notes. Type and proof references use unique resolved names where compiled evidence exists. Other references are lexical suggestions restricted to the same module or unambiguous direct imports. Shared names may be omitted. The project map distinguishes source imports, Lake pins and extra verifier pins. Similar signatures normalize whitespace and remove declaration names. Compare namespaces, hypotheses and bodies before consolidating. Generated guides describe the outer form and identifier only. Curated notes and source comments have separate labels. Never treat them as a verified translation.
 
+## How to interpret results
+
+For each question the scorer searches the stated goal, its missing implication and mathematical terms. It separates binder text from the conclusion, normalizes notation, weights uncommon terms, and looks for patterns such as finite sums, bounds and spectral identities. These are source-text heuristics. Inspect the displayed hypotheses before reusing a result. The search does not unify Lean terms or establish that assumptions hold.
+
+The owner result section shows an [application](applications.json) only when its owner declaration is present in the scanned view. Inspect the object status and the stated scope. The packet libraries and action comparisons live in downstream Lake packages inside each owner, under `Packets/` or `Bridge/`. Their provider pins appear separately from the root dependencies. A local proof can precede the public branch or publication pin.
+
+Local scans also show previously reviewed outside declarations from the private question review when their fingerprints still match. These links are separate from the automatic score. A matching declaration can have changed upstream dependencies. Repeat the consumer check after a revision change.
+
+The downstream action comparisons distinguish a positive transfer from an obstruction. `KGBridge.periodic_variation` matches the complete finite potential variation for the declared periodic lift. `ClockBridge.flat` excludes the historical small radial clock argument for the v40.5 vacuum. Neither result settles the material detector on a populated history.
+
+### Ranking benchmark
+
+From the workspace with the original private review snapshots, run
+
+```sh
+python -m research.benchmark local/research/question-review
+```
+
+The replay searches 110 questions, keeping the original limits of nine local and twelve public results. It scores a question as a hit if either list contains a declaration selected in the review. The old ranking hit 10 questions. The revised ranking hit 20, retained the 10 previous hits and retrieved the key provider lemmas for the four packet applications. The review was used during development. This measures regression coverage on those examples, not proof accuracy or performance on unseen questions. The answer list is read only after ranking. Neither the private benchmark nor its evidence files are needed by the public workflow.
+
 ## Adding a discovery or a new question
 
 Keep [catalog.json](catalog.json) under review. It records action scopes, aliases, a small set of hand-written descriptions and the [reviewed research inventory](../RESEARCH_QUESTIONS.md). Refresh the inventory with `python -m research.inventory` after changing the catalog. Use `kind` equal to `open` for a tracked problem or `extension` for a scope boundary. Local-only questions in ignored `local/research/extra-needs.json` use the same array format and are excluded from the public and pinned views. Each producer can also add a root `research-needs.json` file with an array like
@@ -84,3 +104,9 @@ Each registered owner calls the same read-only workflow on pushes to main with [
 When adding an owner, include the caller, record its reviewed revision and a disposition in `catalog.json`, and confirm that its Actions run succeeds. Use the public revision for a public question. Check private work against its own revision before publication.
 
 Run `python -m unittest research.test_discovery`, `python test_c19.py` and `python audit/test_compare.py` for local tests.
+
+### Downstream proof results
+
+Use `research/applications.json` for reviewed owner results. Machine-specific checkouts can keep the same mapping in ignored `local/research/extra-applications.json`. Local additions do not override shared entries or enter public and pinned dashboards. Run the owner's verifier before inspection. Separate `ActionBridge/` consumers may place their compiled modules and pinned comparison dependencies in `.lake/action-bridge`. Inspection reads that directory without modifying the released Lake environment.
+
+The spring result concerns a transverse chi tangent. The two-quadrature comparison is for a single exact carrier. The nonlinear estimate requires finite-interval amplitude bounds. The metric clock uses a known sampling step on a rotating background. The restriction on a vacuum carrier requires three complete chi layers and bounded Psi. Each is a scoped result and leaves more general data open.

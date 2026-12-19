@@ -7,7 +7,7 @@ import re
 import subprocess
 import tempfile
 
-from research.sources import BASE, LOCAL, checkout, snapshot
+from research.sources import BASE, LOCAL, DOWNSTREAM, checkout, snapshot
 
 
 def digest(files):
@@ -30,12 +30,26 @@ def collect(name):
     root = checkout(name)
     sha, files, dirty = snapshot(name, "local")
     roots = list(paths(root))
+    for folder in DOWNSTREAM:
+        if (root / folder / 'lake-manifest.json').exists():
+            roots.extend(paths(root / folder))
+    # The action comparison imports pinned sources under the V1 toolchain.
+    # Its build directory is isolated from the released Lake package.
+    comparison = root / ".lake/action-bridge"
+    if "ActionBridge/Equivalence.lean" in files and comparison.is_dir():
+        roots.append(comparison)
     compiled = {}
     for file in files:
         if not file.endswith(".lean") or file == "lakefile.lean":
             continue
         mod = file[:-5].replace("/", ".")
         obj = roots[0] / Path(file).with_suffix(".olean")
+        if file.startswith("ActionBridge/") and comparison in roots:
+            obj = comparison / Path(file).with_suffix(".olean")
+        folder, _, local_file = file.partition("/")
+        if folder in DOWNSTREAM and local_file:
+            mod = mod.removeprefix(folder + ".")
+            obj = root / folder / ".lake/build/lib/lean" / Path(local_file).with_suffix(".olean")
         if file.startswith("V3/") and name == "LeanDarkMatterDerivation":
             mod = mod[3:]
             obj = root / "V3/.lake" / (mod + ".olean")

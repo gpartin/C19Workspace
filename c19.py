@@ -16,6 +16,21 @@ ROOT = HERE.parent
 INDEX = HERE / "inventory"
 LOCK = json.loads((HERE / "projects.json").read_text())
 PROJECTS = LOCK["projects"]
+COMPANIONS = {
+    "LeanKleinGordonDerivation": ("Bridge", "LeanKleinGordonDerivation"),
+    "LeanRedShiftDerivation": ("Bridge", "RedshiftLWDerivation"),
+    "LeanMaxwellDerivation": ("Packets", "LeanMaxwellDerivation"),
+    "LeanSchrodingerDerivation": ("Packets", "LeanSchrodingerDerivation"),
+}
+
+
+def dependency(name, rev):
+    """Resolve only revisions explicitly reviewed in the workspace lock."""
+    if rev == PROJECTS[name]["commit"]:
+        return source(name)
+    if rev not in LOCK["dependency_pins"].get(name, []) or not re.fullmatch("[a-f0-9]{40}", rev):
+        raise ValueError("dependency drift " + name)
+    return HERE / "local" / "dependencies" / name / rev
 
 
 def git(folder, *args):
@@ -48,26 +63,43 @@ def checkout(name):
                         f"https://github.com/gpartin/{name}.git", p], check=True)
         git(p, "switch", "--detach", sha)
     check_pin(p, sha)
+    for rev in LOCK["dependency_pins"].get(name, []):
+        q = dependency(name, rev)
+        if not q.exists():
+            q.parent.mkdir(exist_ok=True, parents=True)
+            subprocess.run(["git", "clone", "--local", "--no-checkout", p, q], check=True)
+            git(q, "switch", "--quiet", "--detach", rev)
+        check_pin(q, rev)
 
 
-def overrides(name, cache):
+def overrides(name, cache, companion=False):
     p = source(name)
     check_pin(p, PROJECTS[name]["commit"])
-    if (p / "lean-toolchain").read_text().strip() != LOCK["lean"]:
+    owner_lean = (p / "lean-toolchain").read_text().strip()
+    shared = PROJECTS[name]["lane"] == "shared"
+    if not shared and name != "LeanDarkEnergyDerivation":
+        raise ValueError("unsupported dependency lane")
+    if shared and owner_lean != LOCK["lean"]:
         raise ValueError("This release needs its original toolchain")
+    if companion:
+        folder, parent = COMPANIONS[name]
+        p = p / folder
     packages = []
     manifest = json.loads((p / "lake-manifest.json").read_text())
+    if companion and sum(d["type"] == "path" for d in manifest["packages"]) != 1:
+        raise ValueError("expected one local parent in " + str(p))
     for d in manifest["packages"]:
         dep = d["name"]
+        if companion and d["type"] == "path" and dep == parent and d["dir"] == "..":
+            # Lake resolves this entry relative to the pinned parent checkout.
+            continue
         if d["type"] != "git" or not re.fullmatch("[a-f0-9]{40}", d["rev"]):
             raise ValueError("unlocked dependency " + dep)
-        if dep == "mathlib" and d["rev"] != LOCK["mathlib"]:
+        if shared and dep == "mathlib" and d["rev"] != LOCK["mathlib"]:
             raise ValueError("different mathlib revision")
         if not re.fullmatch(r"[a-zA-Z0-9_-]+", dep):
             raise ValueError("invalid dependency name")
-        q = source(dep) if dep in PROJECTS else (cache / dep).resolve()
-        if dep in PROJECTS and PROJECTS[dep]["commit"] != d["rev"]:
-            raise ValueError("dependency drift " + dep)
+        q = dependency(dep, d["rev"]) if dep in PROJECTS else (cache / dep).resolve()
         check_pin(q, d["rev"])
         fields = {k: d[k] for k in ("name", "scope", "manifestFile", "configFile", "inherited")}
         packages.append(dict(fields, type="path", dir=q.as_posix()))
@@ -84,8 +116,15 @@ def cache_root():
 
 
 def link(name, dry_run=False):
-    p = source(name)
-    data = overrides(name, cache_root())
+    links = [(source(name), overrides(name, cache_root()))]
+    if name in COMPANIONS:
+        links.append((source(name) / COMPANIONS[name][0],
+                      overrides(name, cache_root(), companion=True)))
+    for p, data in links:
+        write_link(p, data, dry_run)
+
+
+def write_link(p, data, dry_run):
     f = p / ".lake/package-overrides.json"
     if f.exists() and json.loads(f.read_text()) != data:
         raise ValueError(f"existing overrides differ in {p}")
@@ -115,8 +154,12 @@ def compare_dark_energy():
 
 def run_build(name, verify):
     cache = cache_root()
-    data = overrides(name, cache)
     p = source(name)
+    if name == "LeanDarkEnergyDerivation":
+        cache = Path(os.environ.get("C19_DARK_ENERGY_PACKAGES", p / ".lake/packages"))
+    data = overrides(name, cache)
+    if verify and name in COMPANIONS:
+        link(name)
     with tempfile.TemporaryDirectory(prefix="c19-") as tmp:
         cfg = Path(tmp) / "packages.json"
         cfg.write_text(json.dumps(data))
@@ -127,6 +170,9 @@ def run_build(name, verify):
             subprocess.run(args, cwd=p, check=True, env=env)
         if not verify:
             run("lake", opt, "build")
+        elif name == "LeanDarkEnergyDerivation":
+            check_pin(source("C19Core"), PROJECTS["C19Core"]["commit"])
+            run(sys.executable, "-B", "ActionBridge/verify.py", opt)
         elif name == "leanrhdetivation":
             run("lake", opt, "build", "LeanRHDerivation", "C19Core.Stationarity")
             run("lake", opt, "env", "lean", "-DwarningAsError=true", "Audit.lean")
@@ -142,14 +188,16 @@ def run_build(name, verify):
         elif name == "LeanGaugeDerivation":
             run(sys.executable, "-B", "verify.py")
         elif name in ("LeanRedShiftDerivation", "LeanKleinGordonDerivation", "LeanSchrodingerDerivation"):
-            link(name)
             run(sys.executable, "-B", "scripts/verify_release.py")
+            if COMPANIONS[name][0] == "Bridge":
+                run(sys.executable, "-B", "Bridge/verify.py")
         elif name in ("LeanMetricDerivation", "LeanLorentzInvariance"):
             run("lake", opt, "build")
             checks = ["Audit", "Review"] if name == "LeanMetricDerivation" else [
                 f"checks/Stage{i}" for i in range(1, 8)]
             if name == "LeanLorentzInvariance":
-                checks.append("checks/LegacyVacuumSectorChecks")
+                checks.extend(["checks/LegacyVacuumSectorChecks", "checks/Aperture",
+                               "checks/MaterialPickup"])
             for check in checks:
                 run("lake", opt, "env", "lean", check + ".lean")
         elif name == "C19FieldSectors":
@@ -169,6 +217,12 @@ def validate():
         source(n)
         if not re.fullmatch("[a-f0-9]{40}", spec["commit"]):
             raise ValueError(n)
+    for name, revisions in LOCK["dependency_pins"].items():
+        if name not in PROJECTS or not revisions or len(set(revisions)) != len(revisions):
+            raise ValueError("invalid dependency pins " + name)
+        for rev in revisions:
+            if rev == PROJECTS[name]["commit"] or not re.fullmatch("[a-f0-9]{40}", rev):
+                raise ValueError("invalid dependency revision " + name)
     for line in (INDEX / "SHA256SUMS").read_text().splitlines():
         expected, filename = line.split("  ")
         if hashlib.sha256((INDEX / filename).read_bytes()).hexdigest() != expected:
@@ -272,10 +326,12 @@ def main():
         if cmd == "clone":
             if args.dry_run:
                 print(p, spec["commit"])
+                for rev in LOCK["dependency_pins"].get(n, []):
+                    print(dependency(n, rev), rev)
             else:
                 checkout(n)
         elif cmd in ("verify", "build"):
-            if spec["lane"] != "shared":
+            if spec["lane"] != "shared" and n != "LeanDarkEnergyDerivation":
                 a.error("review the original project's release instructions")
             run_build(n, cmd == "verify")
         else:
@@ -284,6 +340,8 @@ def main():
                 if cmd == "doctor" and spec["lane"] == "shared":
                     cache = cache_root()
                     overrides(n, cache)
+                    if n in COMPANIONS:
+                        overrides(n, cache, companion=True)
                 print(n, spec["lane"], spec["commit"][:12], "OK")
             except (ValueError, subprocess.CalledProcessError) as e:
                 failures += 1

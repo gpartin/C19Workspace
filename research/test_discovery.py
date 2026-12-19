@@ -6,12 +6,19 @@ from tempfile import TemporaryDirectory
 import unittest
 from unittest.mock import patch
 
-from research import compiler, index, sources
+from research import compiler, index, sources, relevance
 from research.cli import before, changes
 from research.parse import parse
 
 
 class DiscoveryTests(unittest.TestCase):
+    def test_redshift_companion_respects_action_scope(self):
+        project = "LeanRedShiftDerivation"
+        self.assertIn("Historical", index.action(project, "Bridge/ClockBridge.lean"))
+        for module in ("Axial", "Train", "Reading", "Release", "Arrival"):
+            tag = index.action(project, f"Bridge/{module}405.lean")
+            self.assertTrue(tag.startswith("v40.5 axial"))
+
     @patch.dict(sources.os.environ, GITHUB_ACTIONS="true", RUNNER_OS="Linux")
     def test_fetch_retry_is_bounded_and_read_errors_are_immediate(self):
         err = subprocess.CalledProcessError(1, "git")
@@ -149,6 +156,72 @@ end B''')
             data["LeanLensingDerivation"]["Proof.lean"] = "theorem z : True := by trivial"
             self.assertTrue(index.build("public", current)["removed"])
 
+    def test_hypotheses_and_conclusions_are_distinct(self):
+        statement = "theorem t {G : Type} (h : ∀ (a : G), Input a) : Output G"
+        lhs, rhs = relevance.split_type(statement)
+        self.assertIn("Input", lhs)
+        self.assertEqual(rhs.strip(), "Output G")
+        req = relevance.intent("Is the reservoir bounded?", "")
+        candidate = relevance.features("transport", "", "theorem transport (h : Slack) : Reservoir ≤ cap", "", "")
+        assumption = relevance.features("transport", "", "theorem transport (h : Reservoir ≤ cap) : Slack", "", "")
+        result, why = relevance.relevance(candidate, req, {})
+        self.assertGreater(result, relevance.relevance(assumption, req, {})[0])
+        self.assertTrue(any(r.startswith("result ") for r in why))
+
+    def test_unrelated_search_terms_and_gap(self):
+        rows = []
+        for i, name in enumerate(["base", "extension"]):
+            sig = ["theorem base : Flow", "theorem extension : Flux ≤ aperture"][i]
+            row = dict(id=i, name=name, summary="", signature=sig, module="Test", file="Test.lean",
+                       private=False, project="C19Core", kind="theorem", context="", tokens="", placeholder=False)
+            index.annotate(row, None)
+            rows.append(row)
+        weights = relevance.weights(rows)
+        self.assertEqual(index.rank(rows, "Flow", idf=weights)[0]["id"], 0)
+        self.assertEqual(index.rank(rows, "measuring", gap="bounded aperture flux", idf=weights)[0]["id"], 1)
+        self.assertFalse(index.rank(rows, "thermometer", idf=weights))
+        self.assertEqual(index.rank(rows, "base", idf=weights)[0]["id"], 0)
+
+    def test_review_cannot_hide_changes_or_leak_into_public(self):
+        row = dict(id=0, name="tool", key="k", project="C19Core", kind="theorem",
+                   private=False, status="object", fingerprint="first")
+        need = dict(project="LeanGravityDerivation", id="A", prior=[])
+        with TemporaryDirectory() as tmp, patch.object(index, "LOCAL", Path(tmp)):
+            folder = Path(tmp)/"question-review"
+            folder.mkdir()
+            (folder/"review-keyed.json").write_text('{"A":["P",["k"],"test"]}')
+            (folder/"evidence.json").write_text('{"k":{"fingerprint":"first"}}')
+            index.reviewed_results("local", [row], [need])
+            self.assertEqual(need["reviewed"], [0])
+            index.reviewed_results("public", [row], [need])
+            self.assertFalse(need["reviewed"])
+            row["fingerprint"]="changed"
+            index.reviewed_results("local", [row], [need])
+            self.assertFalse(need["reviewed"])
+
+    def test_owner_application_requires_visible_declaration(self):
+        need = dict(project="LeanSchrodingerDerivation", id="SCH-ERROR", prior=[])
+        row = dict(id=0, name="SchrodingerPackets.bandBound", key="b", project=need["project"],
+                   kind="theorem", private=False, status="check axioms")
+        index.reviewed_results("public", [row], [need])
+        self.assertNotIn("application", need)
+        row["status"]="object"
+        index.reviewed_results("local", [row], [need])
+        self.assertEqual(need["application"]["id"], 0)
+        self.assertEqual(need["prior"], [0])
+
+    def test_only_local_review_can_link_local_application(self):
+        row = dict(id=4, name="Example.step", key="s", project="Example",
+                   kind="theorem", private=False, status="object")
+        with TemporaryDirectory() as d, patch.object(index, "LOCAL", Path(d)):
+            (Path(d) / "extra-applications.json").write_text(json.dumps({
+                "PRIVATE": ["Example.step", "local equivalence", "finite"]}))
+            for mode in ("public", "pinned", "local"):
+                need = dict(project="Example", id="PRIVATE", prior=[])
+                index.reviewed_results(mode, [row], [need])
+                self.assertEqual("application" in need, mode == "local")
+            self.assertEqual(need["application"]["id"], 4)
+
     def test_aliases_and_limits(self):
         self.assertIn("gravity", index.topics("1/r"))
         self.assertIn("deflection", index.topics("inwardHeading"))
@@ -173,6 +246,25 @@ end B''')
         row["change"] = ""
         self.assertFalse(index.rank([row], "sustained bending", ["persistence", "deflection"],
                                     external=True, proofs=True, only_changed=True))
+
+    def test_bridge_module_and_pin(self):
+        self.assertTrue(sources.eligible("Bridge/lake-manifest.json"))
+        projects = {name: {"commit":"a"*40, "lane":"shared"}
+                    for name in ("C19Core", "LeanKleinGordonDerivation")}
+        pin = {"name":"C19Core", "rev":"a"*40}
+        def snapshot(name, mode):
+            files = {} if name == "C19Core" else {
+                "Bridge/lake-manifest.json":json.dumps({"packages":[pin]}),
+                "Bridge/KGBridge.lean":"namespace KGBridge\ntheorem lifted : True := by trivial\nend KGBridge"}
+            return "a"*40, files, set()
+        with patch.object(index, "PROJECTS", projects), patch.object(index, "snapshot", snapshot), \
+                patch.dict(index.BOOK, {"needs": []}):
+            d = index.build("public")
+            self.assertEqual(d["rows"][0]["module"], "KGBridge")
+            self.assertTrue(d["projects"]["LeanKleinGordonDerivation"]["handoffs"][0]["match"])
+            pin["rev"] = "main"
+            with self.assertRaisesRegex(ValueError, "Invalid downstream pin"):
+                index.build("public")
 
     def test_snapshot_separation_and_extra_pins(self):
         projects = {n: {"commit": "a"*40, "lane": "shared"}
