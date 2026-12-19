@@ -15,9 +15,9 @@
     "General square-integrable initial states remain open."
   ],
   "MAX-PACKETS": [
-    "MaxwellPackets.compatible",
-    "Finite transverse sums give both sampled fields and all four continuum equations. Native evolution requires density 361 or zero at every force evaluation.",
-    "Infinite packets and general matter backgrounds are outside the classification."
+    "MaxwellPackets.Series.compatible",
+    "For summable real amplitudes of transverse vacuum modes, the full native history evolves freely exactly when combined chi density at each middle layer is zero or 361. Dominated sampled differences give both optical readouts. Summable derivative bounds give all four continuum equations.",
+    "Regular summable spectra, pure chi branch. The tail and regularity hypotheses are sufficient. Rough or distributional solutions are outside this result."
   ],
   "KG-RECONSTRUCT": [
     "KleinGordonFormal.reconstruction_converges",
@@ -25,9 +25,9 @@
     "No fixed mass scaling or instantaneous velocity identification."
   ],
   "KG-DATA": [
-    "KleinGordonFormal.no_uniform_spike_limit",
-    "A bounded single-site datum defeats uniform reconstruction even at initial time. Vanishing initial tails transfer by stability.",
-    "Integral norms require separate arguments."
+    "KleinGordonFormal.Integrated.box_obstruction",
+    "Arbitrary bounded data fail both uniform reconstruction (stage 16) and volume-weighted absolute convergence to a common sampled reference (stage 22). Vanishing integrated tails preserve convergence on bounded volumes. One spike vanishes at fixed horizon, alternating planes obstruct it even initially.",
+    "Scalar transverse tangent only. Volume-weighted grid errors relative to sampled reference values. No weak or general complex-data assertion."
   ],
   "LORENTZ-DATA": [
     "LeanLorentz.aperture_frame",
@@ -55,14 +55,14 @@
     "This tangent result does not classify arbitrary populated backgrounds."
   ],
   "MAX-BALANCE": [
-    "LeanEinstein.Wave.joint_limit",
-    "On an exact single carrier, native site energy and centered momentum are invariant and converge after rescaling to the summed Maxwell quadratures.",
-    "No general nonlinear energy or momentum current for interacting packets."
+    "MaxwellPackets.Balance.gap",
+    "Local energy and translation balances for combined spring packets, with work terms on a coupled real quadrature. Exact compatible crossed carriers show the pointwise two-quadrature energy match fails by 48 percent. The x momentum signs are opposite at the specified phases.",
+    "The conserved spring energy uses two layers. The local diagnostic is distinct. No integrated or generic nonlinear equivalence."
   ],
   "KG-NONLINEAR": [
-    "KleinGordonFormal.Shadow.finite_shadow",
-    "Real orthogonal native histories admit a finite-horizon position and velocity error bound in terms of Psi amplitude and live chi displacement.",
-    "Propagation of the amplitude bounds from initial data alone remains open."
+    "KleinGordonFormal.Shadow.launch_shadow",
+    "For real orthogonal launches with weighted initial sizes a and a^2, h <= 1/19 positive and A = a exp(72 T) <= 1, the coupled history from the same two layers has position error <= A^3 and backward velocity error <= 24 A^3 versus the scalar tangent.",
+    "Sufficient duration in the real transverse sector. No optimal lifetime or arbitrary complex launch."
   ],
   "MAX-SELECT": [
     "LeanEinstein.Wave.hands_unselected",
@@ -70,14 +70,14 @@
     "This excludes selection by those quantities alone. Mode preparation and the choice of readout remain open."
   ],
   "MAX-MEDIUM": [
-    "LeanEinstein.Wave.unchanged_carrier",
-    "Three matching full chi layers of the exact vacuum carrier force bounded middle-layer Psi to vanish. The radial test includes reciprocal bond loading.",
-    "A changed chi history could support the same optical readout. Propagation on general backgrounds remains open."
+    "MaxwellPackets.Series.inMedium",
+    "The projected force gives an exact transfer law, a necessary and sufficient real-history cancellation test, and detector errors at most 38 r/e and 4 r/e for a local envelope r on spacing e. Both limits transfer if r/e vanishes.",
+    "No particular loaded history shown to meet that smallness bound. The bound can grow rapidly."
   ],
   "METRIC-DETECT": [
-    "LeanMetric.LocalTensor.clock_on_orbit",
-    "On the exact uniform orbit, adjacent longitudinal Psi samples at a known step recover the absolute radius divided by 19.",
-    "The transverse phase test is for one linearized mode. A material round trip on the same nonlinear preparation remains open."
+    "LeanMetric.Echo.twoLegs",
+    "One source with two localized input layers gives a nonzero neighbor signal then a nonzero sum of reverse paths after removing source memory. The two longitudinal clock readings on that same exact nonlinear history remain calibrated.",
+    "One-bond return with prepared velocity. Does not isolate a target, show Maxwell transport or establish the radar speed."
   ],
   "RS-SOURCE": [
     "Carrier405.stationary_control",
@@ -100,9 +100,9 @@
     "Actual nonlinear and boundary errors are not supplied by the estimate. Near cancellation can defeat phase recovery."
   ],
   "KG-OBSERVE": [
-    "KleinGordonFormal.LocalScale.recover_symbol",
-    "Three material samples at each of two centers on one coupled update recover the C19 spatial symbol after correcting for the measured amplitude. The common step cancels.",
-    "A prepared flat reference and cosine crest probe local curvature. Sustained time standards, ranging and absolute units remain open."
+    "KleinGordonFormal.Calibration.agreement",
+    "At any two independent window starts in a fixed horizon, a temporal rest comparison and spatial bond cross correlations recover the same dispersion symbol to arbitrary accuracy on one weak coupled launch.",
+    "Prepared neighbors and locally simultaneous samples. Spatial phase is not a distant range or an absolute physical unit."
   ],
   "LORENTZ-PROBE": [
     "LeanLorentz.Pickup.resolve",
@@ -113,5 +113,15 @@
     "LeanDarkEnergy.Station.CircularSector.Pulse.Pickup.ordered",
     "A calibrated downstream material reading recovers the two ordered phase shifts of the prepared finite V1 pulses.",
     "Requires the incident calibration and an initially blank downstream site. The populated receiver uses a different preparation and delay."
+  ],
+  "LORENTZ-MOVING": [
+    "LeanLorentz.MovingFringe.signed_record",
+    "Four intensities sampled on two adjacent layers distinguish signed motion of a periodic free matter fringe, within an explicit tolerance. Opposite complex samples recover a clock reference.",
+    "A moving, localized source and receiver with coupled pulse transfer remain open."
+  ],
+  "DM-CLOCK": [
+    "Dent.Inference.Timing.robust_bias",
+    "For each fixed off-threshold q and sufficiently small positive s, the sign of the local report minus the actual energy change survives independent fractional period errors bounded by |sensitivity (q-threshold)| s / (384 D). Threshold is strictly between 3 and 5.",
+    "Local four-sample clock, kinetic change along the q launch family. No sign at equality, raw sample jitter law, arbitrary kinetic perturbation or regional claim."
   ]
 }

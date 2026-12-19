@@ -2,7 +2,7 @@
 
 Reviewed 20 repositories. The register contains **23 tracked questions** and **60 possible extensions**.
 
-**5 answered in scope, 18 partial, 60 without a reviewed application here.** The categories below describe how each question entered the register. The proof links describe progress on the pinned revisions. An entry without a proof link means the review has no linked application. Search results alone never close an item.
+**9 answered in scope, 16 partial, 58 without a reviewed application here.** The categories below describe how each question entered the register. The proof links describe progress on the pinned revisions. An entry without a proof link means the review has no linked application. Search results alone never close an item.
 
 Links record the reviewed revisions. The [live workflow](https://github.com/gpartin/C19Workspace/actions/workflows/discovery.yml) searches current public branches, including additional owner questions in research-needs.json. Matches require review. To revise this list, edit [the catalog](research/catalog.json) and run `python -m research.inventory`.
 
@@ -65,42 +65,42 @@ Integration example. See the Dirac, Maxwell and Gravity repositories for individ
 
 ## LeanDarkMatterDerivation
 
-[Reviewed revision 6e72565d5](https://github.com/gpartin/LeanDarkMatterDerivation/tree/6e72565d5a38cbeaca9dd5982748ff7f70b381cc)
+[Reviewed revision 7e39d6cb7](https://github.com/gpartin/LeanDarkMatterDerivation/tree/7e39d6cb78cd8f28081eee98d1e8ddc877c4dcce)
 
-- [DM-ANGLE](https://github.com/gpartin/LeanDarkMatterDerivation/blob/6e72565d5a38cbeaca9dd5982748ff7f70b381cc/V3/SURPLUS.md) · Tracked · **Does a residual chi dent yield an outgoing deflection beyond a matched source control?**
+- [DM-ANGLE](https://github.com/gpartin/LeanDarkMatterDerivation/blob/7e39d6cb78cd8f28081eee98d1e8ddc877c4dcce/V3/SURPLUS.md) · Tracked · **Does a residual chi dent yield an outgoing deflection beyond a matched source control?**
   Transfer from three first-contact trials to escaping radiation. Keep the same preparation and distinguish the optical and energy measurements.
 
-- [DM-BULK](https://github.com/gpartin/LeanDarkMatterDerivation/blob/6e72565d5a38cbeaca9dd5982748ff7f70b381cc/V3/PERSISTENCE.md) · Tracked · **Does the main escaping pulse keep an inward excess after separation?**
+- [DM-BULK](https://github.com/gpartin/LeanDarkMatterDerivation/blob/7e39d6cb78cd8f28081eee98d1e8ddc877c4dcce/V3/PERSISTENCE.md) · Tracked · **Does the main escaping pulse keep an inward excess after separation?**
   Track the captured fraction, exchange and remaining matter on both histories.
 
-- [DM-DETECT](https://github.com/gpartin/LeanDarkMatterDerivation/blob/6e72565d5a38cbeaca9dd5982748ff7f70b381cc/V3/PERSISTENCE.md) · Tracked · **Can separated material detectors measure a calibrated surplus angle?**
+- [DM-DETECT](https://github.com/gpartin/LeanDarkMatterDerivation/blob/7e39d6cb78cd8f28081eee98d1e8ddc877c4dcce/V3/PERSISTENCE.md) · Tracked · **Can separated material detectors measure a calibrated surplus angle?**
   Compare outgoing directions and the matter calibration under fixed-scale refinement.
 
-- [DM-HALO](https://github.com/gpartin/LeanDarkMatterDerivation/blob/6e72565d5a38cbeaca9dd5982748ff7f70b381cc/V3/PERSISTENCE.md) · Tracked · **Can a lasting halo be inferred beyond the demonstrated transient?**
+- [DM-HALO](https://github.com/gpartin/LeanDarkMatterDerivation/blob/7e39d6cb78cd8f28081eee98d1e8ddc877c4dcce/V3/PERSISTENCE.md) · Tracked · **Can a lasting halo be inferred beyond the demonstrated transient?**
   Establish a sustained regional profile and its operational signature.
 
-- [DM-LAYER3](https://github.com/gpartin/LeanDarkMatterDerivation/blob/6e72565d5a38cbeaca9dd5982748ff7f70b381cc/V2_STAGES.md) · Tracked · **Does the original one-site clock estimate exceed the actual energy at layer three?**
+- [DM-LAYER3](https://github.com/gpartin/LeanDarkMatterDerivation/blob/7e39d6cb78cd8f28081eee98d1e8ddc877c4dcce/V2_STAGES.md) · Tracked · **Does the original one-site clock estimate exceed the actual energy at layer three?**
   Use that exact history. The collective comparison and later layer-37 witness use different data.
 
-- [DM-PERSIST](https://github.com/gpartin/LeanDarkMatterDerivation/blob/6e72565d5a38cbeaca9dd5982748ff7f70b381cc/README.md) · Tracked · **Can a maintained matter distribution sustain a positive regional surplus and inward acceleration?**
+- [DM-PERSIST](https://github.com/gpartin/LeanDarkMatterDerivation/blob/7e39d6cb78cd8f28081eee98d1e8ddc877c4dcce/README.md) · Tracked · **Can a maintained matter distribution sustain a positive regional surplus and inward acceleration?**
   A finite compact launch has a no-floor obstruction. Need a common evolving history with sustained loading.
 
-- [DM-CLOCK](https://github.com/gpartin/LeanDarkMatterDerivation/blob/6e72565d5a38cbeaca9dd5982748ff7f70b381cc/CLOCK_INFERENCE.md) · Extension · **How robust is the inferred excess to kinetic changes and timing error?**
-  Bound the estimator uncertainty on a changing background.
+- [DM-CLOCK](https://github.com/gpartin/LeanDarkMatterDerivation/blob/7e39d6cb78cd8f28081eee98d1e8ddc877c4dcce/CLOCK_INFERENCE.md) · Extension · **How robust is the inferred excess to kinetic changes and timing error?**
+  **Answered in scope.** [`Dent.Inference.Timing.robust_bias`](https://github.com/gpartin/LeanDarkMatterDerivation/blob/7e39d6cb78cd8f28081eee98d1e8ddc877c4dcce/LeanDarkMatterDerivation/ClockTolerance.lean#L112) For each fixed off-threshold q and sufficiently small positive s, the sign of the local report minus the actual energy change survives independent fractional period errors bounded by |sensitivity (q-threshold)| s / (384 D). Threshold is strictly between 3 and 5. Local four-sample clock, kinetic change along the q launch family. No sign at equality, raw sample jitter law, arbitrary kinetic perturbation or regional claim.
 
-- [DM-CONTROL](https://github.com/gpartin/LeanDarkMatterDerivation/blob/6e72565d5a38cbeaca9dd5982748ff7f70b381cc/RELOADING.md) · Extension · **Can a dynamical ordinary-matter control isolate the excess during replenishment?**
+- [DM-CONTROL](https://github.com/gpartin/LeanDarkMatterDerivation/blob/7e39d6cb78cd8f28081eee98d1e8ddc877c4dcce/RELOADING.md) · Extension · **Can a dynamical ordinary-matter control isolate the excess during replenishment?**
   Track transfer and residual energy on matched preparations.
 
-- [DM-REGION](https://github.com/gpartin/LeanDarkMatterDerivation/blob/6e72565d5a38cbeaca9dd5982748ff7f70b381cc/STAGE2_SIGNAL.md) · Extension · **How does the finite dent measurement scale at fixed physical resolution?**
+- [DM-REGION](https://github.com/gpartin/LeanDarkMatterDerivation/blob/7e39d6cb78cd8f28081eee98d1e8ddc877c4dcce/STAGE2_SIGNAL.md) · Extension · **How does the finite dent measurement scale at fixed physical resolution?**
   Construct an internal measurement and control its continuum error for the stated spatial profile.
 
-- [DM-RESIDUAL](https://github.com/gpartin/LeanDarkMatterDerivation/blob/6e72565d5a38cbeaca9dd5982748ff7f70b381cc/POINT_LAUNCH.md) · Extension · **Which late responses survive after a localized disturbance clears the region?**
+- [DM-RESIDUAL](https://github.com/gpartin/LeanDarkMatterDerivation/blob/7e39d6cb78cd8f28081eee98d1e8ddc877c4dcce/POINT_LAUNCH.md) · Extension · **Which late responses survive after a localized disturbance clears the region?**
   Separate local recovery from energy returning through neighboring bonds.
 
-- [DM-TRAIN](https://github.com/gpartin/LeanDarkMatterDerivation/blob/6e72565d5a38cbeaca9dd5982748ff7f70b381cc/V3/SUBSEQUENT.md) · Extension · **Do later pulses on a common history show a consistent excess?**
+- [DM-TRAIN](https://github.com/gpartin/LeanDarkMatterDerivation/blob/7e39d6cb78cd8f28081eee98d1e8ddc877c4dcce/V3/SUBSEQUENT.md) · Extension · **Do later pulses on a common history show a consistent excess?**
   Handle overlap and probe backreaction beyond isolated delays.
 
-- [DM-WIDTH](https://github.com/gpartin/LeanDarkMatterDerivation/blob/6e72565d5a38cbeaca9dd5982748ff7f70b381cc/RECOVERY_SCALE.md) · Extension · **How does recovery vary across intermediate depression widths?**
+- [DM-WIDTH](https://github.com/gpartin/LeanDarkMatterDerivation/blob/7e39d6cb78cd8f28081eee98d1e8ddc877c4dcce/RECOVERY_SCALE.md) · Extension · **How does recovery vary across intermediate depression widths?**
   Determine the range of any scaling law under matched preparations.
 
 ## LeanDiracDerivation
@@ -177,28 +177,28 @@ Placeholder. No published proof or research plan to index.
 
 ## LeanKleinGordonDerivation
 
-[Reviewed revision 8f95cd2f9](https://github.com/gpartin/LeanKleinGordonDerivation/tree/8f95cd2f90ab8be4a49c8abb18753efbdd2d090f)
+[Reviewed revision 9b1b2a559](https://github.com/gpartin/LeanKleinGordonDerivation/tree/9b1b2a559751765e9b89bbc8450436ecde3aa734)
 
-- [KG-DATA](https://github.com/gpartin/LeanKleinGordonDerivation/blob/8f95cd2f90ab8be4a49c8abb18753efbdd2d090f/README.md) · Tracked · **Can transverse long-wave convergence be extended to arbitrary initial data?**
-  **Partial.** [`KleinGordonFormal.no_uniform_spike_limit`](https://github.com/gpartin/LeanKleinGordonDerivation/blob/8f95cd2f90ab8be4a49c8abb18753efbdd2d090f/KleinGordonFormal/Core/KleinGordon016Data.lean#L67) A bounded single-site datum defeats uniform reconstruction even at initial time. Vanishing initial tails transfer by stability. Integral norms require separate arguments.
+- [KG-DATA](https://github.com/gpartin/LeanKleinGordonDerivation/blob/9b1b2a559751765e9b89bbc8450436ecde3aa734/README.md) · Tracked · **Can transverse long-wave convergence be extended to arbitrary initial data?**
+  **Answered in scope.** [`KleinGordonFormal.Integrated.box_obstruction`](https://github.com/gpartin/LeanKleinGordonDerivation/blob/9b1b2a559751765e9b89bbc8450436ecde3aa734/KleinGordonFormal/Core/KleinGordon022Integrated.lean#L284) Arbitrary bounded data fail both uniform reconstruction (stage 16) and volume-weighted absolute convergence to a common sampled reference (stage 22). Vanishing integrated tails preserve convergence on bounded volumes. One spike vanishes at fixed horizon, alternating planes obstruct it even initially. Scalar transverse tangent only. Volume-weighted grid errors relative to sampled reference values. No weak or general complex-data assertion.
 
-- [KG-BRANCH](https://github.com/gpartin/LeanKleinGordonDerivation/blob/8f95cd2f90ab8be4a49c8abb18753efbdd2d090f/docs/CLAIM_BOUNDARY.md) · Extension · **Which other background branches carry propagating modes?**
-  **Partial.** [`KleinGordonFormal.Spring.vacuum_step`](https://github.com/gpartin/LeanKleinGordonDerivation/blob/8f95cd2f90ab8be4a49c8abb18753efbdd2d090f/KleinGordonFormal/Core/KleinGordon017Spring.lean#L222) The transverse chi spring supports centered waves at radius 19. The zero state's squared frequency is negative throughout this branch. This tangent result does not classify arbitrary populated backgrounds.
+- [KG-BRANCH](https://github.com/gpartin/LeanKleinGordonDerivation/blob/9b1b2a559751765e9b89bbc8450436ecde3aa734/docs/CLAIM_BOUNDARY.md) · Extension · **Which other background branches carry propagating modes?**
+  **Partial.** [`KleinGordonFormal.Spring.vacuum_step`](https://github.com/gpartin/LeanKleinGordonDerivation/blob/9b1b2a559751765e9b89bbc8450436ecde3aa734/KleinGordonFormal/Core/KleinGordon017Spring.lean#L222) The transverse chi spring supports centered waves at radius 19. The zero state's squared frequency is negative throughout this branch. This tangent result does not classify arbitrary populated backgrounds.
 
-- [KG-NONLINEAR](https://github.com/gpartin/LeanKleinGordonDerivation/blob/8f95cd2f90ab8be4a49c8abb18753efbdd2d090f/docs/CLAIM_BOUNDARY.md) · Extension · **For how long do nonlinear trajectories shadow the transverse limit?**
-  **Partial.** [`KleinGordonFormal.Shadow.finite_shadow`](https://github.com/gpartin/LeanKleinGordonDerivation/blob/8f95cd2f90ab8be4a49c8abb18753efbdd2d090f/KleinGordonFormal/Core/KleinGordon018Shadow.lean#L127) Real orthogonal native histories admit a finite-horizon position and velocity error bound in terms of Psi amplitude and live chi displacement. Propagation of the amplitude bounds from initial data alone remains open.
+- [KG-NONLINEAR](https://github.com/gpartin/LeanKleinGordonDerivation/blob/9b1b2a559751765e9b89bbc8450436ecde3aa734/docs/CLAIM_BOUNDARY.md) · Extension · **For how long do nonlinear trajectories shadow the transverse limit?**
+  **Answered in scope.** [`KleinGordonFormal.Shadow.launch_shadow`](https://github.com/gpartin/LeanKleinGordonDerivation/blob/9b1b2a559751765e9b89bbc8450436ecde3aa734/KleinGordonFormal/Core/KleinGordon020SmallData.lean#L258) For real orthogonal launches with weighted initial sizes a and a^2, h <= 1/19 positive and A = a exp(72 T) <= 1, the coupled history from the same two layers has position error <= A^3 and backward velocity error <= 24 A^3 versus the scalar tangent. Sufficient duration in the real transverse sector. No optimal lifetime or arbitrary complex launch.
 
-- [KG-OBSERVE](https://github.com/gpartin/LeanKleinGordonDerivation/blob/8f95cd2f90ab8be4a49c8abb18753efbdd2d090f/docs/CLAIM_BOUNDARY.md) · Extension · **Can material clocks and rulers calibrate this dispersion relation?**
-  **Partial.** [`KleinGordonFormal.LocalScale.recover_symbol`](https://github.com/gpartin/LeanKleinGordonDerivation/blob/8f95cd2f90ab8be4a49c8abb18753efbdd2d090f/KleinGordonFormal/Core/KleinGordon019LocalScale.lean#L146) Three material samples at each of two centers on one coupled update recover the C19 spatial symbol after correcting for the measured amplitude. The common step cancels. A prepared flat reference and cosine crest probe local curvature. Sustained time standards, ranging and absolute units remain open.
+- [KG-OBSERVE](https://github.com/gpartin/LeanKleinGordonDerivation/blob/9b1b2a559751765e9b89bbc8450436ecde3aa734/docs/CLAIM_BOUNDARY.md) · Extension · **Can material clocks and rulers calibrate this dispersion relation?**
+  **Partial.** [`KleinGordonFormal.Calibration.agreement`](https://github.com/gpartin/LeanKleinGordonDerivation/blob/9b1b2a559751765e9b89bbc8450436ecde3aa734/KleinGordonFormal/Core/KleinGordon023Calibration.lean#L147) At any two independent window starts in a fixed horizon, a temporal rest comparison and spatial bond cross correlations recover the same dispersion symbol to arbitrary accuracy on one weak coupled launch. Prepared neighbors and locally simultaneous samples. Spatial phase is not a distant range or an absolute physical unit.
 
-- [KG-QUANTA](https://github.com/gpartin/LeanKleinGordonDerivation/blob/8f95cd2f90ab8be4a49c8abb18753efbdd2d090f/docs/CLAIM_BOUNDARY.md) · Extension · **Can these classical modes be given an interacting quantum particle interpretation?**
+- [KG-QUANTA](https://github.com/gpartin/LeanKleinGordonDerivation/blob/9b1b2a559751765e9b89bbc8450436ecde3aa734/docs/CLAIM_BOUNDARY.md) · Extension · **Can these classical modes be given an interacting quantum particle interpretation?**
   Supply the quantization and observable rules separately from the wave equation.
 
-- [KG-RECONSTRUCT](https://github.com/gpartin/LeanKleinGordonDerivation/blob/8f95cd2f90ab8be4a49c8abb18753efbdd2d090f/docs/CLAIM_BOUNDARY.md) · Extension · **How does lattice reconstruction converge at fixed physical resolution?**
-  **Answered in scope.** [`KleinGordonFormal.reconstruction_converges`](https://github.com/gpartin/LeanKleinGordonDerivation/blob/8f95cd2f90ab8be4a49c8abb18753efbdd2d090f/KleinGordonFormal/Core/KleinGordon015Reconstruction.lean#L54) Lower-corner reconstruction of position and staggered velocity on a fixed horizon for uniformly Lipschitz sampled references. No fixed mass scaling or instantaneous velocity identification.
+- [KG-RECONSTRUCT](https://github.com/gpartin/LeanKleinGordonDerivation/blob/9b1b2a559751765e9b89bbc8450436ecde3aa734/docs/CLAIM_BOUNDARY.md) · Extension · **How does lattice reconstruction converge at fixed physical resolution?**
+  **Answered in scope.** [`KleinGordonFormal.reconstruction_converges`](https://github.com/gpartin/LeanKleinGordonDerivation/blob/9b1b2a559751765e9b89bbc8450436ecde3aa734/KleinGordonFormal/Core/KleinGordon015Reconstruction.lean#L54) Lower-corner reconstruction of position and staggered velocity on a fixed horizon for uniformly Lipschitz sampled references. No fixed mass scaling or instantaneous velocity identification.
 
-- [KG-STAR](https://github.com/gpartin/LeanKleinGordonDerivation/blob/8f95cd2f90ab8be4a49c8abb18753efbdd2d090f/docs/CLAIM_BOUNDARY.md) · Extension · **Does the shared finite action specialize to this incident-star variation?**
-  **Answered in scope.** [`KGBridge.periodic_variation`](https://github.com/gpartin/LeanKleinGordonDerivation/blob/8f95cd2f90ab8be4a49c8abb18753efbdd2d090f/Bridge/KGBridge.lean#L178) C19Core global potential yields the local derivative on the periodic lift, including coincident neighbors. The one-site self-loop case is excluded. This is a potential derivative, not a kinetic clock proof.
+- [KG-STAR](https://github.com/gpartin/LeanKleinGordonDerivation/blob/9b1b2a559751765e9b89bbc8450436ecde3aa734/docs/CLAIM_BOUNDARY.md) · Extension · **Does the shared finite action specialize to this incident-star variation?**
+  **Answered in scope.** [`KGBridge.periodic_variation`](https://github.com/gpartin/LeanKleinGordonDerivation/blob/9b1b2a559751765e9b89bbc8450436ecde3aa734/Bridge/KGBridge.lean#L178) C19Core global potential yields the local derivative on the periodic lift, including coincident neighbors. The one-site self-loop case is excluded. This is a potential derivative, not a kinetic clock proof.
 
 ## LeanKleinGordonLax
 
@@ -251,59 +251,59 @@ Submission copy. Follow LeanKleinGordonDerivation for questions.
 
 ## LeanLorentzInvariance
 
-[Reviewed revision 5a55407bc](https://github.com/gpartin/LeanLorentzInvariance/tree/5a55407bc4d10ce2a0c003ae04e6a5e04006bdbd)
+[Reviewed revision 94c3efda9](https://github.com/gpartin/LeanLorentzInvariance/tree/94c3efda9308da76dadab1518737b65802139dff)
 
-- [LORENTZ-CLASS](https://github.com/gpartin/LeanLorentzInvariance/blob/5a55407bc4d10ce2a0c003ae04e6a5e04006bdbd/docs/Stage7.md) · Extension · **What is the largest class of observables with the stated covariance?**
+- [LORENTZ-CLASS](https://github.com/gpartin/LeanLorentzInvariance/blob/94c3efda9308da76dadab1518737b65802139dff/docs/Stage7.md) · Extension · **What is the largest class of observables with the stated covariance?**
   Give explicit inclusion criteria consistent with finite-lattice obstructions.
 
-- [LORENTZ-DATA](https://github.com/gpartin/LeanLorentzInvariance/blob/5a55407bc4d10ce2a0c003ae04e6a5e04006bdbd/docs/Stage7.md) · Extension · **Do finite-region measurements converge for more general data?**
-  **Partial.** [`LeanLorentz.aperture_frame`](https://github.com/gpartin/LeanLorentzInvariance/blob/5a55407bc4d10ce2a0c003ae04e6a5e04006bdbd/LeanLorentz/Aperture.lean#L53) Matched observation bins with window mismatch and summable tails. Convergence requires vanishing chart and tail budgets. Independent unmatched events and arbitrary fixed boosts are outside this estimate.
+- [LORENTZ-DATA](https://github.com/gpartin/LeanLorentzInvariance/blob/94c3efda9308da76dadab1518737b65802139dff/docs/Stage7.md) · Extension · **Do finite-region measurements converge for more general data?**
+  **Partial.** [`LeanLorentz.aperture_frame`](https://github.com/gpartin/LeanLorentzInvariance/blob/94c3efda9308da76dadab1518737b65802139dff/LeanLorentz/Aperture.lean#L53) Matched observation bins with window mismatch and summable tails. Convergence requires vanishing chart and tail budgets. Independent unmatched events and arbitrary fixed boosts are outside this estimate.
 
-- [LORENTZ-INTERACTION](https://github.com/gpartin/LeanLorentzInvariance/blob/5a55407bc4d10ce2a0c003ae04e6a5e04006bdbd/docs/Stage7.md) · Extension · **Do interacting clocks and rulers transform consistently?**
+- [LORENTZ-INTERACTION](https://github.com/gpartin/LeanLorentzInvariance/blob/94c3efda9308da76dadab1518737b65802139dff/docs/Stage7.md) · Extension · **Do interacting clocks and rulers transform consistently?**
   Prove covariance of their measured ratios including backreaction.
 
-- [LORENTZ-MOVING](https://github.com/gpartin/LeanLorentzInvariance/blob/5a55407bc4d10ce2a0c003ae04e6a5e04006bdbd/docs/Stage6.md) · Extension · **Can freely moving sources and receivers implement the timing protocol?**
-  Derive emission, detection and tail errors from material fields.
+- [LORENTZ-MOVING](https://github.com/gpartin/LeanLorentzInvariance/blob/94c3efda9308da76dadab1518737b65802139dff/docs/Stage6.md) · Extension · **Can freely moving sources and receivers implement the timing protocol?**
+  **Partial.** [`LeanLorentz.MovingFringe.signed_record`](https://github.com/gpartin/LeanLorentzInvariance/blob/94c3efda9308da76dadab1518737b65802139dff/LeanLorentz/MovingFringe.lean#L196) Four intensities sampled on two adjacent layers distinguish signed motion of a periodic free matter fringe, within an explicit tolerance. Opposite complex samples recover a clock reference. A moving, localized source and receiver with coupled pulse transfer remain open.
 
-- [LORENTZ-PROBE](https://github.com/gpartin/LeanLorentzInvariance/blob/5a55407bc4d10ce2a0c003ae04e6a5e04006bdbd/docs/Stage3.md) · Extension · **Can an inhabitant excite and detect the excluded modes?**
-  **Partial.** [`LeanLorentz.Pickup.resolve`](https://github.com/gpartin/LeanLorentzInvariance/blob/5a55407bc4d10ce2a0c003ae04e6a5e04006bdbd/LeanLorentz/MaterialPickup.lean#L104) The next Psi paired with the earlier local chi distinguishes parallel and orthogonal transverse preparations on an explicit periodic probe. A contrast greater than twice the error is necessary and sufficient for nonoverlapping readings. Single-step aligned excitation in the shared update. Resolving free mode propagation or boost failure with a moving apparatus remains open.
+- [LORENTZ-PROBE](https://github.com/gpartin/LeanLorentzInvariance/blob/94c3efda9308da76dadab1518737b65802139dff/docs/Stage3.md) · Extension · **Can an inhabitant excite and detect the excluded modes?**
+  **Partial.** [`LeanLorentz.Pickup.resolve`](https://github.com/gpartin/LeanLorentzInvariance/blob/94c3efda9308da76dadab1518737b65802139dff/LeanLorentz/MaterialPickup.lean#L104) The next Psi paired with the earlier local chi distinguishes parallel and orthogonal transverse preparations on an explicit periodic probe. A contrast greater than twice the error is necessary and sufficient for nonoverlapping readings. Single-step aligned excitation in the shared update. Resolving free mode propagation or boost failure with a moving apparatus remains open.
 
 ## LeanMaxwellDerivation
 
-[Reviewed revision 3ef660b42](https://github.com/gpartin/LeanMaxwellDerivation/tree/3ef660b428be718007af61f89d39d5c2a59b4309)
+[Reviewed revision 880d86a25](https://github.com/gpartin/LeanMaxwellDerivation/tree/880d86a25bf6af6e7746e4ba72f451f371d12b4a)
 
-- [MAX-BALANCE](https://github.com/gpartin/LeanMaxwellDerivation/blob/3ef660b428be718007af61f89d39d5c2a59b4309/RADIATION.md) · Extension · **When do the radiation energy and momentum agree with native conservation laws?**
-  **Partial.** [`LeanEinstein.Wave.joint_limit`](https://github.com/gpartin/LeanMaxwellDerivation/blob/3ef660b428be718007af61f89d39d5c2a59b4309/LeanMaxwellDerivation/CenteredMomentum.lean#L97) On an exact single carrier, native site energy and centered momentum are invariant and converge after rescaling to the summed Maxwell quadratures. No general nonlinear energy or momentum current for interacting packets.
+- [MAX-BALANCE](https://github.com/gpartin/LeanMaxwellDerivation/blob/880d86a25bf6af6e7746e4ba72f451f371d12b4a/RADIATION.md) · Extension · **When do the radiation energy and momentum agree with native conservation laws?**
+  **Partial.** [`MaxwellPackets.Balance.gap`](https://github.com/gpartin/LeanMaxwellDerivation/blob/880d86a25bf6af6e7746e4ba72f451f371d12b4a/Packets/MaxwellPackets/Balance.lean#L259) Local energy and translation balances for combined spring packets, with work terms on a coupled real quadrature. Exact compatible crossed carriers show the pointwise two-quadrature energy match fails by 48 percent. The x momentum signs are opposite at the specified phases. The conserved spring energy uses two layers. The local diagnostic is distinct. No integrated or generic nonlinear equivalence.
 
-- [MAX-CHARGE](https://github.com/gpartin/LeanMaxwellDerivation/blob/3ef660b428be718007af61f89d39d5c2a59b4309/RADIATION.md) · Extension · **Can charged matter generate the measured field and respond to it?**
+- [MAX-CHARGE](https://github.com/gpartin/LeanMaxwellDerivation/blob/880d86a25bf6af6e7746e4ba72f451f371d12b4a/RADIATION.md) · Extension · **Can charged matter generate the measured field and respond to it?**
   Compare the Gauge source and current definitions on the same branch.
 
-- [MAX-MEDIUM](https://github.com/gpartin/LeanMaxwellDerivation/blob/3ef660b428be718007af61f89d39d5c2a59b4309/RADIATION.md) · Extension · **How does radiation propagate on varying live backgrounds?**
-  **Partial.** [`LeanEinstein.Wave.unchanged_carrier`](https://github.com/gpartin/LeanMaxwellDerivation/blob/3ef660b428be718007af61f89d39d5c2a59b4309/LeanMaxwellDerivation/Medium.lean#L98) Three matching full chi layers of the exact vacuum carrier force bounded middle-layer Psi to vanish. The radial test includes reciprocal bond loading. A changed chi history could support the same optical readout. Propagation on general backgrounds remains open.
+- [MAX-MEDIUM](https://github.com/gpartin/LeanMaxwellDerivation/blob/880d86a25bf6af6e7746e4ba72f451f371d12b4a/RADIATION.md) · Extension · **How does radiation propagate on varying live backgrounds?**
+  **Partial.** [`MaxwellPackets.Series.inMedium`](https://github.com/gpartin/LeanMaxwellDerivation/blob/880d86a25bf6af6e7746e4ba72f451f371d12b4a/Packets/MaxwellPackets.lean#L480) The projected force gives an exact transfer law, a necessary and sufficient real-history cancellation test, and detector errors at most 38 r/e and 4 r/e for a local envelope r on spacing e. Both limits transfer if r/e vanishes. No particular loaded history shown to meet that smallness bound. The bound can grow rapidly.
 
-- [MAX-PACKETS](https://github.com/gpartin/LeanMaxwellDerivation/blob/3ef660b428be718007af61f89d39d5c2a59b4309/RADIATION.md) · Extension · **Which arbitrary packet superpositions obey the four field equations?**
-  **Partial.** [`MaxwellPackets.compatible`](https://github.com/gpartin/LeanMaxwellDerivation/blob/3ef660b428be718007af61f89d39d5c2a59b4309/Packets/MaxwellPackets.lean#L245) Finite transverse sums give both sampled fields and all four continuum equations. Native evolution requires density 361 or zero at every force evaluation. Infinite packets and general matter backgrounds are outside the classification.
+- [MAX-PACKETS](https://github.com/gpartin/LeanMaxwellDerivation/blob/880d86a25bf6af6e7746e4ba72f451f371d12b4a/RADIATION.md) · Extension · **Which arbitrary packet superpositions obey the four field equations?**
+  **Answered in scope.** [`MaxwellPackets.Series.compatible`](https://github.com/gpartin/LeanMaxwellDerivation/blob/880d86a25bf6af6e7746e4ba72f451f371d12b4a/Packets/MaxwellPackets.lean#L350) For summable real amplitudes of transverse vacuum modes, the full native history evolves freely exactly when combined chi density at each middle layer is zero or 361. Dominated sampled differences give both optical readouts. Summable derivative bounds give all four continuum equations. Regular summable spectra, pure chi branch. The tail and regularity hypotheses are sufficient. Rough or distributional solutions are outside this result.
 
-- [MAX-SELECT](https://github.com/gpartin/LeanMaxwellDerivation/blob/3ef660b428be718007af61f89d39d5c2a59b4309/RADIATION.md) · Extension · **What selects the prepared radiation modes and face readout?**
-  **Partial.** [`LeanEinstein.Wave.hands_unselected`](https://github.com/gpartin/LeanMaxwellDerivation/blob/3ef660b428be718007af61f89d39d5c2a59b4309/LeanMaxwellDerivation/Selection.lean#L16) Two preparations have opposite signed electric readings despite identical site energies, bias and centered momentum. This excludes selection by those quantities alone. Mode preparation and the choice of readout remain open.
+- [MAX-SELECT](https://github.com/gpartin/LeanMaxwellDerivation/blob/880d86a25bf6af6e7746e4ba72f451f371d12b4a/RADIATION.md) · Extension · **What selects the prepared radiation modes and face readout?**
+  **Partial.** [`LeanEinstein.Wave.hands_unselected`](https://github.com/gpartin/LeanMaxwellDerivation/blob/880d86a25bf6af6e7746e4ba72f451f371d12b4a/LeanMaxwellDerivation/Selection.lean#L16) Two preparations have opposite signed electric readings despite identical site energies, bias and centered momentum. This excludes selection by those quantities alone. Mode preparation and the choice of readout remain open.
 
-- [MAX-UNITS](https://github.com/gpartin/LeanMaxwellDerivation/blob/3ef660b428be718007af61f89d39d5c2a59b4309/RADIATION.md) · Extension · **Can internal standards determine the measured propagation speed and field units?**
+- [MAX-UNITS](https://github.com/gpartin/LeanMaxwellDerivation/blob/880d86a25bf6af6e7746e4ba72f451f371d12b4a/RADIATION.md) · Extension · **Can internal standards determine the measured propagation speed and field units?**
   Separate lattice normalization from an independent physical calibration.
 
 ## LeanMetricDerivation
 
-[Reviewed revision 7aac84205](https://github.com/gpartin/LeanMetricDerivation/tree/7aac8420597fbd95f4bb634f20727d88bd528c0d)
+[Reviewed revision 78c2e9056](https://github.com/gpartin/LeanMetricDerivation/tree/78c2e905633ab54fa332d88a42b35d6fb9e3e9d6)
 
-- [METRIC-DETECT](https://github.com/gpartin/LeanMetricDerivation/blob/7aac8420597fbd95f4bb634f20727d88bd528c0d/DERIVATION.md) · Extension · **Can a material detector realize the ranging protocol?**
-  **Partial.** [`LeanMetric.LocalTensor.clock_on_orbit`](https://github.com/gpartin/LeanMetricDerivation/blob/7aac8420597fbd95f4bb634f20727d88bd528c0d/LeanMetric/MaterialClock.lean#L35) On the exact uniform orbit, adjacent longitudinal Psi samples at a known step recover the absolute radius divided by 19. The transverse phase test is for one linearized mode. A material round trip on the same nonlinear preparation remains open.
+- [METRIC-DETECT](https://github.com/gpartin/LeanMetricDerivation/blob/78c2e905633ab54fa332d88a42b35d6fb9e3e9d6/DERIVATION.md) · Extension · **Can a material detector realize the ranging protocol?**
+  **Partial.** [`LeanMetric.Echo.twoLegs`](https://github.com/gpartin/LeanMetricDerivation/blob/78c2e905633ab54fa332d88a42b35d6fb9e3e9d6/LeanMetric/Echo.lean#L155) One source with two localized input layers gives a nonzero neighbor signal then a nonzero sum of reverse paths after removing source memory. The two longitudinal clock readings on that same exact nonlinear history remain calibrated. One-bond return with prepared velocity. Does not isolate a target, show Maxwell transport or establish the radar speed.
 
-- [METRIC-PACKET](https://github.com/gpartin/LeanMetricDerivation/blob/7aac8420597fbd95f4bb634f20727d88bd528c0d/DERIVATION.md) · Extension · **Does the metric readout survive finite boundaries and nonlinear packet evolution?**
-  **Partial.** [`LeanMetric.LocalTensor.packet_bound`](https://github.com/gpartin/LeanMetricDerivation/blob/7aac8420597fbd95f4bb634f20727d88bd528c0d/LeanMetric/PacketReadout.lean#L16) The weighted mode spread and sample errors control a coherent packet reading relative to the first sample magnitude. The companion clock estimate identifies the residual scaling required for calibration. Actual nonlinear and boundary errors are not supplied by the estimate. Near cancellation can defeat phase recovery.
+- [METRIC-PACKET](https://github.com/gpartin/LeanMetricDerivation/blob/78c2e905633ab54fa332d88a42b35d6fb9e3e9d6/DERIVATION.md) · Extension · **Does the metric readout survive finite boundaries and nonlinear packet evolution?**
+  **Partial.** [`LeanMetric.LocalTensor.packet_bound`](https://github.com/gpartin/LeanMetricDerivation/blob/78c2e905633ab54fa332d88a42b35d6fb9e3e9d6/LeanMetric/PacketReadout.lean#L16) The weighted mode spread and sample errors control a coherent packet reading relative to the first sample magnitude. The companion clock estimate identifies the residual scaling required for calibration. Actual nonlinear and boundary errors are not supplied by the estimate. Near cancellation can defeat phase recovery.
 
-- [METRIC-SYNC](https://github.com/gpartin/LeanMetricDerivation/blob/7aac8420597fbd95f4bb634f20727d88bd528c0d/REVIEW.md) · Extension · **What justifies isotropic ranging and reciprocal one-way travel times?**
-  **Partial.** [`LeanMetric.Timing.reciprocal_iff`](https://github.com/gpartin/LeanMetricDerivation/blob/7aac8420597fbd95f4bb634f20727d88bd528c0d/LeanMetric/Synchronization.lean#L49) A reciprocal timing table with identical closed-trip readings exists exactly when triangles based at one station agree in both directions. Radar is insensitive to one-way clock offsets. Additive times on a complete network. A direction-independent limiting radar ruler still requires a common outer mode and the specified return-time law.
+- [METRIC-SYNC](https://github.com/gpartin/LeanMetricDerivation/blob/78c2e905633ab54fa332d88a42b35d6fb9e3e9d6/REVIEW.md) · Extension · **What justifies isotropic ranging and reciprocal one-way travel times?**
+  **Partial.** [`LeanMetric.Timing.reciprocal_iff`](https://github.com/gpartin/LeanMetricDerivation/blob/78c2e905633ab54fa332d88a42b35d6fb9e3e9d6/LeanMetric/Synchronization.lean#L49) A reciprocal timing table with identical closed-trip readings exists exactly when triangles based at one station agree in both directions. Radar is insensitive to one-way clock offsets. Additive times on a complete network. A direction-independent limiting radar ruler still requires a common outer mode and the specified return-time law.
 
-- [METRIC-UNIVERSAL](https://github.com/gpartin/LeanMetricDerivation/blob/7aac8420597fbd95f4bb634f20727d88bd528c0d/README.md) · Extension · **Do different signals and freely moving massive probes infer one metric?**
+- [METRIC-UNIVERSAL](https://github.com/gpartin/LeanMetricDerivation/blob/78c2e905633ab54fa332d88a42b35d6fb9e3e9d6/README.md) · Extension · **Do different signals and freely moving massive probes infer one metric?**
   Compare branches and derive probe paths rather than assigning geodesics.
 
 ## LeanRedShiftDerivation
