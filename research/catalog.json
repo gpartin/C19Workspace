@@ -17,7 +17,8 @@
     "LeanLorentzInvariance": "v40.5 · specified branches and limiting regime",
     "LeanHiggsDerivation": "v40.5 · C19 vacuum and Higgs comparison",
     "LeanHiggsSelfCouplingDerivation": "Reserved · no registered proof",
-    "leanrhdetivation": "C19 directional arithmetic · no physical identification"
+    "leanrhdetivation": "C19 directional arithmetic · no physical identification",
+    "leanheisenbergderivation": "v40.5 · static C19 uncertainty and long-wavelength readout"
   },
   "aliases": {
     "deflection": [
@@ -1421,6 +1422,23 @@
       ],
       "question": "How much of the outgoing signal can return through a finite aperture?",
       "gap": "Control missed energy and return flow before interpreting a far-field angle."
+    },
+    {
+      "id": "HEIS-BOUND",
+      "project": "leanheisenbergderivation",
+      "question": "Does a normalized packet obey a C19 position and momentum uncertainty bound with the long-wavelength constant one half?",
+      "gap": "Prove the centered packet inequality and its long-wavelength lower bound, retaining the single-site control.",
+      "source": "STAGES.md",
+      "topics": [
+        "geometry",
+        "waves",
+        "continuum"
+      ],
+      "known": [
+        "C19Heisenberg.commutator",
+        "C19Heisenberg.spike_response"
+      ],
+      "kind": "open"
     }
   ],
   "review": {
@@ -1511,6 +1529,10 @@
     "leanrhdetivation": {
       "rev": "03fc0704e7e024985036788ef97f327de2b4f4d6",
       "note": "Separate arithmetic project. Its questions do not assert a physical result."
+    },
+    "leanheisenbergderivation": {
+      "rev": "660dbd8485defd99666900c0638ba0ce5f9341d0",
+      "note": "V3.7 spring contribution and exact lattice commutator. The proposed momentum readout has no assumed quantum measurement law."
     }
   },
   "reviewed_results": {
@@ -1638,6 +1660,11 @@
       "path": "LeanDarkMatterDerivation/ClockTolerance.lean",
       "line": 112,
       "status": "answered in scope"
+    },
+    "HEIS-BOUND": {
+      "path": "LeanHeisenbergDerivation.lean",
+      "line": 103,
+      "status": "partial"
     }
   }
 }

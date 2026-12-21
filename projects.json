@@ -112,6 +112,11 @@
       "path": "Derivations/LeanNewtonDerivation",
       "commit": "67c9bc4b4597ee916459d38b4c2ce861e90a985e",
       "lane": "shared"
+    },
+    "leanheisenbergderivation": {
+      "path": "Derivations/leanheisenbergderivation",
+      "commit": "660dbd8485defd99666900c0638ba0ce5f9341d0",
+      "lane": "shared"
     }
   },
   "dependency_pins": {

@@ -123,5 +123,10 @@
     "Dent.Inference.Timing.robust_bias",
     "For each fixed off-threshold q and sufficiently small positive s, the sign of the local report minus the actual energy change survives independent fractional period errors bounded by |sensitivity (q-threshold)| s / (384 D). Threshold is strictly between 3 and 5.",
     "Local four-sample clock, kinetic change along the q launch family. No sign at equality, raw sample jitter law, arbitrary kinetic perturbation or regional claim."
+  ],
+  "HEIS-BOUND": [
+    "C19Heisenberg.commutator",
+    "Exact position and momentum commutator from the C19 spring readout, with translated samples retained.",
+    "The centered packet inequality and the continuum bound remain open."
   ]
 }
