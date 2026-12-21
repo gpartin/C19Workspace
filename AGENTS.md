@@ -7,6 +7,15 @@ environment and keep sector-specific theorems in their own repositories.
 Keep local proofs, receipts, caches, and submission drafts out of this repository.
 The LeanPool integration is a downstream copy. It has no upstream write step.
 
+Before submitting a LeanPool content update for any C19 derivation, run
+`python -X utf8 leanpool_precheck.py --pool <LeanPool checkout> --project <LeanPool module>`
+against the exact proposed port. Require a passing import-index check, project
+build, challenge/submission pair check, declaration lint, style lint, and
+repository static quality check. Use `--full-pool` when the checkout has a
+complete LeanPool build cache to run the whole-pool quality audit. A successful
+`lake build` alone is not a submission precheck. Re-run after every change
+to the PR branch.
+
 ## Required before starting any Lean proof or derivation
 
 Run proof discovery before designing a new proof, adding a lemma, restarting
