@@ -18,7 +18,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           repository: gpartin/C19Workspace
           ref: main
@@ -31,7 +31,7 @@ jobs:
           gh api --paginate --slurp 'users/gpartin/repos?per_page=100&type=owner' | jq 'add' > "$RUNNER_TEMP/repos.json"
           python3 c19.py coverage --inventory "$RUNNER_TEMP/repos.json"
       - if: github.repository == 'gpartin/C19Workspace'
-        uses: actions/cache/restore@27d5ce7f107fe9357f9df03efb73ab90386fccae
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
         with:
           path: local/research/public.json.gz
           key: proof-index-v1-${{ github.run_id }}-${{ github.run_attempt }}
@@ -47,7 +47,7 @@ jobs:
           fi
           python3 c19.py issues --mode public --cached > local/research/open-questions.txt
           python3 -c 'import html,pathlib; print("<pre>"+html.escape(pathlib.Path("local/research/public-changes.md").read_text()[:40000])+"</pre>")' >> "$GITHUB_STEP_SUMMARY"
-      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
           name: c19-public-discovery
           path: |
@@ -58,7 +58,7 @@ jobs:
           if-no-files-found: error
           retention-days: 7
       - if: github.repository == 'gpartin/C19Workspace'
-        uses: actions/cache/save@27d5ce7f107fe9357f9df03efb73ab90386fccae
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
         with:
           path: local/research/public.json.gz
           key: proof-index-v1-${{ github.run_id }}-${{ github.run_attempt }}
