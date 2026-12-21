@@ -1,8 +1,8 @@
 # Research questions across C19 repositories
 
-Reviewed 21 repositories. The register contains **23 tracked questions** and **60 possible extensions**.
+Reviewed 22 repositories. The register contains **24 tracked questions** and **60 possible extensions**.
 
-**9 answered in scope, 16 partial, 58 without a reviewed application here.** The categories below describe how each question entered the register. The proof links describe progress on the pinned revisions. An entry without a proof link means the review has no linked application. Search results alone never close an item.
+**9 answered in scope, 16 partial, 59 without a reviewed application here.** The categories below describe how each question entered the register. The proof links describe progress on the pinned revisions. An entry without a proof link means the review has no linked application. Search results alone never close an item.
 
 Links record the reviewed revisions. The [live workflow](https://github.com/gpartin/C19Workspace/actions/workflows/discovery.yml) searches current public branches, including additional owner questions in research-needs.json. Matches require review. To revise this list, edit [the catalog](research/catalog.json) and run `python -m research.inventory`.
 
@@ -15,6 +15,7 @@ Links record the reviewed revisions. The [live workflow](https://github.com/gpar
 | [LeanDiracDerivation](#leandiracderivation) | 1 | 8 |
 | [LeanGaugeDerivation](#leangaugederivation) | 1 | 4 |
 | [LeanGravityDerivation](#leangravityderivation) | 0 | 3 |
+| [LeanHiggsDerivation](#leanhiggsderivation) | 1 | 0 |
 | [LeanHiggsSelfCouplingDerivation](#leanhiggsselfcouplingderivation) | 0 | 0 |
 | [LeanKleinGordonDerivation](#leankleingordonderivation) | 1 | 6 |
 | [LeanKleinGordonLax](#leankleingordonlax) | 0 | 0 |
@@ -166,6 +167,15 @@ Integration example. See the Dirac, Maxwell and Gravity repositories for individ
 
 - [GR-TWO](https://github.com/gpartin/LeanGravityDerivation/blob/dc0c63d353f2d241147eff7d3fd59e23cf5a8c4d/README.md) · Extension · **Can two live bodies generate and respond to each other's field?**
   Derive mutual acceleration including backreaction rather than a prescribed source.
+
+## LeanHiggsDerivation
+
+[Reviewed revision 730480ba5](https://github.com/gpartin/LeanHiggsDerivation/tree/730480ba58fc07f10c69ead0ddcc927002a1c358)
+
+Uniform C19 vacuum and scalar-sector diagnostics. Electroweak matching open.
+
+- [HIGGS-LIVE](https://github.com/gpartin/LeanHiggsDerivation/blob/730480ba58fc07f10c69ead0ddcc927002a1c358/README.md) · Tracked · **Can a single live background produce a normalized massive scalar with compatible self-interactions?**
+  Lean History.causalStationarity and memoryWitness give exact seeded reduction with memory. Local research/INVERSE.md finds a spatial weak-response fit to 4/31 but 57 sampled decoupling fits have growing polarizations and higher-order mismatches. JOINT.md finds instability after refinement. Compact.persists treats aligned support. Compact.robustThrough proves finite-horizon retention under unrestricted small disturbances. Compact.arbitrarilySmallLeak excludes exact isolation under tilt. Compact.cumulative tracks central transfer. Compact.noAveragedQuartic excludes exact quartics for fixed finite averages of translated site energies. COMPACT.md tests perturbations numerically. Weights.normalized and supportLaw derive the bare matter projection. WEIGHTS.md finds different coefficients within one frequency eigenspace. Selection.excludesTarget rules out a shared spatial eigenvalue plus common nonlinear rate. SELECTION.md documents unequal-dent instability and initially rising backgrounds. Relaxed.witness realizes an inverse local stationary response of 4/31. Relaxed.noExactHat excludes exact quartics over the uniform dented branch and targetNotGlobal excludes fixed-turn global minimization at the target. Live.liveLaw and Live.repeatedProfile derive an extra term for overlapping one-step feedback. Live.historyMatters excludes one universal projected slope over those histories. Elapsed.fixedTime retains a nonzero uniform aligned substrate derivative over fixed time for unit first density variation. See research/ELAPSED.md for separate 3D clock tests. Coordinated.normalizedTest excludes the Higgs ratio for the r=12 s=1 lower mixed mode under smooth-time forced second-harmonic balance (research/COORDINATED.md). TurnFamily.inverseWitness certifies a third-only match while alwaysDriven and noSingleCubic exclude simultaneous fundamental and third at radius 12 under forced two-mode balance. See research/TURN_FAMILY.md. Radius.candidate and Radius.joint certify an exact occupied orbit near radius 9.057573 passing the smooth-time two-harmonic shape test. Native coupling 0.3779176 to 0.3779177, not 4/31. See research/RADIUS.md. Radius.combined proves a fixed-amplitude homogeneous force correction survives time refinement and raw site doublet rotations can change the action. Doublet.globalAction and stabilizer give a global block symmetry and residual phase. See research/CLOSURE.md. Compensation.onCandidate excludes fixed-density recovery of the uniform potential and chi-scale derivative for any reoriented matter when chi differs across a bond. See research/TRANSPORT.md. Redistribution.potentialMatch permits an instantaneous potential match by changing amplitudes. Redistribution.candidateGap excludes unchanged one-step Lagrangian at the same two turns even with arbitrary profiles and densities. See research/REDISTRIBUTION.md. Open: variable-turn dynamical compensation, time-uniform localization, self-consistent collective response, spontaneous selection and action scale.
 
 ## LeanHiggsSelfCouplingDerivation
 
