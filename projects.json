@@ -80,7 +80,7 @@
     },
     "C19Core": {
       "path": "Core/C19Core",
-      "commit": "256162ba4119650411258c4776638458ad21a481",
+      "commit": "0bf8f898a7d44ce08b3eb03e52262fed489e6a40",
       "lane": "shared"
     },
     "LeanMaxwellDerivation": {
@@ -110,7 +110,7 @@
     },
     "LeanNewtonDerivation": {
       "path": "Derivations/LeanNewtonDerivation",
-      "commit": "67c9bc4b4597ee916459d38b4c2ce861e90a985e",
+      "commit": "ecc5cb3b52893fb7c3bf4529ca28abff42e6d0e7",
       "lane": "shared"
     }
   },
