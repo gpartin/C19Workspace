@@ -131,7 +131,12 @@ def main(argv):
                   and (r.get("language") == "Lean" or re.fullmatch("Lean[A-Z].*", r["name"]))}
         if not actual:
             p.error("Empty Lean owner inventory")
-        missing = actual - PROJECTS.keys()
+        # GitHub repository names are case-insensitive, while the workspace
+        # registry keeps Lean project names in their local CamelCase form.
+        # Compare by GitHub's case-insensitive identity so a repository such
+        # as `leanhiggsderivation` matches `LeanHiggsDerivation`.
+        registered = {name.casefold() for name in PROJECTS}
+        missing = {name for name in actual if name.casefold() not in registered}
         print("Missing owner repositories:", ", ".join(sorted(missing)) or "none")
         if missing:
             raise SystemExit(1)
