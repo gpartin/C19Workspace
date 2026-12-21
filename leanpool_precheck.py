@@ -54,6 +54,8 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--pool", required=True, type=Path)
     parser.add_argument("--project", required=True)
+    parser.add_argument("--full-pool", action="store_true",
+                        help="build and audit all LeanPool projects (requires a full pool cache)")
     args = parser.parse_args()
     root = args.pool.resolve()
     project = root / "LeanPool" / args.project
@@ -68,8 +70,13 @@ def main() -> int:
     run(root, "lake", "env", "lean", "--run", "scripts/ci/lint-project.lean",
         *modules_for(project, args.project))
     run(root, "lake", "exe", "lint-style", "LeanPool")
-    run(root, sys.executable, "-m", "lean_pool.validation_cache", "quality",
-        "--repo", str(root))
+    if args.full_pool:
+        run(root, "lake", "build", "LeanPool")
+        run(root, sys.executable, "-m", "lean_pool.validation_cache", "quality",
+            "--repo", str(root))
+    else:
+        run(root, sys.executable, "-m", "lean_pool.quality", "--repo", str(root),
+            "--static-only")
     print(f"LeanPool precheck passed for {args.project}")
     return 0
 

@@ -37,10 +37,29 @@ class PrecheckTests(unittest.TestCase):
                  "--project", "Example"), commands
             )
             self.assertIn(
-                (sys.executable, "-m", "lean_pool.validation_cache", "quality", "--repo", str(root)),
+                (sys.executable, "-m", "lean_pool.quality", "--repo", str(root),
+                 "--static-only"),
                 commands,
             )
             self.assertTrue(all(path.read_bytes() == b"module\r\n" for path in pairs))
+
+    def test_full_pool_builds_before_full_quality(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary).resolve()
+            (root / "lakefile.toml").write_text("")
+            project = root / "LeanPool" / "Example"
+            project.mkdir(parents=True)
+            (project / "Proof.lean").write_text("")
+            for name in ("Challenge.lean", "Submission.lean"):
+                (project / name).write_text("")
+            commands: list[tuple[str, ...]] = []
+            with patch.object(leanpool_precheck, "run", side_effect=lambda _, *args: commands.append(args)), \
+                 patch.object(sys, "argv", ["leanpool_precheck.py", "--pool", str(root),
+                                           "--project", "Example", "--full-pool"]):
+                self.assertEqual(leanpool_precheck.main(), 0)
+            self.assertLess(commands.index(("lake", "build", "LeanPool")), commands.index(
+                (sys.executable, "-m", "lean_pool.validation_cache", "quality", "--repo", str(root))
+            ))
 
 
 if __name__ == "__main__":
