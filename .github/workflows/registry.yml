@@ -6,7 +6,7 @@ jobs:
   registry:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
       - run: python3 test_c19.py
       - run: python3 -m unittest research.test_discovery
       - run: python3 audit/test_compare.py
