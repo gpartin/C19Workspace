@@ -1,0 +1,47 @@
+"""Keep the shared submission gate aligned with LeanPool's CI checks."""
+
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+from unittest.mock import patch
+
+import leanpool_precheck
+
+
+class PrecheckTests(unittest.TestCase):
+    def test_checks_challenge_pair_and_full_quality(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary).resolve()
+            (root / "lakefile.toml").write_text("")
+            project = root / "LeanPool" / "Example"
+            project.mkdir(parents=True)
+            (project / "Proof.lean").write_text("")
+            pairs = [project / name for name in ("Challenge.lean", "Submission.lean")]
+            for path in pairs:
+                path.write_bytes(b"module\r\n")
+            commands: list[tuple[str, ...]] = []
+
+            def record(_root: Path, *args: str) -> None:
+                if "lean_pool.challenges" in args:
+                    self.assertTrue(all(path.read_bytes() == b"module\n" for path in pairs))
+                commands.append(args)
+
+            with patch.object(leanpool_precheck, "run", side_effect=record), patch.object(
+                sys, "argv", ["leanpool_precheck.py", "--pool", str(root), "--project", "Example"]
+            ):
+                self.assertEqual(leanpool_precheck.main(), 0)
+
+            self.assertIn(
+                (sys.executable, "-m", "lean_pool.challenges", "--repo", str(root),
+                 "--project", "Example"), commands
+            )
+            self.assertIn(
+                (sys.executable, "-m", "lean_pool.validation_cache", "quality", "--repo", str(root)),
+                commands,
+            )
+            self.assertTrue(all(path.read_bytes() == b"module\r\n" for path in pairs))
+
+
+if __name__ == "__main__":
+    unittest.main()

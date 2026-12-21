@@ -7,10 +7,14 @@ LeanPool checkout and run the shared gate before pushing:
 python -X utf8 leanpool_precheck.py --pool <LeanPool checkout> --project <LeanPool module>
 ```
 
-This checks generated indexes, builds the project's public imports, runs
-LeanPool's declaration linter, style linter, and static quality checks.
-The gate operates on the downstream LeanPool copy; C19Core and source
-derivations remain independent of LeanPool.
+This checks generated indexes, builds the project's public imports, validates
+the challenge/submission theorem pairs, and runs LeanPool's declaration linter,
+style linter, and full repository quality check. A source build or a static
+quality check alone cannot catch a missing challenge theorem. Re-run the gate
+after every change to the submitted port or card. It operates on the downstream
+LeanPool copy; C19Core and source derivations remain independent of LeanPool.
+On Windows the gate temporarily normalizes the two pair files to LF for LeanPool's
+exact-text checker and restores their original bytes afterward.
 
 See the [19 December readiness review](READINESS_20261219.md) for the live card mapping and new proof coverage. The proposal and reconstruction below describe the previous edition. Metric and Gauge are currently attributed under LatticeDiracDerivation.
 

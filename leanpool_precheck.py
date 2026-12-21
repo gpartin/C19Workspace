@@ -2,7 +2,7 @@
 
 Usage: python -X utf8 leanpool_precheck.py --pool PATH --project C19LightDeflection
 The pool checkout must already contain the proposed port. This command does not
-copy files or modify either repository.
+copy files or leave changes in either repository.
 """
 
 import argparse
@@ -31,6 +31,25 @@ def modules_for(project: Path, name: str) -> list[str]:
     return modules
 
 
+def check_challenge_pair(root: Path, project: Path, name: str) -> None:
+    # Lean's parser normalizes CRLF, but its challenge checker compares the
+    # reconstructed LF text with the raw challenge file. Restore the exact
+    # worktree bytes after the check on Windows.
+    paths = [project / file for file in ("Challenge.lean", "Submission.lean")]
+    originals = {path: path.read_bytes() for path in paths}
+    try:
+        for path, data in originals.items():
+            normalized = data.replace(b"\r\n", b"\n")
+            if normalized != data:
+                path.write_bytes(normalized)
+        run(root, sys.executable, "-m", "lean_pool.challenges", "--repo", str(root),
+            "--project", name)
+    finally:
+        for path, data in originals.items():
+            if path.read_bytes() != data:
+                path.write_bytes(data)
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--pool", required=True, type=Path)
@@ -41,15 +60,16 @@ def main() -> int:
     if not (root / "lakefile.toml").is_file() or not project.is_dir():
         parser.error("Expected a LeanPool checkout with the named project")
 
-    # These gates caught separate failures on the C19 lensing PR. A successful
-    # lake build alone does not run the declaration documentation linter.
+    # Build and validate the actual downstream LeanPool checkout. A library
+    # build alone does not check the card's challenge/submission theorem list.
     run(root, sys.executable, "scripts/project-indexes.py", "--module", "--check")
     run(root, "lake", "build", f"LeanPool.{args.project}.Imports")
+    check_challenge_pair(root, project, args.project)
     run(root, "lake", "env", "lean", "--run", "scripts/ci/lint-project.lean",
         *modules_for(project, args.project))
     run(root, "lake", "exe", "lint-style", "LeanPool")
-    run(root, sys.executable, "-m", "lean_pool.quality", "--repo", str(root),
-        "--static-only")
+    run(root, sys.executable, "-m", "lean_pool.validation_cache", "quality",
+        "--repo", str(root))
     print(f"LeanPool precheck passed for {args.project}")
     return 0
 
