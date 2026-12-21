@@ -171,12 +171,12 @@ Integration example. See the Dirac, Maxwell and Gravity repositories for individ
 
 ## leanheisenbergderivation
 
-[Reviewed revision 660dbd848](https://github.com/gpartin/leanheisenbergderivation/tree/660dbd8485defd99666900c0638ba0ce5f9341d0)
+[Reviewed revision fcee16ad3](https://github.com/gpartin/leanheisenbergderivation/tree/fcee16ad3e4e4235960da0917e9663638da2f634)
 
 V3.7 spring contribution and exact lattice commutator. The proposed momentum readout has no assumed quantum measurement law.
 
-- [HEIS-BOUND](https://github.com/gpartin/leanheisenbergderivation/blob/660dbd8485defd99666900c0638ba0ce5f9341d0/STAGES.md) · Tracked · **Does a normalized packet obey a C19 position and momentum uncertainty bound with the long-wavelength constant one half?**
-  **Partial.** [`C19Heisenberg.commutator`](https://github.com/gpartin/leanheisenbergderivation/blob/660dbd8485defd99666900c0638ba0ce5f9341d0/LeanHeisenbergDerivation.lean#L103) Exact position and momentum commutator from the C19 spring readout, with translated samples retained. The centered packet inequality and the continuum bound remain open.
+- [HEIS-BOUND](https://github.com/gpartin/leanheisenbergderivation/blob/fcee16ad3e4e4235960da0917e9663638da2f634/STAGES.md) · Tracked · **Does a normalized packet obey a C19 position and momentum uncertainty bound with the long-wavelength constant one half?**
+  **Partial.** [`C19Heisenberg.commutator`](https://github.com/gpartin/leanheisenbergderivation/blob/fcee16ad3e4e4235960da0917e9663638da2f634/LeanHeisenbergDerivation.lean#L103) Exact position and momentum commutator from the C19 spring readout, with translated samples retained. The centered packet inequality and the continuum bound remain open.
 
 ## LeanHiggsDerivation
 

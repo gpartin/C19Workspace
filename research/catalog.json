@@ -1531,7 +1531,7 @@
       "note": "Separate arithmetic project. Its questions do not assert a physical result."
     },
     "leanheisenbergderivation": {
-      "rev": "660dbd8485defd99666900c0638ba0ce5f9341d0",
+      "rev": "fcee16ad3e4e4235960da0917e9663638da2f634",
       "note": "V3.7 spring contribution and exact lattice commutator. The proposed momentum readout has no assumed quantum measurement law."
     }
   },
