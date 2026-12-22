@@ -138,5 +138,10 @@
     "C19Born.no_universal_half",
     "Even distinct reset phases need not give equal frequencies for an arbitrary deterministic binary readout. Mirror-symmetric simultaneous arms remain tied under native evolution.",
     "This does not rule out a physically justified trial distribution or establish exclusive detector records or Born probabilities."
+  ],
+  "BELL-CHSH": [
+    "C19Bell.comparison",
+    "The joint score is bounded by 2. Some entry differs from the two-preparation optical table by at least (sqrt 2 - 1)/2.",
+    "This requires bounded local records, settings outside the remote causal past and one common average. Optical contrasts alone do not supply joint outcomes."
   ]
 }
