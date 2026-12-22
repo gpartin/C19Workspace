@@ -110,7 +110,7 @@
     },
     "LeanNewtonDerivation": {
       "path": "Derivations/LeanNewtonDerivation",
-      "commit": "62c5935b2eb447a591b3c4b4483bff938b7ad986",
+      "commit": "58bbc0afeb1de7c7207bb3ce82ca9c03b39298e4",
       "lane": "shared"
     }
   },
