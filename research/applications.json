@@ -133,5 +133,10 @@
     "C19Pauli.joint_packet",
     "The same localized spectral sum satisfies the finite C19 position bound, the three cyclic spin inequalities and the spin variance identity. Both rest polarizations attain equality in the transverse pair.",
     "These are instantaneous normalized amplitudes. No probability law or time evolution is inferred."
+  ],
+  "BORN-COUNTS": [
+    "C19Born.no_universal_half",
+    "Even distinct reset phases need not give equal frequencies for an arbitrary deterministic binary readout. Mirror-symmetric simultaneous arms remain tied under native evolution.",
+    "This does not rule out a physically justified trial distribution or establish exclusive detector records or Born probabilities."
   ]
 }

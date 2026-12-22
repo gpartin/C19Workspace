@@ -123,7 +123,7 @@ dependency against the owner's manifest before running.
   Download ProofIndex.html and open it locally for a wider search of the
   14 original repository snapshots. These are lexical matches. See the source
   theorem for section variables and assumptions.
-- `status` checks all 21 registered checkouts. `doctor` also checks dependencies.
+- `status` checks all registered checkouts. `doctor` also checks dependencies.
   `verify LeanMetricDerivation` runs its project-specific proof checks.
   `build LeanMetricDerivation` uses the normal default target.
 - `compare` loads the exact Dark Energy V1 substrate file by Git revision into
