@@ -99,7 +99,9 @@ def overrides(name, cache, companion=False):
             raise ValueError("different mathlib revision")
         if not re.fullmatch(r"[a-zA-Z0-9_-]+", dep):
             raise ValueError("invalid dependency name")
-        q = dependency(dep, d["rev"]) if dep in PROJECTS else (cache / dep).resolve()
+        # Lake's library name differs in case from the public owner checkout.
+        owner = "leanheisenbergderivation" if dep == "LeanHeisenbergDerivation" else dep
+        q = dependency(owner, d["rev"]) if owner in PROJECTS else (cache / dep).resolve()
         check_pin(q, d["rev"])
         fields = {k: d[k] for k in ("name", "scope", "manifestFile", "configFile", "inherited")}
         packages.append(dict(fields, type="path", dir=q.as_posix()))
@@ -176,8 +178,8 @@ def run_build(name, verify):
         elif name == "leanrhdetivation":
             run("lake", opt, "build", "LeanRHDerivation", "C19Core.Stationarity")
             run("lake", opt, "env", "lean", "-DwarningAsError=true", "Audit.lean")
-        elif name in ("leanheisenbergderivation", "C19Core", "LeanGravityDerivation", "LeanNewtonDerivation",
-                      "LeanMaxwellDerivation", "LeanDarkMatterDerivation", "LeanLensingDerivation"):
+        elif name in ("LeanPauliDerivation", "leanheisenbergderivation", "C19Core", "LeanGravityDerivation",
+                      "LeanNewtonDerivation", "LeanMaxwellDerivation", "LeanDarkMatterDerivation", "LeanLensingDerivation"):
             run(sys.executable, "-B", "verify.py", opt)
             if name == "LeanDarkMatterDerivation":
                 print("Base audit only. V3 has a separate lensing pin and V3/verify.py.")

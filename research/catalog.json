@@ -18,7 +18,8 @@
     "LeanHiggsDerivation": "v40.5 · C19 vacuum and Higgs comparison",
     "LeanHiggsSelfCouplingDerivation": "Reserved · no registered proof",
     "leanrhdetivation": "C19 directional arithmetic · no physical identification",
-    "leanheisenbergderivation": "v40.5 · static C19 uncertainty and long-wavelength readout"
+    "leanheisenbergderivation": "v40.5 · static C19 uncertainty and long-wavelength readout",
+    "LeanPauliDerivation": "v40.5 · cubical spin and uncertainty of four-component packets"
   },
   "aliases": {
     "deflection": [
@@ -1427,7 +1428,7 @@
       "id": "HEIS-BOUND",
       "project": "leanheisenbergderivation",
       "question": "Does a normalized packet obey a C19 position and momentum uncertainty bound with the long-wavelength constant one half?",
-      "gap": "Prove the centered packet inequality and its long-wavelength lower bound, retaining the single-site control.",
+      "gap": "The finite-spacing bound includes a correction and can vanish for a single-site packet.",
       "source": "STAGES.md",
       "topics": [
         "geometry",
@@ -1437,6 +1438,23 @@
       "known": [
         "C19Heisenberg.commutator",
         "C19Heisenberg.spike_response"
+      ],
+      "kind": "open"
+    },
+    {
+      "id": "PAULI-SPIN",
+      "project": "LeanPauliDerivation",
+      "question": "Do the cubical Dirac spin operators obey spin uncertainty for arbitrary nonzero finite packets?",
+      "gap": "A detector interpretation would require more than the normalized amplitude inequality.",
+      "source": "STAGES.md",
+      "topics": [
+        "geometry",
+        "waves"
+      ],
+      "known": [
+        "C19Pauli.joint_packet",
+        "C19Pauli.both_spins",
+        "C19Pauli.optimal_factor"
       ],
       "kind": "open"
     }
@@ -1531,8 +1549,12 @@
       "note": "Separate arithmetic project. Its questions do not assert a physical result."
     },
     "leanheisenbergderivation": {
-      "rev": "fcee16ad3e4e4235960da0917e9663638da2f634",
-      "note": "V3.7 spring contribution and exact lattice commutator. The proposed momentum readout has no assumed quantum measurement law."
+      "rev": "2a47943df4a08d96b7f576be3936fb00bf2bd116",
+      "note": "Pinned proof branch with the sharp long-wave C19 bound and localized spectral spinors. No unique detector law follows from the current alone."
+    },
+    "LeanPauliDerivation": {
+      "rev": "f636dce3a4db38aabe84a502b57b552209236105",
+      "note": "Spin uncertainty for the imported cubical generators with the common four-component packet normalization. Both rest polarizations attain the sharp coefficient."
     }
   },
   "reviewed_results": {
@@ -1662,9 +1684,14 @@
       "status": "answered in scope"
     },
     "HEIS-BOUND": {
-      "path": "LeanHeisenbergDerivation.lean",
-      "line": 103,
-      "status": "partial"
+      "path": "LeanHeisenbergDerivation/Optimal.lean",
+      "line": 34,
+      "status": "answered in scope"
+    },
+    "PAULI-SPIN": {
+      "path": "LeanPauliDerivation.lean",
+      "line": 298,
+      "status": "answered in scope"
     }
   }
 }

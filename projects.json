@@ -115,7 +115,12 @@
     },
     "leanheisenbergderivation": {
       "path": "Derivations/leanheisenbergderivation",
-      "commit": "fcee16ad3e4e4235960da0917e9663638da2f634",
+      "commit": "2a47943df4a08d96b7f576be3936fb00bf2bd116",
+      "lane": "shared"
+    },
+    "LeanPauliDerivation": {
+      "path": "Derivations/LeanPauliDerivation",
+      "commit": "f636dce3a4db38aabe84a502b57b552209236105",
       "lane": "shared"
     }
   },

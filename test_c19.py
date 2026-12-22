@@ -8,6 +8,26 @@ import c19
 
 
 class Registry(unittest.TestCase):
+    def test_pauli_resolves_case_sensitive_owner(self):
+        with TemporaryDirectory() as tmp, patch.object(c19, "ROOT", Path(tmp)), \
+                patch.object(c19, "check_pin"):
+            p = c19.source("LeanPauliDerivation")
+            p.mkdir(parents=True)
+            (p / "lean-toolchain").write_text(c19.LOCK["lean"])
+            owner = "leanheisenbergderivation"
+            dep = dict(name="LeanHeisenbergDerivation", scope="", inherited=False,
+                       rev=c19.PROJECTS[owner]["commit"], type="git",
+                       configFile="lakefile.toml", manifestFile="lake-manifest.json")
+            manifest = p / "lake-manifest.json"
+            manifest.write_text(json.dumps(dict(version="1.3.0", packages=[dep])))
+            linked = c19.overrides("LeanPauliDerivation", Path(tmp))
+            self.assertEqual(linked["packages"][0]["dir"], c19.source(owner).as_posix())
+            self.assertEqual(linked["packages"][0]["name"], dep["name"])
+            dep["rev"] = "0" * 40
+            manifest.write_text(json.dumps(dict(version="1.3.0", packages=[dep])))
+            with self.assertRaises(ValueError):
+                c19.overrides("LeanPauliDerivation", Path(tmp))
+
     def test_registry(self):
         c19.validate()
         self.assertEqual(len(c19.PROJECTS), len({c19.source(n) for n in c19.PROJECTS}))

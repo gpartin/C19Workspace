@@ -1,8 +1,8 @@
 # Research questions across C19 repositories
 
-Reviewed 23 repositories. The register contains **25 tracked questions** and **60 possible extensions**.
+Reviewed 24 repositories. The register contains **26 tracked questions** and **60 possible extensions**.
 
-**9 answered in scope, 17 partial, 59 without a reviewed application here.** The categories below describe how each question entered the register. The proof links describe progress on the pinned revisions. An entry without a proof link means the review has no linked application. Search results alone never close an item.
+**11 answered in scope, 16 partial, 59 without a reviewed application here.** The categories below describe how each question entered the register. The proof links describe progress on the pinned revisions. An entry without a proof link means the review has no linked application. Search results alone never close an item.
 
 Links record the reviewed revisions. The [live workflow](https://github.com/gpartin/C19Workspace/actions/workflows/discovery.yml) searches current public branches, including additional owner questions in research-needs.json. Matches require review. To revise this list, edit [the catalog](research/catalog.json) and run `python -m research.inventory`.
 
@@ -26,6 +26,7 @@ Links record the reviewed revisions. The [live workflow](https://github.com/gpar
 | [LeanMaxwellDerivation](#leanmaxwellderivation) | 0 | 6 |
 | [LeanMetricDerivation](#leanmetricderivation) | 0 | 4 |
 | [LeanNewtonDerivation](#leannewtonderivation) | 1 | 0 |
+| [LeanPauliDerivation](#leanpauliderivation) | 1 | 0 |
 | [LeanRedShiftDerivation](#leanredshiftderivation) | 0 | 5 |
 | [LeanRedShiftPalomar](#leanredshiftpalomar) | 0 | 0 |
 | [leanrhdetivation](#leanrhdetivation) | 2 | 2 |
@@ -171,12 +172,12 @@ Integration example. See the Dirac, Maxwell and Gravity repositories for individ
 
 ## leanheisenbergderivation
 
-[Reviewed revision fcee16ad3](https://github.com/gpartin/leanheisenbergderivation/tree/fcee16ad3e4e4235960da0917e9663638da2f634)
+[Reviewed revision 2a47943df](https://github.com/gpartin/leanheisenbergderivation/tree/2a47943df4a08d96b7f576be3936fb00bf2bd116)
 
-V3.7 spring contribution and exact lattice commutator. The proposed momentum readout has no assumed quantum measurement law.
+Pinned proof branch with the sharp long-wave C19 bound and localized spectral spinors. No unique detector law follows from the current alone.
 
-- [HEIS-BOUND](https://github.com/gpartin/leanheisenbergderivation/blob/fcee16ad3e4e4235960da0917e9663638da2f634/STAGES.md) · Tracked · **Does a normalized packet obey a C19 position and momentum uncertainty bound with the long-wavelength constant one half?**
-  **Partial.** [`C19Heisenberg.commutator`](https://github.com/gpartin/leanheisenbergderivation/blob/fcee16ad3e4e4235960da0917e9663638da2f634/LeanHeisenbergDerivation.lean#L103) Exact position and momentum commutator from the C19 spring readout, with translated samples retained. The centered packet inequality and the continuum bound remain open.
+- [HEIS-BOUND](https://github.com/gpartin/leanheisenbergderivation/blob/2a47943df4a08d96b7f576be3936fb00bf2bd116/STAGES.md) · Tracked · **Does a normalized packet obey a C19 position and momentum uncertainty bound with the long-wavelength constant one half?**
+  **Answered in scope.** [`C19Heisenberg.optimal`](https://github.com/gpartin/leanheisenbergderivation/blob/2a47943df4a08d96b7f576be3936fb00bf2bd116/LeanHeisenbergDerivation/Optimal.lean#L34) One half is the best uniform long-wave coefficient. Binomial envelopes approach it and a localized rest spinor inherits it. Finite-spacing packets retain a directional correction. The current alone does not determine an observable.
 
 ## LeanHiggsDerivation
 
@@ -330,6 +331,15 @@ Submission copy. Follow LeanKleinGordonDerivation for questions.
 
 - [GR-MOTION](https://github.com/gpartin/LeanNewtonDerivation/blob/67c9bc4b4597ee916459d38b4c2ce861e90a985e/STAGES.md) · Tracked · **Does the inverse-distance clock response imply orbital acceleration of a freely moving probe?**
   Connect the clock gradient to localized probe motion in the same populated history and control release-phase dependence.
+
+## LeanPauliDerivation
+
+[Reviewed revision f636dce3a](https://github.com/gpartin/LeanPauliDerivation/tree/f636dce3a4db38aabe84a502b57b552209236105)
+
+Spin uncertainty for the imported cubical generators with the common four-component packet normalization. Both rest polarizations attain the sharp coefficient.
+
+- [PAULI-SPIN](https://github.com/gpartin/LeanPauliDerivation/blob/f636dce3a4db38aabe84a502b57b552209236105/STAGES.md) · Tracked · **Do the cubical Dirac spin operators obey spin uncertainty for arbitrary nonzero finite packets?**
+  **Answered in scope.** [`C19Pauli.joint_packet`](https://github.com/gpartin/LeanPauliDerivation/blob/f636dce3a4db38aabe84a502b57b552209236105/LeanPauliDerivation.lean#L298) The same localized spectral sum satisfies the finite C19 position bound, the three cyclic spin inequalities and the spin variance identity. Both rest polarizations attain equality in the transverse pair. These are instantaneous normalized amplitudes. No probability law or time evolution is inferred.
 
 ## LeanRedShiftDerivation
 

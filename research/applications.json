@@ -125,8 +125,13 @@
     "Local four-sample clock, kinetic change along the q launch family. No sign at equality, raw sample jitter law, arbitrary kinetic perturbation or regional claim."
   ],
   "HEIS-BOUND": [
-    "C19Heisenberg.commutator",
-    "Exact position and momentum commutator from the C19 spring readout, with translated samples retained.",
-    "The centered packet inequality and the continuum bound remain open."
+    "C19Heisenberg.optimal",
+    "One half is the best uniform long-wave coefficient. Binomial envelopes approach it and a localized rest spinor inherits it.",
+    "Finite-spacing packets retain a directional correction. The current alone does not determine an observable."
+  ],
+  "PAULI-SPIN": [
+    "C19Pauli.joint_packet",
+    "The same localized spectral sum satisfies the finite C19 position bound, the three cyclic spin inequalities and the spin variance identity. Both rest polarizations attain equality in the transverse pair.",
+    "These are instantaneous normalized amplitudes. No probability law or time evolution is inferred."
   ]
 }
