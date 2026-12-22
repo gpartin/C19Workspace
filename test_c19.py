@@ -46,6 +46,24 @@ class Registry(unittest.TestCase):
             self.assertNotEqual(linked["packages"][0]["dir"],
                                 c19.source("LeanPauliDerivation").as_posix())
 
+    def test_bell_resolves_pinned_born_dependency(self):
+        with TemporaryDirectory() as tmp, patch.object(c19, "ROOT", Path(tmp)), \
+                patch.object(c19, "HERE", Path(tmp)), patch.object(c19, "check_pin"):
+            p = c19.source("LeanBellDerivation")
+            p.mkdir(parents=True)
+            (p / "lean-toolchain").write_text(c19.LOCK["lean"])
+            rev = "c930649f21c6e2b3b2f2c90aeff3a74fea681242"
+            dep = dict(name="LeanBornRuleDerivation", scope="", inherited=False,
+                       rev=rev, type="git", configFile="lakefile.toml",
+                       manifestFile="lake-manifest.json")
+            (p / "lake-manifest.json").write_text(json.dumps(
+                dict(version="1.3.0", packages=[dep])))
+            linked = c19.overrides("LeanBellDerivation", Path(tmp))
+            self.assertEqual(linked["packages"][0]["dir"],
+                             c19.dependency("LeanBornRuleDerivation", rev).as_posix())
+            self.assertNotEqual(linked["packages"][0]["dir"],
+                                c19.source("LeanBornRuleDerivation").as_posix())
+
     def test_registry(self):
         c19.validate()
         self.assertEqual(len(c19.PROJECTS), len({c19.source(n) for n in c19.PROJECTS}))

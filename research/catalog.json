@@ -1,5 +1,6 @@
 {
   "families": {
+    "LeanBellDerivation": "V3.7 · causal cones, separated records and CHSH",
     "C19Core": "v40.5 · FlatV37 shared action",
     "C19FieldSectors": "v40.5 · legacy integration and aliases",
     "LeanDarkMatterDerivation": "v40.5 · prepared histories and clock inference",
@@ -326,6 +327,23 @@
     ]
   },
   "needs": [
+    {
+      "id": "BELL-CHSH",
+      "project": "LeanBellDerivation",
+      "question": "Can two separated V3.7 detectors attain the single-system optical score on a common ensemble?",
+      "gap": "The bound assumes settings outside the distant causal past, a shared averaging law and inclusive trial counts. It does not derive a sampling law or exclusive outcomes.",
+      "source": "STAGES.md",
+      "topics": [
+        "waves",
+        "geometry",
+        "action"
+      ],
+      "known": [
+        "C19Bell.comparison",
+        "C19Bell.native_bound"
+      ],
+      "kind": "open"
+    },
     {
       "id": "HIGGS-LIVE",
       "project": "LeanHiggsDerivation",
@@ -1481,6 +1499,10 @@
     }
   ],
   "review": {
+    "LeanBellDerivation": {
+      "rev": "a1084ef86da6621f56663863a1e8cfa473cbe45a",
+      "note": "V3.7 histories give a sharp CHSH bound of 2 for separated bounded records on a common ensemble. Two distinct input pulses give an optical contrast score of 2 sqrt 2, which is not a two-detector correlation."
+    },
     "C19FieldSectors": {
       "rev": "c099487f0c91faddb242539acdfcc6f17c121903",
       "note": "Integration example. See the Dirac, Maxwell and Gravity repositories for individual sector results."
@@ -1583,6 +1605,11 @@
     }
   },
   "reviewed_results": {
+    "BELL-CHSH": {
+      "path": "LeanBellDerivation.lean",
+      "line": 99,
+      "status": "answered in scope"
+    },
     "KG-DATA": {
       "path": "KleinGordonFormal/Core/KleinGordon022Integrated.lean",
       "line": 284,

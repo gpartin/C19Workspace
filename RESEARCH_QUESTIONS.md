@@ -1,8 +1,8 @@
 # Research questions across C19 repositories
 
-Reviewed 25 repositories. The register contains **27 tracked questions** and **60 possible extensions**.
+Reviewed 26 repositories. The register contains **28 tracked questions** and **60 possible extensions**.
 
-**11 answered in scope, 17 partial, 59 without a reviewed application here.** The categories below describe how each question entered the register. The proof links describe progress on the pinned revisions. An entry without a proof link means the review has no linked application. Search results alone never close an item.
+**12 answered in scope, 17 partial, 59 without a reviewed application here.** The categories below describe how each question entered the register. The proof links describe progress on the pinned revisions. An entry without a proof link means the review has no linked application. Search results alone never close an item.
 
 Links record the reviewed revisions. The [live workflow](https://github.com/gpartin/C19Workspace/actions/workflows/discovery.yml) searches current public branches, including additional owner questions in research-needs.json. Matches require review. To revise this list, edit [the catalog](research/catalog.json) and run `python -m research.inventory`.
 
@@ -10,6 +10,7 @@ Links record the reviewed revisions. The [live workflow](https://github.com/gpar
 |---|---:|---:|
 | [C19Core](#c19core) | 0 | 0 |
 | [C19FieldSectors](#c19fieldsectors) | 0 | 1 |
+| [LeanBellDerivation](#leanbellderivation) | 1 | 0 |
 | [LeanBornRuleDerivation](#leanbornrulederivation) | 1 | 0 |
 | [LeanDarkEnergyDerivation](#leandarkenergyderivation) | 1 | 4 |
 | [LeanDarkMatterDerivation](#leandarkmatterderivation) | 6 | 6 |
@@ -48,6 +49,15 @@ Integration example. See the Dirac, Maxwell and Gravity repositories for individ
 
 - [FIELD-JOINT](https://github.com/gpartin/C19FieldSectors/blob/c099487f0c91faddb242539acdfcc6f17c121903/results/stage2/THREE_SECTORS.md) · Extension · **Which sector readouts can coexist on one nontrivial preparation?**
   Respect the obstruction for the tested data. Separate launches do not establish coexistence.
+
+## LeanBellDerivation
+
+[Reviewed revision a1084ef86](https://github.com/gpartin/LeanBellDerivation/tree/a1084ef86da6621f56663863a1e8cfa473cbe45a)
+
+V3.7 histories give a sharp CHSH bound of 2 for separated bounded records on a common ensemble. Two distinct input pulses give an optical contrast score of 2 sqrt 2, which is not a two-detector correlation.
+
+- [BELL-CHSH](https://github.com/gpartin/LeanBellDerivation/blob/a1084ef86da6621f56663863a1e8cfa473cbe45a/STAGES.md) · Tracked · **Can two separated V3.7 detectors attain the single-system optical score on a common ensemble?**
+  **Answered in scope.** [`C19Bell.comparison`](https://github.com/gpartin/LeanBellDerivation/blob/a1084ef86da6621f56663863a1e8cfa473cbe45a/LeanBellDerivation.lean#L99) The joint score is bounded by 2. Some entry differs from the two-preparation optical table by at least (sqrt 2 - 1)/2. This requires bounded local records, settings outside the remote causal past and one common average. Optical contrasts alone do not supply joint outcomes.
 
 ## LeanBornRuleDerivation
 
