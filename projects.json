@@ -122,6 +122,11 @@
       "path": "Derivations/LeanPauliDerivation",
       "commit": "f636dce3a4db38aabe84a502b57b552209236105",
       "lane": "shared"
+    },
+    "LeanBornRuleDerivation": {
+      "path": "Derivations/LeanBornRuleDerivation",
+      "commit": "5231264b102f002156e7f89bbd4efee2e8025807",
+      "lane": "shared"
     }
   },
   "dependency_pins": {
@@ -139,6 +144,9 @@
     ],
     "LeanMaxwellDerivation": [
       "8ba1c40fa36fa88d01a8c658680f2f33d920c64f"
+    ],
+    "LeanPauliDerivation": [
+      "4d6ca526f85882fa2899958dbd1c8ad18bd9f071"
     ]
   }
 }

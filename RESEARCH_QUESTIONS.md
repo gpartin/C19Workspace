@@ -1,8 +1,8 @@
 # Research questions across C19 repositories
 
-Reviewed 24 repositories. The register contains **26 tracked questions** and **60 possible extensions**.
+Reviewed 25 repositories. The register contains **27 tracked questions** and **60 possible extensions**.
 
-**11 answered in scope, 16 partial, 59 without a reviewed application here.** The categories below describe how each question entered the register. The proof links describe progress on the pinned revisions. An entry without a proof link means the review has no linked application. Search results alone never close an item.
+**11 answered in scope, 17 partial, 59 without a reviewed application here.** The categories below describe how each question entered the register. The proof links describe progress on the pinned revisions. An entry without a proof link means the review has no linked application. Search results alone never close an item.
 
 Links record the reviewed revisions. The [live workflow](https://github.com/gpartin/C19Workspace/actions/workflows/discovery.yml) searches current public branches, including additional owner questions in research-needs.json. Matches require review. To revise this list, edit [the catalog](research/catalog.json) and run `python -m research.inventory`.
 
@@ -10,6 +10,7 @@ Links record the reviewed revisions. The [live workflow](https://github.com/gpar
 |---|---:|---:|
 | [C19Core](#c19core) | 0 | 0 |
 | [C19FieldSectors](#c19fieldsectors) | 0 | 1 |
+| [LeanBornRuleDerivation](#leanbornrulederivation) | 1 | 0 |
 | [LeanDarkEnergyDerivation](#leandarkenergyderivation) | 1 | 4 |
 | [LeanDarkMatterDerivation](#leandarkmatterderivation) | 6 | 6 |
 | [LeanDiracDerivation](#leandiracderivation) | 1 | 8 |
@@ -47,6 +48,15 @@ Integration example. See the Dirac, Maxwell and Gravity repositories for individ
 
 - [FIELD-JOINT](https://github.com/gpartin/C19FieldSectors/blob/c099487f0c91faddb242539acdfcc6f17c121903/results/stage2/THREE_SECTORS.md) · Extension · **Which sector readouts can coexist on one nontrivial preparation?**
   Respect the obstruction for the tested data. Separate launches do not establish coexistence.
+
+## LeanBornRuleDerivation
+
+[Reviewed revision 5231264b1](https://github.com/gpartin/LeanBornRuleDerivation/tree/5231264b102f002156e7f89bbd4efee2e8025807)
+
+Two simultaneous arms in the native V3.7 update have equal projection weights and an exact mirror-symmetry tie. Varying the reset phase alone does not guarantee equal counts. A physical detector mechanism and trial distribution remain open.
+
+- [BORN-COUNTS](https://github.com/gpartin/LeanBornRuleDerivation/blob/5231264b102f002156e7f89bbd4efee2e8025807/STAGES.md) · Tracked · **Can the native two-arm spin preparation produce exclusive persistent records with Born-rule frequencies?**
+  **Partial.** [`C19Born.no_universal_half`](https://github.com/gpartin/LeanBornRuleDerivation/blob/5231264b102f002156e7f89bbd4efee2e8025807/LeanBornRuleDerivation/Trials.lean#L64) Even distinct reset phases need not give equal frequencies for an arbitrary deterministic binary readout. Mirror-symmetric simultaneous arms remain tied under native evolution. This does not rule out a physically justified trial distribution or establish exclusive detector records or Born probabilities.
 
 ## LeanDarkEnergyDerivation
 

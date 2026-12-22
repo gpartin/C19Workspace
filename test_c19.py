@@ -28,6 +28,24 @@ class Registry(unittest.TestCase):
             with self.assertRaises(ValueError):
                 c19.overrides("LeanPauliDerivation", Path(tmp))
 
+    def test_born_resolves_pinned_pauli_dependency(self):
+        with TemporaryDirectory() as tmp, patch.object(c19, "ROOT", Path(tmp)), \
+                patch.object(c19, "HERE", Path(tmp)), patch.object(c19, "check_pin"):
+            p = c19.source("LeanBornRuleDerivation")
+            p.mkdir(parents=True)
+            (p / "lean-toolchain").write_text(c19.LOCK["lean"])
+            rev = "4d6ca526f85882fa2899958dbd1c8ad18bd9f071"
+            dep = dict(name="LeanPauliDerivation", scope="", inherited=False,
+                       rev=rev, type="git", configFile="lakefile.toml",
+                       manifestFile="lake-manifest.json")
+            (p / "lake-manifest.json").write_text(json.dumps(
+                dict(version="1.3.0", packages=[dep])))
+            linked = c19.overrides("LeanBornRuleDerivation", Path(tmp))
+            self.assertEqual(linked["packages"][0]["dir"],
+                             c19.dependency("LeanPauliDerivation", rev).as_posix())
+            self.assertNotEqual(linked["packages"][0]["dir"],
+                                c19.source("LeanPauliDerivation").as_posix())
+
     def test_registry(self):
         c19.validate()
         self.assertEqual(len(c19.PROJECTS), len({c19.source(n) for n in c19.PROJECTS}))
