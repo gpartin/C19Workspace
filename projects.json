@@ -118,6 +118,11 @@
       "commit": "67c9bc4b4597ee916459d38b4c2ce861e90a985e",
       "lane": "shared"
     },
+    "LeanNoetherDerivation": {
+      "path": "Derivations/LeanNoetherDerivation",
+      "commit": "e84fbc6122ac95c65246fb5de43e4494ecc34905",
+      "lane": "shared"
+    },
     "leanheisenbergderivation": {
       "path": "Derivations/leanheisenbergderivation",
       "commit": "6b1deda8c9231604795710401f955a145060bd94",
