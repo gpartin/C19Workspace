@@ -30,8 +30,10 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--pool", required=True, type=Path)
     parser.add_argument("--ref", default="origin/main")
+    parser.add_argument("--snapshot", type=Path,
+                        default=Path(__file__).with_name("leanpool_review_snapshot_20261223.json"))
     args = parser.parse_args()
-    snapshot = json.loads(Path(__file__).with_name("leanpool_review_snapshot.json").read_text(encoding="utf-8"))
+    snapshot = json.loads(args.snapshot.read_text(encoding="utf-8"))
     now = read_tree(args.pool, args.ref, snapshot["cards"])
     delta = changes(snapshot["files"], now)
     for path, status in delta.items():
