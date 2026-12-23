@@ -100,7 +100,7 @@
     },
     "LeanLensingDerivation": {
       "path": "Derivations/LeanLensingDerivation",
-      "commit": "a68cf38ca3828ce098abd86531d625df909d4758",
+      "commit": "f31ed0b43a137b9ae631fdd4804fb95d450ff195",
       "lane": "shared"
     },
     "leanrhdetivation": {
@@ -125,12 +125,12 @@
     },
     "LeanPauliDerivation": {
       "path": "Derivations/LeanPauliDerivation",
-      "commit": "f636dce3a4db38aabe84a502b57b552209236105",
+      "commit": "7cd8f99706d17e03bd78a49ee8f7df8c8e6b6ec0",
       "lane": "shared"
     },
     "LeanBornRuleDerivation": {
       "path": "Derivations/LeanBornRuleDerivation",
-      "commit": "5231264b102f002156e7f89bbd4efee2e8025807",
+      "commit": "9b657d423878ba0d6188804c5b8b89ab0834208b",
       "lane": "shared"
     },
     "LeanBellDerivation": {
@@ -164,10 +164,13 @@
       "8ba1c40fa36fa88d01a8c658680f2f33d920c64f"
     ],
     "LeanPauliDerivation": [
-      "4d6ca526f85882fa2899958dbd1c8ad18bd9f071"
+      "4d6ca526f85882fa2899958dbd1c8ad18bd9f071",
+      "f636dce3a4db38aabe84a502b57b552209236105",
+      "141342f511474445eb3caa523fbba992aab1af3f"
     ],
     "LeanBornRuleDerivation": [
-      "c930649f21c6e2b3b2f2c90aeff3a74fea681242"
+      "c930649f21c6e2b3b2f2c90aeff3a74fea681242",
+      "5231264b102f002156e7f89bbd4efee2e8025807"
     ],
     "LeanDarkMatterDerivation": [
       "7e39d6cb78cd8f28081eee98d1e8ddc877c4dcce"
@@ -183,6 +186,9 @@
     ],
     "LeanGaugeDerivation": [
       "f6de20bd2b62e6c4960f279b0f2e3745242ec32e"
+    ],
+    "LeanLensingDerivation": [
+      "a68cf38ca3828ce098abd86531d625df909d4758"
     ]
   }
 }
