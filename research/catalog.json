@@ -14,6 +14,7 @@
     "LeanSchrodingerDerivation": "c40 · conditional mass-shell handoff",
     "LeanMuonDerivation": "v40.5 · homogeneous rest-spectrum constraints",
     "LeanNewtonDerivation": "v40.5 - material release and Newtonian motion",
+    "LeanNoetherDerivation": "v40.5 · finite action-level balance identities",
     "LeanGravityDerivation": "v40.5 · weak static calibration",
     "LeanLorentzInvariance": "v40.5 · specified branches and limiting regime",
     "LeanHiggsDerivation": "v40.5 · C19 vacuum and Higgs comparison",
@@ -1500,6 +1501,10 @@
     "LeanNewtonDerivation": {
       "rev": "67c9bc4b4597ee916459d38b4c2ce861e90a985e",
       "note": ""
+    },
+    "LeanNoetherDerivation": {
+      "rev": "e84fbc6122ac95c65246fb5de43e4494ecc34905",
+      "note": "Standalone balance-law project; no LeanPool submission yet."
     },
     "LeanGravityDerivation": {
       "rev": "dc0c63d353f2d241147eff7d3fd59e23cf5a8c4d",

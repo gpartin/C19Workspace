@@ -117,6 +117,11 @@
       "path": "Derivations/LeanNewtonDerivation",
       "commit": "6498d0d098fa7bd4f2689345f05f401d1e7dc9da",
       "lane": "shared"
+    },
+    "LeanNoetherDerivation": {
+      "path": "Derivations/LeanNoetherDerivation",
+      "commit": "e84fbc6122ac95c65246fb5de43e4494ecc34905",
+      "lane": "shared"
     }
   },
   "dependency_pins": {
