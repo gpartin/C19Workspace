@@ -39,6 +39,26 @@ The proposed catalog maps each project to one proof owner. The five original pro
 
 The legacy C19FieldSectors package provides integration and compatibility for older clients. Its historic catalog identifier stays attached to the inverse-distance result. The package has no separate proposed card. C19Workspace coordinates builds and has no card.
 
+## Protect accepted review changes
+
+The actual proposed LeanPool Git branch must descend from a freshly fetched
+official main. Run the read-only guard before generating a replacement port and
+again before the standard precheck. It flags every changed/deleted existing
+Lean proof or YAML card (generated Imports files excluded), not only changes
+to theorem declarations. The baseline must be the exact accepted commit, not
+an old owner tag or a stale fork.
+
+    git -C <PoolReview> fetch upstream main
+    python -X utf8 leanpool_review_guard.py --pool <PoolReview> --review-base upstream/main
+
+Use origin/main instead if origin points at the official LeanPool repository.
+When a file is deliberately changed, supply --review-file <review.json> with
+the full base SHA and a changes mapping of each existing path to the specific
+statement/proof-body comparison explaining why the change retains or extends
+the reviewed work. This is a review acknowledgement, not a mathematical
+equivalence proof; the compiled proof and existing registry gates still run.
+The precheck integrates the same guard for real Git checkouts. Scratch exports
+without Git metadata must be checked in the actual PR branch before submission.
 ## Verify the owner sources
 
 Use the pinned checkouts from the [workspace instructions](README.md). From the parent of Workspace, choose a new output directory and run

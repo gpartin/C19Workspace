@@ -11,6 +11,8 @@ from pathlib import Path
 import subprocess
 import sys
 
+from leanpool_review_guard import check as check_reviewed_base
+
 
 def run(root: Path, *args: str) -> None:
     print("+", " ".join(args), flush=True)
@@ -54,6 +56,8 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--pool", required=True, type=Path)
     parser.add_argument("--project", required=True)
+    parser.add_argument("--review-base", help="Fresh official LeanPool main ref")
+    parser.add_argument("--review-file", type=Path, help="Exact-base review rationale JSON")
     parser.add_argument("--full-pool", action="store_true",
                         help="build and audit all LeanPool projects (requires a full pool cache)")
     args = parser.parse_args()
@@ -61,6 +65,14 @@ def main() -> int:
     project = root / "LeanPool" / args.project
     if not (root / "lakefile.toml").is_file() or not project.is_dir():
         parser.error("Expected a LeanPool checkout with the named project")
+
+    if (root / ".git").exists():
+        try:
+            check_reviewed_base(root, args.review_base, args.review_file)
+        except (ValueError, subprocess.CalledProcessError) as exc:
+            parser.error(str(exc))
+    else:
+        print("No Git metadata: run the review guard on the real PR branch before submission.")
 
     # Build and validate the actual downstream LeanPool checkout. A library
     # build alone does not check the card's challenge/submission theorem list.
