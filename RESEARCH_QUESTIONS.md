@@ -362,9 +362,12 @@ Exact homogeneous fixed points, stationary-chi rotating histories and transverse
 
 ## LeanNoetherDerivation
 
-[Reviewed revision 8723c1229](https://github.com/gpartin/LeanNoetherDerivation/tree/8723c122921019f7f9b12ab648ffa3a9e5e43a3a)
+[Reviewed revision c1e12f73c](https://github.com/gpartin/LeanNoetherDerivation/tree/c1e12f73c21a79b4b75c5584963c36107f1d52d3)
 
-Standalone balance-law project; no LeanPool submission yet.
+Standalone balance-law project; no LeanPool submission yet. The current revision
+adds exact reverse-edge/global and finite-region phase-current balance, a
+discrete first-moment law, and conditional continuous-time and continuum
+transfer interfaces; full stress-energy and physical charge remain open.
 
 ## LeanPauliDerivation
 

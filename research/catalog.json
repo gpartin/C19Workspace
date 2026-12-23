@@ -1582,8 +1582,8 @@
       "note": ""
     },
     "LeanNoetherDerivation": {
-      "rev": "8723c122921019f7f9b12ab648ffa3a9e5e43a3a",
-      "note": "Standalone balance-law project; no LeanPool submission yet."
+      "rev": "c1e12f73c21a79b4b75c5584963c36107f1d52d3",
+      "note": "Standalone finite v40.5 balance, first-moment, and conditional continuum-transfer project; no LeanPool submission yet."
     },
     "LeanGravityDerivation": {
       "rev": "dc0c63d353f2d241147eff7d3fd59e23cf5a8c4d",
