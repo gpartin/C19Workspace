@@ -20,7 +20,7 @@
     },
     "LeanGaugeDerivation": {
       "path": "Derivations/LeanGaugeDerivation",
-      "commit": "9a41153a1f01b37f91da00b0b65951a089609d7d",
+      "commit": "eea6edf6c1bb33493ff054595aa5933236370e81",
       "lane": "shared"
     },
     "LeanHiggsDerivation": {
@@ -80,7 +80,7 @@
     },
     "C19Core": {
       "path": "Core/C19Core",
-      "commit": "49a92eebe11889fa9c152906d7bf5aa3e10b93ff",
+      "commit": "acae965ebc823048a48dcaa8fd1e7d6a2b9b4435",
       "lane": "shared"
     },
     "LeanMaxwellDerivation": {
@@ -100,7 +100,7 @@
     },
     "LeanLensingDerivation": {
       "path": "Derivations/LeanLensingDerivation",
-      "commit": "f31ed0b43a137b9ae631fdd4804fb95d450ff195",
+      "commit": "9cef1e5764a19529d61f89c82e4a7b8f1fe382a8",
       "lane": "shared"
     },
     "leanrhdetivation": {
@@ -115,7 +115,7 @@
     },
     "LeanNewtonDerivation": {
       "path": "Derivations/LeanNewtonDerivation",
-      "commit": "67c9bc4b4597ee916459d38b4c2ce861e90a985e",
+      "commit": "1c93d5da6d01577a562c4151ae861ca9c691025b",
       "lane": "shared"
     },
     "LeanNoetherDerivation": {
@@ -147,7 +147,9 @@
   "dependency_pins": {
     "C19Core": [
       "0bf8f898a7d44ce08b3eb03e52262fed489e6a40",
-      "256162ba4119650411258c4776638458ad21a481"
+      "256162ba4119650411258c4776638458ad21a481",
+      "5c23753dadeb219dffe2400efdf8a5ca8737bae4",
+      "49a92eebe11889fa9c152906d7bf5aa3e10b93ff"
     ],
     "LeanDiracDerivation": [
       "ea8060a4994a36c8b0f7c457f859759a680bc1de",
