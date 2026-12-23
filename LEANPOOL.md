@@ -61,9 +61,12 @@ The precheck integrates the same guard for real Git checkouts. Scratch exports
 without Git metadata must be checked in the actual PR branch before submission.
 ## Review snapshot
 
-leanpool_review_snapshot.json records all 431 accepted files across the eleven
-C19 project cards at 107e1d58ff1c5c5275a41816e2765f057641bc4d. The blob IDs
-include proof bodies, challenge/submission wrappers, imports and metadata.
+`leanpool_review_snapshot_20261223.json` records all 456 accepted files across the
+twelve C19 project cards at 8938132eae6adad5e81f3ab615f919b72a5214b6 (PR #1506).
+The blob IDs include proof bodies, challenge/submission wrappers, imports and metadata.
+The earlier `leanpool_review_snapshot.json` (431 files, eleven cards at
+107e1d58ff1c5c5275a41816e2765f057641bc4d) is retained unchanged as historical evidence.
+Select it explicitly with `--snapshot leanpool_review_snapshot.json` if needed.
 After fetching official main, compare using:
 
     python -X utf8 leanpool_snapshot_diff.py --pool <PoolReview> --ref upstream/main
