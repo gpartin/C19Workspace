@@ -39,6 +39,48 @@ The proposed catalog maps each project to one proof owner. The five original pro
 
 The legacy C19FieldSectors package provides integration and compatibility for older clients. Its historic catalog identifier stays attached to the inverse-distance result. The package has no separate proposed card. C19Workspace coordinates builds and has no card.
 
+## Protect accepted review changes
+
+The actual proposed LeanPool Git branch must descend from a freshly fetched
+official main. Run the read-only guard before generating a replacement port and
+again before the standard precheck. It flags every changed/deleted existing
+Lean proof or YAML card (generated Imports files excluded), not only changes
+to theorem declarations. The baseline must be the exact accepted commit, not
+an old owner tag or a stale fork.
+
+    git -C <PoolReview> fetch upstream main
+    python -X utf8 leanpool_review_guard.py --pool <PoolReview> --review-base upstream/main
+
+Use origin/main instead if origin points at the official LeanPool repository.
+When a file is deliberately changed, supply --review-file <review.json> with
+the full base SHA and a changes mapping of each existing path to the specific
+statement/proof-body comparison explaining why the change retains or extends
+the reviewed work. This is a review acknowledgement, not a mathematical
+equivalence proof; the compiled proof and existing registry gates still run.
+The precheck integrates the same guard for real Git checkouts. Scratch exports
+without Git metadata must be checked in the actual PR branch before submission.
+## Review snapshot
+
+leanpool_review_snapshot.json records all 431 accepted files across the eleven
+C19 project cards at 107e1d58ff1c5c5275a41816e2765f057641bc4d. The blob IDs
+include proof bodies, challenge/submission wrappers, imports and metadata.
+After fetching official main, compare using:
+
+    python -X utf8 leanpool_snapshot_diff.py --pool <PoolReview> --ref upstream/main
+
+A difference is a review lead, not an equivalence decision. Backport proof
+changes to the owning native repository, verify them and update the current
+registry pins before opening the next PR. Keep historical evidence pins intact.
+
+## Historical publication edition (not a current submission template)
+
+The archived nine-project publication and its inventory remain pinned by
+historical_pins.json. The current registry can advance while the original
+publication evidence remains immutable. To reconstruct the historical edition
+use the explicit historical dependency checkouts. For current PRs, begin with
+fresh official LeanPool main and submit incremental owner-source changes;
+never regenerate today's port from the archived edition.diff snapshots.
+
 ## Verify the owner sources
 
 Use the pinned checkouts from the [workspace instructions](README.md). From the parent of Workspace, choose a new output directory and run

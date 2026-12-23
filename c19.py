@@ -16,6 +16,7 @@ ROOT = HERE.parent
 INDEX = HERE / "inventory"
 LOCK = json.loads((HERE / "projects.json").read_text())
 PROJECTS = LOCK["projects"]
+HISTORICAL = json.loads((HERE / "historical_pins.json").read_text())
 COMPANIONS = {
     "LeanKleinGordonDerivation": ("Bridge", "LeanKleinGordonDerivation"),
     "LeanRedShiftDerivation": ("Bridge", "RedshiftLWDerivation"),
@@ -99,7 +100,9 @@ def overrides(name, cache, companion=False):
             raise ValueError("different mathlib revision")
         if not re.fullmatch(r"[a-zA-Z0-9_-]+", dep):
             raise ValueError("invalid dependency name")
-        q = dependency(dep, d["rev"]) if dep in PROJECTS else (cache / dep).resolve()
+        # Lake's library name differs in case from the public owner checkout.
+        owner = "leanheisenbergderivation" if dep == "LeanHeisenbergDerivation" else dep
+        q = dependency(owner, d["rev"]) if owner in PROJECTS else (cache / dep).resolve()
         check_pin(q, d["rev"])
         fields = {k: d[k] for k in ("name", "scope", "manifestFile", "configFile", "inherited")}
         packages.append(dict(fields, type="path", dir=q.as_posix()))
@@ -176,8 +179,9 @@ def run_build(name, verify):
         elif name == "leanrhdetivation":
             run("lake", opt, "build", "LeanRHDerivation", "C19Core.Stationarity")
             run("lake", opt, "env", "lean", "-DwarningAsError=true", "Audit.lean")
-        elif name in ("C19Core", "LeanGravityDerivation", "LeanMuonDerivation", "LeanNewtonDerivation",
-                      "LeanMaxwellDerivation", "LeanDarkMatterDerivation", "LeanLensingDerivation"):
+        elif name in ("LeanBellDerivation", "LeanBornRuleDerivation", "LeanPauliDerivation", "leanheisenbergderivation", "C19Core", "LeanGravityDerivation",
+                      "LeanMuonDerivation", "LeanNewtonDerivation", "LeanMaxwellDerivation",
+                      "LeanDarkMatterDerivation", "LeanLensingDerivation"):
             run(sys.executable, "-B", "verify.py", opt)
             if name == "LeanDarkMatterDerivation":
                 print("Base audit only. V3 has a separate lensing pin and V3/verify.py.")
@@ -234,8 +238,8 @@ def validate():
     if sorted(r["previous_source"] for r in locations) != sorted(r["pinned_source"] for r in intended):
         raise ValueError("Incomplete migration index")
     for row in locations:
-        spec = PROJECTS[row["project"]]
-        if "/blob/" + spec["commit"] + "/" not in row["pinned_source"]:
+        pin = HISTORICAL["projects"][row["project"]]
+        if "/blob/" + pin + "/" not in row["pinned_source"]:
             raise ValueError("stale link " + row["pinned_source"])
     print("Registry and public source inventory OK")
 

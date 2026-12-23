@@ -1,8 +1,8 @@
 # Research questions across C19 repositories
 
-Reviewed 23 repositories. The register contains **24 tracked questions** and **60 possible extensions**.
+Reviewed 27 repositories. The register contains **28 tracked questions** and **60 possible extensions**.
 
-**9 answered in scope, 16 partial, 59 without a reviewed application here.** The categories below describe how each question entered the register. The proof links describe progress on the pinned revisions. An entry without a proof link means the review has no linked application. Search results alone never close an item.
+**12 answered in scope, 17 partial, 59 without a reviewed application here.** The categories below describe how each question entered the register. The proof links describe progress on the pinned revisions. An entry without a proof link means the review has no linked application. Search results alone never close an item.
 
 Links record the reviewed revisions. The [live workflow](https://github.com/gpartin/C19Workspace/actions/workflows/discovery.yml) searches current public branches, including additional owner questions in research-needs.json. Matches require review. To revise this list, edit [the catalog](research/catalog.json) and run `python -m research.inventory`.
 
@@ -10,11 +10,14 @@ Links record the reviewed revisions. The [live workflow](https://github.com/gpar
 |---|---:|---:|
 | [C19Core](#c19core) | 0 | 0 |
 | [C19FieldSectors](#c19fieldsectors) | 0 | 1 |
+| [LeanBellDerivation](#leanbellderivation) | 1 | 0 |
+| [LeanBornRuleDerivation](#leanbornrulederivation) | 1 | 0 |
 | [LeanDarkEnergyDerivation](#leandarkenergyderivation) | 1 | 4 |
 | [LeanDarkMatterDerivation](#leandarkmatterderivation) | 6 | 6 |
 | [LeanDiracDerivation](#leandiracderivation) | 1 | 8 |
 | [LeanGaugeDerivation](#leangaugederivation) | 1 | 4 |
 | [LeanGravityDerivation](#leangravityderivation) | 0 | 3 |
+| [leanheisenbergderivation](#leanheisenbergderivation) | 1 | 0 |
 | [LeanHiggsDerivation](#leanhiggsderivation) | 1 | 0 |
 | [LeanHiggsSelfCouplingDerivation](#leanhiggsselfcouplingderivation) | 0 | 0 |
 | [LeanKleinGordonDerivation](#leankleingordonderivation) | 1 | 6 |
@@ -26,6 +29,7 @@ Links record the reviewed revisions. The [live workflow](https://github.com/gpar
 | [LeanMetricDerivation](#leanmetricderivation) | 0 | 4 |
 | [LeanMuonDerivation](#leanmuonderivation) | 0 | 0 |
 | [LeanNewtonDerivation](#leannewtonderivation) | 1 | 0 |
+| [LeanPauliDerivation](#leanpauliderivation) | 1 | 0 |
 | [LeanRedShiftDerivation](#leanredshiftderivation) | 0 | 5 |
 | [LeanRedShiftPalomar](#leanredshiftpalomar) | 0 | 0 |
 | [leanrhdetivation](#leanrhdetivation) | 2 | 2 |
@@ -46,6 +50,24 @@ Integration example. See the Dirac, Maxwell and Gravity repositories for individ
 
 - [FIELD-JOINT](https://github.com/gpartin/C19FieldSectors/blob/c099487f0c91faddb242539acdfcc6f17c121903/results/stage2/THREE_SECTORS.md) · Extension · **Which sector readouts can coexist on one nontrivial preparation?**
   Respect the obstruction for the tested data. Separate launches do not establish coexistence.
+
+## LeanBellDerivation
+
+[Reviewed revision a1084ef86](https://github.com/gpartin/LeanBellDerivation/tree/a1084ef86da6621f56663863a1e8cfa473cbe45a)
+
+V3.7 histories give a sharp CHSH bound of 2 for separated bounded records on a common ensemble. Two distinct input pulses give an optical contrast score of 2 sqrt 2, which is not a two-detector correlation.
+
+- [BELL-CHSH](https://github.com/gpartin/LeanBellDerivation/blob/a1084ef86da6621f56663863a1e8cfa473cbe45a/STAGES.md) · Tracked · **Can two separated V3.7 detectors attain the single-system optical score on a common ensemble?**
+  **Answered in scope.** [`C19Bell.comparison`](https://github.com/gpartin/LeanBellDerivation/blob/a1084ef86da6621f56663863a1e8cfa473cbe45a/LeanBellDerivation.lean#L99) The joint score is bounded by 2. Some entry differs from the two-preparation optical table by at least (sqrt 2 - 1)/2. This requires bounded local records, settings outside the remote causal past and one common average. Optical contrasts alone do not supply joint outcomes.
+
+## LeanBornRuleDerivation
+
+[Reviewed revision 5231264b1](https://github.com/gpartin/LeanBornRuleDerivation/tree/5231264b102f002156e7f89bbd4efee2e8025807)
+
+Two simultaneous arms in the native V3.7 update have equal projection weights and an exact mirror-symmetry tie. Varying the reset phase alone does not guarantee equal counts. A physical detector mechanism and trial distribution remain open.
+
+- [BORN-COUNTS](https://github.com/gpartin/LeanBornRuleDerivation/blob/5231264b102f002156e7f89bbd4efee2e8025807/STAGES.md) · Tracked · **Can the native two-arm spin preparation produce exclusive persistent records with Born-rule frequencies?**
+  **Partial.** [`C19Born.no_universal_half`](https://github.com/gpartin/LeanBornRuleDerivation/blob/5231264b102f002156e7f89bbd4efee2e8025807/LeanBornRuleDerivation/Trials.lean#L64) Even distinct reset phases need not give equal frequencies for an arbitrary deterministic binary readout. Mirror-symmetric simultaneous arms remain tied under native evolution. This does not rule out a physically justified trial distribution or establish exclusive detector records or Born probabilities.
 
 ## LeanDarkEnergyDerivation
 
@@ -168,6 +190,15 @@ Integration example. See the Dirac, Maxwell and Gravity repositories for individ
 
 - [GR-TWO](https://github.com/gpartin/LeanGravityDerivation/blob/dc0c63d353f2d241147eff7d3fd59e23cf5a8c4d/README.md) · Extension · **Can two live bodies generate and respond to each other's field?**
   Derive mutual acceleration including backreaction rather than a prescribed source.
+
+## leanheisenbergderivation
+
+[Reviewed revision 2a47943df](https://github.com/gpartin/leanheisenbergderivation/tree/2a47943df4a08d96b7f576be3936fb00bf2bd116)
+
+Pinned proof branch with the sharp long-wave C19 bound and localized spectral spinors. No unique detector law follows from the current alone.
+
+- [HEIS-BOUND](https://github.com/gpartin/leanheisenbergderivation/blob/2a47943df4a08d96b7f576be3936fb00bf2bd116/STAGES.md) · Tracked · **Does a normalized packet obey a C19 position and momentum uncertainty bound with the long-wavelength constant one half?**
+  **Answered in scope.** [`C19Heisenberg.optimal`](https://github.com/gpartin/leanheisenbergderivation/blob/2a47943df4a08d96b7f576be3936fb00bf2bd116/LeanHeisenbergDerivation/Optimal.lean#L34) One half is the best uniform long-wave coefficient. Binomial envelopes approach it and a localized rest spinor inherits it. Finite-spacing packets retain a directional correction. The current alone does not determine an observable.
 
 ## LeanHiggsDerivation
 
@@ -327,6 +358,15 @@ Exact homogeneous fixed points, stationary-chi rotating histories and transverse
 
 - [GR-MOTION](https://github.com/gpartin/LeanNewtonDerivation/blob/67c9bc4b4597ee916459d38b4c2ce861e90a985e/STAGES.md) · Tracked · **Does the inverse-distance clock response imply orbital acceleration of a freely moving probe?**
   Connect the clock gradient to localized probe motion in the same populated history and control release-phase dependence.
+
+## LeanPauliDerivation
+
+[Reviewed revision f636dce3a](https://github.com/gpartin/LeanPauliDerivation/tree/f636dce3a4db38aabe84a502b57b552209236105)
+
+Spin uncertainty for the imported cubical generators with the common four-component packet normalization. Both rest polarizations attain the sharp coefficient.
+
+- [PAULI-SPIN](https://github.com/gpartin/LeanPauliDerivation/blob/f636dce3a4db38aabe84a502b57b552209236105/STAGES.md) · Tracked · **Do the cubical Dirac spin operators obey spin uncertainty for arbitrary nonzero finite packets?**
+  **Answered in scope.** [`C19Pauli.joint_packet`](https://github.com/gpartin/LeanPauliDerivation/blob/f636dce3a4db38aabe84a502b57b552209236105/LeanPauliDerivation.lean#L298) The same localized spectral sum satisfies the finite C19 position bound, the three cyclic spin inequalities and the spin variance identity. Both rest polarizations attain equality in the transverse pair. These are instantaneous normalized amplitudes. No probability law or time evolution is inferred.
 
 ## LeanRedShiftDerivation
 

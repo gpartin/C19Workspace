@@ -7,6 +7,14 @@ environment and keep sector-specific theorems in their own repositories.
 Keep local proofs, receipts, caches, and submission drafts out of this repository.
 The LeanPool integration is a downstream copy. It has no upstream write step.
 
+Before regenerating any port, fetch the current **official** LeanPool main and
+merge/rebase it into the proposed downstream branch (never reset owner work).
+Run leanpool_review_guard.py against that exact accepted base. For each changed
+existing Lean file or YAML card, record the specific old/new proof comparison
+in a review receipt; the gate rejects an outdated base or an unreviewed edit.
+Do not treat unchanged theorem names as proof-source parity: preserve reviewer
+refactors and optimizations as well as theorem types. Backport reviewer changes
+to the owner repositories and re-run their verification before a new port.
 Before submitting a LeanPool content update for any C19 derivation, run
 `python -X utf8 leanpool_precheck.py --pool <LeanPool checkout> --project <LeanPool module>`
 against the exact proposed port. Require a passing import-index check, project

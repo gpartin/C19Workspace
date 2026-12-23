@@ -37,8 +37,9 @@ def plans():
     for project, name in lock.items():
         check(name in c19.PROJECTS and name not in seen, f"duplicate or unknown owner {name}")
         seen.add(name)
-        owner = c19.source(name)
-        c19.check_pin(owner, c19.PROJECTS[name]["commit"])
+        pin = c19.HISTORICAL["projects"][name]
+        owner = c19.dependency(name, pin)
+        c19.check_pin(owner, pin)
         manifest = owner / "publication/sources.json"
         spec = json.loads(manifest.read_text(encoding="utf8"))
         check(spec["repository"] == name and spec["project"] == project, name)

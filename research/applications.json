@@ -123,5 +123,25 @@
     "Dent.Inference.Timing.robust_bias",
     "For each fixed off-threshold q and sufficiently small positive s, the sign of the local report minus the actual energy change survives independent fractional period errors bounded by |sensitivity (q-threshold)| s / (384 D). Threshold is strictly between 3 and 5.",
     "Local four-sample clock, kinetic change along the q launch family. No sign at equality, raw sample jitter law, arbitrary kinetic perturbation or regional claim."
+  ],
+  "HEIS-BOUND": [
+    "C19Heisenberg.optimal",
+    "One half is the best uniform long-wave coefficient. Binomial envelopes approach it and a localized rest spinor inherits it.",
+    "Finite-spacing packets retain a directional correction. The current alone does not determine an observable."
+  ],
+  "PAULI-SPIN": [
+    "C19Pauli.joint_packet",
+    "The same localized spectral sum satisfies the finite C19 position bound, the three cyclic spin inequalities and the spin variance identity. Both rest polarizations attain equality in the transverse pair.",
+    "These are instantaneous normalized amplitudes. No probability law or time evolution is inferred."
+  ],
+  "BORN-COUNTS": [
+    "C19Born.no_universal_half",
+    "Even distinct reset phases need not give equal frequencies for an arbitrary deterministic binary readout. Mirror-symmetric simultaneous arms remain tied under native evolution.",
+    "This does not rule out a physically justified trial distribution or establish exclusive detector records or Born probabilities."
+  ],
+  "BELL-CHSH": [
+    "C19Bell.comparison",
+    "The joint score is bounded by 2. Some entry differs from the two-preparation optical table by at least (sqrt 2 - 1)/2.",
+    "This requires bounded local records, settings outside the remote causal past and one common average. Optical contrasts alone do not supply joint outcomes."
   ]
 }

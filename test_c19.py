@@ -8,6 +8,62 @@ import c19
 
 
 class Registry(unittest.TestCase):
+    def test_pauli_resolves_case_sensitive_owner(self):
+        with TemporaryDirectory() as tmp, patch.object(c19, "ROOT", Path(tmp)), \
+                patch.object(c19, "check_pin"):
+            p = c19.source("LeanPauliDerivation")
+            p.mkdir(parents=True)
+            (p / "lean-toolchain").write_text(c19.LOCK["lean"])
+            owner = "leanheisenbergderivation"
+            dep = dict(name="LeanHeisenbergDerivation", scope="", inherited=False,
+                       rev=c19.PROJECTS[owner]["commit"], type="git",
+                       configFile="lakefile.toml", manifestFile="lake-manifest.json")
+            manifest = p / "lake-manifest.json"
+            manifest.write_text(json.dumps(dict(version="1.3.0", packages=[dep])))
+            linked = c19.overrides("LeanPauliDerivation", Path(tmp))
+            self.assertEqual(linked["packages"][0]["dir"], c19.source(owner).as_posix())
+            self.assertEqual(linked["packages"][0]["name"], dep["name"])
+            dep["rev"] = "0" * 40
+            manifest.write_text(json.dumps(dict(version="1.3.0", packages=[dep])))
+            with self.assertRaises(ValueError):
+                c19.overrides("LeanPauliDerivation", Path(tmp))
+
+    def test_born_resolves_pinned_pauli_dependency(self):
+        with TemporaryDirectory() as tmp, patch.object(c19, "ROOT", Path(tmp)), \
+                patch.object(c19, "HERE", Path(tmp)), patch.object(c19, "check_pin"):
+            p = c19.source("LeanBornRuleDerivation")
+            p.mkdir(parents=True)
+            (p / "lean-toolchain").write_text(c19.LOCK["lean"])
+            rev = "4d6ca526f85882fa2899958dbd1c8ad18bd9f071"
+            dep = dict(name="LeanPauliDerivation", scope="", inherited=False,
+                       rev=rev, type="git", configFile="lakefile.toml",
+                       manifestFile="lake-manifest.json")
+            (p / "lake-manifest.json").write_text(json.dumps(
+                dict(version="1.3.0", packages=[dep])))
+            linked = c19.overrides("LeanBornRuleDerivation", Path(tmp))
+            self.assertEqual(linked["packages"][0]["dir"],
+                             c19.dependency("LeanPauliDerivation", rev).as_posix())
+            self.assertNotEqual(linked["packages"][0]["dir"],
+                                c19.source("LeanPauliDerivation").as_posix())
+
+    def test_bell_resolves_pinned_born_dependency(self):
+        with TemporaryDirectory() as tmp, patch.object(c19, "ROOT", Path(tmp)), \
+                patch.object(c19, "HERE", Path(tmp)), patch.object(c19, "check_pin"):
+            p = c19.source("LeanBellDerivation")
+            p.mkdir(parents=True)
+            (p / "lean-toolchain").write_text(c19.LOCK["lean"])
+            rev = "c930649f21c6e2b3b2f2c90aeff3a74fea681242"
+            dep = dict(name="LeanBornRuleDerivation", scope="", inherited=False,
+                       rev=rev, type="git", configFile="lakefile.toml",
+                       manifestFile="lake-manifest.json")
+            (p / "lake-manifest.json").write_text(json.dumps(
+                dict(version="1.3.0", packages=[dep])))
+            linked = c19.overrides("LeanBellDerivation", Path(tmp))
+            self.assertEqual(linked["packages"][0]["dir"],
+                             c19.dependency("LeanBornRuleDerivation", rev).as_posix())
+            self.assertNotEqual(linked["packages"][0]["dir"],
+                                c19.source("LeanBornRuleDerivation").as_posix())
+
     def test_registry(self):
         c19.validate()
         self.assertEqual(len(c19.PROJECTS), len({c19.source(n) for n in c19.PROJECTS}))
