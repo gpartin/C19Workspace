@@ -16,6 +16,7 @@ ROOT = HERE.parent
 INDEX = HERE / "inventory"
 LOCK = json.loads((HERE / "projects.json").read_text())
 PROJECTS = LOCK["projects"]
+HISTORICAL = json.loads((HERE / "historical_pins.json").read_text())
 COMPANIONS = {
     "LeanKleinGordonDerivation": ("Bridge", "LeanKleinGordonDerivation"),
     "LeanRedShiftDerivation": ("Bridge", "RedshiftLWDerivation"),
@@ -237,8 +238,8 @@ def validate():
     if sorted(r["previous_source"] for r in locations) != sorted(r["pinned_source"] for r in intended):
         raise ValueError("Incomplete migration index")
     for row in locations:
-        spec = PROJECTS[row["project"]]
-        if "/blob/" + spec["commit"] + "/" not in row["pinned_source"]:
+        pin = HISTORICAL["projects"][row["project"]]
+        if "/blob/" + pin + "/" not in row["pinned_source"]:
             raise ValueError("stale link " + row["pinned_source"])
     print("Registry and public source inventory OK")
 

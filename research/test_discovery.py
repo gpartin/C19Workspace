@@ -48,8 +48,10 @@ class DiscoveryTests(unittest.TestCase):
         by_id = {q["id"]: q for q in index.BOOK["needs"]}
         for key, result in index.BOOK["reviewed_results"].items():
             name = by_id[key]["project"]
-            pin = sources.PROJECTS[name]["commit"]
-            self.assertEqual(index.BOOK["review"][name]["rev"], pin)
+            pin = index.BOOK["review"][name]["rev"]
+            registry = json.loads((index.BASE / "projects.json").read_text(encoding="utf8"))
+            allowed = [sources.PROJECTS[name]["commit"], *registry["dependency_pins"].get(name, [])]
+            self.assertIn(pin, allowed)
             self.assertIn(f"/{name}/blob/{pin}/{result['path']}#L{result['line']}", text)
             decl, scope, limit = index.APPLICATIONS[key]
             self.assertIn(f"[`{decl}`]", text)

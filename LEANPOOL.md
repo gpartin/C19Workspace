@@ -59,6 +59,28 @@ the reviewed work. This is a review acknowledgement, not a mathematical
 equivalence proof; the compiled proof and existing registry gates still run.
 The precheck integrates the same guard for real Git checkouts. Scratch exports
 without Git metadata must be checked in the actual PR branch before submission.
+## Review snapshot
+
+leanpool_review_snapshot.json records all 431 accepted files across the eleven
+C19 project cards at 107e1d58ff1c5c5275a41816e2765f057641bc4d. The blob IDs
+include proof bodies, challenge/submission wrappers, imports and metadata.
+After fetching official main, compare using:
+
+    python -X utf8 leanpool_snapshot_diff.py --pool <PoolReview> --ref upstream/main
+
+A difference is a review lead, not an equivalence decision. Backport proof
+changes to the owning native repository, verify them and update the current
+registry pins before opening the next PR. Keep historical evidence pins intact.
+
+## Historical publication edition (not a current submission template)
+
+The archived nine-project publication and its inventory remain pinned by
+historical_pins.json. The current registry can advance while the original
+publication evidence remains immutable. To reconstruct the historical edition
+use the explicit historical dependency checkouts. For current PRs, begin with
+fresh official LeanPool main and submit incremental owner-source changes;
+never regenerate today's port from the archived edition.diff snapshots.
+
 ## Verify the owner sources
 
 Use the pinned checkouts from the [workspace instructions](README.md). From the parent of Workspace, choose a new output directory and run
