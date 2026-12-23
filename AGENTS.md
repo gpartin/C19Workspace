@@ -7,6 +7,17 @@ environment and keep sector-specific theorems in their own repositories.
 Keep local proofs, receipts, caches, and submission drafts out of this repository.
 The LeanPool integration is a downstream copy. It has no upstream write step.
 
+## Registry and research catalog changes
+
+After changing `projects.json` or `research/catalog.json`, run
+`python -X utf8 -m research.inventory` and include any generated changes to
+`RESEARCH_QUESTIONS.md` in the same commit. This applies to revision-only pin
+updates as well as adding projects. Before publishing, run all registry CI
+checks: `python -X utf8 test_c19.py`,
+`python -X utf8 -m unittest research.test_discovery`,
+`python -X utf8 audit/test_compare.py`, `python -X utf8 c19.py clone --dry-run`,
+and `python -X utf8 c19.py new LeanExample --dry-run`.
+
 Before regenerating any port, fetch the current **official** LeanPool main and
 merge/rebase it into the proposed downstream branch (never reset owner work).
 Run leanpool_review_guard.py against that exact accepted base. For each changed

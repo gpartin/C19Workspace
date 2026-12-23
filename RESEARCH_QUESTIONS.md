@@ -362,7 +362,7 @@ Exact homogeneous fixed points, stationary-chi rotating histories and transverse
 
 ## LeanNoetherDerivation
 
-[Reviewed revision e84fbc612](https://github.com/gpartin/LeanNoetherDerivation/tree/e84fbc6122ac95c65246fb5de43e4494ecc34905)
+[Reviewed revision 8723c1229](https://github.com/gpartin/LeanNoetherDerivation/tree/8723c122921019f7f9b12ab648ffa3a9e5e43a3a)
 
 Standalone balance-law project; no LeanPool submission yet.
 
