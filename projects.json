@@ -108,6 +108,11 @@
       "commit": "03fc0704e7e024985036788ef97f327de2b4f4d6",
       "lane": "shared"
     },
+    "LeanMuonDerivation": {
+      "path": "Derivations/LeanMuonDerivation",
+      "commit": "c6130102ad4aa19314812ea0788d842e3fe1b922",
+      "lane": "shared"
+    },
     "LeanNewtonDerivation": {
       "path": "Derivations/LeanNewtonDerivation",
       "commit": "3690d6440ff462266290bdbdd2477abac61bf36c",

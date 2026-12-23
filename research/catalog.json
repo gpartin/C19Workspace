@@ -12,6 +12,7 @@
     "LeanKleinGordonDerivation": "v40.5 · transverse branch",
     "LeanMaxwellDerivation": "v40.5 · prepared radiation",
     "LeanSchrodingerDerivation": "c40 · conditional mass-shell handoff",
+    "LeanMuonDerivation": "v40.5 · homogeneous rest-spectrum constraints",
     "LeanNewtonDerivation": "v40.5 - material release and Newtonian motion",
     "LeanGravityDerivation": "v40.5 · weak static calibration",
     "LeanLorentzInvariance": "v40.5 · specified branches and limiting regime",
@@ -1424,6 +1425,10 @@
     }
   ],
   "review": {
+    "LeanMuonDerivation": {
+      "rev": "c6130102ad4aa19314812ea0788d842e3fe1b922",
+      "note": "Exact homogeneous fixed points, stationary-chi rotating histories and transverse stiffness bounds. The coupled rest spectrum and spin readout remain open."
+    },
     "C19FieldSectors": {
       "rev": "c099487f0c91faddb242539acdfcc6f17c121903",
       "note": "Integration example. See the Dirac, Maxwell and Gravity repositories for individual sector results."
