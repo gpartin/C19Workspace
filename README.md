@@ -105,6 +105,7 @@ dependency against the owner's manifest before running.
 | Derivations/LeanMaxwellDerivation | Axial wave, readout and its Maxwell limit |
 | Derivations/LeanNewtonDerivation | GR-MOTION, material release and the Newtonian test-body limit. Imports LeanGravityDerivation and C19Core |
 | Derivations/LeanGravityDerivation | Weak clock response, Green function and inverse-distance limit. Two-body motion remains outside the result |
+| Derivations/LeanMuonDerivation | Homogeneous rest-spectrum constraints from the native action |
 | Integration/C19FieldSectors | Legacy import paths, simultaneous statement of separate sector results and distinct-launch obstruction |
 | Derivations/LeanGaugeDerivation | Gauge geometry, phase current, charge and obstructions |
 | Derivations/LeanMetricDerivation | Optical metric and boundary checks |

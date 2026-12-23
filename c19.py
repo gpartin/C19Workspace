@@ -179,7 +179,8 @@ def run_build(name, verify):
             run("lake", opt, "build", "LeanRHDerivation", "C19Core.Stationarity")
             run("lake", opt, "env", "lean", "-DwarningAsError=true", "Audit.lean")
         elif name in ("LeanBellDerivation", "LeanBornRuleDerivation", "LeanPauliDerivation", "leanheisenbergderivation", "C19Core", "LeanGravityDerivation",
-                      "LeanNewtonDerivation", "LeanMaxwellDerivation", "LeanDarkMatterDerivation", "LeanLensingDerivation"):
+                      "LeanMuonDerivation", "LeanNewtonDerivation", "LeanMaxwellDerivation",
+                      "LeanDarkMatterDerivation", "LeanLensingDerivation"):
             run(sys.executable, "-B", "verify.py", opt)
             if name == "LeanDarkMatterDerivation":
                 print("Base audit only. V3 has a separate lensing pin and V3/verify.py.")

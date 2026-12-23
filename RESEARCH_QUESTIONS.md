@@ -1,6 +1,6 @@
 # Research questions across C19 repositories
 
-Reviewed 26 repositories. The register contains **28 tracked questions** and **60 possible extensions**.
+Reviewed 27 repositories. The register contains **28 tracked questions** and **60 possible extensions**.
 
 **12 answered in scope, 17 partial, 59 without a reviewed application here.** The categories below describe how each question entered the register. The proof links describe progress on the pinned revisions. An entry without a proof link means the review has no linked application. Search results alone never close an item.
 
@@ -27,6 +27,7 @@ Links record the reviewed revisions. The [live workflow](https://github.com/gpar
 | [LeanLorentzInvariance](#leanlorentzinvariance) | 0 | 5 |
 | [LeanMaxwellDerivation](#leanmaxwellderivation) | 0 | 6 |
 | [LeanMetricDerivation](#leanmetricderivation) | 0 | 4 |
+| [LeanMuonDerivation](#leanmuonderivation) | 0 | 0 |
 | [LeanNewtonDerivation](#leannewtonderivation) | 1 | 0 |
 | [LeanPauliDerivation](#leanpauliderivation) | 1 | 0 |
 | [LeanRedShiftDerivation](#leanredshiftderivation) | 0 | 5 |
@@ -344,6 +345,12 @@ Submission copy. Follow LeanKleinGordonDerivation for questions.
 
 - [METRIC-UNIVERSAL](https://github.com/gpartin/LeanMetricDerivation/blob/78c2e905633ab54fa332d88a42b35d6fb9e3e9d6/README.md) · Extension · **Do different signals and freely moving massive probes infer one metric?**
   Compare branches and derive probe paths rather than assigning geodesics.
+
+## LeanMuonDerivation
+
+[Reviewed revision c6130102a](https://github.com/gpartin/LeanMuonDerivation/tree/c6130102ad4aa19314812ea0788d842e3fe1b922)
+
+Exact homogeneous fixed points, stationary-chi rotating histories and transverse stiffness bounds. The coupled rest spectrum and spin readout remain open.
 
 ## LeanNewtonDerivation
 
