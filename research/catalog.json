@@ -1582,8 +1582,8 @@
       "note": ""
     },
     "LeanNoetherDerivation": {
-      "rev": "44e88850d109dbcee56e5a35892f2ca0ac553e59",
-      "note": "Standalone finite v40.5 balance, action-pair, first-moment, finite Noether certificate, and conditional continuum-transfer project; no LeanPool submission yet."
+      "rev": "71b945b7317738354e78374d3c0260082a15e76a",
+      "note": "Standalone finite v40.5 balance, action-pair, first-moment, finite Noether certificate, and typed conditional stress-energy transfer project; no LeanPool submission yet."
     },
     "LeanGravityDerivation": {
       "rev": "dc0c63d353f2d241147eff7d3fd59e23cf5a8c4d",

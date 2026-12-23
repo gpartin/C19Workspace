@@ -362,9 +362,9 @@ Exact homogeneous fixed points, stationary-chi rotating histories and transverse
 
 ## LeanNoetherDerivation
 
-[Reviewed revision 44e88850d](https://github.com/gpartin/LeanNoetherDerivation/tree/44e88850d109dbcee56e5a35892f2ca0ac553e59)
+[Reviewed revision 71b945b73](https://github.com/gpartin/LeanNoetherDerivation/tree/71b945b7317738354e78374d3c0260082a15e76a)
 
-Standalone finite v40.5 balance, action-pair, first-moment, finite Noether certificate, and conditional continuum-transfer project; no LeanPool submission yet.
+Standalone finite v40.5 balance, action-pair, first-moment, finite Noether certificate, and typed conditional stress-energy transfer project; no LeanPool submission yet.
 
 ## LeanPauliDerivation
 
