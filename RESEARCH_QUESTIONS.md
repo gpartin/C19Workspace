@@ -1,6 +1,6 @@
 # Research questions across C19 repositories
 
-Reviewed 27 repositories. The register contains **28 tracked questions** and **60 possible extensions**.
+Reviewed 28 repositories. The register contains **28 tracked questions** and **60 possible extensions**.
 
 **12 answered in scope, 17 partial, 59 without a reviewed application here.** The categories below describe how each question entered the register. The proof links describe progress on the pinned revisions. An entry without a proof link means the review has no linked application. Search results alone never close an item.
 
@@ -29,6 +29,7 @@ Links record the reviewed revisions. The [live workflow](https://github.com/gpar
 | [LeanMetricDerivation](#leanmetricderivation) | 0 | 4 |
 | [LeanMuonDerivation](#leanmuonderivation) | 0 | 0 |
 | [LeanNewtonDerivation](#leannewtonderivation) | 1 | 0 |
+| [LeanNoetherDerivation](#leannoetherderivation) | 0 | 0 |
 | [LeanPauliDerivation](#leanpauliderivation) | 1 | 0 |
 | [LeanRedShiftDerivation](#leanredshiftderivation) | 0 | 5 |
 | [LeanRedShiftPalomar](#leanredshiftpalomar) | 0 | 0 |
@@ -358,6 +359,12 @@ Exact homogeneous fixed points, stationary-chi rotating histories and transverse
 
 - [GR-MOTION](https://github.com/gpartin/LeanNewtonDerivation/blob/67c9bc4b4597ee916459d38b4c2ce861e90a985e/STAGES.md) · Tracked · **Does the inverse-distance clock response imply orbital acceleration of a freely moving probe?**
   Connect the clock gradient to localized probe motion in the same populated history and control release-phase dependence.
+
+## LeanNoetherDerivation
+
+[Reviewed revision e84fbc612](https://github.com/gpartin/LeanNoetherDerivation/tree/e84fbc6122ac95c65246fb5de43e4494ecc34905)
+
+Standalone balance-law project; no LeanPool submission yet.
 
 ## LeanPauliDerivation
 
