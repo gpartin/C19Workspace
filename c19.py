@@ -179,7 +179,7 @@ def run_build(name, verify):
         elif name == "leanrhdetivation":
             run("lake", opt, "build", "LeanRHDerivation", "C19Core.Stationarity")
             run("lake", opt, "env", "lean", "-DwarningAsError=true", "Audit.lean")
-        elif name in ("LeanBellDerivation", "LeanBornRuleDerivation", "LeanPauliDerivation", "leanheisenbergderivation", "C19Core", "LeanGravityDerivation",
+        elif name in ("LeanTeleportationDerivation", "LeanBellDerivation", "LeanBornRuleDerivation", "LeanPauliDerivation", "leanheisenbergderivation", "C19Core", "LeanGravityDerivation",
                       "LeanMuonDerivation", "LeanNewtonDerivation", "LeanMaxwellDerivation",
                       "LeanDarkMatterDerivation", "LeanLensingDerivation"):
             run(sys.executable, "-B", "verify.py", opt)

@@ -143,5 +143,10 @@
     "C19Bell.comparison",
     "The joint score is bounded by 2. Some entry differs from the two-preparation optical table by at least (sqrt 2 - 1)/2.",
     "This requires bounded local records, settings outside the remote causal past and one common average. Optical contrasts alone do not supply joint outcomes."
+  ],
+  "TELE-RECOVERY": [
+    "C19Teleportation.teleportation",
+    "The same unequal-energy record gives quarter weights, exact two-bit recovery and a maximally mixed unread receiver for unit inputs.",
+    "This is a coefficient identity with specified protocol operations."
   ]
 }

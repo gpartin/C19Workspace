@@ -28,6 +28,7 @@ The proposed catalog maps each project to one proof owner. The five original pro
 | LeanPool module | Owner repository |
 | --- | --- |
 | C19Core | C19Core |
+| C19Teleportation | LeanTeleportationDerivation |
 | C19Gauge | LeanGaugeDerivation |
 | C19OpticalMetric | LeanMetricDerivation |
 | C19Maxwell | LeanMaxwellDerivation |
