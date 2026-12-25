@@ -23,7 +23,8 @@
     "leanrhdetivation": "C19 directional arithmetic · no physical identification",
     "leanheisenbergderivation": "v40.5 · static C19 uncertainty and long-wavelength readout",
     "LeanPauliDerivation": "v40.5 · cubical spin and uncertainty of four-component packets",
-    "LeanBornRuleDerivation": "v40.5 · native two-arm spin detector and counting obstructions"
+    "LeanBornRuleDerivation": "v40.5 · native two-arm spin detector and counting obstructions",
+    "LeanTeleportationDerivation": "V3.7 · cubical Bell basis and teleportation readout"
   },
   "aliases": {
     "deflection": [
@@ -1498,6 +1499,22 @@
         "C19Born.no_universal_half"
       ],
       "kind": "open"
+    },
+    {
+      "id": "TELE-RECOVERY",
+      "project": "LeanTeleportationDerivation",
+      "question": "Does the normalized alternating record give exact teleportation with a two-bit label and an input-independent unread receiver?",
+      "gap": "Outcome selection and physical implementation remain separate.",
+      "source": "STAGES.md",
+      "topics": [
+        "geometry",
+        "action"
+      ],
+      "known": [
+        "C19Teleportation.teleportation",
+        "C19Teleportation.native_channel"
+      ],
+      "kind": "open"
     }
   ],
   "review": {
@@ -1612,6 +1629,10 @@
     "LeanBornRuleDerivation": {
       "rev": "5231264b102f002156e7f89bbd4efee2e8025807",
       "note": "Two simultaneous arms in the native V3.7 update have equal projection weights and an exact mirror-symmetry tie. Varying the reset phase alone does not guarantee equal counts. A physical detector mechanism and trial distribution remain open."
+    },
+    "LeanTeleportationDerivation": {
+      "rev": "e553c8da81a00850f071ab58772dca1fff2b70ce",
+      "note": "Teleportation is an identity on a specified spin readout. No recorded outcome or physical implementation is derived."
     }
   },
   "reviewed_results": {
@@ -1759,6 +1780,11 @@
       "path": "LeanBornRuleDerivation/Trials.lean",
       "line": 64,
       "status": "partial"
+    },
+    "TELE-RECOVERY": {
+      "path": "LeanTeleportationDerivation.lean",
+      "line": 38,
+      "status": "answered in scope"
     }
   }
 }

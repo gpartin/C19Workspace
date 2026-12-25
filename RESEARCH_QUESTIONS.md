@@ -1,8 +1,8 @@
 # Research questions across C19 repositories
 
-Reviewed 28 repositories. The register contains **28 tracked questions** and **60 possible extensions**.
+Reviewed 29 repositories. The register contains **29 tracked questions** and **60 possible extensions**.
 
-**12 answered in scope, 17 partial, 59 without a reviewed application here.** The categories below describe how each question entered the register. The proof links describe progress on the pinned revisions. An entry without a proof link means the review has no linked application. Search results alone never close an item.
+**13 answered in scope, 17 partial, 59 without a reviewed application here.** The categories below describe how each question entered the register. The proof links describe progress on the pinned revisions. An entry without a proof link means the review has no linked application. Search results alone never close an item.
 
 Links record the reviewed revisions. The [live workflow](https://github.com/gpartin/C19Workspace/actions/workflows/discovery.yml) searches current public branches, including additional owner questions in research-needs.json. Matches require review. To revise this list, edit [the catalog](research/catalog.json) and run `python -m research.inventory`.
 
@@ -36,6 +36,7 @@ Links record the reviewed revisions. The [live workflow](https://github.com/gpar
 | [leanrhdetivation](#leanrhdetivation) | 2 | 2 |
 | [LeanSchrodingerDerivation](#leanschrodingerderivation) | 0 | 5 |
 | [LeanSchrodingerPalomar](#leanschrodingerpalomar) | 0 | 0 |
+| [LeanTeleportationDerivation](#leanteleportationderivation) | 1 | 0 |
 
 ## C19Core
 
@@ -442,3 +443,12 @@ Separate arithmetic project. Its questions do not assert a physical result.
 [Reviewed revision bb837a7e7](https://github.com/gpartin/LeanSchrodingerPalomar/tree/bb837a7e7d12660704db514091590741db442c11)
 
 Submission copy. Follow LeanSchrodingerDerivation for questions.
+
+## LeanTeleportationDerivation
+
+[Reviewed revision e553c8da8](https://github.com/gpartin/LeanTeleportationDerivation/tree/e553c8da81a00850f071ab58772dca1fff2b70ce)
+
+Teleportation is an identity on a specified spin readout. No recorded outcome or physical implementation is derived.
+
+- [TELE-RECOVERY](https://github.com/gpartin/LeanTeleportationDerivation/blob/e553c8da81a00850f071ab58772dca1fff2b70ce/STAGES.md) · Tracked · **Does the normalized alternating record give exact teleportation with a two-bit label and an input-independent unread receiver?**
+  **Answered in scope.** [`C19Teleportation.teleportation`](https://github.com/gpartin/LeanTeleportationDerivation/blob/e553c8da81a00850f071ab58772dca1fff2b70ce/LeanTeleportationDerivation.lean#L38) The same unequal-energy record gives quarter weights, exact two-bit recovery and a maximally mixed unread receiver for unit inputs. This is a coefficient identity with specified protocol operations.
