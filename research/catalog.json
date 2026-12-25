@@ -1631,7 +1631,7 @@
       "note": "Two simultaneous arms in the native V3.7 update have equal projection weights and an exact mirror-symmetry tie. Varying the reset phase alone does not guarantee equal counts. A physical detector mechanism and trial distribution remain open."
     },
     "LeanTeleportationDerivation": {
-      "rev": "e553c8da81a00850f071ab58772dca1fff2b70ce",
+      "rev": "2ce5cec9443dea9d4963b02dd38afdae9751f388",
       "note": "Teleportation is an identity on a specified spin readout. No recorded outcome or physical implementation is derived."
     }
   },

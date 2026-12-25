@@ -145,7 +145,7 @@
     },
     "LeanTeleportationDerivation": {
       "path": "Derivations/LeanTeleportationDerivation",
-      "commit": "e553c8da81a00850f071ab58772dca1fff2b70ce",
+      "commit": "2ce5cec9443dea9d4963b02dd38afdae9751f388",
       "lane": "shared"
     }
   },

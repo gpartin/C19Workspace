@@ -446,9 +446,9 @@ Submission copy. Follow LeanSchrodingerDerivation for questions.
 
 ## LeanTeleportationDerivation
 
-[Reviewed revision e553c8da8](https://github.com/gpartin/LeanTeleportationDerivation/tree/e553c8da81a00850f071ab58772dca1fff2b70ce)
+[Reviewed revision 2ce5cec94](https://github.com/gpartin/LeanTeleportationDerivation/tree/2ce5cec9443dea9d4963b02dd38afdae9751f388)
 
 Teleportation is an identity on a specified spin readout. No recorded outcome or physical implementation is derived.
 
-- [TELE-RECOVERY](https://github.com/gpartin/LeanTeleportationDerivation/blob/e553c8da81a00850f071ab58772dca1fff2b70ce/STAGES.md) · Tracked · **Does the normalized alternating record give exact teleportation with a two-bit label and an input-independent unread receiver?**
-  **Answered in scope.** [`C19Teleportation.teleportation`](https://github.com/gpartin/LeanTeleportationDerivation/blob/e553c8da81a00850f071ab58772dca1fff2b70ce/LeanTeleportationDerivation.lean#L38) The same unequal-energy record gives quarter weights, exact two-bit recovery and a maximally mixed unread receiver for unit inputs. This is a coefficient identity with specified protocol operations.
+- [TELE-RECOVERY](https://github.com/gpartin/LeanTeleportationDerivation/blob/2ce5cec9443dea9d4963b02dd38afdae9751f388/STAGES.md) · Tracked · **Does the normalized alternating record give exact teleportation with a two-bit label and an input-independent unread receiver?**
+  **Answered in scope.** [`C19Teleportation.teleportation`](https://github.com/gpartin/LeanTeleportationDerivation/blob/2ce5cec9443dea9d4963b02dd38afdae9751f388/LeanTeleportationDerivation.lean#L38) The same unequal-energy record gives quarter weights, exact two-bit recovery and a maximally mixed unread receiver for unit inputs. This is a coefficient identity with specified protocol operations.
