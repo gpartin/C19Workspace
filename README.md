@@ -8,6 +8,8 @@ Lake manifest without the workspace or LeanPool.
 [Migration audit](audit/README.md) | [Current pins](projects.json) | [Original source search](ProofIndex.html) |
 [Current declaration locations](inventory/locations.csv) | [LeanPool handoff](LEANPOOL.md)
 
+[Paper version registry](paper_registry.json) | [Paper maintenance procedure](PAPER_MAINTENANCE.md)
+
 The [publication verifier](LEANPOOL.md) reconstructs the reviewed Lean sources from nine independent owner repositories. It can also compare them against a local catalog checkout, declaration by declaration.
 
 ## Before starting a proof

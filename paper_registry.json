@@ -1,0 +1,445 @@
+{
+  "schema_version": 1,
+  "checked_utc": "2026-12-25T23:55:48.803375+00:00",
+  "description": "One entry per Zenodo concept DOI family. The latest verified version DOI identifies an immutable preprint edition. Source pins identify the edition only where verified; missing pins are explicit. Review status concerns paper maintenance, not empirical validation or peer review.",
+  "papers": [
+    {
+      "repositories": [
+        "LeanDiracDerivation"
+      ],
+      "title": "A Lean Verified Derivation of the Free Linearized Dirac Equation from a Two Field C19 Lattice Action",
+      "concept_doi": "10.5281/zenodo.24444103",
+      "version_doi": "10.5281/zenodo.24444104",
+      "version": "v2.0.0",
+      "license": "cc-by-4.0",
+      "publication_date": "2026-11-22",
+      "source_pins": [
+        "https://github.com/gpartin/LeanDiracDerivation/tree/e009e580f51e25c8d6184d74d5ea9a520000cf74"
+      ],
+      "leanpool_references": [
+        "https://github.com/LeanPool/lean-pool/tree/main/LeanPool%2FC19FieldSectors"
+      ],
+      "file_checksums": {
+        "Lean_LFM_to_Dirac_Derivation_V2_Preprint.pdf": "md5:3603e180b6f8b9cbb58c2cb6a5ab4bbf"
+      },
+      "review_status": "revision_required",
+      "review_note": "Archived v2.0.0 pins B=1197; current native action and new scoped results materially differ.",
+      "source_pin_status": "verified",
+      "prior_versions": []
+    },
+    {
+      "repositories": [
+        "LeanGravityDerivation",
+        "C19FieldSectors"
+      ],
+      "title": "Machine-Checked Weak-Field Clock Sourcing from a Directed C19 Lattice Action",
+      "concept_doi": "10.5281/zenodo.24899714",
+      "version_doi": "10.5281/zenodo.24899715",
+      "version": "V1.0",
+      "license": "cc-by-nc-nd-4.0",
+      "publication_date": "2026-12-06",
+      "source_pins": [],
+      "leanpool_references": [
+        "https://github.com/LeanPool/lean-pool/tree/main/LeanPool%2FC19FieldSectors"
+      ],
+      "file_checksums": {
+        "LFM_PAPER_121_LeanEinstein_Stage2_v1.0.0.pdf": "md5:ea700aa3746da83d4ef8a413aeaf0a07"
+      },
+      "review_status": "current",
+      "review_note": "Reorganization and wrapper reuse preserve archived main declarations.",
+      "source_pin_status": "missing",
+      "prior_versions": []
+    },
+    {
+      "repositories": [
+        "LeanKleinGordonDerivation"
+      ],
+      "title": "A Lean Verified Derivation of Klein-Gordon and Schrödinger Limits from a Two Field C19 Lattice Action",
+      "concept_doi": "10.5281/zenodo.25028150",
+      "version_doi": "10.5281/zenodo.25028151",
+      "version": "V1.0",
+      "license": "cc-by-nc-nd-4.0",
+      "publication_date": "2026-12-09",
+      "source_pins": [],
+      "leanpool_references": [],
+      "file_checksums": {
+        "lean_v405_to_kg_schrodinger.pdf": "md5:cc89a60137396ec4a4d53fc9bbb72787"
+      },
+      "review_status": "revision_required",
+      "review_note": "New nonlinear finite-horizon shadowing and calibrated tail/readout results.",
+      "source_pin_status": "missing",
+      "prior_versions": []
+    },
+    {
+      "repositories": [
+        "LeanGaugeDerivation"
+      ],
+      "title": "Two conserved currents on the C19 lattice: Matter phase and the effective Maxwell source",
+      "concept_doi": "10.5281/zenodo.25253248",
+      "version_doi": "10.5281/zenodo.25253249",
+      "version": null,
+      "license": "cc-by-nc-nd-4.0",
+      "publication_date": "2026-12-15",
+      "source_pins": [],
+      "leanpool_references": [],
+      "file_checksums": {
+        "two-currents.pdf": "md5:8ad15ee4381bc6eebe07317c202fa8c1"
+      },
+      "review_status": "current",
+      "review_note": "Regional operational charge packages already-archived pointwise continuity; no substantive new accepted conclusion.",
+      "source_pin_status": "missing",
+      "prior_versions": []
+    },
+    {
+      "repositories": [
+        "LeanMetricDerivation"
+      ],
+      "title": "A χ-regulated local optical metric on the C19 lattice",
+      "concept_doi": "10.5281/zenodo.25305647",
+      "version_doi": "10.5281/zenodo.25305648",
+      "version": "1.0.0",
+      "license": "cc-by-nc-nd-4.0",
+      "publication_date": "2026-12-16",
+      "source_pins": [
+        "https://github.com/gpartin/LeanMetricDerivation/tree/8b01b216ff3f9ea58f01e04bce61d60f05f3f103"
+      ],
+      "leanpool_references": [],
+      "file_checksums": {
+        "C19-Optical-Metric-v1.pdf": "md5:a0cbef0255e1b3fe9014be5508770711"
+      },
+      "review_status": "revision_required",
+      "review_note": "New material clock reconstruction, timing ambiguity, conditional radar and local return.",
+      "source_pin_status": "verified",
+      "prior_versions": []
+    },
+    {
+      "repositories": [
+        "LeanDarkEnergyDerivation"
+      ],
+      "title": "Ordered pulse shifts and opposite rate comparisons in a cubic lattice",
+      "concept_doi": "10.5281/zenodo.25306922",
+      "version_doi": "10.5281/zenodo.25306923",
+      "version": "1.0.0",
+      "license": "cc-by-4.0",
+      "publication_date": "2026-12-16",
+      "source_pins": [],
+      "leanpool_references": [],
+      "file_checksums": {
+        "C19Pulse-v1.pdf": "md5:0951a06d7e4e56547f8ec078182a563c"
+      },
+      "review_status": "revision_required",
+      "review_note": "New native action equivalence and material pickup/radial rate identifiability.",
+      "source_pin_status": "missing",
+      "prior_versions": []
+    },
+    {
+      "repositories": [
+        "LeanLorentzInvariance"
+      ],
+      "title": "Quantitative Lorentz Bounds for Free Waves on a Reciprocal C19 Cubic Lattice",
+      "concept_doi": "10.5281/zenodo.25642120",
+      "version_doi": "10.5281/zenodo.25642121",
+      "version": "1.0",
+      "license": "cc-by-nc-nd-4.0",
+      "publication_date": "2026-12-25",
+      "source_pins": [
+        "https://github.com/gpartin/LeanLorentzInvariance/tree/94c3efda9308da76dadab1518737b65802139dff"
+      ],
+      "leanpool_references": [
+        "https://github.com/LeanPool/lean-pool/pull/1325",
+        "https://github.com/LeanPool/lean-pool/pull/1339"
+      ],
+      "file_checksums": {
+        "c19_lorentz_bounds.pdf": "md5:f3e831362877b7e562739534ba657c4a",
+        "c19_lorentz_bounds.tex": "md5:9d797153b0420d2ba1df2fca71999266"
+      },
+      "review_status": "current",
+      "review_note": "New preprint verified Dec 25; status is paper scope, not a claim of empirical validation.",
+      "source_pin_status": "verified",
+      "prior_versions": []
+    },
+    {
+      "repositories": [
+        "LeanMaxwellDerivation"
+      ],
+      "title": "Source-free Maxwell waves and nonlinear packet compatibility from a two-field C19 lattice action: A machine-checked derivation of optical transport and its local energy limits",
+      "concept_doi": "10.5281/zenodo.25642123",
+      "version_doi": "10.5281/zenodo.25642124",
+      "version": "1.0",
+      "license": "cc-by-nc-nd-4.0",
+      "publication_date": "2026-12-25",
+      "source_pins": [
+        "https://github.com/gpartin/LeanMaxwellDerivation/tree/880d86a25bf6af6e7746e4ba72f451f371d12b4a"
+      ],
+      "leanpool_references": [
+        "https://github.com/LeanPool/lean-pool/pull/1396",
+        "https://github.com/LeanPool/lean-pool/pull/1443"
+      ],
+      "file_checksums": {
+        "C19-Maxwell-Preprint-v1.pdf": "md5:ae2b1af5f4031ef4262bd4c653b3e45a",
+        "C19-Maxwell-Preprint-v1.tex": "md5:3c9ea5b934d9906d9dbf1bcac89563be"
+      },
+      "review_status": "current",
+      "review_note": "New preprint verified Dec 25; status is paper scope, not a claim of empirical validation.",
+      "source_pin_status": "verified",
+      "prior_versions": []
+    },
+    {
+      "repositories": [
+        "LeanNewtonDerivation"
+      ],
+      "title": "Native C19 clock gradients, material-current identities and obstructions to Newtonian closure",
+      "concept_doi": "10.5281/zenodo.25642126",
+      "version_doi": "10.5281/zenodo.25642127",
+      "version": "1.0",
+      "license": "cc-by-nc-nd-4.0",
+      "publication_date": "2026-12-25",
+      "source_pins": [
+        "https://github.com/gpartin/LeanNewtonDerivation/tree/6498d0d098fa7bd4f2689345f05f401d1e7dc9da"
+      ],
+      "leanpool_references": [
+        "https://github.com/LeanPool/lean-pool/pull/1506"
+      ],
+      "file_checksums": {
+        "LeanNewtonDerivation.pdf": "md5:323a80b0efad22e85e0edcdc9e1997df",
+        "LeanNewtonDerivation.tex": "md5:cab670827891d4164dd5a6be58748ce1"
+      },
+      "review_status": "current",
+      "review_note": "New preprint verified Dec 25; status is paper scope, not a claim of empirical validation.",
+      "source_pin_status": "verified",
+      "prior_versions": []
+    },
+    {
+      "repositories": [
+        "LeanLensingDerivation"
+      ],
+      "title": "Finite-time transverse energy transport in a nonlinear C19 lattice",
+      "concept_doi": "10.5281/zenodo.25642128",
+      "version_doi": "10.5281/zenodo.25642129",
+      "version": "1.0",
+      "license": "cc-by-nc-nd-4.0",
+      "publication_date": "2026-12-25",
+      "source_pins": [
+        "https://github.com/gpartin/LeanLensingDerivation/tree/e4d6feb1cb68f54ecab7dcf7facc51c7c1fc4ae3"
+      ],
+      "leanpool_references": [
+        "https://github.com/LeanPool/lean-pool/pull/1407",
+        "https://github.com/LeanPool/lean-pool/pull/1506"
+      ],
+      "file_checksums": {
+        "LeanLensingDerivation.pdf": "md5:a8ec915dde475c0c9626b2ae4bb442b6",
+        "LeanLensingDerivation.tex": "md5:271b037a91a36b326683e705d9314548"
+      },
+      "review_status": "current",
+      "review_note": "New preprint verified Dec 25; status is paper scope, not a claim of empirical validation.",
+      "source_pin_status": "verified",
+      "prior_versions": []
+    },
+    {
+      "repositories": [
+        "LeanDarkMatterDerivation"
+      ],
+      "title": "Material clock reconstruction and opposite inference errors on a C19 lattice",
+      "concept_doi": "10.5281/zenodo.25642130",
+      "version_doi": "10.5281/zenodo.25642131",
+      "version": "1.0",
+      "license": "cc-by-nc-nd-4.0",
+      "publication_date": "2026-12-25",
+      "source_pins": [
+        "https://github.com/gpartin/LeanDarkMatterDerivation/tree/7e39d6cb78cd8f28081eee98d1e8ddc877c4dcce"
+      ],
+      "leanpool_references": [
+        "https://github.com/LeanPool/lean-pool/pull/1404",
+        "https://github.com/LeanPool/lean-pool/pull/1414",
+        "https://github.com/LeanPool/lean-pool/pull/1422",
+        "https://github.com/LeanPool/lean-pool/pull/1443"
+      ],
+      "file_checksums": {
+        "LeanDarkMatterDerivation.pdf": "md5:15a017616cb32d3d1829f14ddf1a46a7",
+        "LeanDarkMatterDerivation.tex": "md5:7935be9b64aae640d705b4c07985f0df"
+      },
+      "review_status": "current",
+      "review_note": "New preprint verified Dec 25; status is paper scope, not a claim of empirical validation.",
+      "source_pin_status": "verified",
+      "prior_versions": []
+    },
+    {
+      "repositories": [
+        "leanheisenbergderivation"
+      ],
+      "title": "Sharp Long-Wavelength Uncertainty for C19 Lattice Spinors",
+      "concept_doi": "10.5281/zenodo.25642132",
+      "version_doi": "10.5281/zenodo.25642133",
+      "version": "1.0",
+      "license": "cc-by-nc-nd-4.0",
+      "publication_date": "2026-12-25",
+      "source_pins": [
+        "https://github.com/gpartin/leanheisenbergderivation/tree/2a47943df4a08d96b7f576be3936fb00bf2bd116"
+      ],
+      "leanpool_references": [
+        "https://github.com/LeanPool/lean-pool/pull/1485"
+      ],
+      "file_checksums": {
+        "paper.tex": "md5:2b6c176a54ddd808c0eedcac39366d58",
+        "paper.pdf": "md5:3eddcdee3ae21d825c90f1a2ba0dff35"
+      },
+      "review_status": "current",
+      "review_note": "New preprint verified Dec 25; status is paper scope, not a claim of empirical validation.",
+      "source_pin_status": "verified",
+      "prior_versions": []
+    },
+    {
+      "repositories": [
+        "LeanPauliDerivation"
+      ],
+      "title": "Exact Spin Uncertainty and Sharp Covariance Bounds in the Cubical Dirac Readout",
+      "concept_doi": "10.5281/zenodo.25642136",
+      "version_doi": "10.5281/zenodo.25642137",
+      "version": "1.0",
+      "license": "cc-by-nc-nd-4.0",
+      "publication_date": "2026-12-25",
+      "source_pins": [
+        "https://github.com/gpartin/LeanPauliDerivation/tree/4c0db710ca5829745667ab531051e2e2903c5713"
+      ],
+      "leanpool_references": [
+        "https://github.com/LeanPool/lean-pool/pull/1488"
+      ],
+      "file_checksums": {
+        "paper.pdf": "md5:99f09706cbc3194bc40e0c690612d41c",
+        "paper.tex": "md5:e134777a80342eeaa1ac893f0288e96f"
+      },
+      "review_status": "current",
+      "review_note": "New preprint verified Dec 25; status is paper scope, not a claim of empirical validation.",
+      "source_pin_status": "verified",
+      "prior_versions": []
+    },
+    {
+      "repositories": [
+        "LeanBornRuleDerivation"
+      ],
+      "title": "Exact C19 Spin Fractions from Phase Charge and Face Intensity, with Limits on Deterministic Detector Counts",
+      "concept_doi": "10.5281/zenodo.25642138",
+      "version_doi": "10.5281/zenodo.25642139",
+      "version": "1.0",
+      "license": "cc-by-nc-nd-4.0",
+      "publication_date": "2026-12-25",
+      "source_pins": [
+        "https://github.com/gpartin/LeanBornRuleDerivation/tree/08d5120fe813f947bc132ff80fb23327c572aada"
+      ],
+      "leanpool_references": [
+        "https://github.com/LeanPool/lean-pool/pull/1497"
+      ],
+      "file_checksums": {
+        "paper.tex": "md5:e262e3f913706d2415064ee05baa72ae",
+        "paper.pdf": "md5:2882d1c9638a466d4b5f1906d98360d4"
+      },
+      "review_status": "current",
+      "review_note": "New preprint verified Dec 25; status is paper scope, not a claim of empirical validation.",
+      "source_pin_status": "verified",
+      "prior_versions": []
+    },
+    {
+      "repositories": [
+        "LeanBellDerivation"
+      ],
+      "title": "Ordered exclusion records and Bell bounds from cubical spin readouts: Formal derivations and limits on the C19 lattice",
+      "concept_doi": "10.5281/zenodo.25642140",
+      "version_doi": "10.5281/zenodo.25642141",
+      "version": "1.0",
+      "license": "cc-by-nc-nd-4.0",
+      "publication_date": "2026-12-25",
+      "source_pins": [
+        "https://github.com/gpartin/LeanBellDerivation/tree/4a50eb21eecf9b338ebbf20a9a1ce8cc22914aed",
+        "https://github.com/gpartin/LeanBellDerivation/tree/cbc5b2f421c5ef5e0031e671ea9608c8883d2705"
+      ],
+      "leanpool_references": [
+        "https://github.com/LeanPool/lean-pool/pull/1511",
+        "https://github.com/LeanPool/lean-pool/pull/1518"
+      ],
+      "file_checksums": {
+        "C19_Bell_Exclusion.tex": "md5:68dc2b5a741ba22ce911abfc4628f920",
+        "C19_Bell_Exclusion.pdf": "md5:89a8afb1f37618fec4061a207f1c2c34"
+      },
+      "review_status": "current",
+      "review_note": "New preprint verified Dec 25; status is paper scope, not a claim of empirical validation.",
+      "source_pin_status": "verified",
+      "prior_versions": []
+    },
+    {
+      "repositories": [
+        "LeanNoetherDerivation"
+      ],
+      "title": "Exact phase-link conservation from a finite two-field lattice action: A machine-checked discrete Noether theorem",
+      "concept_doi": "10.5281/zenodo.25642142",
+      "version_doi": "10.5281/zenodo.25642143",
+      "version": "1.0",
+      "license": "cc-by-nc-nd-4.0",
+      "publication_date": "2026-12-25",
+      "source_pins": [
+        "https://github.com/gpartin/LeanNoetherDerivation/tree/7bdd61caab20f0116fbd420717b50109fb574e58"
+      ],
+      "leanpool_references": [
+        "https://github.com/LeanPool/lean-pool/pull/1512"
+      ],
+      "file_checksums": {
+        "C19_Noether.pdf": "md5:552919865cf7b7991cfa19c28491b6f6",
+        "C19_Noether.tex": "md5:a76fb4a40ced42496c5777dd8f760de9"
+      },
+      "review_status": "current",
+      "review_note": "New preprint verified Dec 25; status is paper scope, not a claim of empirical validation.",
+      "source_pin_status": "verified",
+      "prior_versions": []
+    },
+    {
+      "repositories": [
+        "LeanTeleportationDerivation"
+      ],
+      "title": "Teleportation algebra from a native cubical Bell readout: Exact recovery, unread receiver, and message lower bound",
+      "concept_doi": "10.5281/zenodo.25642144",
+      "version_doi": "10.5281/zenodo.25642145",
+      "version": "1.0",
+      "license": "cc-by-nc-nd-4.0",
+      "publication_date": "2026-12-25",
+      "source_pins": [
+        "https://github.com/gpartin/LeanTeleportationDerivation/tree/2ce5cec9443dea9d4963b02dd38afdae9751f388"
+      ],
+      "leanpool_references": [
+        "https://github.com/LeanPool/lean-pool/pull/1519"
+      ],
+      "file_checksums": {
+        "C19_Teleportation.pdf": "md5:00767f9ed2b88d3ab3012972db732478",
+        "C19_Teleportation.tex": "md5:862c2a38133885112a040c0f0d11dda8"
+      },
+      "review_status": "submitted_not_accepted",
+      "review_note": "New preprint verified Dec 25; status is paper scope, not a claim of empirical validation.",
+      "source_pin_status": "verified",
+      "prior_versions": []
+    },
+    {
+      "repositories": [
+        "C19Core"
+      ],
+      "title": "C19Core: Variational Dynamics, Conservation, and Controlled Long-Wave Approximation for a Reciprocal Two-Field Lattice",
+      "concept_doi": "10.5281/zenodo.25642149",
+      "version_doi": "10.5281/zenodo.25642150",
+      "version": "1.0",
+      "license": "cc-by-nc-nd-4.0",
+      "publication_date": "2026-12-25",
+      "source_pins": [
+        "https://github.com/gpartin/C19Core/tree/64cb9438989a54ba816eacbd1bc32e75e29d9a39"
+      ],
+      "leanpool_references": [
+        "https://github.com/LeanPool/lean-pool/pull/1396",
+        "https://github.com/LeanPool/lean-pool/pull/1520"
+      ],
+      "file_checksums": {
+        "C19Core-paper.pdf": "md5:e6dc117ac0d4ca2f695576245c1ecec8",
+        "C19Core-paper.tex": "md5:97af5856c5ed3318b62db74fb163db76"
+      },
+      "review_status": "current",
+      "review_note": "Existing card update PR 1520 is still pending; paper describes accepted core and source-specific work.",
+      "source_pin_status": "verified",
+      "prior_versions": []
+    }
+  ]
+}
