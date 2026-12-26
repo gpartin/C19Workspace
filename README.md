@@ -80,6 +80,11 @@ Run the same workflow manually before preparing a pin update by supplying
 the full public C19Core commit as `core_sha`. Promote the proposed pins after
 both the downstream builds and registry checks pass.
 
+Changes to workspace `main` go through a pull request. GitHub requires the
+`registry`, `clean-checkout`, and `Core compatibility result` checks against
+the latest base. A manual candidate run is useful for investigation. The pull
+request runs the checks used for merging.
+
 By default the shared package directory is Core/C19Core/.lake/packages.
 For an existing cache set C19_PACKAGES_ROOT or put its absolute path in
 Workspace/local/cache.txt. The directory contains mathlib, batteries and the
