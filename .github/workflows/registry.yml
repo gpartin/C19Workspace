@@ -10,5 +10,21 @@ jobs:
       - run: python3 test_c19.py
       - run: python3 -m unittest research.test_discovery
       - run: python3 audit/test_compare.py
+      - run: python3 -m unittest test_leanpool_precheck test_leanpool_review_guard
       - run: python3 c19.py clone --dry-run
       - run: python3 c19.py new LeanExample --dry-run
+  clean-checkout:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      GIT_TERMINAL_PROMPT: '0'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          path: release-checkout/Workspace
+          persist-credentials: false
+      - name: Clone and check the pinned workspace from public Git
+        working-directory: release-checkout/Workspace
+        run: |
+          python3 c19.py clone
+          python3 c19.py status

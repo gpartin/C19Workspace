@@ -29,13 +29,17 @@ python -X utf8 c19.py impact DarkMatterReview.combinedSurplus
 
 ## Start with a clean workspace
 
-Use Git, elan and Python 3.10 or later. From an empty parent directory run
+Use Git, elan and Python 3.10 or later. Create an empty parent directory for
+the release checkout, separate from the directory that holds your research
+branches. To reproduce a specific release, select its C19Workspace commit
+before cloning the pinned projects. From the empty release directory run
 
 ```sh
 git clone https://github.com/gpartin/C19Workspace.git Workspace
 python Workspace/c19.py validate
 python Workspace/c19.py clone --dry-run
 python Workspace/c19.py clone
+python Workspace/c19.py status
 cd Core/C19Core
 lake exe cache get
 lake build
@@ -52,6 +56,11 @@ editing. The shared lane targets Lean 4.36.0 and Mathlib
 `fc4f59e577feb1a4956671bc04ac18aaaf8cd842`. The reference for the toolchain
 is recorded in projects.json. Use a clean commit for each dependency.
 The CLI checks out no LeanPool repository.
+
+Registry CI runs the actual clone and status commands in a disposable release
+directory. It checks that every registered project revision and older pinned
+dependency can be checked out from public Git. The Lean builds and proof
+audits in the following steps verify the resulting sources.
 
 By default the shared package directory is Core/C19Core/.lake/packages.
 For an existing cache set C19_PACKAGES_ROOT or put its absolute path in

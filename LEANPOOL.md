@@ -13,6 +13,13 @@ style linter, and static repository quality check. A source build or a static
 quality check alone cannot catch a missing challenge theorem. Re-run the gate
 after every change to the submitted port or card. It operates on the downstream
 LeanPool copy; C19Core and source derivations remain independent of LeanPool.
+
+The `C19Core` and `LatticeDiracDerivation` prechecks also build both public
+import trees and run [one combined Lean module](audit/LeanPoolCombinedImports.lean).
+It loads the two public roots and their generated imports together, and checks
+the reducible variational aliases, weighted scalar Laplacian equivariance,
+and the vacuum Euler step used by Maxwell. This catches duplicate declarations
+that separate project builds can miss.
 On Windows the gate temporarily normalizes the two pair files to LF for LeanPool's
 exact-text checker and restores their original bytes afterward.
 

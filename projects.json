@@ -25,7 +25,7 @@
     },
     "LeanHiggsDerivation": {
       "path": "Derivations/LeanHiggsDerivation",
-      "commit": "49cec0972fa1183142eb7d547b1c090e447d4bce",
+      "commit": "6149c3c4662e821b7209c5e6116a3234e3a483c1",
       "lane": "shared"
     },
     "LeanHiggsSelfCouplingDerivation": {
