@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "checked_utc": "2026-12-26T00:17:21.810373+00:00",
+  "checked_utc": "2026-12-26T01:15:08.721990+00:00",
   "description": "One entry per Zenodo concept DOI family. The latest verified version DOI identifies an immutable preprint edition. Source pins identify the edition only where verified; missing pins are explicit. Review status concerns paper maintenance, not empirical validation or peer review.",
   "papers": [
     {
@@ -9,23 +9,47 @@
       ],
       "title": "A Lean Verified Derivation of the Free Linearized Dirac Equation from a Two Field C19 Lattice Action",
       "concept_doi": "10.5281/zenodo.24444103",
-      "version_doi": "10.5281/zenodo.24444104",
-      "version": "v2.0.0",
+      "version_doi": "10.5281/zenodo.25644359",
+      "version": "3.0.0",
       "license": "cc-by-4.0",
-      "publication_date": "2026-11-22",
+      "publication_date": "2026-12-25",
       "source_pins": [
-        "https://github.com/gpartin/LeanDiracDerivation/tree/e009e580f51e25c8d6184d74d5ea9a520000cf74"
+        "https://github.com/gpartin/LeanDiracDerivation/tree/3dea633b9ffa47e35a7635211b951ea493977ada",
+        "https://github.com/gpartin/LeanDiracDerivation/tree/6a6afda36147dd5a787dc027943e82d88efec9c5"
       ],
       "leanpool_references": [
-        "https://github.com/LeanPool/lean-pool/tree/main/LeanPool%2FC19FieldSectors"
+        "https://github.com/LeanPool/lean-pool/pull/1371",
+        "https://github.com/LeanPool/lean-pool/pull/1396",
+        "https://github.com/LeanPool/lean-pool/pull/1443"
       ],
       "file_checksums": {
-        "Lean_LFM_to_Dirac_Derivation_V2_Preprint.pdf": "md5:3603e180b6f8b9cbb58c2cb6a5ab4bbf"
+        "Lean_LFM_to_Dirac_Derivation_V3_Preprint.pdf": "md5:cce823c5ee3b1845d0a4c1696feb3030",
+        "Lean_LFM_to_Dirac_Derivation_V3_Preprint.tex": "md5:839beebb2cfc4e66cf9337eb0912806e"
       },
-      "review_status": "revision_required",
-      "review_note": "Archived v2.0.0 pins B=1197; current native action and new scoped results materially differ. Revised version pending publication; this row still identifies the existing public edition.",
+      "review_status": "current",
+      "review_note": "Published revised B=1 scoped free Dirac derivation, current action and representation-level results. No full nonlinear electron or empirical claim.",
       "source_pin_status": "verified",
-      "prior_versions": []
+      "prior_versions": [
+        {
+          "title": "A Lean Verified Derivation of the Free Linearized Dirac Equation from a Two Field C19 Lattice Action",
+          "version_doi": "10.5281/zenodo.24444104",
+          "version": "v2.0.0",
+          "license": "cc-by-4.0",
+          "publication_date": "2026-11-22",
+          "source_pins": [
+            "https://github.com/gpartin/LeanDiracDerivation/tree/e009e580f51e25c8d6184d74d5ea9a520000cf74"
+          ],
+          "leanpool_references": [
+            "https://github.com/LeanPool/lean-pool/tree/main/LeanPool%2FC19FieldSectors"
+          ],
+          "file_checksums": {
+            "Lean_LFM_to_Dirac_Derivation_V2_Preprint.pdf": "md5:3603e180b6f8b9cbb58c2cb6a5ab4bbf"
+          },
+          "review_status": "revision_required",
+          "review_note": "Archived v2.0.0 pins B=1197; current native action and new scoped results materially differ. Revised version pending publication; this row still identifies the existing public edition.",
+          "source_pin_status": "verified"
+        }
+      ]
     },
     {
       "repositories": [
@@ -54,21 +78,46 @@
       "repositories": [
         "LeanKleinGordonDerivation"
       ],
-      "title": "A Lean Verified Derivation of Klein–Gordon and Schrödinger Limits from a Two Field C19 Lattice Action",
+      "title": "A Lean Verified Derivation of Klein-Gordon and Schrödinger Limits from a Two Field C19 Lattice Action",
       "concept_doi": "10.5281/zenodo.25028150",
-      "version_doi": "10.5281/zenodo.25028151",
-      "version": "V1.0",
+      "version_doi": "10.5281/zenodo.25644362",
+      "version": "2.0",
       "license": "cc-by-nc-nd-4.0",
-      "publication_date": "2026-12-09",
-      "source_pins": [],
-      "leanpool_references": [],
+      "publication_date": "2026-12-25",
+      "source_pins": [
+        "https://github.com/gpartin/LeanKleinGordonDerivation/tree/40d5a30ae9b36758a24c95083e76e29817f35fd3",
+        "https://github.com/gpartin/LeanKleinGordonDerivation/tree/9b1b2a559751765e9b89bbc8450436ecde3aa734",
+        "https://github.com/gpartin/LeanKleinGordonDerivation/tree/657986684051b36c55a484bf159f876ddc015287"
+      ],
+      "leanpool_references": [
+        "https://github.com/LeanPool/lean-pool/pull/1264",
+        "https://github.com/LeanPool/lean-pool/pull/1443",
+        "https://github.com/LeanPool/lean-pool/pull/1447"
+      ],
       "file_checksums": {
-        "lean_v405_to_kg_schrodinger.pdf": "md5:cc89a60137396ec4a4d53fc9bbb72787"
+        "lean_v405_to_kg_schrodinger_v2.pdf": "md5:ac5383f36b8b96f71a967fb47904babc",
+        "lean_v405_to_kg_schrodinger_v2.tex": "md5:1c8f09029ccaa25108be64a6b001c253"
       },
-      "review_status": "revision_required",
-      "review_note": "New nonlinear finite-horizon shadowing and calibrated tail/readout results. Revised version pending publication; this row still identifies the existing public edition.",
-      "source_pin_status": "missing",
-      "prior_versions": []
+      "review_status": "current",
+      "review_note": "Published finite-horizon nonlinear shadowing, reconstruction, calibrated readout and scoped exterior/tail estimates. No arbitrary nonlinear convergence or particle-existence claim.",
+      "source_pin_status": "verified",
+      "prior_versions": [
+        {
+          "title": "A Lean Verified Derivation of Klein–Gordon and Schrödinger Limits from a Two Field C19 Lattice Action",
+          "version_doi": "10.5281/zenodo.25028151",
+          "version": "V1.0",
+          "license": "cc-by-nc-nd-4.0",
+          "publication_date": "2026-12-09",
+          "source_pins": [],
+          "leanpool_references": [],
+          "file_checksums": {
+            "lean_v405_to_kg_schrodinger.pdf": "md5:cc89a60137396ec4a4d53fc9bbb72787"
+          },
+          "review_status": "revision_required",
+          "review_note": "New nonlinear finite-horizon shadowing and calibrated tail/readout results. Revised version pending publication; this row still identifies the existing public edition.",
+          "source_pin_status": "missing"
+        }
+      ]
     },
     {
       "repositories": [
@@ -94,23 +143,46 @@
       "repositories": [
         "LeanMetricDerivation"
       ],
-      "title": "A χ-regulated local optical metric on the C19 lattice",
+      "title": "A χ-regulated local optical metric on the C19 lattice: Material clock reconstruction, conditional radar ranging and an exact local return",
       "concept_doi": "10.5281/zenodo.25305647",
-      "version_doi": "10.5281/zenodo.25305648",
-      "version": "1.0.0",
+      "version_doi": "10.5281/zenodo.25644363",
+      "version": "1.1.0",
       "license": "cc-by-nc-nd-4.0",
-      "publication_date": "2026-12-16",
+      "publication_date": "2026-12-25",
       "source_pins": [
-        "https://github.com/gpartin/LeanMetricDerivation/tree/8b01b216ff3f9ea58f01e04bce61d60f05f3f103"
+        "https://github.com/gpartin/LeanMetricDerivation/tree/8b01b216ff3f9ea58f01e04bce61d60f05f3f103",
+        "https://github.com/gpartin/LeanMetricDerivation/tree/78c2e905633ab54fa332d88a42b35d6fb9e3e9d6"
       ],
-      "leanpool_references": [],
+      "leanpool_references": [
+        "https://github.com/LeanPool/lean-pool/pull/1393",
+        "https://github.com/LeanPool/lean-pool/pull/1443"
+      ],
       "file_checksums": {
-        "C19-Optical-Metric-v1.pdf": "md5:a0cbef0255e1b3fe9014be5508770711"
+        "C19-Optical-Metric-v1.1.0.pdf": "md5:7941d2e65db59acf7a408aca2912034e",
+        "C19-Optical-Metric-v1.1.0.tex": "md5:cd72f369eda5e2c928fdbee2bf379328"
       },
-      "review_status": "revision_required",
-      "review_note": "New material clock reconstruction, timing ambiguity, conditional radar and local return. Revised version pending publication; this row still identifies the existing public edition.",
+      "review_status": "current",
+      "review_note": "Published material-clock reconstruction, conditional radar, timing ambiguity and exact local return. No actual optical return-pulse ranging or universal free fall claim.",
       "source_pin_status": "verified",
-      "prior_versions": []
+      "prior_versions": [
+        {
+          "title": "A χ-regulated local optical metric on the C19 lattice",
+          "version_doi": "10.5281/zenodo.25305648",
+          "version": "1.0.0",
+          "license": "cc-by-nc-nd-4.0",
+          "publication_date": "2026-12-16",
+          "source_pins": [
+            "https://github.com/gpartin/LeanMetricDerivation/tree/8b01b216ff3f9ea58f01e04bce61d60f05f3f103"
+          ],
+          "leanpool_references": [],
+          "file_checksums": {
+            "C19-Optical-Metric-v1.pdf": "md5:a0cbef0255e1b3fe9014be5508770711"
+          },
+          "review_status": "revision_required",
+          "review_note": "New material clock reconstruction, timing ambiguity, conditional radar and local return. Revised version pending publication; this row still identifies the existing public edition.",
+          "source_pin_status": "verified"
+        }
+      ]
     },
     {
       "repositories": [
@@ -118,19 +190,41 @@
       ],
       "title": "Ordered pulse shifts and opposite rate comparisons in a cubic lattice",
       "concept_doi": "10.5281/zenodo.25306922",
-      "version_doi": "10.5281/zenodo.25306923",
-      "version": "1.0.0",
+      "version_doi": "10.5281/zenodo.25644365",
+      "version": "1.1.0",
       "license": "cc-by-4.0",
-      "publication_date": "2026-12-16",
-      "source_pins": [],
-      "leanpool_references": [],
+      "publication_date": "2026-12-25",
+      "source_pins": [
+        "https://github.com/gpartin/LeanDarkEnergyDerivation/tree/5784648612342c54cf701dff215f066fd07ae6b1"
+      ],
+      "leanpool_references": [
+        "https://github.com/LeanPool/lean-pool/pull/1392",
+        "https://github.com/LeanPool/lean-pool/pull/1443"
+      ],
       "file_checksums": {
-        "C19Pulse-v1.pdf": "md5:0951a06d7e4e56547f8ec078182a563c"
+        "C19Pulse-v1.1.0.tex": "md5:cc538565fc0d167cd35bc9a936485ccd",
+        "C19Pulse-v1.1.0.pdf": "md5:71ab02e6de302ba8a760e0da2968d0b6"
       },
-      "review_status": "revision_required",
-      "review_note": "New native action equivalence and material pickup/radial rate identifiability. Revised version pending publication; this row still identifies the existing public edition.",
-      "source_pin_status": "missing",
-      "prior_versions": []
+      "review_status": "current",
+      "review_note": "Published native action stationarity equivalence, material pickup, radial rate comparisons and frequency-identifiability limits. No astronomical redshift or empirical cosmology claim.",
+      "source_pin_status": "verified",
+      "prior_versions": [
+        {
+          "title": "Ordered pulse shifts and opposite rate comparisons in a cubic lattice",
+          "version_doi": "10.5281/zenodo.25306923",
+          "version": "1.0.0",
+          "license": "cc-by-4.0",
+          "publication_date": "2026-12-16",
+          "source_pins": [],
+          "leanpool_references": [],
+          "file_checksums": {
+            "C19Pulse-v1.pdf": "md5:0951a06d7e4e56547f8ec078182a563c"
+          },
+          "review_status": "revision_required",
+          "review_note": "New native action equivalence and material pickup/radial rate identifiability. Revised version pending publication; this row still identifies the existing public edition.",
+          "source_pin_status": "missing"
+        }
+      ]
     },
     {
       "repositories": [
