@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "checked_utc": "2026-12-25T23:55:48.803375+00:00",
+  "checked_utc": "2026-12-26T00:17:21.810373+00:00",
   "description": "One entry per Zenodo concept DOI family. The latest verified version DOI identifies an immutable preprint edition. Source pins identify the edition only where verified; missing pins are explicit. Review status concerns paper maintenance, not empirical validation or peer review.",
   "papers": [
     {
@@ -410,8 +410,8 @@
         "C19_Teleportation.pdf": "md5:00767f9ed2b88d3ab3012972db732478",
         "C19_Teleportation.tex": "md5:862c2a38133885112a040c0f0d11dda8"
       },
-      "review_status": "submitted_not_accepted",
-      "review_note": "New preprint verified Dec 25; status is paper scope, not a claim of empirical validation.",
+      "review_status": "current",
+      "review_note": "LeanPool PR #1519 merged 2026-12-25T23:52:47Z (merge 13c2aaf0f8114094ee894cecb998598a477ea57d). The existing preprint covers the accepted scoped result; no new paper version required. Formal verification is not empirical validation.",
       "source_pin_status": "verified",
       "prior_versions": []
     },
