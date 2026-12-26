@@ -152,6 +152,11 @@
       "path": "Derivations/LeanTeleportationDerivation",
       "commit": "3c29abf2d587b519d003e4e93e184e5e2e557e11",
       "lane": "shared"
+    },
+    "LeanRadiationPressureDerivation": {
+      "path": "Derivations/LeanRadiationPressureDerivation",
+      "commit": "d03a7408e13b3ad992e5b757a2aa9fb1e375633e",
+      "lane": "shared"
     }
   },
   "dependency_pins": {
