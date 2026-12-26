@@ -14,7 +14,7 @@ create extra DOI families for those mappings. The pilot is restricted to the
 four older editions marked `revision_required`: Dirac, Klein–Gordon/Schrödinger,
 optical metric, and ordered pulse shifts. Timebox the review to the agreed test
 scope; do not turn it into an open-ended publication queue.
-The six older-record decisions at this baseline are:
+The six older-record decisions at the initial baseline were:
 
 | Existing version DOI | Decision | Reason |
 |---|---|---|
@@ -24,6 +24,14 @@ The six older-record decisions at this baseline are:
 | [Ordered pulses 25306923](https://doi.org/10.5281/zenodo.25306923) | Revision required; publication pending | Native action equivalence and material pickup/radial rate identifiability. |
 | [Gravity/FieldSectors 24899715](https://doi.org/10.5281/zenodo.24899715) | Keep current edition | Reorganization and wrapper reuse preserve archived main declarations. |
 | [Gauge 25253249](https://doi.org/10.5281/zenodo.25253249) | Keep current edition | Regional operational charge packages already-archived pointwise continuity; no substantive new accepted conclusion. |
+
+The pilot revisions were subsequently published and verified on 25 December 2026:
+[Dirac 3.0.0](https://doi.org/10.5281/zenodo.25644359),
+[KG/Schrödinger 2.0](https://doi.org/10.5281/zenodo.25644362),
+[optical metric 1.1.0](https://doi.org/10.5281/zenodo.25644363), and
+[ordered pulses 1.1.0](https://doi.org/10.5281/zenodo.25644365). The existing concept DOI
+for each remains unchanged; the old editions are preserved in `prior_versions`.
+Gravity/FieldSectors and Gauge retained their prior editions.
 
 No pending revision is listed as published until its public version DOI and
 receipt are verified. The existing version DOI remains the citation target.
