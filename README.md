@@ -62,6 +62,21 @@ directory. It checks that every registered project revision and older pinned
 dependency can be checked out from public Git. The Lean builds and proof
 audits in the following steps verify the resulting sources.
 
+### Verify a C19Core update
+
+The [downstream build workflow](.github/workflows/core-consumers.yml) runs on
+workspace pull requests that change the pins. It audits the proposed C19Core
+commit and builds every shared-lane package whose pinned Lake manifest uses
+C19Core, including the Bridge and Packets companion packages. Each build
+checks the resolved Core commit afterward. The workflow substitutes the new
+Core commit in a disposable lock and reports dependency changes that require
+a coordinated update. Owner manifests and historical snapshots keep their
+published revisions.
+
+Run the same workflow manually before preparing a pin update by supplying
+the full public C19Core commit as `core_sha`. Promote the proposed pins after
+both the downstream builds and registry checks pass.
+
 By default the shared package directory is Core/C19Core/.lake/packages.
 For an existing cache set C19_PACKAGES_ROOT or put its absolute path in
 Workspace/local/cache.txt. The directory contains mathlib, batteries and the

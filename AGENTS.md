@@ -18,6 +18,10 @@ checks: `python -X utf8 test_c19.py`,
 `python -X utf8 audit/test_compare.py`, `python -X utf8 c19.py clone --dry-run`,
 and `python -X utf8 c19.py new LeanExample --dry-run`.
 
+Before promoting a C19Core pin, require the downstream build workflow and
+the registry workflow to pass on the proposed workspace revision. Preserve
+the older Core pins referenced by consumer manifests.
+
 Before regenerating any port, fetch the current **official** LeanPool main and
 merge/rebase it into the proposed downstream branch (never reset owner work).
 Run leanpool_review_guard.py against that exact accepted base. For each changed
