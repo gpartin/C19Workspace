@@ -1,0 +1,90 @@
+name: C19Core downstream builds
+on:
+  pull_request:
+    paths:
+      - projects.json
+      - core_matrix.py
+      - .github/workflows/core-consumers.yml
+  workflow_dispatch:
+    inputs:
+      core_sha:
+        description: Full C19Core commit (defaults to the proposed workspace pin)
+        type: string
+  workflow_call:
+    inputs:
+      core_sha:
+        description: Full C19Core candidate commit to test
+        type: string
+        required: true
+permissions:
+  contents: read
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      candidate: ${{ steps.select.outputs.candidate }}
+      workspace: ${{ steps.select.outputs.workspace }}
+      matrix: ${{ steps.select.outputs.matrix }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          repository: gpartin/C19Workspace
+          ref: ${{ github.repository == 'gpartin/C19Workspace' && github.sha || 'main' }}
+          persist-credentials: false
+      - name: Resolve the consumer packages from pinned owner manifests
+        id: select
+        env:
+          CORE_SHA: ${{ inputs.core_sha }}
+          GH_TOKEN: ${{ github.token }}
+        run: python3 core_matrix.py plan --candidate "$CORE_SHA" --output "$GITHUB_OUTPUT"
+  build:
+    name: Build ${{ matrix.label }}
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      max-parallel: 15
+      matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}
+    env:
+      CORE_SHA: ${{ needs.plan.outputs.candidate }}
+      PACKAGE: client/${{ matrix.directory }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          repository: gpartin/C19Workspace
+          ref: ${{ needs.plan.outputs.workspace }}
+          path: registry
+          persist-credentials: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          repository: gpartin/${{ matrix.name }}
+          ref: ${{ matrix.commit }}
+          path: client
+          persist-credentials: false
+      - if: matrix.name != 'C19Core'
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          repository: gpartin/C19Core
+          ref: ${{ needs.plan.outputs.candidate }}
+          path: core
+          persist-credentials: false
+      - if: matrix.name != 'C19Core'
+        name: Prepare the disposable Lake lock
+        run: python3 registry/core_matrix.py prepare "$PACKAGE" core "$CORE_SHA"
+      - uses: leanprover/lean-action@841eaf6e2f0625d0822542fb7d8c2ebde453927c
+        with:
+          lake-package-directory: client/${{ matrix.directory }}
+          auto-config: false
+          build: false
+          use-mathlib-cache: true
+      - if: matrix.name == 'C19Core'
+        name: Verify the Core candidate
+        working-directory: client
+        run: python3 -X utf8 verify.py
+      - if: matrix.name != 'C19Core'
+        name: Build the consumer and confirm the resolved Core revision
+        run: |
+          (cd "$PACKAGE" && lake build)
+          python3 registry/core_matrix.py confirm "$PACKAGE" "$CORE_SHA"
