@@ -1,6 +1,6 @@
 # Research questions across C19 repositories
 
-Reviewed 29 repositories. The register contains **29 tracked questions** and **60 possible extensions**.
+Reviewed 30 repositories. The register contains **29 tracked questions** and **60 possible extensions**.
 
 **13 answered in scope, 17 partial, 59 without a reviewed application here.** The categories below describe how each question entered the register. The proof links describe progress on the pinned revisions. An entry without a proof link means the review has no linked application. Search results alone never close an item.
 
@@ -15,6 +15,7 @@ Links record the reviewed revisions. The [live workflow](https://github.com/gpar
 | [LeanDarkEnergyDerivation](#leandarkenergyderivation) | 1 | 4 |
 | [LeanDarkMatterDerivation](#leandarkmatterderivation) | 6 | 6 |
 | [LeanDiracDerivation](#leandiracderivation) | 1 | 8 |
+| [LeanEhrenfestDerivation](#leanehrenfestderivation) | 0 | 0 |
 | [LeanGaugeDerivation](#leangaugederivation) | 1 | 4 |
 | [LeanGravityDerivation](#leangravityderivation) | 0 | 3 |
 | [leanheisenbergderivation](#leanheisenbergderivation) | 1 | 0 |
@@ -160,6 +161,12 @@ Two simultaneous arms in the native V3.7 update have equal projection weights an
 
 - [DIRAC-UNITS](https://github.com/gpartin/LeanDiracDerivation/blob/3dea633b9ffa47e35a7635211b951ea493977ada/docs/CLAIMS.md) · Extension · **Can the absolute mass scale be predicted independently?**
   Identify an independent scale and an experimental test without using the electron mass as its own prediction.
+
+## LeanEhrenfestDerivation
+
+[Reviewed revision 8b64ef6d1](https://github.com/gpartin/LeanEhrenfestDerivation/tree/8b64ef6d1ae76ebd04482969c3f6ae8ee760d26b)
+
+Covers exact free transverse packet drift, conserved bond momentum, a quantitative long-wave comparison, and a prepared homogeneous constant-radius regulator reference.
 
 ## LeanGaugeDerivation
 
