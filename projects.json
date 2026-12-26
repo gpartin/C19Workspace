@@ -3,6 +3,11 @@
   "mathlib": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
   "leanpool_reference": "3bd5a9a3fa55fc75099ac90a48da4cafe8e08151",
   "projects": {
+    "LeanEhrenfestDerivation": {
+      "path": "Derivations/LeanEhrenfestDerivation",
+      "commit": "8b64ef6d1ae76ebd04482969c3f6ae8ee760d26b",
+      "lane": "shared"
+    },
     "C19FieldSectors": {
       "path": "Integration/C19FieldSectors",
       "commit": "70d67e1be6be6bfe539cfb0420c679697e926ffd",
