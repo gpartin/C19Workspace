@@ -1,6 +1,6 @@
 # Research questions across C19 repositories
 
-Reviewed 30 repositories. The register contains **29 tracked questions** and **60 possible extensions**.
+Reviewed 31 repositories. The register contains **29 tracked questions** and **60 possible extensions**.
 
 **13 answered in scope, 17 partial, 59 without a reviewed application here.** The categories below describe how each question entered the register. The proof links describe progress on the pinned revisions. An entry without a proof link means the review has no linked application. Search results alone never close an item.
 
@@ -32,6 +32,7 @@ Links record the reviewed revisions. The [live workflow](https://github.com/gpar
 | [LeanNewtonDerivation](#leannewtonderivation) | 1 | 0 |
 | [LeanNoetherDerivation](#leannoetherderivation) | 0 | 0 |
 | [LeanPauliDerivation](#leanpauliderivation) | 1 | 0 |
+| [LeanRadiationPressureDerivation](#leanradiationpressurederivation) | 0 | 0 |
 | [LeanRedShiftDerivation](#leanredshiftderivation) | 0 | 5 |
 | [LeanRedShiftPalomar](#leanredshiftpalomar) | 0 | 0 |
 | [leanrhdetivation](#leanrhdetivation) | 2 | 2 |
@@ -382,6 +383,12 @@ Spin uncertainty for the imported cubical generators with the common four-compon
 
 - [PAULI-SPIN](https://github.com/gpartin/LeanPauliDerivation/blob/f636dce3a4db38aabe84a502b57b552209236105/STAGES.md) · Tracked · **Do the cubical Dirac spin operators obey spin uncertainty for arbitrary nonzero finite packets?**
   **Answered in scope.** [`C19Pauli.joint_packet`](https://github.com/gpartin/LeanPauliDerivation/blob/f636dce3a4db38aabe84a502b57b552209236105/LeanPauliDerivation.lean#L298) The same localized spectral sum satisfies the finite C19 position bound, the three cyclic spin inequalities and the spin variance identity. Both rest polarizations attain equality in the transverse pair. These are instantaneous normalized amplitudes. No probability law or time evolution is inferred.
+
+## LeanRadiationPressureDerivation
+
+[Reviewed revision d03a7408e](https://github.com/gpartin/LeanRadiationPressureDerivation/tree/d03a7408e13b3ad992e5b757a2aa9fb1e375633e)
+
+Exact forward first phase-charge displacement of a live material slab, exact mirror reversal, same-mask phase-direction reversal, and a zero no-pulse control. Persistent mechanical recoil and the pressure coefficient remain open.
 
 ## LeanRedShiftDerivation
 

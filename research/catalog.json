@@ -25,7 +25,8 @@
     "leanheisenbergderivation": "v40.5 · static C19 uncertainty and long-wavelength readout",
     "LeanPauliDerivation": "v40.5 · cubical spin and uncertainty of four-component packets",
     "LeanBornRuleDerivation": "v40.5 · native two-arm spin detector and counting obstructions",
-    "LeanTeleportationDerivation": "V3.7 · cubical Bell basis and teleportation readout"
+    "LeanTeleportationDerivation": "V3.7 · cubical Bell basis and teleportation readout",
+    "LeanRadiationPressureDerivation": "v40.5 · first material recoil under a Maxwell carrier pulse"
   },
   "aliases": {
     "deflection": [
@@ -1638,6 +1639,10 @@
     "LeanTeleportationDerivation": {
       "rev": "2ce5cec9443dea9d4963b02dd38afdae9751f388",
       "note": "Teleportation is an identity on a specified spin readout. No recorded outcome or physical implementation is derived."
+    },
+    "LeanRadiationPressureDerivation": {
+      "rev": "d03a7408e13b3ad992e5b757a2aa9fb1e375633e",
+      "note": "Exact forward first phase-charge displacement of a live material slab, exact mirror reversal, same-mask phase-direction reversal, and a zero no-pulse control. Persistent mechanical recoil and the pressure coefficient remain open."
     }
   },
   "reviewed_results": {
