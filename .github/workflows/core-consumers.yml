@@ -45,7 +45,6 @@ jobs:
     timeout-minutes: 35
     strategy:
       fail-fast: false
-      max-parallel: 15
       matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}
     env:
       CORE_SHA: ${{ needs.plan.outputs.candidate }}
