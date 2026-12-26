@@ -120,7 +120,7 @@
     },
     "LeanNoetherDerivation": {
       "path": "Derivations/LeanNoetherDerivation",
-      "commit": "69edb7358d6c9fc2be6f83d0b4e310bdc25486a7",
+      "commit": "aeded91dfef19b79ae4c1d2bfaa9ae7e3660c2b9",
       "lane": "shared"
     },
     "leanheisenbergderivation": {

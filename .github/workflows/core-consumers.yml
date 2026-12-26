@@ -49,7 +49,7 @@ jobs:
       matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}
     env:
       CORE_SHA: ${{ needs.plan.outputs.candidate }}
-      PACKAGE: client/${{ matrix.directory }}
+      PACKAGE: ${{ matrix.directory == '.' && 'client' || format('client/{0}', matrix.directory) }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
@@ -75,7 +75,7 @@ jobs:
         run: python3 registry/core_matrix.py prepare "$PACKAGE" core "$CORE_SHA"
       - uses: leanprover/lean-action@841eaf6e2f0625d0822542fb7d8c2ebde453927c
         with:
-          lake-package-directory: client/${{ matrix.directory }}
+          lake-package-directory: ${{ env.PACKAGE }}
           auto-config: false
           build: false
           use-mathlib-cache: true
