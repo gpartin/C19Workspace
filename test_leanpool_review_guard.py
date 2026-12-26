@@ -1,15 +1,21 @@
 import json
+import os
 from pathlib import Path
 import subprocess
 import tempfile
 import unittest
+from unittest.mock import patch
 
 from leanpool_review_guard import changed_existing, check
 
 
 class ReviewGuardTest(unittest.TestCase):
     def setUp(self):
+        git_config = patch.dict(os.environ, {"GIT_CONFIG_COUNT": "0"})
+        git_config.start()
+        self.addCleanup(git_config.stop)
         self.tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.tmp.cleanup)
         self.root = Path(self.tmp.name)
         self.git("init", "-q")
         (self.root / "LeanPool").mkdir()
@@ -18,9 +24,6 @@ class ReviewGuardTest(unittest.TestCase):
         self.git("add", ".")
         self.git("commit", "-qm", "accepted")
         self.base = self.git("rev-parse", "HEAD").strip()
-
-    def tearDown(self):
-        self.tmp.cleanup()
 
     def git(self, *args):
         return subprocess.check_output(

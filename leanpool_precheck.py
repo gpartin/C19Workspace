@@ -14,10 +14,23 @@ import sys
 from leanpool_review_guard import check as check_reviewed_base
 
 
+COMBINED_IMPORT_PROJECTS = ("C19Core", "LatticeDiracDerivation")
+COMBINED_IMPORT_TEST = Path(__file__).resolve().parent / "audit" / "LeanPoolCombinedImports.lean"
+
+
 def run(root: Path, *args: str) -> None:
     print("+", " ".join(args), flush=True)
     env = dict(os.environ, PYTHONUTF8="1", PYTHONPATH=str(root / "python"))
     subprocess.run(args, cwd=root, env=env, check=True)
+
+
+def check_public_imports(root: Path, project: str) -> None:
+    if project in COMBINED_IMPORT_PROJECTS:
+        run(root, "lake", "build", *(f"LeanPool.{name}.Imports" for name in COMBINED_IMPORT_PROJECTS),
+            "LeanPool.C19Maxwell.Carrier")
+        run(root, "lake", "env", "lean", str(COMBINED_IMPORT_TEST))
+    else:
+        run(root, "lake", "build", f"LeanPool.{project}.Imports")
 
 
 def modules_for(project: Path, name: str) -> list[str]:
@@ -77,7 +90,7 @@ def main() -> int:
     # Build and validate the actual downstream LeanPool checkout. A library
     # build alone does not check the card's challenge/submission theorem list.
     run(root, sys.executable, "scripts/project-indexes.py", "--module", "--check")
-    run(root, "lake", "build", f"LeanPool.{args.project}.Imports")
+    check_public_imports(root, args.project)
     check_challenge_pair(root, project, args.project)
     run(root, "lake", "env", "lean", "--run", "scripts/ci/lint-project.lean",
         *modules_for(project, args.project))

@@ -1,5 +1,6 @@
 """Keep the shared submission gate aligned with LeanPool's CI checks."""
 
+import subprocess
 import sys
 import tempfile
 import unittest
@@ -10,6 +11,20 @@ import leanpool_precheck
 
 
 class PrecheckTests(unittest.TestCase):
+    def test_shared_projects_require_combined_imports(self) -> None:
+        root = Path("LeanPool")
+        for project in ("C19Core", "LatticeDiracDerivation"):
+            with self.subTest(project=project), patch.object(leanpool_precheck, "run") as run:
+                run.side_effect = (None, subprocess.CalledProcessError(1, "lean"))
+                with self.assertRaises(subprocess.CalledProcessError):
+                    leanpool_precheck.check_public_imports(root, project)
+                self.assertEqual(run.call_args_list[0].args, (
+                    root, "lake", "build", "LeanPool.C19Core.Imports",
+                    "LeanPool.LatticeDiracDerivation.Imports", "LeanPool.C19Maxwell.Carrier",
+                ))
+                run.assert_called_with(root, "lake", "env", "lean",
+                                       str(leanpool_precheck.COMBINED_IMPORT_TEST))
+
     def test_checks_challenge_pair_and_full_quality(self) -> None:
         with tempfile.TemporaryDirectory() as temporary:
             root = Path(temporary).resolve()
