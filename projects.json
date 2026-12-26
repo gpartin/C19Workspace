@@ -15,8 +15,8 @@
     },
     "LeanDarkEnergyDerivation": {
       "path": "Derivations/LeanDarkEnergyDerivation",
-      "commit": "1d0b3b2c13097d2dc3dcff64890dbe5319fbb390",
-      "lane": "original"
+      "commit": "81f27fdd79fb48131edc8eb31684cf3672788d29",
+      "lane": "shared"
     },
     "LeanDiracDerivation": {
       "path": "Derivations/LeanDiracDerivation",

@@ -8,6 +8,24 @@ import c19
 
 
 class Registry(unittest.TestCase):
+    def test_dark_energy_uses_shared_lock_and_rejects_original_toolchain(self):
+        with TemporaryDirectory() as tmp, patch.object(c19, "ROOT", Path(tmp)), \
+                patch.object(c19, "check_pin"):
+            name = "LeanDarkEnergyDerivation"
+            self.assertEqual(c19.PROJECTS[name]["lane"], "shared")
+            p = c19.source(name)
+            p.mkdir(parents=True)
+            dep = dict(name="mathlib", scope="leanprover-community", inherited=False,
+                       rev=c19.LOCK["mathlib"], type="git",
+                       configFile="lakefile.lean", manifestFile="lake-manifest.json")
+            (p / "lake-manifest.json").write_text(json.dumps(dict(version="1.3.0", packages=[dep])))
+            (p / "lean-toolchain").write_text("leanprover/lean4:v4.35.0-rc2")
+            with self.assertRaises(ValueError):
+                c19.overrides(name, Path(tmp))
+            (p / "lean-toolchain").write_text(c19.LOCK["lean"])
+            linked = c19.overrides(name, Path(tmp))
+            self.assertEqual(linked["packages"][0]["dir"], (Path(tmp) / "mathlib").resolve().as_posix())
+
     def test_pauli_resolves_case_sensitive_owner(self):
         with TemporaryDirectory() as tmp, patch.object(c19, "ROOT", Path(tmp)), \
                 patch.object(c19, "check_pin"):
