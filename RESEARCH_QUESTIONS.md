@@ -1,6 +1,6 @@
 # Research questions across C19 repositories
 
-Reviewed 31 repositories. The register contains **29 tracked questions** and **60 possible extensions**.
+Reviewed 32 repositories. The register contains **29 tracked questions** and **60 possible extensions**.
 
 **13 answered in scope, 17 partial, 59 without a reviewed application here.** The categories below describe how each question entered the register. The proof links describe progress on the pinned revisions. An entry without a proof link means the review has no linked application. Search results alone never close an item.
 
