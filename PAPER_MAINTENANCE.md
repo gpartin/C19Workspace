@@ -14,6 +14,19 @@ create extra DOI families for those mappings. The pilot is restricted to the
 four older editions marked `revision_required`: Dirac, Klein–Gordon/Schrödinger,
 optical metric, and ordered pulse shifts. Timebox the review to the agreed test
 scope; do not turn it into an open-ended publication queue.
+The six older-record decisions at this baseline are:
+
+| Existing version DOI | Decision | Reason |
+|---|---|---|
+| [Dirac 24444104](https://doi.org/10.5281/zenodo.24444104) | Revision required; publication pending | Archived action pins B=1197; current native action and scoped results materially differ. |
+| [KG/Schrödinger 25028151](https://doi.org/10.5281/zenodo.25028151) | Revision required; publication pending | Nonlinear finite-horizon shadowing and calibrated tail/readout results. |
+| [Optical metric 25305648](https://doi.org/10.5281/zenodo.25305648) | Revision required; publication pending | Material clock reconstruction, timing ambiguity, conditional radar and local return. |
+| [Ordered pulses 25306923](https://doi.org/10.5281/zenodo.25306923) | Revision required; publication pending | Native action equivalence and material pickup/radial rate identifiability. |
+| [Gravity/FieldSectors 24899715](https://doi.org/10.5281/zenodo.24899715) | Keep current edition | Reorganization and wrapper reuse preserve archived main declarations. |
+| [Gauge 25253249](https://doi.org/10.5281/zenodo.25253249) | Keep current edition | Regional operational charge packages already-archived pointwise continuity; no substantive new accepted conclusion. |
+
+No pending revision is listed as published until its public version DOI and
+receipt are verified. The existing version DOI remains the citation target.
 
 Review the previous PDF and its stated action, theorem assumptions, conclusions,
 limitations and exact source. Compare to the accepted LeanPool result and the

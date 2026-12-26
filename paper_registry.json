@@ -23,7 +23,7 @@
         "Lean_LFM_to_Dirac_Derivation_V2_Preprint.pdf": "md5:3603e180b6f8b9cbb58c2cb6a5ab4bbf"
       },
       "review_status": "revision_required",
-      "review_note": "Archived v2.0.0 pins B=1197; current native action and new scoped results materially differ.",
+      "review_note": "Archived v2.0.0 pins B=1197; current native action and new scoped results materially differ. Revised version pending publication; this row still identifies the existing public edition.",
       "source_pin_status": "verified",
       "prior_versions": []
     },
@@ -54,7 +54,7 @@
       "repositories": [
         "LeanKleinGordonDerivation"
       ],
-      "title": "A Lean Verified Derivation of Klein-Gordon and Schrödinger Limits from a Two Field C19 Lattice Action",
+      "title": "A Lean Verified Derivation of Klein–Gordon and Schrödinger Limits from a Two Field C19 Lattice Action",
       "concept_doi": "10.5281/zenodo.25028150",
       "version_doi": "10.5281/zenodo.25028151",
       "version": "V1.0",
@@ -66,7 +66,7 @@
         "lean_v405_to_kg_schrodinger.pdf": "md5:cc89a60137396ec4a4d53fc9bbb72787"
       },
       "review_status": "revision_required",
-      "review_note": "New nonlinear finite-horizon shadowing and calibrated tail/readout results.",
+      "review_note": "New nonlinear finite-horizon shadowing and calibrated tail/readout results. Revised version pending publication; this row still identifies the existing public edition.",
       "source_pin_status": "missing",
       "prior_versions": []
     },
@@ -108,7 +108,7 @@
         "C19-Optical-Metric-v1.pdf": "md5:a0cbef0255e1b3fe9014be5508770711"
       },
       "review_status": "revision_required",
-      "review_note": "New material clock reconstruction, timing ambiguity, conditional radar and local return.",
+      "review_note": "New material clock reconstruction, timing ambiguity, conditional radar and local return. Revised version pending publication; this row still identifies the existing public edition.",
       "source_pin_status": "verified",
       "prior_versions": []
     },
@@ -128,7 +128,7 @@
         "C19Pulse-v1.pdf": "md5:0951a06d7e4e56547f8ec078182a563c"
       },
       "review_status": "revision_required",
-      "review_note": "New native action equivalence and material pickup/radial rate identifiability.",
+      "review_note": "New native action equivalence and material pickup/radial rate identifiability. Revised version pending publication; this row still identifies the existing public edition.",
       "source_pin_status": "missing",
       "prior_versions": []
     },
