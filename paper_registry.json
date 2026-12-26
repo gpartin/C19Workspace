@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "checked_utc": "2026-12-26T01:15:08.721990+00:00",
+  "checked_utc": "2026-12-26T23:46:31.256414+00:00",
   "description": "One entry per Zenodo concept DOI family. The latest verified version DOI identifies an immutable preprint edition. Source pins identify the edition only where verified; missing pins are explicit. Review status concerns paper maintenance, not empirical validation or peer review.",
   "papers": [
     {
@@ -532,6 +532,32 @@
       },
       "review_status": "current",
       "review_note": "Existing card update PR 1520 is still pending; paper describes accepted core and source-specific work.",
+      "source_pin_status": "verified",
+      "prior_versions": []
+    },
+    {
+      "repositories": [
+        "LeanEhrenfestDerivation"
+      ],
+      "title": "Free-Packet Ehrenfest Dynamics from a Two-Field C19 Lattice Action: Exact Centroid Motion and Quantitative Long-Wave Bounds",
+      "concept_doi": "10.5281/zenodo.25671201",
+      "version_doi": "10.5281/zenodo.25671202",
+      "version": "1.0",
+      "license": "cc-by-nc-nd-4.0",
+      "publication_date": "2026-12-26",
+      "source_pins": [
+        "https://github.com/gpartin/LeanEhrenfestDerivation/tree/8b64ef6d1ae76ebd04482969c3f6ae8ee760d26b",
+        "https://github.com/gpartin/LeanEhrenfestDerivation/tree/8445176d4218d2212964e44f7324bbfc7f1dc6f5"
+      ],
+      "leanpool_references": [
+        "https://github.com/LeanPool/lean-pool/pull/1583"
+      ],
+      "file_checksums": {
+        "C19Ehrenfest-paper.pdf": "md5:e6933a71f66d70daa1fa43d2c8e8d8b9",
+        "C19Ehrenfest-paper.tex": "md5:dc68fe6204c0b79d217099d393013c64"
+      },
+      "review_status": "current",
+      "review_note": "First-edition preprint verified Dec 26. LeanPool #1583 merged 2026-12-26T22:14:13Z at edea92f94676d9f29ae1a4cfcd51921789bd1491; free tangent packet center, conserved bond momentum, quantitative long-wave comparison, qualified rotating reference. No interacting force or empirical validation.",
       "source_pin_status": "verified",
       "prior_versions": []
     }
