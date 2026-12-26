@@ -117,18 +117,19 @@ python Workspace/c19.py verify LeanLorentzInvariance
 ```
 
 These checks include both bridge packages, both packet packages and the
-aperture and material pickup audits. Dark Energy keeps its original
-Lean 4.35.0-rc2 toolchain and Mathlib lock. To populate that separate
-cache and verify V1 and the action bridge, run
+aperture and material pickup audits. Dark Energy uses the shared Lean
+4.36.0/Mathlib lock for the active port; its original V1 environment is
+archived in the owner repository. Verify V1 and the action bridge using
+the same shared cache, not another dependency installation:
 
 ```sh
-(cd Derivations/LeanDarkEnergyDerivation && lake exe cache get)
+python Workspace/c19.py link LeanDarkEnergyDerivation
 python Workspace/c19.py verify LeanDarkEnergyDerivation
 ```
 
-Set `C19_DARK_ENERGY_PACKAGES` to reuse an existing matching packages
-directory instead of downloading that cache. The verifier checks each
-dependency against the owner's manifest before running.
+The verifier checks each dependency against the owner's manifest before
+running. Historical releases and external submission snapshots retain
+their original immutable pins.
 
 ## Where proofs live
 
@@ -145,7 +146,7 @@ dependency against the owner's manifest before running.
 | Derivations/LeanMetricDerivation | Optical metric and boundary checks |
 | Derivations/LeanLorentzInvariance | Seven stages, importing the action and the two free-wave descriptions directly |
 | Derivations/LeanKleinGordonDerivation, LeanSchrodingerDerivation, LeanRedShiftDerivation | Independent theorem chains on the shared compiler. Their assumptions stay local |
-| Derivations/LeanDarkEnergyDerivation | Preserved V1 snapshot, action bridge and delayed receiver. The comparison command checks its finite action and periodic geometry on the shared compiler. The original full release keeps its own toolchain |
+| Derivations/LeanDarkEnergyDerivation | Preserved V1 snapshot, action bridge and delayed receiver. The comparison command checks its finite action and periodic geometry on the shared compiler. The active port uses the shared toolchain; the historical V1 environment remains archived |
 | Derivations/LeanDarkMatterDerivation | Local and regional clock inference, transient surplus and separate V3 optical trials |
 | Derivations/LeanLensingDerivation | Light deflection and propagation on stated preparations. V3 Dark Matter has a separate research revision requirement |
 | Derivations/leanrhdetivation | Public GitHub spelling for LeanRHDerivation. C19 directional sampling and divisibility bounds |

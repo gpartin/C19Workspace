@@ -78,10 +78,10 @@ def overrides(name, cache, companion=False):
     check_pin(p, PROJECTS[name]["commit"])
     owner_lean = (p / "lean-toolchain").read_text().strip()
     shared = PROJECTS[name]["lane"] == "shared"
-    if not shared and name != "LeanDarkEnergyDerivation":
+    if not shared:
         raise ValueError("unsupported dependency lane")
-    if shared and owner_lean != LOCK["lean"]:
-        raise ValueError("This release needs its original toolchain")
+    if owner_lean != LOCK["lean"]:
+        raise ValueError("Owner toolchain differs from the shared C19 lock")
     if companion:
         folder, parent = COMPANIONS[name]
         p = p / folder
@@ -158,8 +158,6 @@ def compare_dark_energy():
 def run_build(name, verify):
     cache = cache_root()
     p = source(name)
-    if name == "LeanDarkEnergyDerivation":
-        cache = Path(os.environ.get("C19_DARK_ENERGY_PACKAGES", p / ".lake/packages"))
     data = overrides(name, cache)
     if verify and name in COMPANIONS:
         link(name)
@@ -335,7 +333,7 @@ def main():
             else:
                 checkout(n)
         elif cmd in ("verify", "build"):
-            if spec["lane"] != "shared" and n != "LeanDarkEnergyDerivation":
+            if spec["lane"] != "shared":
                 a.error("review the original project's release instructions")
             run_build(n, cmd == "verify")
         else:
