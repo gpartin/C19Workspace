@@ -1,5 +1,6 @@
 {
   "families": {
+    "LeanEhrenfestDerivation": "v40.5 · free transverse packet motion and quantitative long-wave limit",
     "LeanBellDerivation": "V3.7 · causal cones, separated records and CHSH",
     "C19Core": "v40.5 · FlatV37 shared action",
     "C19FieldSectors": "v40.5 · legacy integration and aliases",
@@ -1518,6 +1519,10 @@
     }
   ],
   "review": {
+    "LeanEhrenfestDerivation": {
+      "rev": "8b64ef6d1ae76ebd04482969c3f6ae8ee760d26b",
+      "note": "Covers exact free transverse packet drift, conserved bond momentum, a quantitative long-wave comparison, and a prepared homogeneous constant-radius regulator reference."
+    },
     "LeanMuonDerivation": {
       "rev": "c6130102ad4aa19314812ea0788d842e3fe1b922",
       "note": "Exact homogeneous fixed points, stationary-chi rotating histories and transverse stiffness bounds. The coupled rest spectrum and spin readout remain open."
