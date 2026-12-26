@@ -38,6 +38,7 @@ Links record the reviewed revisions. The [live workflow](https://github.com/gpar
 | [leanrhdetivation](#leanrhdetivation) | 2 | 2 |
 | [LeanSchrodingerDerivation](#leanschrodingerderivation) | 0 | 5 |
 | [LeanSchrodingerPalomar](#leanschrodingerpalomar) | 0 | 0 |
+| [LeanStressEnergyDerivation](#leanstressenergyderivation) | 0 | 0 |
 | [LeanTeleportationDerivation](#leanteleportationderivation) | 1 | 0 |
 
 ## C19Core
@@ -457,6 +458,12 @@ Separate arithmetic project. Its questions do not assert a physical result.
 [Reviewed revision bb837a7e7](https://github.com/gpartin/LeanSchrodingerPalomar/tree/bb837a7e7d12660704db514091590741db442c11)
 
 Submission copy. Follow LeanSchrodingerDerivation for questions.
+
+## LeanStressEnergyDerivation
+
+[Reviewed revision 5a3949372](https://github.com/gpartin/LeanStressEnergyDerivation/tree/5a394937268b2dc736ec39c28a693cf194156dc3)
+
+Native energy-current and centered work-defect theorems on the current C19Core pin. The physical momentum-stress row and continuum tensor limit remain open.
 
 ## LeanTeleportationDerivation
 

@@ -17,6 +17,7 @@
     "LeanMuonDerivation": "v40.5 · homogeneous rest-spectrum constraints",
     "LeanNewtonDerivation": "v40.5 - material release and Newtonian motion",
     "LeanNoetherDerivation": "v40.5 · finite action-level balance identities",
+    "LeanStressEnergyDerivation": "v40.5 · action-derived finite energy transport; spatial momentum stress open",
     "LeanGravityDerivation": "v40.5 · weak static calibration",
     "LeanLorentzInvariance": "v40.5 · specified branches and limiting regime",
     "LeanHiggsDerivation": "v40.5 · C19 vacuum and Higgs comparison",
@@ -1607,6 +1608,10 @@
     "LeanNoetherDerivation": {
       "rev": "71b945b7317738354e78374d3c0260082a15e76a",
       "note": "Standalone finite v40.5 balance, action-pair, first-moment, finite Noether certificate, and typed conditional stress-energy transfer project; no LeanPool submission yet."
+    },
+    "LeanStressEnergyDerivation": {
+      "rev": "5a394937268b2dc736ec39c28a693cf194156dc3",
+      "note": "Native energy-current and centered work-defect theorems on the current C19Core pin. The physical momentum-stress row and continuum tensor limit remain open."
     },
     "LeanGravityDerivation": {
       "rev": "dc0c63d353f2d241147eff7d3fd59e23cf5a8c4d",
