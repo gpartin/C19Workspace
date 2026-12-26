@@ -65,7 +65,10 @@ audits in the following steps verify the resulting sources.
 ### Verify a C19Core update
 
 The [downstream build workflow](.github/workflows/core-consumers.yml) runs on
-workspace pull requests that change the pins. It audits the proposed C19Core
+workspace pull requests and is also called by C19Core pull requests. The
+required result checks the whole matrix when workspace pins or matrix code
+change and records that the matrix is unnecessary on unrelated workspace PRs.
+The matrix audits the proposed C19Core
 commit and builds every shared-lane package whose pinned Lake manifest uses
 C19Core, including the Bridge and Packets companion packages. Each build
 checks the resolved Core commit afterward. The workflow substitutes the new

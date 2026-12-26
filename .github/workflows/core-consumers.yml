@@ -1,10 +1,7 @@
 name: C19Core downstream builds
 on:
   pull_request:
-    paths:
-      - projects.json
-      - core_matrix.py
-      - .github/workflows/core-consumers.yml
+    branches: [main]
   workflow_dispatch:
     inputs:
       core_sha:
@@ -23,6 +20,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     outputs:
+      run_matrix: ${{ steps.scope.outputs.run_matrix }}
       candidate: ${{ steps.select.outputs.candidate }}
       workspace: ${{ steps.select.outputs.workspace }}
       matrix: ${{ steps.select.outputs.matrix }}
@@ -31,9 +29,22 @@ jobs:
         with:
           repository: gpartin/C19Workspace
           ref: ${{ github.repository == 'gpartin/C19Workspace' && github.sha || 'main' }}
+          fetch-depth: 2
           persist-credentials: false
+      - name: Decide whether the proposed changes need downstream builds
+        id: scope
+        run: |
+          if [[ "$GITHUB_REPOSITORY" == gpartin/C19Workspace && "$GITHUB_EVENT_NAME" == pull_request ]]; then
+            changed=$(git diff --name-only HEAD^1 HEAD -- projects.json core_matrix.py .github/workflows/core-consumers.yml)
+            if [[ -z "$changed" ]]; then
+              echo 'run_matrix=false' >> "$GITHUB_OUTPUT"
+              exit 0
+            fi
+          fi
+          echo 'run_matrix=true' >> "$GITHUB_OUTPUT"
       - name: Resolve the consumer packages from pinned owner manifests
         id: select
+        if: steps.scope.outputs.run_matrix == 'true'
         env:
           CORE_SHA: ${{ inputs.core_sha }}
           GH_TOKEN: ${{ github.token }}
@@ -41,6 +52,7 @@ jobs:
   build:
     name: Build ${{ matrix.label }}
     needs: plan
+    if: needs.plan.outputs.run_matrix == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 35
     strategy:
@@ -88,3 +100,24 @@ jobs:
         run: |
           (cd "$PACKAGE" && lake build)
           python3 registry/core_matrix.py confirm "$PACKAGE" "$CORE_SHA"
+  result:
+    name: ${{ github.repository == 'gpartin/C19Workspace' && github.event_name == 'pull_request' && 'Core compatibility result' || 'Core compatibility audit' }}
+    needs: [plan, build]
+    if: ${{ always() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Require a passing matrix when selected
+        env:
+          PLAN_RESULT: ${{ needs.plan.result }}
+          RUN_MATRIX: ${{ needs.plan.outputs.run_matrix }}
+          BUILD_RESULT: ${{ needs.build.result }}
+        run: |
+          if [[ "$PLAN_RESULT" == success && "$RUN_MATRIX" == false && "$BUILD_RESULT" == skipped ]]; then
+            echo 'The PR leaves Core and consumer pins and matrix code unchanged.'
+          elif [[ "$PLAN_RESULT" == success && "$RUN_MATRIX" == true && "$BUILD_RESULT" == success ]]; then
+            echo 'The Core audit and downstream builds passed.'
+          else
+            echo "Core verification did not pass (plan=$PLAN_RESULT, selected=$RUN_MATRIX, build=$BUILD_RESULT)." >&2
+            exit 1
+          fi
