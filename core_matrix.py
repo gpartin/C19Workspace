@@ -76,11 +76,9 @@ def plan(candidate):
 
 
 def prepare(directory, core, candidate):
-    if (directory / "lean-toolchain").is_file():
-        toolchain = directory / "lean-toolchain"
-    else:
-        toolchain = directory.parent / "lean-toolchain"
-    if toolchain.read_text().strip() != (core / "lean-toolchain").read_text().strip():
+    toolchain = directory / "lean-toolchain"
+    owner_toolchain = toolchain if toolchain.is_file() else directory.parent / toolchain.name
+    if owner_toolchain.read_text().strip() != (core / "lean-toolchain").read_text().strip():
         raise ValueError("The Core candidate and consumer declare different Lean toolchains")
     path = directory / "lake-manifest.json"
     manifest = json.loads(path.read_text(encoding="utf-8"))
@@ -98,6 +96,9 @@ def prepare(directory, core, candidate):
     # Git object used by this disposable checkout, as a lockfile canary.
     entry["rev"] = candidate
     path.write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
+    if owner_toolchain != toolchain:
+        # Elan inherits from the parent, but Mathlib's cache reads this file locally.
+        toolchain.write_bytes(owner_toolchain.read_bytes())
 
 
 def confirm(directory, candidate):

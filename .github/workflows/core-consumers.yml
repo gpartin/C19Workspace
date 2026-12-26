@@ -78,6 +78,7 @@ jobs:
           lake-package-directory: ${{ env.PACKAGE }}
           auto-config: false
           build: false
+          use-github-cache: false
           use-mathlib-cache: true
       - if: matrix.name == 'C19Core'
         name: Verify the Core candidate
