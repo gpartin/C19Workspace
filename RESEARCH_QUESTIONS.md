@@ -1,8 +1,8 @@
 # Research questions across C19 repositories
 
-Reviewed 36 repositories. The register contains **31 tracked questions** and **60 possible extensions**.
+Reviewed 37 repositories. The register contains **32 tracked questions** and **60 possible extensions**.
 
-**13 answered in scope, 18 partial, 60 without a reviewed application here.** The categories below describe how each question entered the register. The proof links describe progress on the pinned revisions. An entry without a proof link means the review has no linked application. Search results alone never close an item.
+**13 answered in scope, 18 partial, 61 without a reviewed application here.** The categories below describe how each question entered the register. The proof links describe progress on the pinned revisions. An entry without a proof link means the review has no linked application. Search results alone never close an item.
 
 Links record the reviewed revisions. The [live workflow](https://github.com/gpartin/C19Workspace/actions/workflows/discovery.yml) searches current public branches, including additional owner questions in research-needs.json. Matches require review. To revise this list, edit [the catalog](research/catalog.json) and run `python -m research.inventory`.
 
@@ -43,6 +43,7 @@ Links record the reviewed revisions. The [live workflow](https://github.com/gpar
 | [LeanStressEnergyDerivation](#leanstressenergyderivation) | 0 | 0 |
 | [LeanTeleportationDerivation](#leanteleportationderivation) | 1 | 0 |
 | [LeanTunnelingDerivation](#leantunnelingderivation) | 1 | 0 |
+| [LeanWeakForceDerivation](#leanweakforcederivation) | 1 | 0 |
 | [LeanYoungInterferenceDerivation](#leanyounginterferencederivation) | 0 | 0 |
 
 ## C19Core
@@ -501,6 +502,15 @@ Exact scoped transmission bounds, an action-derived planar current, and a static
 
 - [TUNNEL-LIVE](https://github.com/gpartin/LeanTunnelingDerivation/blob/f4425ea289a7f7da5fcffb7d2e9f9586c9a7c826/DERIVATION.md) · Tracked · **Can one freely evolving coupled history transmit matter current through an evanescent region?**
   The scalar transfer law and static exact-lead obstruction are proved. Construct one live time-dependent barrier or a coupled asymptotic lead with positive transmitted current.
+
+## LeanWeakForceDerivation
+
+[Reviewed revision 62d31452b](https://github.com/gpartin/LeanWeakForceDerivation/tree/62d31452bd68836d4883915b4651a6700eb5b096)
+
+Exact periodic C19 action and Hamiltonian inversion symmetry is a control. No native chiral weak current, parity-breaking selected state, mediator or physical coupling is derived.
+
+- [WEAK-CHIRAL](https://github.com/gpartin/LeanWeakForceDerivation/blob/62d31452bd68836d4883915b4651a6700eb5b096/PLAN.md) · Tracked · **Can the unchanged C19 action on one freely evolving occupied background produce a native left/right Dirac-response difference and the charged weak current?**
+  The exact full native action is invariant under C19 spatial inversion. The derived chiral readout has not been linked to matched native perturbations on one occupied history. No parity-breaking selected state, weak doublet, charged current, mediator, or physical coupling is derived.
 
 ## LeanYoungInterferenceDerivation
 

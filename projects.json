@@ -182,6 +182,11 @@
       "path": "Derivations/LeanSchrodingerPoissonDerivation",
       "commit": "c4dfc547884749a402408e2cd8c7ab516b3f750c",
       "lane": "shared"
+    },
+    "LeanWeakForceDerivation": {
+      "path": "Derivations/LeanWeakForceDerivation",
+      "commit": "62d31452bd68836d4883915b4651a6700eb5b096",
+      "lane": "shared"
     }
   },
   "dependency_pins": {

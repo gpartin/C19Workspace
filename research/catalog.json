@@ -29,6 +29,7 @@
     "LeanPauliDerivation": "v40.5 · cubical spin and uncertainty of four-component packets",
     "LeanBornRuleDerivation": "v40.5 · native two-arm spin detector and counting obstructions",
     "LeanTeleportationDerivation": "V3.7 · cubical Bell basis and teleportation readout",
+    "LeanWeakForceDerivation": "v40.5 · native inversion symmetry control; weak-current gate open",
     "LeanTunnelingDerivation": "v40.5 · action-derived planar profile and finite transmission",
     "LeanRadiationPressureDerivation": "v40.5 · first material recoil under a Maxwell carrier pulse",
     "LeanSchrodingerPoissonDerivation": "v40.5: live coupled residuals, static Green response, and conditional nonzero-mode stability"
@@ -337,6 +338,16 @@
     ]
   },
   "needs": [
+    {
+      "id": "WEAK-CHIRAL",
+      "project": "LeanWeakForceDerivation",
+      "question": "Can the unchanged C19 action on one freely evolving occupied background produce a native left/right Dirac-response difference and the charged weak current?",
+      "gap": "The exact full native action is invariant under C19 spatial inversion. The derived chiral readout has not been linked to matched native perturbations on one occupied history. No parity-breaking selected state, weak doublet, charged current, mediator, or physical coupling is derived.",
+      "source": "PLAN.md",
+      "topics": ["action", "waves", "geometry"],
+      "known": ["LeanWeakForce.periodic_action_invariant", "LeanWeakForce.periodic_hamiltonian_invariant"],
+      "kind": "open"
+    },
     {
       "id": "TUNNEL-LIVE",
       "project": "LeanTunnelingDerivation",
@@ -1705,6 +1716,10 @@
     "LeanSchrodingerPoissonDerivation": {
       "rev": "c4dfc547884749a402408e2cd8c7ab516b3f750c",
       "note": "The joint residual bounds apply on finite and infinite C19 geometry. The independent nonzero-mode estimate does not close slow-time convergence of the nonlinear localized pair."
+    },
+    "LeanWeakForceDerivation": {
+      "rev": "62d31452bd68836d4883915b4651a6700eb5b096",
+      "note": "Exact periodic C19 action and Hamiltonian inversion symmetry is a control. No native chiral weak current, parity-breaking selected state, mediator or physical coupling is derived."
     }
   },
   "reviewed_results": {
