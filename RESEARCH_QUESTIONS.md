@@ -505,11 +505,11 @@ Exact scoped transmission bounds, an action-derived planar current, and a static
 
 ## LeanWeakForceDerivation
 
-[Reviewed revision 736653921](https://github.com/gpartin/LeanWeakForceDerivation/tree/736653921132b5fcfd8de7b08aa1a69334ca9a83)
+[Reviewed revision 62d31452b](https://github.com/gpartin/LeanWeakForceDerivation/tree/62d31452bd68836d4883915b4651a6700eb5b096)
 
 Exact periodic C19 action and Hamiltonian inversion symmetry is a control. No native chiral weak current, parity-breaking selected state, mediator or physical coupling is derived.
 
-- [WEAK-CHIRAL](https://github.com/gpartin/LeanWeakForceDerivation/blob/736653921132b5fcfd8de7b08aa1a69334ca9a83/PLAN.md) · Tracked · **Can the unchanged C19 action on one freely evolving occupied background produce a native left/right Dirac-response difference and the charged weak current?**
+- [WEAK-CHIRAL](https://github.com/gpartin/LeanWeakForceDerivation/blob/62d31452bd68836d4883915b4651a6700eb5b096/PLAN.md) · Tracked · **Can the unchanged C19 action on one freely evolving occupied background produce a native left/right Dirac-response difference and the charged weak current?**
   The exact full native action is invariant under C19 spatial inversion. The derived chiral readout has not been linked to matched native perturbations on one occupied history. No parity-breaking selected state, weak doublet, charged current, mediator, or physical coupling is derived.
 
 ## LeanYoungInterferenceDerivation

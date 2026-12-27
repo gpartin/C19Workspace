@@ -1718,7 +1718,7 @@
       "note": "The joint residual bounds apply on finite and infinite C19 geometry. The independent nonzero-mode estimate does not close slow-time convergence of the nonlinear localized pair."
     },
     "LeanWeakForceDerivation": {
-      "rev": "736653921132b5fcfd8de7b08aa1a69334ca9a83",
+      "rev": "62d31452bd68836d4883915b4651a6700eb5b096",
       "note": "Exact periodic C19 action and Hamiltonian inversion symmetry is a control. No native chiral weak current, parity-breaking selected state, mediator or physical coupling is derived."
     }
   },
