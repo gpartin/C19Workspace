@@ -10,6 +10,8 @@ Lake manifest without the workspace or LeanPool.
 
 [Paper version registry](paper_registry.json) | [Paper maintenance procedure](PAPER_MAINTENANCE.md)
 
+[Support independent mathematical research](https://emergentphysicslab.com/sponsor)
+
 The [publication verifier](LEANPOOL.md) reconstructs the reviewed Lean sources from nine independent owner repositories. It can also compare them against a local catalog checkout, declaration by declaration.
 
 ## Before starting a proof
@@ -170,7 +172,9 @@ their original immutable pins.
 - `disk` and `cleanup --dry-run` report local build sizes without deleting
   anything. `upgrade` reports version boundaries. `new LeanExample --dry-run`
   previews a fresh sibling library with the current Core pin. Omit --dry-run
-  to initialize it locally. Run Lake in that directory to obtain a manifest.
+  to initialize it locally. The generated neutral README and standard
+  `.github/FUNDING.yml` include the optional lab sponsorship links. Run Lake in
+  that directory to obtain a manifest.
   Review and register the new project after verification.
 - `python Workspace/test_c19.py` exercises local safeguards. `leanpool`
   prints the review procedure. No command pushes, publishes, or posts.
