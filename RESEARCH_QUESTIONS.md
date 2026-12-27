@@ -461,9 +461,9 @@ Submission copy. Follow LeanSchrodingerDerivation for questions.
 
 ## LeanStressEnergyDerivation
 
-[Reviewed revision 5a3949372](https://github.com/gpartin/LeanStressEnergyDerivation/tree/5a394937268b2dc736ec39c28a693cf194156dc3)
+[Reviewed revision fafdcd9bf](https://github.com/gpartin/LeanStressEnergyDerivation/tree/fafdcd9bffcc3a0e0457168619d78bc5fb8c193c)
 
-Native energy-current and centered work-defect theorems on the current C19Core pin. The physical momentum-stress row and continuum tensor limit remain open.
+Native energy-current and centered work-defect theorems, reciprocal local update causality, finite C19 energy halos, and hop-path bounds on the current C19Core pin. Physical momentum stress and a continuum tensor limit remain open.
 
 ## LeanTeleportationDerivation
 

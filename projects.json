@@ -130,7 +130,7 @@
     },
     "LeanStressEnergyDerivation": {
       "path": "Derivations/LeanStressEnergyDerivation",
-      "commit": "5a394937268b2dc736ec39c28a693cf194156dc3",
+      "commit": "fafdcd9bffcc3a0e0457168619d78bc5fb8c193c",
       "lane": "shared"
     },
     "leanheisenbergderivation": {
