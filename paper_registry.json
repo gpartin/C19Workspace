@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "checked_utc": "2026-12-27T01:10:46.897541+00:00",
+  "checked_utc": "2026-12-27T17:57:24.987351+00:00",
   "description": "One entry per Zenodo concept DOI family. The latest verified version DOI identifies an immutable preprint edition. Source pins identify the edition only where verified; missing pins are explicit. Review status concerns paper maintenance, not empirical validation or peer review.",
   "papers": [
     {
@@ -58,21 +58,45 @@
       ],
       "title": "Machine-Checked Weak-Field Clock Sourcing from a Directed C19 Lattice Action",
       "concept_doi": "10.5281/zenodo.24899714",
-      "version_doi": "10.5281/zenodo.24899715",
-      "version": "V1.0",
+      "version_doi": "10.5281/zenodo.25694183",
+      "version": "V1.1",
       "license": "cc-by-nc-nd-4.0",
-      "publication_date": "2026-12-06",
-      "source_pins": [],
+      "publication_date": "2026-12-27",
+      "source_pins": [
+        "https://github.com/gpartin/LeanGravityDerivation/tree/74b436532a45665b8e94b6b01970c58dbea0e308"
+      ],
       "leanpool_references": [
-        "https://github.com/LeanPool/lean-pool/tree/main/LeanPool%2FC19FieldSectors"
+        "https://github.com/LeanPool/lean-pool/tree/main/LeanPool%2FC19FieldSectors",
+        "https://github.com/LeanPool/lean-pool/pull/1194",
+        "https://github.com/LeanPool/lean-pool/pull/1396",
+        "https://github.com/LeanPool/lean-pool/pull/1674"
       ],
       "file_checksums": {
-        "LFM_PAPER_121_LeanEinstein_Stage2_v1.0.0.pdf": "md5:ea700aa3746da83d4ef8a413aeaf0a07"
+        "LFM_PAPER_121_LeanGravity_Shell_v1.1.0.tex": "md5:f7a35f00a2cde55782366e555d0383b2",
+        "LFM_PAPER_121_LeanGravity_Shell_v1.1.0.pdf": "md5:9a57a8a6d60600a9295f54e9736b0fc4"
       },
       "review_status": "current",
-      "review_note": "Reorganization and wrapper reuse preserve archived main declarations.",
-      "source_pin_status": "missing",
-      "prior_versions": []
+      "review_note": "Retains the original weak-source clock Green-function and separate scoped light and matter sectors; adds a prepared uniform spherical shell with equal measured first-order energy, constant limiting cavity deficit, exterior point-source agreement and uniform refinement bounds away from the shell. No general gravitational trajectories, finite-strength material acceleration, or empirical validation.",
+      "source_pin_status": "verified",
+      "prior_versions": [
+        {
+          "title": "Machine-Checked Weak-Field Clock Sourcing from a Directed C19 Lattice Action",
+          "version_doi": "10.5281/zenodo.24899715",
+          "version": "V1.0",
+          "license": "cc-by-nc-nd-4.0",
+          "publication_date": "2026-12-06",
+          "source_pins": [],
+          "leanpool_references": [
+            "https://github.com/LeanPool/lean-pool/tree/main/LeanPool%2FC19FieldSectors"
+          ],
+          "file_checksums": {
+            "LFM_PAPER_121_LeanEinstein_Stage2_v1.0.0.pdf": "md5:ea700aa3746da83d4ef8a413aeaf0a07"
+          },
+          "review_status": "current",
+          "review_note": "Reorganization and wrapper reuse preserve archived main declarations.",
+          "source_pin_status": "missing"
+        }
+      ]
     },
     {
       "repositories": [
@@ -609,6 +633,31 @@
       },
       "review_status": "submitted_not_accepted",
       "review_note": "First-edition preprint verified Dec 26. LeanPool #1599 was open at the registry check. Native energy moment, centered work defect, parallel flux representation and finite two-field dependency/energy halo are scoped to the energy row; no physical spatial stress tensor, continuum conservation, calibrated light cone, Einstein coupling or empirical validation.",
+      "source_pin_status": "verified",
+      "prior_versions": []
+    },
+    {
+      "repositories": [
+        "LeanTunnelingDerivation"
+      ],
+      "concept_doi": "10.5281/zenodo.25693842",
+      "title": "Finite-Strip Transmission and a Static Barrier Obstruction from a Two-Field C19 Lattice Action",
+      "version_doi": "10.5281/zenodo.25693843",
+      "version": "1.0",
+      "license": "cc-by-nc-nd-4.0",
+      "publication_date": "2026-12-27",
+      "source_pins": [
+        "https://github.com/gpartin/LeanTunnelingDerivation/tree/f4425ea289a7f7da5fcffb7d2e9f9586c9a7c826"
+      ],
+      "leanpool_references": [
+        "https://github.com/LeanPool/lean-pool/pull/1665"
+      ],
+      "file_checksums": {
+        "C19Tunneling-paper.tex": "md5:52dee305fb673ad340807d6fdd08b27e",
+        "C19Tunneling-paper.pdf": "md5:347e203504066d8ee78662e8fcc17b6b"
+      },
+      "review_status": "current",
+      "review_note": "Two-sided exponential width bounds for a finite scalar strip and a separate exact static axial regulator obstruction under stated harmonic outgoing-lead assumptions. No freely evolving coupled barrier transmission, continuum limit or empirical validation.",
       "source_pin_status": "verified",
       "prior_versions": []
     }
