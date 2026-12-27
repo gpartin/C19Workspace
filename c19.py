@@ -253,7 +253,15 @@ def scaffold(name, dry_run=False):
     print(p, sha)
     if dry_run:
         return
+    funding = (HERE / ".github" / "FUNDING.yml").read_bytes()
     p.mkdir(parents=True)
+    (p / "README.md").write_text(
+        f"# {name}\n\n"
+        "[Support independent mathematical research](https://emergentphysicslab.com/sponsor)\n",
+        encoding="utf8",
+    )
+    (p / ".github").mkdir()
+    (p / ".github" / "FUNDING.yml").write_bytes(funding)
     (p / "AGENTS.md").write_text((HERE / "research/AGENTS.in").read_text(encoding="utf8"), encoding="utf8")
     (p / "lean-toolchain").write_text(LOCK["lean"] + "\n")
     (p / ".gitignore").write_text(".lake/\n")

@@ -91,6 +91,29 @@ class Registry(unittest.TestCase):
             with self.assertRaises(ValueError):
                 c19.scaffold(n, True)
 
+    def test_scaffold_creates_only_local_sponsor_metadata_and_preserves_core_pin(self):
+        with TemporaryDirectory() as tmp, patch.object(c19, "ROOT", Path(tmp)):
+            name = "LeanExampleSponsor"
+            project = Path(tmp) / "Derivations" / name
+            c19.scaffold(name, True)
+            self.assertFalse(project.exists())
+            c19.scaffold(name)
+            readme = (project / "README.md").read_text(encoding="utf8")
+            self.assertEqual(readme.count("https://emergentphysicslab.com/sponsor"), 1)
+            self.assertTrue(readme.startswith(f"# {name}"))
+            funding = (project / ".github" / "FUNDING.yml").read_bytes()
+            self.assertEqual(funding, (c19.HERE / ".github" / "FUNDING.yml").read_bytes())
+            for item in (
+                    b"github: gpartin", b"ko_fi: emergentphysicslab",
+                    b"liberapay: EmergentPhysicsLab", b"https://emergentphysicslab.com/sponsor"):
+                self.assertIn(item, funding)
+            self.assertEqual((project / (name + ".lean")).read_text(), "import C19Core\n")
+            self.assertIn(c19.PROJECTS["C19Core"]["commit"],
+                          (project / "lakefile.toml").read_text())
+            self.assertEqual((project / "lean-toolchain").read_text().strip(), c19.LOCK["lean"])
+            with self.assertRaises(ValueError):
+                c19.scaffold(name)
+
     def test_bad_dependency_cannot_be_linked(self):
         with TemporaryDirectory() as tmp, patch.object(c19, "ROOT", Path(tmp)), \
                 patch.object(c19, "check_pin"):
