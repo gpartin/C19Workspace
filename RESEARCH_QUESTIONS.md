@@ -1,8 +1,8 @@
 # Research questions across C19 repositories
 
-Reviewed 34 repositories. The register contains **30 tracked questions** and **60 possible extensions**.
+Reviewed 35 repositories. The register contains **31 tracked questions** and **60 possible extensions**.
 
-**13 answered in scope, 17 partial, 60 without a reviewed application here.** The categories below describe how each question entered the register. The proof links describe progress on the pinned revisions. An entry without a proof link means the review has no linked application. Search results alone never close an item.
+**13 answered in scope, 18 partial, 60 without a reviewed application here.** The categories below describe how each question entered the register. The proof links describe progress on the pinned revisions. An entry without a proof link means the review has no linked application. Search results alone never close an item.
 
 Links record the reviewed revisions. The [live workflow](https://github.com/gpartin/C19Workspace/actions/workflows/discovery.yml) searches current public branches, including additional owner questions in research-needs.json. Matches require review. To revise this list, edit [the catalog](research/catalog.json) and run `python -m research.inventory`.
 
@@ -39,6 +39,7 @@ Links record the reviewed revisions. The [live workflow](https://github.com/gpar
 | [leanrhdetivation](#leanrhdetivation) | 2 | 2 |
 | [LeanSchrodingerDerivation](#leanschrodingerderivation) | 0 | 5 |
 | [LeanSchrodingerPalomar](#leanschrodingerpalomar) | 0 | 0 |
+| [LeanSchrodingerPoissonDerivation](#leanschrodingerpoissonderivation) | 1 | 0 |
 | [LeanStressEnergyDerivation](#leanstressenergyderivation) | 0 | 0 |
 | [LeanTeleportationDerivation](#leanteleportationderivation) | 1 | 0 |
 | [LeanTunnelingDerivation](#leantunnelingderivation) | 1 | 0 |
@@ -466,6 +467,15 @@ Separate arithmetic project. Its questions do not assert a physical result.
 [Reviewed revision bb837a7e7](https://github.com/gpartin/LeanSchrodingerPalomar/tree/bb837a7e7d12660704db514091590741db442c11)
 
 Submission copy. Follow LeanSchrodingerDerivation for questions.
+
+## LeanSchrodingerPoissonDerivation
+
+[Reviewed revision 19f562595](https://github.com/gpartin/LeanSchrodingerPoissonDerivation/tree/19f5625955bb1306dafd771d4966826786df98ba)
+
+The joint residual bounds apply on finite and infinite C19 geometry. The independent nonzero-mode estimate does not close slow-time convergence of the nonlinear localized pair.
+
+- [SP-LIVE-CONVERGENCE](https://github.com/gpartin/LeanSchrodingerPoissonDerivation/blob/19f5625955bb1306dafd771d4966826786df98ba/DERIVATION.md) · Tracked · **Does a single freely evolved polarized C19 history converge to an attractive Schrodinger-Poisson solution over a fixed slow-time interval?**
+  **Partial.** [`C19SchrodingerPoisson.joint_residual_bounds`](https://github.com/gpartin/LeanSchrodingerPoissonDerivation/blob/19f5625955bb1306dafd771d4966826786df98ba/LeanSchrodingerPoissonDerivation/Consistency.lean#L48) Bounds both local defects of the same reciprocal centered update with independent Taylor data. The nonlinear slow-time trajectory estimate and frequency-uniform regulator control remain open.
 
 ## LeanStressEnergyDerivation
 

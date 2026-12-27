@@ -172,6 +172,11 @@
       "path": "Derivations/LeanRadiationPressureDerivation",
       "commit": "d03a7408e13b3ad992e5b757a2aa9fb1e375633e",
       "lane": "shared"
+    },
+    "LeanSchrodingerPoissonDerivation": {
+      "path": "Derivations/LeanSchrodingerPoissonDerivation",
+      "commit": "19f5625955bb1306dafd771d4966826786df98ba",
+      "lane": "shared"
     }
   },
   "dependency_pins": {
@@ -228,7 +233,8 @@
     ],
     "LeanGravityDerivation": [
       "dc0c63d353f2d241147eff7d3fd59e23cf5a8c4d",
-      "dc5d8faa1a1dc758f769272e4662f26356aca88e"
+      "dc5d8faa1a1dc758f769272e4662f26356aca88e",
+      "30d1f8021e5a92440edffeafe0f12152df7ef09a"
     ],
     "C19FieldSectors": [
       "c099487f0c91faddb242539acdfcc6f17c121903"
