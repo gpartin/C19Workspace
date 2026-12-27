@@ -505,12 +505,12 @@ Exact scoped transmission bounds, an action-derived planar current, and a static
 
 ## LeanWeakForceDerivation
 
-[Reviewed revision a287bf4bc](https://github.com/gpartin/LeanWeakForceDerivation/tree/a287bf4bcfb568a81036346d2136199864007177)
+[Reviewed revision 26f38a91e](https://github.com/gpartin/LeanWeakForceDerivation/tree/26f38a91e78b13812e63e35493e74c583deb30fc)
 
-Exact native inversion and derived free-spinor chirality exchange are controls. Pure site inversion does not realize spinor parity on every zero-momentum readout. No native chiral weak current, parity-breaking selected state, mediator or physical coupling is derived.
+Exact native inversion and unique free cubical parity readout are controls. Pure site inversion does not realize spinor parity on every zero-momentum readout. No live occupied parity bridge, native chiral weak current, selected asymmetric state, mediator or physical coupling is derived.
 
-- [WEAK-CHIRAL](https://github.com/gpartin/LeanWeakForceDerivation/blob/a287bf4bcfb568a81036346d2136199864007177/PLAN.md) · Tracked · **Can the unchanged C19 action on one freely evolving occupied background produce a native left/right Dirac-response difference and the charged weak current?**
-  The exact full native action is inversion invariant and derived free-spinor parity exchanges the two chiral projections. Pure native site inversion cannot implement that spinor parity on every zero-momentum readout. A full native phase-space and internal-orientation bridge on one occupied history is missing. No parity-breaking selected state, weak doublet, charged current, mediator, or physical coupling is derived.
+- [WEAK-CHIRAL](https://github.com/gpartin/LeanWeakForceDerivation/blob/26f38a91e78b13812e63e35493e74c583deb30fc/PLAN.md) · Tracked · **Can the unchanged C19 action on one freely evolving occupied background produce a native left/right Dirac-response difference and the charged weak current?**
+  The exact full native action is inversion invariant. The cubical corner grading and its unique position/velocity transformation give free-spinor parity under momentum reversal, but pure native site inversion alone cannot implement that parity on every zero-momentum readout. The bridge to a live occupied Psi–chi history is missing. No parity-breaking selected state, weak doublet, charged current, mediator, or physical coupling is derived.
 
 ## LeanYoungInterferenceDerivation
 
