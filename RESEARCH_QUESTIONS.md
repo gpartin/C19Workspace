@@ -1,6 +1,6 @@
 # Research questions across C19 repositories
 
-Reviewed 35 repositories. The register contains **31 tracked questions** and **60 possible extensions**.
+Reviewed 36 repositories. The register contains **31 tracked questions** and **60 possible extensions**.
 
 **13 answered in scope, 18 partial, 60 without a reviewed application here.** The categories below describe how each question entered the register. The proof links describe progress on the pinned revisions. An entry without a proof link means the review has no linked application. Search results alone never close an item.
 
@@ -43,6 +43,7 @@ Links record the reviewed revisions. The [live workflow](https://github.com/gpar
 | [LeanStressEnergyDerivation](#leanstressenergyderivation) | 0 | 0 |
 | [LeanTeleportationDerivation](#leanteleportationderivation) | 1 | 0 |
 | [LeanTunnelingDerivation](#leantunnelingderivation) | 1 | 0 |
+| [LeanYoungInterferenceDerivation](#leanyounginterferencederivation) | 0 | 0 |
 
 ## C19Core
 
@@ -500,3 +501,9 @@ Exact scoped transmission bounds, an action-derived planar current, and a static
 
 - [TUNNEL-LIVE](https://github.com/gpartin/LeanTunnelingDerivation/blob/f4425ea289a7f7da5fcffb7d2e9f9586c9a7c826/DERIVATION.md) · Tracked · **Can one freely evolving coupled history transmit matter current through an evanescent region?**
   The scalar transfer law and static exact-lead obstruction are proved. Construct one live time-dependent barrier or a coupled asymptotic lead with positive transmitted current.
+
+## LeanYoungInterferenceDerivation
+
+[Reviewed revision df9c8ffe6](https://github.com/gpartin/LeanYoungInterferenceDerivation/tree/df9c8ffe6b24cbd6866f1e2f56e65823b3d41f95)
+
+Exact V3.7 periodic zero-Ψ history, weak-launch directional Young fringes, and single-source and phase-reversal controls. Local screen and material slits remain open.
