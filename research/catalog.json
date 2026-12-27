@@ -1698,7 +1698,7 @@
       "note": "Exact forward first phase-charge displacement of a live material slab, exact mirror reversal, same-mask phase-direction reversal, and a zero no-pulse control. Persistent mechanical recoil and the pressure coefficient remain open."
     },
     "LeanSchrodingerPoissonDerivation": {
-      "rev": "3ded14032c14024dbb0c071e838933f1d98ebd18",
+      "rev": "c4dfc547884749a402408e2cd8c7ab516b3f750c",
       "note": "The joint residual bounds apply on finite and infinite C19 geometry. The independent nonzero-mode estimate does not close slow-time convergence of the nonlinear localized pair."
     }
   },
