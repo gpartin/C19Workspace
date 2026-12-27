@@ -18,6 +18,7 @@
     "LeanNewtonDerivation": "v40.5 - material release and Newtonian motion",
     "LeanNoetherDerivation": "v40.5 · finite action-level balance identities",
     "LeanStressEnergyDerivation": "v40.5 · action-derived finite energy transport; spatial momentum stress open",
+    "LeanYoungInterferenceDerivation": "v40.5 · periodic directional optical interference in the weak-launch limit",
     "LeanLiouvilleDerivation": "v40.5 · exact finite C19 phase-space volume preservation; symplecticity separate",
     "LeanGravityDerivation": "v40.5 · weak static calibration",
     "LeanLorentzInvariance": "v40.5 · specified branches and limiting regime",
@@ -1636,6 +1637,10 @@
     "LeanStressEnergyDerivation": {
       "rev": "fafdcd9bffcc3a0e0457168619d78bc5fb8c193c",
       "note": "Native energy-current and centered work-defect theorems, reciprocal local update causality, finite C19 energy halos, and hop-path bounds on the current C19Core pin. Physical momentum stress and a continuum tensor limit remain open."
+    },
+    "LeanYoungInterferenceDerivation": {
+      "rev": "df9c8ffe6b24cbd6866f1e2f56e65823b3d41f95",
+      "note": "Exact V3.7 periodic zero-Ψ history, weak-launch directional Young fringes, and single-source and phase-reversal controls. Local screen and material slits remain open."
     },
     "LeanLiouvilleDerivation": {
       "rev": "652e829dad2631bc856b26174b9bb4b204499b77",
