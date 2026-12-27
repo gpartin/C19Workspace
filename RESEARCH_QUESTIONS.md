@@ -307,9 +307,9 @@ Submission copy. Follow LeanKleinGordonDerivation for questions.
 
 ## LeanLiouvilleDerivation
 
-[Reviewed revision 652e829da](https://github.com/gpartin/LeanLiouvilleDerivation/tree/652e829dad2631bc856b26174b9bb4b204499b77)
+[Reviewed revision 86dbed59e](https://github.com/gpartin/LeanLiouvilleDerivation/tree/86dbed59e99bcf054f984d4868a74b8915736294)
 
-Exact finite-site phase-space volume preservation of the full C19Core two-field update, arbitrary finite iteration, inverse, and nonzero-step staggered-momentum conjugacy. Symplectic two-form and exact stepwise Hamiltonian conservation are not claimed.
+Accepted LeanPool #1619 and verified owner backport: exact finite-site phase-space volume and real canonical symplectic two-form preservation of the complete C19Core two-field update, arbitrary finite iteration, explicit inverse, and nonzero-step staggered chart inverses. Reuses the existing Core forcedKick_native identity. Exact stepwise Hamiltonian conservation, thermodynamics and empirical validation remain outside scope.
 
 ## LeanLorentzInvariance
 

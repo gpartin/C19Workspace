@@ -1674,8 +1674,8 @@
       "note": "Exact V3.7 periodic zero-Ψ history, weak-launch directional Young fringes, and single-source and phase-reversal controls. Local screen and material slits remain open."
     },
     "LeanLiouvilleDerivation": {
-      "rev": "652e829dad2631bc856b26174b9bb4b204499b77",
-      "note": "Exact finite-site phase-space volume preservation of the full C19Core two-field update, arbitrary finite iteration, inverse, and nonzero-step staggered-momentum conjugacy. Symplectic two-form and exact stepwise Hamiltonian conservation are not claimed."
+      "rev": "86dbed59e99bcf054f984d4868a74b8915736294",
+      "note": "Accepted LeanPool #1619 and verified owner backport: exact finite-site phase-space volume and real canonical symplectic two-form preservation of the complete C19Core two-field update, arbitrary finite iteration, explicit inverse, and nonzero-step staggered chart inverses. Reuses the existing Core forcedKick_native identity. Exact stepwise Hamiltonian conservation, thermodynamics and empirical validation remain outside scope."
     },
     "LeanGravityDerivation": {
       "rev": "dc0c63d353f2d241147eff7d3fd59e23cf5a8c4d",

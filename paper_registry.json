@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "checked_utc": "2026-12-27T18:30:16.232868+00:00",
+  "checked_utc": "2026-12-27T23:52:37.537811+00:00",
   "description": "One entry per Zenodo concept DOI family. The latest verified version DOI identifies an immutable preprint edition. Source pins identify the edition only where verified; missing pins are explicit. Review status concerns paper maintenance, not empirical validation or peer review.",
   "papers": [
     {
@@ -682,6 +682,32 @@
       },
       "review_status": "current",
       "review_note": "Two-sided exponential width bounds for a finite scalar strip and a separate exact static axial regulator obstruction under stated harmonic outgoing-lead assumptions. No freely evolving coupled barrier transmission, continuum limit or empirical validation.",
+      "source_pin_status": "verified",
+      "prior_versions": []
+    },
+    {
+      "repositories": [
+        "LeanLiouvilleDerivation"
+      ],
+      "title": "Exact Phase-Space Volume and Symplectic Preservation from a Two-Field C19 Lattice Action",
+      "concept_doi": "10.5281/zenodo.25700831",
+      "version_doi": "10.5281/zenodo.25700832",
+      "version": "1.0",
+      "license": "cc-by-nc-nd-4.0",
+      "publication_date": "2026-12-27",
+      "source_pins": [
+        "https://github.com/gpartin/LeanLiouvilleDerivation/tree/86dbed59e99bcf054f984d4868a74b8915736294",
+        "https://github.com/gpartin/C19Core/tree/57b1b5123c87c1682579c48e507bd1827476f6d5"
+      ],
+      "leanpool_references": [
+        "https://github.com/LeanPool/lean-pool/pull/1619"
+      ],
+      "file_checksums": {
+        "C19Liouville-paper.pdf": "md5:7dd2f2ebdc198849b588e954863c7986",
+        "C19Liouville-paper.tex": "md5:fc29b1081ee3518e6a96a3093279c2b6"
+      },
+      "review_status": "current",
+      "review_note": "First-edition preprint verified Dec 27. LeanPool #1619 merged at 59427a25ad06edb3d93de894e8a9be3191c1683e; exact owner parity backport merged at 86dbed59e99bcf054f984d4868a74b8915736294. Full finite complex pair-state volume and canonical symplectic two-form preservation for finite iterates; explicit nonzero-step chart inverses and reuse of Core forcedKick_native. No physical spatial volume, exact nonlinear stepwise energy, thermodynamic or empirical claim.",
       "source_pin_status": "verified",
       "prior_versions": []
     }
