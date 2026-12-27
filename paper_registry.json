@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "checked_utc": "2026-12-26T23:46:31.256414+00:00",
+  "checked_utc": "2026-12-27T01:10:46.897541+00:00",
   "description": "One entry per Zenodo concept DOI family. The latest verified version DOI identifies an immutable preprint edition. Source pins identify the edition only where verified; missing pins are explicit. Review status concerns paper maintenance, not empirical validation or peer review.",
   "papers": [
     {
@@ -558,6 +558,57 @@
       },
       "review_status": "current",
       "review_note": "First-edition preprint verified Dec 26. LeanPool #1583 merged 2026-12-26T22:14:13Z at edea92f94676d9f29ae1a4cfcd51921789bd1491; free tangent packet center, conserved bond momentum, quantitative long-wave comparison, qualified rotating reference. No interacting force or empirical validation.",
+      "source_pin_status": "verified",
+      "prior_versions": []
+    },
+    {
+      "repositories": [
+        "LeanRadiationPressureDerivation"
+      ],
+      "title": "Live-Slab Recoil and Axial Momentum Balance from a Two-Field C19 Lattice Action",
+      "concept_doi": "10.5281/zenodo.25672424",
+      "version_doi": "10.5281/zenodo.25672425",
+      "version": "1.0",
+      "license": "cc-by-nc-nd-4.0",
+      "publication_date": "2026-12-26",
+      "source_pins": [
+        "https://github.com/gpartin/LeanRadiationPressureDerivation/tree/82f7d0f0da6f9a3c935c184cb531a795aafa9206",
+        "https://github.com/gpartin/LeanStressEnergyDerivation/tree/97eb41e3e0cede18c60cba534fc64af2dd7b0d11"
+      ],
+      "leanpool_references": [
+        "https://github.com/LeanPool/lean-pool/pull/1591"
+      ],
+      "file_checksums": {
+        "C19RadiationRecoil-paper.pdf": "md5:cf342e7dc87a736f4b830b1049ca1859",
+        "C19RadiationRecoil-paper.tex": "md5:c5b1336e24582774494065cb2d9ac75e"
+      },
+      "review_status": "submitted_not_accepted",
+      "review_note": "First-edition preprint verified Dec 26. LeanPool #1591 was open at the registry check. Prepared slab charge-center displacement and axial momentum balance retain translation residuals; early five-plane bounds compare material gain, transverse loss and longitudinal wake gain. Whole-pulse clearance, persistent recoil and calibrated continuum pressure remain open.",
+      "source_pin_status": "verified",
+      "prior_versions": []
+    },
+    {
+      "repositories": [
+        "LeanStressEnergyDerivation"
+      ],
+      "title": "Native Energy Transport and Finite Causal Domains from a Two-Field C19 Lattice Action",
+      "concept_doi": "10.5281/zenodo.25672428",
+      "version_doi": "10.5281/zenodo.25672429",
+      "version": "1.0",
+      "license": "cc-by-nc-nd-4.0",
+      "publication_date": "2026-12-26",
+      "source_pins": [
+        "https://github.com/gpartin/LeanStressEnergyDerivation/tree/fafdcd9bffcc3a0e0457168619d78bc5fb8c193c"
+      ],
+      "leanpool_references": [
+        "https://github.com/LeanPool/lean-pool/pull/1599"
+      ],
+      "file_checksums": {
+        "C19StressEnergy-paper.pdf": "md5:0bef5a4ef814c49d51baa7410ffa8c3f",
+        "C19StressEnergy-paper.tex": "md5:ddcc1d9fbcf0f8c318c6bd530ce2a7c1"
+      },
+      "review_status": "submitted_not_accepted",
+      "review_note": "First-edition preprint verified Dec 26. LeanPool #1599 was open at the registry check. Native energy moment, centered work defect, parallel flux representation and finite two-field dependency/energy halo are scoped to the energy row; no physical spatial stress tensor, continuum conservation, calibrated light cone, Einstein coupling or empirical validation.",
       "source_pin_status": "verified",
       "prior_versions": []
     }
