@@ -304,9 +304,9 @@ Submission copy. Follow LeanKleinGordonDerivation for questions.
 
 ## LeanLiouvilleDerivation
 
-[Reviewed revision 652e829da](https://github.com/gpartin/LeanLiouvilleDerivation/tree/652e829dad2631bc856b26174b9bb4b204499b77)
+[Reviewed revision f7c574572](https://github.com/gpartin/LeanLiouvilleDerivation/tree/f7c5745723feca9beef2bed66501a03dfef7900a)
 
-Exact finite-site phase-space volume preservation of the full C19Core two-field update, arbitrary finite iteration, inverse, and nonzero-step staggered-momentum conjugacy. Symplectic two-form and exact stepwise Hamiltonian conservation are not claimed.
+Exact finite-site phase-space volume and canonical symplectic-form preservation of the full C19Core two-field update at arbitrary finite iteration, with an action-gradient and symmetric-Hessian bridge. Exact stepwise Hamiltonian conservation is not claimed.
 
 ## LeanLorentzInvariance
 

@@ -18,7 +18,7 @@
     "LeanNewtonDerivation": "v40.5 - material release and Newtonian motion",
     "LeanNoetherDerivation": "v40.5 · finite action-level balance identities",
     "LeanStressEnergyDerivation": "v40.5 · action-derived finite energy transport; spatial momentum stress open",
-    "LeanLiouvilleDerivation": "v40.5 · exact finite C19 phase-space volume preservation; symplecticity separate",
+    "LeanLiouvilleDerivation": "v40.5 · exact finite C19 phase-space volume and native symplecticity",
     "LeanGravityDerivation": "v40.5 · weak static calibration",
     "LeanLorentzInvariance": "v40.5 · specified branches and limiting regime",
     "LeanHiggsDerivation": "v40.5 · C19 vacuum and Higgs comparison",
@@ -1638,8 +1638,8 @@
       "note": "Native energy-current and centered work-defect theorems, reciprocal local update causality, finite C19 energy halos, and hop-path bounds on the current C19Core pin. Physical momentum stress and a continuum tensor limit remain open."
     },
     "LeanLiouvilleDerivation": {
-      "rev": "652e829dad2631bc856b26174b9bb4b204499b77",
-      "note": "Exact finite-site phase-space volume preservation of the full C19Core two-field update, arbitrary finite iteration, inverse, and nonzero-step staggered-momentum conjugacy. Symplectic two-form and exact stepwise Hamiltonian conservation are not claimed."
+      "rev": "f7c5745723feca9beef2bed66501a03dfef7900a",
+      "note": "Exact finite-site phase-space volume and canonical symplectic-form preservation of the full C19Core two-field update at arbitrary finite iteration, with an action-gradient and symmetric-Hessian bridge. Exact stepwise Hamiltonian conservation is not claimed."
     },
     "LeanGravityDerivation": {
       "rev": "dc0c63d353f2d241147eff7d3fd59e23cf5a8c4d",
