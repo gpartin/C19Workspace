@@ -470,12 +470,12 @@ Submission copy. Follow LeanSchrodingerDerivation for questions.
 
 ## LeanSchrodingerPoissonDerivation
 
-[Reviewed revision 19f562595](https://github.com/gpartin/LeanSchrodingerPoissonDerivation/tree/19f5625955bb1306dafd771d4966826786df98ba)
+[Reviewed revision 3ded14032](https://github.com/gpartin/LeanSchrodingerPoissonDerivation/tree/3ded14032c14024dbb0c071e838933f1d98ebd18)
 
 The joint residual bounds apply on finite and infinite C19 geometry. The independent nonzero-mode estimate does not close slow-time convergence of the nonlinear localized pair.
 
-- [SP-LIVE-CONVERGENCE](https://github.com/gpartin/LeanSchrodingerPoissonDerivation/blob/19f5625955bb1306dafd771d4966826786df98ba/DERIVATION.md) · Tracked · **Does a single freely evolved polarized C19 history converge to an attractive Schrodinger-Poisson solution over a fixed slow-time interval?**
-  **Partial.** [`C19SchrodingerPoisson.joint_residual_bounds`](https://github.com/gpartin/LeanSchrodingerPoissonDerivation/blob/19f5625955bb1306dafd771d4966826786df98ba/LeanSchrodingerPoissonDerivation/Consistency.lean#L48) Bounds both local defects of the same reciprocal centered update with independent Taylor data. The nonlinear slow-time trajectory estimate and frequency-uniform regulator control remain open.
+- [SP-LIVE-CONVERGENCE](https://github.com/gpartin/LeanSchrodingerPoissonDerivation/blob/3ded14032c14024dbb0c071e838933f1d98ebd18/DERIVATION.md) · Tracked · **Does a single freely evolved polarized C19 history converge to an attractive Schrodinger-Poisson solution over a fixed slow-time interval?**
+  **Partial.** [`C19SchrodingerPoisson.joint_residual_bounds`](https://github.com/gpartin/LeanSchrodingerPoissonDerivation/blob/3ded14032c14024dbb0c071e838933f1d98ebd18/LeanSchrodingerPoissonDerivation/Consistency.lean#L48) Bounds both local defects of the same reciprocal centered update with independent Taylor data. The nonlinear slow-time trajectory estimate and frequency-uniform regulator control remain open.
 
 ## LeanStressEnergyDerivation
 

@@ -175,7 +175,7 @@
     },
     "LeanSchrodingerPoissonDerivation": {
       "path": "Derivations/LeanSchrodingerPoissonDerivation",
-      "commit": "19f5625955bb1306dafd771d4966826786df98ba",
+      "commit": "3ded14032c14024dbb0c071e838933f1d98ebd18",
       "lane": "shared"
     }
   },
