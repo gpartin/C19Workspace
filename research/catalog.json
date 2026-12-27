@@ -30,7 +30,8 @@
     "LeanBornRuleDerivation": "v40.5 · native two-arm spin detector and counting obstructions",
     "LeanTeleportationDerivation": "V3.7 · cubical Bell basis and teleportation readout",
     "LeanTunnelingDerivation": "v40.5 · action-derived planar profile and finite transmission",
-    "LeanRadiationPressureDerivation": "v40.5 · first material recoil under a Maxwell carrier pulse"
+    "LeanRadiationPressureDerivation": "v40.5 · first material recoil under a Maxwell carrier pulse",
+    "LeanSchrodingerPoissonDerivation": "v40.5: live coupled residuals, static Green response, and conditional nonzero-mode stability"
   },
   "aliases": {
     "deflection": [
@@ -1539,6 +1540,25 @@
         "C19Teleportation.native_channel"
       ],
       "kind": "open"
+    },
+    {
+      "id": "SP-LIVE-CONVERGENCE",
+      "project": "LeanSchrodingerPoissonDerivation",
+      "question": "Does a single freely evolved polarized C19 history converge to an attractive Schrodinger-Poisson solution over a fixed slow-time interval?",
+      "gap": "Control the low-frequency regulator response on the infinite lattice and close the nonlinear matter-regulator error estimate with prepared data.",
+      "source": "DERIVATION.md",
+      "topics": [
+        "action",
+        "continuum",
+        "waves",
+        "gravity"
+      ],
+      "known": [
+        "C19SchrodingerPoisson.joint_residual_bounds",
+        "C19SchrodingerPoisson.matter_sourced_finite_poisson",
+        "C19SchrodingerPoisson.regulator_mode_slow_time"
+      ],
+      "kind": "open"
     }
   ],
   "review": {
@@ -1681,6 +1701,10 @@
     "LeanRadiationPressureDerivation": {
       "rev": "d03a7408e13b3ad992e5b757a2aa9fb1e375633e",
       "note": "Exact forward first phase-charge displacement of a live material slab, exact mirror reversal, same-mask phase-direction reversal, and a zero no-pulse control. Persistent mechanical recoil and the pressure coefficient remain open."
+    },
+    "LeanSchrodingerPoissonDerivation": {
+      "rev": "c4dfc547884749a402408e2cd8c7ab516b3f750c",
+      "note": "The joint residual bounds apply on finite and infinite C19 geometry. The independent nonzero-mode estimate does not close slow-time convergence of the nonlinear localized pair."
     }
   },
   "reviewed_results": {
@@ -1833,6 +1857,11 @@
       "path": "LeanTeleportationDerivation.lean",
       "line": 38,
       "status": "answered in scope"
+    },
+    "SP-LIVE-CONVERGENCE": {
+      "path": "LeanSchrodingerPoissonDerivation/Consistency.lean",
+      "line": 48,
+      "status": "partial"
     }
   }
 }

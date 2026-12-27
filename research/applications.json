@@ -148,5 +148,10 @@
     "C19Teleportation.teleportation",
     "The same unequal-energy record gives quarter weights, exact two-bit recovery and a maximally mixed unread receiver for unit inputs.",
     "This is a coefficient identity with specified protocol operations."
+  ],
+  "SP-LIVE-CONVERGENCE": [
+    "C19SchrodingerPoisson.joint_residual_bounds",
+    "Bounds both local defects of the same reciprocal centered update with independent Taylor data.",
+    "The nonlinear slow-time trajectory estimate and frequency-uniform regulator control remain open."
   ]
 }
