@@ -29,7 +29,7 @@
     "LeanPauliDerivation": "v40.5 · cubical spin and uncertainty of four-component packets",
     "LeanBornRuleDerivation": "v40.5 · native two-arm spin detector and counting obstructions",
     "LeanTeleportationDerivation": "V3.7 · cubical Bell basis and teleportation readout",
-    "LeanWeakForceDerivation": "v40.5 · native inversion symmetry control; weak-current gate open",
+    "LeanWeakForceDerivation": "v40.5 · native inversion, free parity readout, and symbolic parity-paired response; weak-current gate open",
     "LeanTunnelingDerivation": "v40.5 · action-derived planar profile and finite transmission",
     "LeanRadiationPressureDerivation": "v40.5 · first material recoil under a Maxwell carrier pulse",
     "LeanSchrodingerPoissonDerivation": "v40.5: live coupled residuals, static Green response, and conditional nonzero-mode stability"
@@ -342,10 +342,10 @@
       "id": "WEAK-CHIRAL",
       "project": "LeanWeakForceDerivation",
       "question": "Can the unchanged C19 action on one freely evolving occupied background produce a native left/right Dirac-response difference and the charged weak current?",
-      "gap": "The exact full native action is invariant under C19 spatial inversion. The derived chiral readout has not been linked to matched native perturbations on one occupied history. No parity-breaking selected state, weak doublet, charged current, mediator, or physical coupling is derived.",
+      "gap": "The exact full native action is inversion invariant. The cubical corner grading and its unique position/velocity transformation give free-spinor parity under momentum reversal, but pure native site inversion alone cannot implement that parity on every zero-momentum readout. The symbolic native response is zero on inversion-symmetric backgrounds, and its first-order matter term splits into local density and wedge-area parts. A live occupied Psi–chi state with a derived chiral readout and a nonzero left/right response has not been established. No weak doublet, charged current, mediator, or physical coupling is derived.",
       "source": "PLAN.md",
       "topics": ["action", "waves", "geometry"],
-      "known": ["LeanWeakForce.periodic_action_invariant", "LeanWeakForce.periodic_hamiltonian_invariant"],
+      "known": ["LeanWeakForce.periodic_action_invariant", "LeanWeakForce.periodic_hamiltonian_invariant", "LeanWeakForce.free_parity_exchanges_chirality", "LeanWeakForce.zero_momentum_readout_parity_not_identity", "LeanWeakForce.cubical_hamiltonian_internal_inversion", "LeanWeakForce.required_internal_parity_unique", "LeanWeakForce.required_internal_parity_velocity", "LeanWeakForce.parity_odd_response_eq_background_mismatch", "LeanWeakForce.matter_only_complete_first_variation", "LeanWeakForce.matter_first_order_odd_eq_onsite_add_area"],
       "kind": "open"
     },
     {
@@ -1718,8 +1718,8 @@
       "note": "The joint residual bounds apply on finite and infinite C19 geometry. The independent nonzero-mode estimate does not close slow-time convergence of the nonlinear localized pair."
     },
     "LeanWeakForceDerivation": {
-      "rev": "62d31452bd68836d4883915b4651a6700eb5b096",
-      "note": "Exact periodic C19 action and Hamiltonian inversion symmetry is a control. No native chiral weak current, parity-breaking selected state, mediator or physical coupling is derived."
+      "rev": "f58465507a9b287b92ba5ee22f7b49a6326cd33d",
+      "note": "Exact native inversion and unique free cubical parity readout are controls. The symbolic parity-paired response is zero on inversion-symmetric backgrounds; first-order matter response splits into local density and wedge-area parts. Native mirror-paired disturbances are not yet identified with interacting left/right Dirac states. No live occupied parity bridge, native chiral weak current, selected asymmetric state, mediator or physical coupling is derived."
     }
   },
   "reviewed_results": {
