@@ -505,12 +505,12 @@ Exact scoped transmission bounds, an action-derived planar current, and a static
 
 ## LeanWeakForceDerivation
 
-[Reviewed revision 26f38a91e](https://github.com/gpartin/LeanWeakForceDerivation/tree/26f38a91e78b13812e63e35493e74c583deb30fc)
+[Reviewed revision f58465507](https://github.com/gpartin/LeanWeakForceDerivation/tree/f58465507a9b287b92ba5ee22f7b49a6326cd33d)
 
-Exact native inversion and unique free cubical parity readout are controls. Pure site inversion does not realize spinor parity on every zero-momentum readout. No live occupied parity bridge, native chiral weak current, selected asymmetric state, mediator or physical coupling is derived.
+Exact native inversion and unique free cubical parity readout are controls. The symbolic parity-paired response is zero on inversion-symmetric backgrounds; first-order matter response splits into local density and wedge-area parts. Native mirror-paired disturbances are not yet identified with interacting left/right Dirac states. No live occupied parity bridge, native chiral weak current, selected asymmetric state, mediator or physical coupling is derived.
 
-- [WEAK-CHIRAL](https://github.com/gpartin/LeanWeakForceDerivation/blob/26f38a91e78b13812e63e35493e74c583deb30fc/PLAN.md) · Tracked · **Can the unchanged C19 action on one freely evolving occupied background produce a native left/right Dirac-response difference and the charged weak current?**
-  The exact full native action is inversion invariant. The cubical corner grading and its unique position/velocity transformation give free-spinor parity under momentum reversal, but pure native site inversion alone cannot implement that parity on every zero-momentum readout. The bridge to a live occupied Psi–chi history is missing. No parity-breaking selected state, weak doublet, charged current, mediator, or physical coupling is derived.
+- [WEAK-CHIRAL](https://github.com/gpartin/LeanWeakForceDerivation/blob/f58465507a9b287b92ba5ee22f7b49a6326cd33d/PLAN.md) · Tracked · **Can the unchanged C19 action on one freely evolving occupied background produce a native left/right Dirac-response difference and the charged weak current?**
+  The exact full native action is inversion invariant. The cubical corner grading and its unique position/velocity transformation give free-spinor parity under momentum reversal, but pure native site inversion alone cannot implement that parity on every zero-momentum readout. The symbolic native response is zero on inversion-symmetric backgrounds, and its first-order matter term splits into local density and wedge-area parts. A live occupied Psi–chi state with a derived chiral readout and a nonzero left/right response has not been established. No weak doublet, charged current, mediator, or physical coupling is derived.
 
 ## LeanYoungInterferenceDerivation
 
