@@ -505,12 +505,12 @@ Exact scoped transmission bounds, an action-derived planar current, and a static
 
 ## LeanWeakForceDerivation
 
-[Reviewed revision 62d31452b](https://github.com/gpartin/LeanWeakForceDerivation/tree/62d31452bd68836d4883915b4651a6700eb5b096)
+[Reviewed revision a287bf4bc](https://github.com/gpartin/LeanWeakForceDerivation/tree/a287bf4bcfb568a81036346d2136199864007177)
 
-Exact periodic C19 action and Hamiltonian inversion symmetry is a control. No native chiral weak current, parity-breaking selected state, mediator or physical coupling is derived.
+Exact native inversion and derived free-spinor chirality exchange are controls. Pure site inversion does not realize spinor parity on every zero-momentum readout. No native chiral weak current, parity-breaking selected state, mediator or physical coupling is derived.
 
-- [WEAK-CHIRAL](https://github.com/gpartin/LeanWeakForceDerivation/blob/62d31452bd68836d4883915b4651a6700eb5b096/PLAN.md) · Tracked · **Can the unchanged C19 action on one freely evolving occupied background produce a native left/right Dirac-response difference and the charged weak current?**
-  The exact full native action is invariant under C19 spatial inversion. The derived chiral readout has not been linked to matched native perturbations on one occupied history. No parity-breaking selected state, weak doublet, charged current, mediator, or physical coupling is derived.
+- [WEAK-CHIRAL](https://github.com/gpartin/LeanWeakForceDerivation/blob/a287bf4bcfb568a81036346d2136199864007177/PLAN.md) · Tracked · **Can the unchanged C19 action on one freely evolving occupied background produce a native left/right Dirac-response difference and the charged weak current?**
+  The exact full native action is inversion invariant and derived free-spinor parity exchanges the two chiral projections. Pure native site inversion cannot implement that spinor parity on every zero-momentum readout. A full native phase-space and internal-orientation bridge on one occupied history is missing. No parity-breaking selected state, weak doublet, charged current, mediator, or physical coupling is derived.
 
 ## LeanYoungInterferenceDerivation
 
