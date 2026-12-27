@@ -1,8 +1,8 @@
 # Research questions across C19 repositories
 
-Reviewed 33 repositories. The register contains **29 tracked questions** and **60 possible extensions**.
+Reviewed 34 repositories. The register contains **30 tracked questions** and **60 possible extensions**.
 
-**13 answered in scope, 17 partial, 59 without a reviewed application here.** The categories below describe how each question entered the register. The proof links describe progress on the pinned revisions. An entry without a proof link means the review has no linked application. Search results alone never close an item.
+**13 answered in scope, 17 partial, 60 without a reviewed application here.** The categories below describe how each question entered the register. The proof links describe progress on the pinned revisions. An entry without a proof link means the review has no linked application. Search results alone never close an item.
 
 Links record the reviewed revisions. The [live workflow](https://github.com/gpartin/C19Workspace/actions/workflows/discovery.yml) searches current public branches, including additional owner questions in research-needs.json. Matches require review. To revise this list, edit [the catalog](research/catalog.json) and run `python -m research.inventory`.
 
@@ -41,6 +41,7 @@ Links record the reviewed revisions. The [live workflow](https://github.com/gpar
 | [LeanSchrodingerPalomar](#leanschrodingerpalomar) | 0 | 0 |
 | [LeanStressEnergyDerivation](#leanstressenergyderivation) | 0 | 0 |
 | [LeanTeleportationDerivation](#leanteleportationderivation) | 1 | 0 |
+| [LeanTunnelingDerivation](#leantunnelingderivation) | 1 | 0 |
 
 ## C19Core
 
@@ -480,3 +481,12 @@ Teleportation is an identity on a specified spin readout. No recorded outcome or
 
 - [TELE-RECOVERY](https://github.com/gpartin/LeanTeleportationDerivation/blob/2ce5cec9443dea9d4963b02dd38afdae9751f388/STAGES.md) · Tracked · **Does the normalized alternating record give exact teleportation with a two-bit label and an input-independent unread receiver?**
   **Answered in scope.** [`C19Teleportation.teleportation`](https://github.com/gpartin/LeanTeleportationDerivation/blob/2ce5cec9443dea9d4963b02dd38afdae9751f388/LeanTeleportationDerivation.lean#L38) The same unequal-energy record gives quarter weights, exact two-bit recovery and a maximally mixed unread receiver for unit inputs. This is a coefficient identity with specified protocol operations.
+
+## LeanTunnelingDerivation
+
+[Reviewed revision f4425ea28](https://github.com/gpartin/LeanTunnelingDerivation/tree/f4425ea289a7f7da5fcffb7d2e9f9586c9a7c826)
+
+Exact scoped transmission bounds, an action-derived planar current, and a static harmonic lead-splicing obstruction. A positive live-barrier witness remains open.
+
+- [TUNNEL-LIVE](https://github.com/gpartin/LeanTunnelingDerivation/blob/f4425ea289a7f7da5fcffb7d2e9f9586c9a7c826/DERIVATION.md) · Tracked · **Can one freely evolving coupled history transmit matter current through an evanescent region?**
+  The scalar transfer law and static exact-lead obstruction are proved. Construct one live time-dependent barrier or a coupled asymptotic lead with positive transmitted current.
