@@ -1,6 +1,6 @@
 # Research questions across C19 repositories
 
-Reviewed 32 repositories. The register contains **29 tracked questions** and **60 possible extensions**.
+Reviewed 33 repositories. The register contains **29 tracked questions** and **60 possible extensions**.
 
 **13 answered in scope, 17 partial, 59 without a reviewed application here.** The categories below describe how each question entered the register. The proof links describe progress on the pinned revisions. An entry without a proof link means the review has no linked application. Search results alone never close an item.
 
@@ -25,6 +25,7 @@ Links record the reviewed revisions. The [live workflow](https://github.com/gpar
 | [LeanKleinGordonLax](#leankleingordonlax) | 0 | 0 |
 | [LeanKleinGordonPalomar](#leankleingordonpalomar) | 0 | 0 |
 | [LeanLensingDerivation](#leanlensingderivation) | 10 | 1 |
+| [LeanLiouvilleDerivation](#leanliouvillederivation) | 0 | 0 |
 | [LeanLorentzInvariance](#leanlorentzinvariance) | 0 | 5 |
 | [LeanMaxwellDerivation](#leanmaxwellderivation) | 0 | 6 |
 | [LeanMetricDerivation](#leanmetricderivation) | 0 | 4 |
@@ -299,6 +300,12 @@ Submission copy. Follow LeanKleinGordonDerivation for questions.
 
 - [LENS-WAKE](https://github.com/gpartin/LeanLensingDerivation/blob/a68cf38ca3828ce098abd86531d625df909d4758/WAKE.md) · Extension · **How does the wake affect subsequent signals on one history?**
   Separate residual source response from the first signal's backreaction.
+
+## LeanLiouvilleDerivation
+
+[Reviewed revision 652e829da](https://github.com/gpartin/LeanLiouvilleDerivation/tree/652e829dad2631bc856b26174b9bb4b204499b77)
+
+Exact finite-site phase-space volume preservation of the full C19Core two-field update, arbitrary finite iteration, inverse, and nonzero-step staggered-momentum conjugacy. Symplectic two-form and exact stepwise Hamiltonian conservation are not claimed.
 
 ## LeanLorentzInvariance
 
