@@ -27,6 +27,7 @@
     "LeanPauliDerivation": "v40.5 · cubical spin and uncertainty of four-component packets",
     "LeanBornRuleDerivation": "v40.5 · native two-arm spin detector and counting obstructions",
     "LeanTeleportationDerivation": "V3.7 · cubical Bell basis and teleportation readout",
+    "LeanTunnelingDerivation": "v40.5 · action-derived planar profile and finite transmission",
     "LeanRadiationPressureDerivation": "v40.5 · first material recoil under a Maxwell carrier pulse"
   },
   "aliases": {
@@ -333,6 +334,24 @@
     ]
   },
   "needs": [
+    {
+      "id": "TUNNEL-LIVE",
+      "project": "LeanTunnelingDerivation",
+      "question": "Can one freely evolving coupled history transmit matter current through an evanescent region?",
+      "gap": "The scalar transfer law and static exact-lead obstruction are proved. Construct one live time-dependent barrier or a coupled asymptotic lead with positive transmitted current.",
+      "source": "DERIVATION.md",
+      "topics": [
+        "action",
+        "current",
+        "waves"
+      ],
+      "known": [
+        "Tunneling.actual_profile_transfer",
+        "Tunneling.transmission_pow_bounds",
+        "Tunneling.sharp_lead_obstruction"
+      ],
+      "kind": "open"
+    },
     {
       "id": "BELL-CHSH",
       "project": "LeanBellDerivation",
@@ -1521,6 +1540,10 @@
     }
   ],
   "review": {
+    "LeanTunnelingDerivation": {
+      "rev": "f4425ea289a7f7da5fcffb7d2e9f9586c9a7c826",
+      "note": "Exact scoped transmission bounds, an action-derived planar current, and a static harmonic lead-splicing obstruction. A positive live-barrier witness remains open."
+    },
     "LeanEhrenfestDerivation": {
       "rev": "8b64ef6d1ae76ebd04482969c3f6ae8ee760d26b",
       "note": "Covers exact free transverse packet drift, conserved bond momentum, a quantitative long-wave comparison, and a prepared homogeneous constant-radius regulator reference."
