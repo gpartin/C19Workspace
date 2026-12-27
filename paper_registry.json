@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "checked_utc": "2026-12-27T17:57:24.987351+00:00",
+  "checked_utc": "2026-12-27T18:30:16.232868+00:00",
   "description": "One entry per Zenodo concept DOI family. The latest verified version DOI identifies an immutable preprint edition. Source pins identify the edition only where verified; missing pins are explicit. Review status concerns paper maintenance, not empirical validation or peer review.",
   "papers": [
     {
@@ -539,25 +539,49 @@
       ],
       "title": "C19Core: Variational Dynamics, Conservation, and Controlled Long-Wave Approximation for a Reciprocal Two-Field Lattice",
       "concept_doi": "10.5281/zenodo.25642149",
-      "version_doi": "10.5281/zenodo.25642150",
-      "version": "1.0",
+      "version_doi": "10.5281/zenodo.25694933",
+      "version": "1.1",
       "license": "cc-by-nc-nd-4.0",
-      "publication_date": "2026-12-25",
+      "publication_date": "2026-12-27",
       "source_pins": [
-        "https://github.com/gpartin/C19Core/tree/64cb9438989a54ba816eacbd1bc32e75e29d9a39"
+        "https://github.com/gpartin/C19Core/tree/64cb9438989a54ba816eacbd1bc32e75e29d9a39",
+        "https://github.com/gpartin/C19Core/tree/08d4e14fc0b26857a08f631224cb58794a5abeae",
+        "https://github.com/gpartin/C19Core/tree/bf053bd1cef6a2f2a6c1c5777fa45fd1fb800016"
       ],
       "leanpool_references": [
         "https://github.com/LeanPool/lean-pool/pull/1396",
         "https://github.com/LeanPool/lean-pool/pull/1520"
       ],
       "file_checksums": {
-        "C19Core-paper.pdf": "md5:e6dc117ac0d4ca2f695576245c1ecec8",
-        "C19Core-paper.tex": "md5:97af5856c5ed3318b62db74fb163db76"
+        "C19Core-paper.pdf": "md5:1b922f97dbd9378993ffeb89dba03ddc",
+        "C19Core-paper.tex": "md5:5290a32886f8412dc95210d665c155f2"
       },
       "review_status": "current",
-      "review_note": "Existing card update PR 1520 is still pending; paper describes accepted core and source-specific work.",
+      "review_note": "Version 1.1 retains the original action, conservation and conditional convergence results, records LeanPool PR #1520 merged, and adds the exact mean-only closure obstruction and scoped polarized-amplitude and two-carrier identities. No universal autonomous mean closure, physical continuum calibration or empirical validation. Previous edition preserved.",
       "source_pin_status": "verified",
-      "prior_versions": []
+      "prior_versions": [
+        {
+          "title": "C19Core: Variational Dynamics, Conservation, and Controlled Long-Wave Approximation for a Reciprocal Two-Field Lattice",
+          "version_doi": "10.5281/zenodo.25642150",
+          "version": "1.0",
+          "license": "cc-by-nc-nd-4.0",
+          "publication_date": "2026-12-25",
+          "source_pins": [
+            "https://github.com/gpartin/C19Core/tree/64cb9438989a54ba816eacbd1bc32e75e29d9a39"
+          ],
+          "leanpool_references": [
+            "https://github.com/LeanPool/lean-pool/pull/1396",
+            "https://github.com/LeanPool/lean-pool/pull/1520"
+          ],
+          "file_checksums": {
+            "C19Core-paper.pdf": "md5:e6dc117ac0d4ca2f695576245c1ecec8",
+            "C19Core-paper.tex": "md5:97af5856c5ed3318b62db74fb163db76"
+          },
+          "review_status": "current",
+          "review_note": "Existing card update PR 1520 is still pending; paper describes accepted core and source-specific work.",
+          "source_pin_status": "verified"
+        }
+      ]
     },
     {
       "repositories": [
