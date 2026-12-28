@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "checked_utc": "2026-12-27T23:52:37.537811+00:00",
+  "checked_utc": "2026-12-28T00:39:05.245336+00:00",
   "description": "One entry per Zenodo concept DOI family. The latest verified version DOI identifies an immutable preprint edition. Source pins identify the edition only where verified; missing pins are explicit. Review status concerns paper maintenance, not empirical validation or peer review.",
   "papers": [
     {
@@ -708,6 +708,32 @@
       },
       "review_status": "current",
       "review_note": "First-edition preprint verified Dec 27. LeanPool #1619 merged at 59427a25ad06edb3d93de894e8a9be3191c1683e; exact owner parity backport merged at 86dbed59e99bcf054f984d4868a74b8915736294. Full finite complex pair-state volume and canonical symplectic two-form preservation for finite iterates; explicit nonzero-step chart inverses and reuse of Core forcedKick_native. No physical spatial volume, exact nonlinear stepwise energy, thermodynamic or empirical claim.",
+      "source_pin_status": "verified",
+      "prior_versions": []
+    },
+    {
+      "repositories": [
+        "LeanYoungInterferenceDerivation"
+      ],
+      "title": "Local Young Interference from a Two-Field C19 Lattice Action: Exact finite-lattice controls and an ordered weak-launch, fixed-screen and far-screen limit",
+      "concept_doi": "10.5281/zenodo.25701454",
+      "version_doi": "10.5281/zenodo.25701455",
+      "version": "1.0",
+      "license": "cc-by-nc-nd-4.0",
+      "publication_date": "2026-12-27",
+      "source_pins": [
+        "https://github.com/gpartin/LeanYoungInterferenceDerivation/tree/c41089206a80e976072b93596f40a4834781598d",
+        "https://github.com/gpartin/C19Core/tree/c4cc12f3c6b4e99cc7c6a2ce7bc9d0134d7729b7"
+      ],
+      "leanpool_references": [
+        "https://github.com/LeanPool/lean-pool/pull/1700"
+      ],
+      "file_checksums": {
+        "YoungInterference-v1.pdf": "md5:a630401f48122cbb2b457a1fe5ff512f",
+        "YoungInterference-v1.tex": "md5:7635b7da5728914332bd2275fc46149f"
+      },
+      "review_status": "current",
+      "review_note": "First-edition preprint verified Dec 27. LeanPool #1700 merged at f7c31f6056aaa0852c697e748ff9420615f93794; exact accepted owner source 2c317021fdc68409bb4e099621270bee611c219a preserved in verified owner main c41089206a80e976072b93596f40a4834781598d. Exact first-arrival two-source controls and a separate prepared smooth local detector family with ordered weak-launch, fixed-screen refinement and far-screen cosine-squared/sine-squared results; no material slit, occupied matter, laboratory detector, absolute calibration, uniform finite-strength refinement or empirical claim.",
       "source_pin_status": "verified",
       "prior_versions": []
     }

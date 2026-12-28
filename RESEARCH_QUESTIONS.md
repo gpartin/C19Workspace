@@ -514,6 +514,6 @@ Exact periodic C19 action and Hamiltonian inversion symmetry is a control. No na
 
 ## LeanYoungInterferenceDerivation
 
-[Reviewed revision df9c8ffe6](https://github.com/gpartin/LeanYoungInterferenceDerivation/tree/df9c8ffe6b24cbd6866f1e2f56e65823b3d41f95)
+[Reviewed revision c41089206](https://github.com/gpartin/LeanYoungInterferenceDerivation/tree/c41089206a80e976072b93596f40a4834781598d)
 
-Exact V3.7 periodic zero-Ψ history, weak-launch directional Young fringes, and single-source and phase-reversal controls. Local screen and material slits remain open.
+Accepted LeanPool #1700 and verified owner backport: exact first-arrival two-source equal-sign doubling and reversed-sign cancellation, a local time-windowed detector, and separate prepared smooth outgoing pulses with ordered weak-launch, fixed-screen refinement and far-screen cosine-squared/sine-squared laws. Material slits, occupied matter, laboratory photodetection, absolute ruler/clock calibration, uniform finite-strength refinement and empirical validity remain outside scope.
