@@ -32,7 +32,8 @@
     "LeanWeakForceDerivation": "v40.5 · native inversion symmetry control; weak-current gate open",
     "LeanTunnelingDerivation": "v40.5 · action-derived planar profile and finite transmission",
     "LeanRadiationPressureDerivation": "v40.5 · first material recoil under a Maxwell carrier pulse",
-    "LeanSchrodingerPoissonDerivation": "v40.5: live coupled residuals, static Green response, and conditional nonzero-mode stability"
+    "LeanSchrodingerPoissonDerivation": "v40.5: live coupled residuals, static Green response, and conditional nonzero-mode stability",
+    "LeanMadelungDerivation": "v40.5 · native live matter-current momentum and weak charge moments"
   },
   "aliases": {
     "deflection": [
@@ -1570,6 +1571,24 @@
         "C19SchrodingerPoisson.regulator_mode_slow_time"
       ],
       "kind": "open"
+    },
+    {
+      "id": "MADELUNG-LIVE-STRESS",
+      "project": "LeanMadelungDerivation",
+      "question": "Does the exact live polarized matter-current balance yield the Madelung stress and Poisson force in a controlled slow-time limit?",
+      "gap": "Derive the stress and regulator force from the same histories, and identify the continuum density and flux with quantitative bounds.",
+      "source": "STAGES.md",
+      "topics": [
+        "action",
+        "continuum",
+        "transport",
+        "gravity"
+      ],
+      "known": [
+        "C19Madelung.Launch.live_local_momentum_balance",
+        "C19Madelung.Launch.chargeMoment_second_difference"
+      ],
+      "kind": "open"
     }
   ],
   "review": {
@@ -1720,6 +1739,10 @@
     "LeanWeakForceDerivation": {
       "rev": "62d31452bd68836d4883915b4651a6700eb5b096",
       "note": "Exact periodic C19 action and Hamiltonian inversion symmetry is a control. No native chiral weak current, parity-breaking selected state, mediator or physical coupling is derived."
+    },
+    "LeanMadelungDerivation": {
+      "rev": "738a2046639deb1de31cc2fbbf0a5e3654f19dd0",
+      "note": "The exact polarized native bond-current balance retains both live action forces. Its charge-moment identity uses finite matter propagation. Continuum stress and force identification remain open."
     }
   },
   "reviewed_results": {

@@ -187,6 +187,11 @@
       "path": "Derivations/LeanWeakForceDerivation",
       "commit": "62d31452bd68836d4883915b4651a6700eb5b096",
       "lane": "shared"
+    },
+    "LeanMadelungDerivation": {
+      "path": "Derivations/LeanMadelungDerivation",
+      "commit": "738a2046639deb1de31cc2fbbf0a5e3654f19dd0",
+      "lane": "shared"
     }
   },
   "dependency_pins": {
@@ -265,6 +270,12 @@
     ],
     "LeanTeleportationDerivation": [
       "2ce5cec9443dea9d4963b02dd38afdae9751f388"
+    ],
+    "LeanEhrenfestDerivation": [
+      "049346ea26f5c6586df445a10e1ab30d898239d9"
+    ],
+    "LeanSchrodingerPoissonDerivation": [
+      "c3f32afee05230e9efe7eefd585f81a0fec39e6e"
     ]
   }
 }
