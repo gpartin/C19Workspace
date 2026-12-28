@@ -1,6 +1,6 @@
 # Research questions across C19 repositories
 
-Reviewed 38 repositories. The register contains **33 tracked questions** and **60 possible extensions**.
+Reviewed 39 repositories. The register contains **33 tracked questions** and **60 possible extensions**.
 
 **13 answered in scope, 18 partial, 62 without a reviewed application here.** The categories below describe how each question entered the register. The proof links describe progress on the pinned revisions. An entry without a proof link means the review has no linked application. Search results alone never close an item.
 
@@ -34,6 +34,7 @@ Links record the reviewed revisions. The [live workflow](https://github.com/gpar
 | [LeanNewtonDerivation](#leannewtonderivation) | 1 | 0 |
 | [LeanNoetherDerivation](#leannoetherderivation) | 0 | 0 |
 | [LeanPauliDerivation](#leanpauliderivation) | 1 | 0 |
+| [LeanQuantumSpeedLimitDerivation](#leanquantumspeedlimitderivation) | 0 | 0 |
 | [LeanRadiationPressureDerivation](#leanradiationpressurederivation) | 0 | 0 |
 | [LeanRedShiftDerivation](#leanredshiftderivation) | 0 | 5 |
 | [LeanRedShiftPalomar](#leanredshiftpalomar) | 0 | 0 |
@@ -405,6 +406,12 @@ Spin uncertainty for the imported cubical generators with the common four-compon
 
 - [PAULI-SPIN](https://github.com/gpartin/LeanPauliDerivation/blob/f636dce3a4db38aabe84a502b57b552209236105/STAGES.md) · Tracked · **Do the cubical Dirac spin operators obey spin uncertainty for arbitrary nonzero finite packets?**
   **Answered in scope.** [`C19Pauli.joint_packet`](https://github.com/gpartin/LeanPauliDerivation/blob/f636dce3a4db38aabe84a502b57b552209236105/LeanPauliDerivation.lean#L298) The same localized spectral sum satisfies the finite C19 position bound, the three cyclic spin inequalities and the spin variance identity. Both rest polarizations attain equality in the transverse pair. These are instantaneous normalized amplitudes. No probability law or time evolution is inferred.
+
+## LeanQuantumSpeedLimitDerivation
+
+[Reviewed revision b5cb5f6c0](https://github.com/gpartin/LeanQuantumSpeedLimitDerivation/tree/b5cb5f6c0ccda17d4ed7de04f11eca807d61ce19)
+
+Mandelstam–Tamm for normalized finite centered modes, with first zero overlap at tick 128 on analytically selected steps for an exact C19 action tangent and a separate freely evolving finite-amplitude two-field history. The frequency variance comes from the centered phase generator.
 
 ## LeanRadiationPressureDerivation
 
