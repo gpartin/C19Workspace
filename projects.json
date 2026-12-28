@@ -192,6 +192,11 @@
       "path": "Derivations/LeanMadelungDerivation",
       "commit": "738a2046639deb1de31cc2fbbf0a5e3654f19dd0",
       "lane": "shared"
+    },
+    "LeanQuantumSpeedLimitDerivation": {
+      "path": "Derivations/LeanQuantumSpeedLimitDerivation",
+      "commit": "b5cb5f6c0ccda17d4ed7de04f11eca807d61ce19",
+      "lane": "shared"
     }
   },
   "dependency_pins": {

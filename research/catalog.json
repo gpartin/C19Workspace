@@ -33,7 +33,8 @@
     "LeanTunnelingDerivation": "v40.5 · action-derived planar profile and finite transmission",
     "LeanRadiationPressureDerivation": "v40.5 · first material recoil under a Maxwell carrier pulse",
     "LeanSchrodingerPoissonDerivation": "v40.5: live coupled residuals, static Green response, and nonvanishing standing Schrödinger-Poisson convergence",
-    "LeanMadelungDerivation": "v40.5 · native live matter-current momentum and weak charge moments"
+    "LeanMadelungDerivation": "v40.5 · native live matter-current momentum and weak charge moments",
+    "LeanQuantumSpeedLimitDerivation": "v40.5 · finite-mode Mandelstam–Tamm and exact first-tick saturation in the free tangent and a live two-field orbit"
   },
   "aliases": {
     "deflection": [
@@ -1745,6 +1746,10 @@
     "LeanMadelungDerivation": {
       "rev": "738a2046639deb1de31cc2fbbf0a5e3654f19dd0",
       "note": "The exact polarized native bond-current balance retains both live action forces. Its charge-moment identity uses finite matter propagation. Continuum stress and force identification remain open."
+    },
+    "LeanQuantumSpeedLimitDerivation": {
+      "rev": "b5cb5f6c0ccda17d4ed7de04f11eca807d61ce19",
+      "note": "Mandelstam–Tamm for normalized finite centered modes, with first zero overlap at tick 128 on analytically selected steps for an exact C19 action tangent and a separate freely evolving finite-amplitude two-field history. The frequency variance comes from the centered phase generator."
     }
   },
   "reviewed_results": {
