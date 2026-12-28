@@ -150,8 +150,8 @@
     "This is a coefficient identity with specified protocol operations."
   ],
   "SP-LIVE-CONVERGENCE": [
-    "C19SchrodingerPoisson.joint_residual_bounds",
-    "Bounds both local defects of the same reciprocal centered update with independent Taylor data.",
-    "The nonlinear slow-time trajectory estimate and frequency-uniform regulator control remain open."
+    "C19SchrodingerPoisson.choquard_live_slow_time_convergence",
+    "Proves uniform rescaled tracking of both live fields from two prepared layers for one nonzero weighted localized standing Schrödinger-Poisson profile over each fixed finite slow-time horizon under compatible sufficiently small time steps and refinement; the continuum phase bound tends to zero by standing_uniform_error_tends_to_zero.",
+    "General evolving localized profiles remain open; no physical calibration or empirical gravity claim follows."
   ]
 }

@@ -180,7 +180,7 @@
     },
     "LeanSchrodingerPoissonDerivation": {
       "path": "Derivations/LeanSchrodingerPoissonDerivation",
-      "commit": "c4dfc547884749a402408e2cd8c7ab516b3f750c",
+      "commit": "7c2a706c62d2556b2d981471bea23f2f3c3837eb",
       "lane": "shared"
     },
     "LeanWeakForceDerivation": {
