@@ -18,7 +18,7 @@
     "LeanNewtonDerivation": "v40.5 - material release and Newtonian motion",
     "LeanNoetherDerivation": "v40.5 · finite action-level balance identities",
     "LeanStressEnergyDerivation": "v40.5 · action-derived finite energy transport; spatial momentum stress open",
-    "LeanYoungInterferenceDerivation": "v40.5 · periodic directional optical interference in the weak-launch limit",
+    "LeanYoungInterferenceDerivation": "v40.5 – prepared two-source local optical interference and ordered weak-launch, fixed-screen and far-screen limits",
     "LeanLiouvilleDerivation": "v40.5 · exact finite C19 phase-space volume preservation; symplecticity separate",
     "LeanGravityDerivation": "v40.5 · weak static calibration",
     "LeanLorentzInvariance": "v40.5 · specified branches and limiting regime",
@@ -1670,8 +1670,8 @@
       "note": "Native energy-current and centered work-defect theorems, reciprocal local update causality, finite C19 energy halos, and hop-path bounds on the current C19Core pin. Physical momentum stress and a continuum tensor limit remain open."
     },
     "LeanYoungInterferenceDerivation": {
-      "rev": "df9c8ffe6b24cbd6866f1e2f56e65823b3d41f95",
-      "note": "Exact V3.7 periodic zero-Ψ history, weak-launch directional Young fringes, and single-source and phase-reversal controls. Local screen and material slits remain open."
+      "rev": "c41089206a80e976072b93596f40a4834781598d",
+      "note": "Accepted LeanPool #1700 and verified owner backport: exact first-arrival two-source equal-sign doubling and reversed-sign cancellation, a local time-windowed detector, and separate prepared smooth outgoing pulses with ordered weak-launch, fixed-screen refinement and far-screen cosine-squared/sine-squared laws. Material slits, occupied matter, laboratory photodetection, absolute ruler/clock calibration, uniform finite-strength refinement and empirical validity remain outside scope."
     },
     "LeanLiouvilleDerivation": {
       "rev": "86dbed59e99bcf054f984d4868a74b8915736294",
