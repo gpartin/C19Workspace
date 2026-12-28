@@ -482,12 +482,12 @@ Submission copy. Follow LeanSchrodingerDerivation for questions.
 
 ## LeanSchrodingerPoissonDerivation
 
-[Reviewed revision c4dfc5478](https://github.com/gpartin/LeanSchrodingerPoissonDerivation/tree/c4dfc547884749a402408e2cd8c7ab516b3f750c)
+[Reviewed revision 7c2a706c6](https://github.com/gpartin/LeanSchrodingerPoissonDerivation/tree/7c2a706c62d2556b2d981471bea23f2f3c3837eb)
 
-The joint residual bounds apply on finite and infinite C19 geometry. The independent nonzero-mode estimate does not close slow-time convergence of the nonlinear localized pair.
+The standing case is proved and accepted in LeanPool #1718: one nonzero weighted localized profile, two prepared initial layers, both native fields freely evolved on the infinite lattice with uniform rescaled tracking and vanishing continuum phase error for each fixed finite slow-time horizon. General evolving continuum profiles, empirical gravity and physical calibration remain unproved.
 
-- [SP-LIVE-CONVERGENCE](https://github.com/gpartin/LeanSchrodingerPoissonDerivation/blob/c4dfc547884749a402408e2cd8c7ab516b3f750c/DERIVATION.md) · Tracked · **Does a single freely evolved polarized C19 history converge to an attractive Schrodinger-Poisson solution over a fixed slow-time interval?**
-  **Partial.** [`C19SchrodingerPoisson.joint_residual_bounds`](https://github.com/gpartin/LeanSchrodingerPoissonDerivation/blob/c4dfc547884749a402408e2cd8c7ab516b3f750c/LeanSchrodingerPoissonDerivation/Consistency.lean#L48) Bounds both local defects of the same reciprocal centered update with independent Taylor data. The nonlinear slow-time trajectory estimate and frequency-uniform regulator control remain open.
+- [SP-LIVE-CONVERGENCE](https://github.com/gpartin/LeanSchrodingerPoissonDerivation/blob/7c2a706c62d2556b2d981471bea23f2f3c3837eb/DERIVATION.md) · Tracked · **Can the standing Schrödinger-Poisson convergence of one freely evolved polarized C19 history be extended to general evolving localized continuum profiles over fixed slow-time intervals?**
+  **Partial.** [`C19SchrodingerPoisson.choquard_live_slow_time_convergence`](https://github.com/gpartin/LeanSchrodingerPoissonDerivation/blob/7c2a706c62d2556b2d981471bea23f2f3c3837eb/LeanSchrodingerPoissonDerivation/ChoquardLiveConvergence.lean#L23) Proves uniform rescaled tracking of both live fields from two prepared layers for one nonzero weighted localized standing Schrödinger-Poisson profile over each fixed finite slow-time horizon under compatible sufficiently small time steps and refinement; the continuum phase bound tends to zero by standing_uniform_error_tends_to_zero. General evolving localized profiles remain open; no physical calibration or empirical gravity claim follows.
 
 ## LeanStressEnergyDerivation
 

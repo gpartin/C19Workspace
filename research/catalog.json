@@ -32,7 +32,7 @@
     "LeanWeakForceDerivation": "v40.5 · native inversion symmetry control; weak-current gate open",
     "LeanTunnelingDerivation": "v40.5 · action-derived planar profile and finite transmission",
     "LeanRadiationPressureDerivation": "v40.5 · first material recoil under a Maxwell carrier pulse",
-    "LeanSchrodingerPoissonDerivation": "v40.5: live coupled residuals, static Green response, and conditional nonzero-mode stability",
+    "LeanSchrodingerPoissonDerivation": "v40.5: live coupled residuals, static Green response, and nonvanishing standing Schrödinger-Poisson convergence",
     "LeanMadelungDerivation": "v40.5 · native live matter-current momentum and weak charge moments"
   },
   "aliases": {
@@ -1556,8 +1556,8 @@
     {
       "id": "SP-LIVE-CONVERGENCE",
       "project": "LeanSchrodingerPoissonDerivation",
-      "question": "Does a single freely evolved polarized C19 history converge to an attractive Schrodinger-Poisson solution over a fixed slow-time interval?",
-      "gap": "Control the low-frequency regulator response on the infinite lattice and close the nonlinear matter-regulator error estimate with prepared data.",
+      "question": "Can the standing Schrödinger-Poisson convergence of one freely evolved polarized C19 history be extended to general evolving localized continuum profiles over fixed slow-time intervals?",
+      "gap": "Standing convergence for one nonzero weighted localized profile is established. Derive comparable nonlinear matter-regulator control and continuum phase/data tracking for arbitrary evolving localized profiles.",
       "source": "DERIVATION.md",
       "topics": [
         "action",
@@ -1568,7 +1568,9 @@
       "known": [
         "C19SchrodingerPoisson.joint_residual_bounds",
         "C19SchrodingerPoisson.matter_sourced_finite_poisson",
-        "C19SchrodingerPoisson.regulator_mode_slow_time"
+        "C19SchrodingerPoisson.regulator_mode_slow_time",
+        "C19SchrodingerPoisson.choquard_live_slow_time_convergence",
+        "C19SchrodingerPoisson.standing_uniform_error_tends_to_zero"
       ],
       "kind": "open"
     },
@@ -1733,8 +1735,8 @@
       "note": "Exact forward first phase-charge displacement of a live material slab, exact mirror reversal, same-mask phase-direction reversal, and a zero no-pulse control. Persistent mechanical recoil and the pressure coefficient remain open."
     },
     "LeanSchrodingerPoissonDerivation": {
-      "rev": "c4dfc547884749a402408e2cd8c7ab516b3f750c",
-      "note": "The joint residual bounds apply on finite and infinite C19 geometry. The independent nonzero-mode estimate does not close slow-time convergence of the nonlinear localized pair."
+      "rev": "7c2a706c62d2556b2d981471bea23f2f3c3837eb",
+      "note": "The standing case is proved and accepted in LeanPool #1718: one nonzero weighted localized profile, two prepared initial layers, both native fields freely evolved on the infinite lattice with uniform rescaled tracking and vanishing continuum phase error for each fixed finite slow-time horizon. General evolving continuum profiles, empirical gravity and physical calibration remain unproved."
     },
     "LeanWeakForceDerivation": {
       "rev": "62d31452bd68836d4883915b4651a6700eb5b096",
@@ -1897,8 +1899,8 @@
       "status": "answered in scope"
     },
     "SP-LIVE-CONVERGENCE": {
-      "path": "LeanSchrodingerPoissonDerivation/Consistency.lean",
-      "line": 48,
+      "path": "LeanSchrodingerPoissonDerivation/ChoquardLiveConvergence.lean",
+      "line": 23,
       "status": "partial"
     }
   }
