@@ -1,8 +1,8 @@
 # Research questions across C19 repositories
 
-Reviewed 37 repositories. The register contains **32 tracked questions** and **60 possible extensions**.
+Reviewed 38 repositories. The register contains **33 tracked questions** and **60 possible extensions**.
 
-**13 answered in scope, 18 partial, 61 without a reviewed application here.** The categories below describe how each question entered the register. The proof links describe progress on the pinned revisions. An entry without a proof link means the review has no linked application. Search results alone never close an item.
+**13 answered in scope, 18 partial, 62 without a reviewed application here.** The categories below describe how each question entered the register. The proof links describe progress on the pinned revisions. An entry without a proof link means the review has no linked application. Search results alone never close an item.
 
 Links record the reviewed revisions. The [live workflow](https://github.com/gpartin/C19Workspace/actions/workflows/discovery.yml) searches current public branches, including additional owner questions in research-needs.json. Matches require review. To revise this list, edit [the catalog](research/catalog.json) and run `python -m research.inventory`.
 
@@ -27,6 +27,7 @@ Links record the reviewed revisions. The [live workflow](https://github.com/gpar
 | [LeanLensingDerivation](#leanlensingderivation) | 10 | 1 |
 | [LeanLiouvilleDerivation](#leanliouvillederivation) | 0 | 0 |
 | [LeanLorentzInvariance](#leanlorentzinvariance) | 0 | 5 |
+| [LeanMadelungDerivation](#leanmadelungderivation) | 1 | 0 |
 | [LeanMaxwellDerivation](#leanmaxwellderivation) | 0 | 6 |
 | [LeanMetricDerivation](#leanmetricderivation) | 0 | 4 |
 | [LeanMuonDerivation](#leanmuonderivation) | 0 | 0 |
@@ -329,6 +330,15 @@ Accepted LeanPool #1619 and verified owner backport: exact finite-site phase-spa
 
 - [LORENTZ-PROBE](https://github.com/gpartin/LeanLorentzInvariance/blob/94c3efda9308da76dadab1518737b65802139dff/docs/Stage3.md) · Extension · **Can an inhabitant excite and detect the excluded modes?**
   **Partial.** [`LeanLorentz.Pickup.resolve`](https://github.com/gpartin/LeanLorentzInvariance/blob/94c3efda9308da76dadab1518737b65802139dff/LeanLorentz/MaterialPickup.lean#L104) The next Psi paired with the earlier local chi distinguishes parallel and orthogonal transverse preparations on an explicit periodic probe. A contrast greater than twice the error is necessary and sufficient for nonoverlapping readings. Single-step aligned excitation in the shared update. Resolving free mode propagation or boost failure with a moving apparatus remains open.
+
+## LeanMadelungDerivation
+
+[Reviewed revision 738a20466](https://github.com/gpartin/LeanMadelungDerivation/tree/738a2046639deb1de31cc2fbbf0a5e3654f19dd0)
+
+The exact polarized native bond-current balance retains both live action forces. Its charge-moment identity uses finite matter propagation. Continuum stress and force identification remain open.
+
+- [MADELUNG-LIVE-STRESS](https://github.com/gpartin/LeanMadelungDerivation/blob/738a2046639deb1de31cc2fbbf0a5e3654f19dd0/STAGES.md) · Tracked · **Does the exact live polarized matter-current balance yield the Madelung stress and Poisson force in a controlled slow-time limit?**
+  Derive the stress and regulator force from the same histories, and identify the continuum density and flux with quantitative bounds.
 
 ## LeanMaxwellDerivation
 
