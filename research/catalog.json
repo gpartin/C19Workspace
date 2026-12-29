@@ -45,7 +45,8 @@
     "LeanJeansDerivation": "v40.5 · occupied live density ripples, a real growing branch and cold-wave Jeans dispersion",
     "LeanBogoliubovDerivation": "v40.5 · live acoustic density modes and the near-threshold Bogoliubov dispersion",
     "LeanGrossPitaevskiiDerivation": "v40.5 · occupied density frequency shift and the scalar cubic dispersion obstruction",
-    "LeanKortewegDeVriesDerivation": "v40.5 · occupied cubic acoustic phase and the live modal forcing test"
+    "LeanKortewegDeVriesDerivation": "v40.5 · occupied cubic acoustic phase and the live modal forcing test",
+    "LeanGouyDerivation": "v40.5 · free transverse Gaussian phase and exact-tick error bounds"
   },
   "aliases": {
     "deflection": [
@@ -1849,6 +1850,10 @@
     "LeanKortewegDeVriesDerivation": {
       "rev": "be76ad79aa2059e3c9e50d04ac510c6d004a9a72",
       "note": "Exact V3.7 occupied slow acoustic tangent has a signed cubic phase correction and a cubic slow-time phase limit. The exact centered step gives its nonlinear quadratic source and modal solvability test. The projected nonlinear KdV closure remains open."
+    },
+    "LeanGouyDerivation": {
+      "rev": "51259ccc5caf09e91c60e84f6ff1cda6b4120af1",
+      "note": "Exact native free Gaussian packets at one fixed timestep per preparation. At every integer tick through 10^20, the normalized central amplitude is at least 0.49 and the angle error is at most 0.002 radians. The one-axis and two-axis endpoints resolve -pi/8 and -pi/4, respectively. Analytic Gaussian-tail, dispersion and amplitude bounds use no trajectory simulations."
     }
   },
   "reviewed_results": {

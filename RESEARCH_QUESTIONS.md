@@ -1,6 +1,6 @@
 # Research questions across C19 repositories
 
-Reviewed 50 repositories. The register contains **35 tracked questions** and **60 possible extensions**.
+Reviewed 51 repositories. The register contains **35 tracked questions** and **60 possible extensions**.
 
 **13 answered in scope, 18 partial, 64 without a reviewed application here.** The categories below describe how each question entered the register. The proof links describe progress on the pinned revisions. An entry without a proof link means the review has no linked application. Search results alone never close an item.
 
@@ -19,6 +19,7 @@ Links record the reviewed revisions. The [live workflow](https://github.com/gpar
 | [LeanEhrenfestDerivation](#leanehrenfestderivation) | 0 | 0 |
 | [LeanFeynmanKacDerivation](#leanfeynmankacderivation) | 0 | 0 |
 | [LeanGaugeDerivation](#leangaugederivation) | 1 | 4 |
+| [LeanGouyDerivation](#leangouyderivation) | 0 | 0 |
 | [LeanGravityDerivation](#leangravityderivation) | 0 | 3 |
 | [LeanGrossPitaevskiiDerivation](#leangrosspitaevskiiderivation) | 1 | 0 |
 | [leanheisenbergderivation](#leanheisenbergderivation) | 1 | 0 |
@@ -218,6 +219,12 @@ Public owner project; no matching LeanPool submission or acceptance located at r
 
 - [GAUGE-SOURCE](https://github.com/gpartin/LeanGaugeDerivation/blob/f6de20bd2b62e6c4960f279b0f2e3745242ec32e/FACE_FIELDS.md) · Extension · **Which contributions to the face source are due to moving matter?**
   Separate the signal that survives with zero matter before claiming a sourced field law.
+
+## LeanGouyDerivation
+
+[Reviewed revision 51259ccc5](https://github.com/gpartin/LeanGouyDerivation/tree/51259ccc5caf09e91c60e84f6ff1cda6b4120af1)
+
+Exact native free Gaussian packets at one fixed timestep per preparation. At every integer tick through 10^20, the normalized central amplitude is at least 0.49 and the angle error is at most 0.002 radians. The one-axis and two-axis endpoints resolve -pi/8 and -pi/4, respectively. Analytic Gaussian-tail, dispersion and amplitude bounds use no trajectory simulations.
 
 ## LeanGravityDerivation
 
