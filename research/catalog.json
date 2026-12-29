@@ -42,7 +42,8 @@
     "LeanRydbergDerivation": "V3.7 C19 coupled transverse probe and scalar radial Rydberg control",
     "LeanMoshinskyDerivation": "v40.5 · finite-aperture Fresnel diffraction and moving-front uniform native tick observations",
     "LeanSuperoscillationDerivation": "v40.5 · free transverse superoscillations at committed ticks with a strict spectrum and normalized intensity bounds",
-    "LeanJeansDerivation": "v40.5 · occupied live density ripples, a real growing branch and cold-wave Jeans dispersion"
+    "LeanJeansDerivation": "v40.5 · occupied live density ripples, a real growing branch and cold-wave Jeans dispersion",
+    "LeanAiryDerivation": "v40.5 · free transverse cubic-phase packets, stationary Ehrenfest center and Airy detector bounds"
   },
   "aliases": {
     "deflection": [
@@ -1607,6 +1608,24 @@
         "C19Madelung.Launch.chargeMoment_second_difference"
       ],
       "kind": "open"
+    },
+    {
+      "id": "AIRY-NATIVE-LOBE",
+      "project": "LeanAiryDerivation",
+      "question": "Does one nonzero cubic-phase preparation give a resolved Airy lobe with positive second difference at native ticks and an exactly fixed center?",
+      "gap": "Choose a smooth aperture and verify the native amplitude error, Airy contrast and sampling budgets for one detector scan at three equally spaced ticks.",
+      "source": "STAGES.md",
+      "topics": [
+        "continuum",
+        "transport"
+      ],
+      "known": [
+        "C19Airy.freeTruncation_airy_error",
+        "C19Airy.packet_phase_substitution",
+        "C19Airy.periodicCubic_center_fixed",
+        "C19Airy.same_packet_tick_readout"
+      ],
+      "kind": "open"
     }
   ],
   "review": {
@@ -1797,6 +1816,10 @@
     "LeanJeansDerivation": {
       "rev": "2e951cf3c679f26bfd233023913093be4ff5c7f7",
       "note": "Exact polarized live histories on one occupied C19 orbit give a growing long-wave and bounded short-wave density tangent. Lean proves the real growing-mode cutoff and exact root enclosures in the weak-occupation resolved-axis dispersion limit. Nonlinear collapse and all-branch stability are outside scope."
+    },
+    "LeanAiryDerivation": {
+      "rev": "826b7b154aeaefd45b6814cf9b9aa12187b63653",
+      "note": "Public owner work in progress. The oscillatory Airy comparison translates parabolically and the cubic-phase C19 packet has an exact stationary Ehrenfest center. The native three-tick detector implication is proved with explicit error and contrast hypotheses. Certifying those hypotheses for one prepared aperture is open."
     }
   },
   "reviewed_results": {

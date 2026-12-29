@@ -1,8 +1,8 @@
 # Research questions across C19 repositories
 
-Reviewed 47 repositories. The register contains **33 tracked questions** and **60 possible extensions**.
+Reviewed 48 repositories. The register contains **34 tracked questions** and **60 possible extensions**.
 
-**13 answered in scope, 18 partial, 62 without a reviewed application here.** The categories below describe how each question entered the register. The proof links describe progress on the pinned revisions. An entry without a proof link means the review has no linked application. Search results alone never close an item.
+**13 answered in scope, 18 partial, 63 without a reviewed application here.** The categories below describe how each question entered the register. The proof links describe progress on the pinned revisions. An entry without a proof link means the review has no linked application. Search results alone never close an item.
 
 Links record the reviewed revisions. The [live workflow](https://github.com/gpartin/C19Workspace/actions/workflows/discovery.yml) searches current public branches, including additional owner questions in research-needs.json. Matches require review. To revise this list, edit [the catalog](research/catalog.json) and run `python -m research.inventory`.
 
@@ -10,6 +10,7 @@ Links record the reviewed revisions. The [live workflow](https://github.com/gpar
 |---|---:|---:|
 | [C19Core](#c19core) | 0 | 0 |
 | [C19FieldSectors](#c19fieldsectors) | 0 | 1 |
+| [LeanAiryDerivation](#leanairyderivation) | 1 | 0 |
 | [LeanBellDerivation](#leanbellderivation) | 1 | 0 |
 | [LeanBornRuleDerivation](#leanbornrulederivation) | 1 | 0 |
 | [LeanDarkEnergyDerivation](#leandarkenergyderivation) | 1 | 4 |
@@ -70,6 +71,15 @@ Integration example. See the Dirac, Maxwell and Gravity repositories for individ
 
 - [FIELD-JOINT](https://github.com/gpartin/C19FieldSectors/blob/c099487f0c91faddb242539acdfcc6f17c121903/results/stage2/THREE_SECTORS.md) · Extension · **Which sector readouts can coexist on one nontrivial preparation?**
   Respect the obstruction for the tested data. Separate launches do not establish coexistence.
+
+## LeanAiryDerivation
+
+[Reviewed revision 826b7b154](https://github.com/gpartin/LeanAiryDerivation/tree/826b7b154aeaefd45b6814cf9b9aa12187b63653)
+
+Public owner work in progress. The oscillatory Airy comparison translates parabolically and the cubic-phase C19 packet has an exact stationary Ehrenfest center. The native three-tick detector implication is proved with explicit error and contrast hypotheses. Certifying those hypotheses for one prepared aperture is open.
+
+- [AIRY-NATIVE-LOBE](https://github.com/gpartin/LeanAiryDerivation/blob/826b7b154aeaefd45b6814cf9b9aa12187b63653/STAGES.md) · Tracked · **Does one nonzero cubic-phase preparation give a resolved Airy lobe with positive second difference at native ticks and an exactly fixed center?**
+  Choose a smooth aperture and verify the native amplitude error, Airy contrast and sampling budgets for one detector scan at three equally spaced ticks.
 
 ## LeanBellDerivation
 
