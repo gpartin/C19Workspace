@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "checked_utc": "2026-12-28T14:21:46.048531+00:00",
+  "checked_utc": "2026-12-29T03:56:46.114769+00:00",
   "description": "One entry per Zenodo concept DOI family. The latest verified version DOI identifies an immutable preprint edition. Source pins identify the edition only where verified; missing pins are explicit. Review status concerns paper maintenance, not empirical validation or peer review.",
   "papers": [
     {
@@ -762,6 +762,32 @@
       },
       "review_status": "current",
       "review_note": "First-edition preprint verified Dec 28. LeanPool #1718 merged at b326c62aad88912116f00cabf21d36275032b80b; exact accepted owner source c3f32afee05230e9efe7eefd585f81a0fec39e6e preserved by owner merge 7c2a706c62d2556b2d981471bea23f2f3c3837eb. One nonzero weighted localized standing profile, two prepared layers, both native fields freely evolved on the infinite lattice, uniform rescaled tracking and vanishing phase error on fixed finite slow-time horizons. General evolving profiles, pointwise positivity, physical calibration and empirical validation are not claimed.",
+      "source_pin_status": "verified",
+      "prior_versions": []
+    },
+    {
+      "repositories": [
+        "LeanQuantumSpeedLimitDerivation"
+      ],
+      "title": "The Sharp Four-Tick Mandelstam-Tamm Limit on a Periodic C19 Lattice: A source-linked Lean 4 formalization of frequency variance and native overlap",
+      "concept_doi": "10.5281/zenodo.25737999",
+      "version_doi": "10.5281/zenodo.25738000",
+      "version": "1.0",
+      "license": "cc-by-nc-nd-4.0",
+      "publication_date": "2026-12-28",
+      "source_pins": [
+        "https://github.com/gpartin/LeanQuantumSpeedLimitDerivation/tree/b1d48f215dc5f649bb2c41dc993bbb6c33948c09",
+        "https://github.com/gpartin/C19Core/tree/c4cc12f3c6b4e99cc7c6a2ce7bc9d0134d7729b7"
+      ],
+      "leanpool_references": [
+        "https://github.com/LeanPool/lean-pool/pull/1736"
+      ],
+      "file_checksums": {
+        "QuantumSpeedLimit-v1.pdf": "md5:569c5b5bb0846c31729a0a3b0a88062d",
+        "QuantumSpeedLimit-v1.tex": "md5:da275957df66fe58927276d741e940cf"
+      },
+      "review_status": "current",
+      "review_note": "First-edition preprint verified December 28. Accepted LeanPool #1736 at 354079e0995d4aee528b0df0e7598dcd9c2ecc71; exact accepted source synchronized by owner PR #1 at be0a2a6d3b591b20b37a5423a0f9c8b8323d4862. A normalized positive-frequency periodic free transverse tangent packet under h > 0 and 425 h² < 4 cannot have zero native spatial matter overlap at ticks 0–3. A balanced spectral-edge pair first reaches zero at tick four for an analytically selected stable step, attaining its frequency-variance bound. The separate exact finite-amplitude witness evolves both fields and saturates at tick 128 at its own selected step. Four ticks is a minimum over admissible steps in the stated free sector, not an SI time scale, operational measurement, arbitrary nonlinear energy bound, or empirical validation.",
       "source_pin_status": "verified",
       "prior_versions": []
     }

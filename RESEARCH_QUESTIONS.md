@@ -417,9 +417,9 @@ Arbitrarily late spatial-overlap returns for normalized finite periodic positive
 
 ## LeanQuantumSpeedLimitDerivation
 
-[Reviewed revision b5cb5f6c0](https://github.com/gpartin/LeanQuantumSpeedLimitDerivation/tree/b5cb5f6c0ccda17d4ed7de04f11eca807d61ce19)
+[Reviewed revision be0a2a6d3](https://github.com/gpartin/LeanQuantumSpeedLimitDerivation/tree/be0a2a6d3b591b20b37a5423a0f9c8b8323d4862)
 
-Mandelstam–Tamm for normalized finite centered modes, with first zero overlap at tick 128 on analytically selected steps for an exact C19 action tangent and a separate freely evolving finite-amplitude two-field history. The frequency variance comes from the centered phase generator.
+Accepted LeanPool #1736. Under strict full-band stability and normalized positive-frequency periodic free transverse tangent data, no zero native matter overlap before tick four; a balanced spectral-edge pair attains the lower bound at an interior stable step. Angle and fixed-step resonance bounds are exact. A distinct full reciprocal finite-amplitude orbit first saturates at tick 128 at its own step. Frequency variance is branch-selected, not general nonlinear energy variance or calibrated physical time.
 
 ## LeanRadiationPressureDerivation
 
