@@ -1,6 +1,6 @@
 # Research questions across C19 repositories
 
-Reviewed 40 repositories. The register contains **33 tracked questions** and **60 possible extensions**.
+Reviewed 42 repositories. The register contains **33 tracked questions** and **60 possible extensions**.
 
 **13 answered in scope, 18 partial, 62 without a reviewed application here.** The categories below describe how each question entered the register. The proof links describe progress on the pinned revisions. An entry without a proof link means the review has no linked application. Search results alone never close an item.
 
@@ -44,9 +44,11 @@ Links record the reviewed revisions. The [live workflow](https://github.com/gpar
 | [LeanSchrodingerPalomar](#leanschrodingerpalomar) | 0 | 0 |
 | [LeanSchrodingerPoissonDerivation](#leanschrodingerpoissonderivation) | 1 | 0 |
 | [LeanStressEnergyDerivation](#leanstressenergyderivation) | 0 | 0 |
+| [LeanTalbotDerivation](#leantalbotderivation) | 0 | 0 |
 | [LeanTeleportationDerivation](#leanteleportationderivation) | 1 | 0 |
 | [LeanTunnelingDerivation](#leantunnelingderivation) | 1 | 0 |
 | [LeanWeakForceDerivation](#leanweakforcederivation) | 1 | 0 |
+| [LeanWignerDerivation](#leanwignerderivation) | 0 | 0 |
 | [LeanYoungInterferenceDerivation](#leanyounginterferencederivation) | 0 | 0 |
 
 ## C19Core
@@ -509,6 +511,12 @@ The standing case is proved and accepted in LeanPool #1718: one nonzero weighted
 
 Native energy-current and centered work-defect theorems, reciprocal local update causality, finite C19 energy halos, and hop-path bounds on the current C19Core pin. Physical momentum stress and a continuum tensor limit remain open.
 
+## LeanTalbotDerivation
+
+[Reviewed revision 13df2c979](https://github.com/gpartin/LeanTalbotDerivation/tree/13df2c97943ed614514273b3843d0419ac47c068)
+
+Exact quarter and general rational Talbot profiles with quadratic Gauss weights. A uniform finite-band error bound compares the same free transverse packet on actual C19 ticks to each translated profile.
+
 ## LeanTeleportationDerivation
 
 [Reviewed revision 2ce5cec94](https://github.com/gpartin/LeanTeleportationDerivation/tree/2ce5cec9443dea9d4963b02dd38afdae9751f388)
@@ -535,6 +543,12 @@ Exact periodic C19 action and Hamiltonian inversion symmetry is a control. No na
 
 - [WEAK-CHIRAL](https://github.com/gpartin/LeanWeakForceDerivation/blob/62d31452bd68836d4883915b4651a6700eb5b096/PLAN.md) · Tracked · **Can the unchanged C19 action on one freely evolving occupied background produce a native left/right Dirac-response difference and the charged weak current?**
   The exact full native action is invariant under C19 spatial inversion. The derived chiral readout has not been linked to matched native perturbations on one occupied history. No parity-breaking selected state, weak doublet, charged current, mediator, or physical coupling is derived.
+
+## LeanWignerDerivation
+
+[Reviewed revision 85913c371](https://github.com/gpartin/LeanWignerDerivation/tree/85913c3715a2ef8f3e4dcc72bae81f32d5b13ca2)
+
+Closed Wigner update and both marginals on odd periodic free transverse C19 packets. Fixed-band streaming converges uniformly on actual ticks, native Wigner overlap is conserved and reversible, and a two-mode interference witness stays negative somewhere on every tick.
 
 ## LeanYoungInterferenceDerivation
 
