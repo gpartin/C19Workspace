@@ -273,6 +273,12 @@ def scaffold(name, dry_run=False):
 
 
 def main():
+    if len(sys.argv) > 2 and sys.argv[1] == "leanpool":
+        if sys.argv[2] == "precheck":
+            from leanpool_precheck import main as precheck_main
+            raise SystemExit(precheck_main(sys.argv[3:]))
+        from leanpool_checkout import main as checkout_main
+        raise SystemExit(checkout_main(sys.argv[2:]))
     if len(sys.argv) > 1 and sys.argv[1] in {
             "scan", "search", "before", "impact", "issues", "dashboard", "inspect", "coverage"}:
         from research.cli import main as research_main

@@ -57,7 +57,10 @@ existing directories alone and reports drift. Create a topic branch before
 editing. The shared lane targets Lean 4.36.0 and Mathlib
 `fc4f59e577feb1a4956671bc04ac18aaaf8cd842`. The reference for the toolchain
 is recorded in projects.json. Use a clean commit for each dependency.
-The CLI checks out no LeanPool repository.
+The CLI checks out no LeanPool repository. For downstream LeanPool work, configure
+one existing shared checkout with `c19.py leanpool configure --pool PATH`,
+then use `c19.py leanpool status`, `run` and `precheck` (see [handoff](LEANPOOL.md)).
+The shared exclusive lease rejects alternate checkouts and avoids duplicate clones.
 
 Registry CI runs the actual clone and status commands in a disposable release
 directory. It checks that every registered project revision and older pinned
@@ -177,7 +180,9 @@ their original immutable pins.
   that directory to obtain a manifest.
   Review and register the new project after verification.
 - `python Workspace/test_c19.py` exercises local safeguards. `leanpool`
-  prints the review procedure. No command pushes, publishes, or posts.
+  prints the review procedure; its guarded `configure`, `status`, `run` and
+  `precheck` subcommands select and reuse the existing review checkout. No
+  built-in command pushes, publishes, or posts.
 
 ## Migration record
 

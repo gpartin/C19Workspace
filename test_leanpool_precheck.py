@@ -1,5 +1,6 @@
 """Keep the shared submission gate aligned with LeanPool's CI checks."""
 
+from contextlib import nullcontext
 import subprocess
 import sys
 import tempfile
@@ -11,6 +12,15 @@ import leanpool_precheck
 
 
 class PrecheckTests(unittest.TestCase):
+    def setUp(self):
+        for name, replacement in (("configured_pool", lambda root: root),
+                                  ("lease", lambda *_: nullcontext()),
+                                  ("verify_cache", lambda _: None),
+                                  ("check_reviewed_base", lambda *_: None)):
+            mock = patch.object(leanpool_precheck, name, side_effect=replacement)
+            mock.start()
+            self.addCleanup(mock.stop)
+
     def test_shared_projects_require_combined_imports(self) -> None:
         root = Path("LeanPool")
         for project in ("C19Core", "LatticeDiracDerivation"):
@@ -29,6 +39,7 @@ class PrecheckTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as temporary:
             root = Path(temporary).resolve()
             (root / "lakefile.toml").write_text("")
+            (root / ".git").mkdir()
             project = root / "LeanPool" / "Example"
             project.mkdir(parents=True)
             (project / "Proof.lean").write_text("")
@@ -62,6 +73,7 @@ class PrecheckTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as temporary:
             root = Path(temporary).resolve()
             (root / "lakefile.toml").write_text("")
+            (root / ".git").mkdir()
             project = root / "LeanPool" / "Example"
             project.mkdir(parents=True)
             (project / "Proof.lean").write_text("")
