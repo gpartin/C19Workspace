@@ -816,6 +816,32 @@
       "review_note": "First-edition preprint verified December 28. Accepted LeanPool #1747 at a2e60558956de285c7ee8f2ca9de5902e7717ca2. Exact accepted owner source 7694e1138e22cc9a1cb4679e0617f6d92a237369 preserved by merged archive PR #2 at 2797776c6b6a9d3bf2848253a60bd1049c41741b. Normalized positive-frequency free transverse finite periodic packets recur arbitrarily late under strict full-band stability; quantitative returns count distinct occupied reference-relative roots. A selected balanced spectral-edge pair has zero overlap at tick four and exact common-phase revival at tick eight. Infinite spectra with absolutely continuous phase pushforward dephase; a special spectrum has unnormalized 4/n bound. Grid-normalized conjugated samples converge at each fixed tick, uniformly on prescribed finite windows, including post-dephasing normalized overlap below 3/4 under stated hypotheses. No permanent decay on fixed grids, physical decoherence, universal decay rate, arbitrary nonlinear dynamics or empirical validation.",
       "source_pin_status": "verified",
       "prior_versions": []
+    },
+    {
+      "repositories": [
+        "LeanWignerDerivation"
+      ],
+      "title": "Wigner Transport and Interference from a Reciprocal Two-Field Lattice Action: Closed finite-grid evolution, exact marginals, interference negativity and a controlled slow-time limit in Lean 4",
+      "concept_doi": "10.5281/zenodo.25756894",
+      "version_doi": "10.5281/zenodo.25756895",
+      "version": "1.0",
+      "license": "cc-by-nc-nd-4.0",
+      "publication_date": "2026-12-29",
+      "source_pins": [
+        "https://github.com/gpartin/LeanWignerDerivation/tree/e76216a8500f49b490377b2030d5fe6c4fb54452",
+        "https://github.com/gpartin/C19Core/tree/c4cc12f3c6b4e99cc7c6a2ce7bc9d0134d7729b7"
+      ],
+      "leanpool_references": [
+        "https://github.com/LeanPool/lean-pool/pull/1750"
+      ],
+      "file_checksums": {
+        "WignerTransport-v1.pdf": "md5:e9f7ba6356cfe0d478273f7e5c478817",
+        "WignerTransport-v1.tex": "md5:9deec95cb41df8cbb9e1f47b206141c4"
+      },
+      "review_status": "current",
+      "review_note": "First-edition preprint verified December 29. Accepted LeanPool #1750 at cd998d25c19ed77188e022a62fb3b3efdfd31294. The synced owner proof e76216a8500f49b490377b2030d5fe6c4fb54452 is preserved in merged paper archive PR #2 at 76ea75d455937ed6f760a4e370fbcc98c073877b. Positive-frequency free transverse packets on odd periodic grids with compatible layers and strict stable timestep have a closed native Wigner tick, exact marginals and overlap, reversible readout evolution, every-tick negativity for two-mode interference, and controlled finite-band slow-time tracking with explicit tick rounding and alias-free shear. Not arbitrary nonlinear evolution, detector probabilities or empirical validation.",
+      "source_pin_status": "verified",
+      "prior_versions": []
     }
   ]
 }
