@@ -7,6 +7,29 @@ environment and keep sector-specific theorems in their own repositories.
 Keep local proofs, receipts, caches, and submission drafts out of this repository.
 The LeanPool integration is a downstream copy. It has no upstream write step.
 
+## One shared LeanPool checkout (required for every candidate)
+
+Run `python -X utf8 c19.py leanpool status` before any downstream port.
+Never clone LeanPool or use `git worktree add` per derivation. The maintainer
+configures one existing checkout once via
+`python -X utf8 c19.py leanpool configure --pool <existing checkout>`.
+The configuration is per machine/account, shared by all copies of C19Workspace.
+Use `python -X utf8 c19.py leanpool run --wait 3600 -- <command>` for the
+entire port-preparation job (branch switch, source changes, commit, precheck).
+Use an absolute path to any port script and to C19Workspace when executing it
+from inside the checkout. This command obtains an exclusive process lock, runs
+in the configured checkout, refuses to start if uncommitted work is present,
+and never creates a checkout. On busy or missing/mismatched cache, wait or queue;
+do not create a new checkout or download a duplicate dependency. Keep receipts,
+drafts and patches outside the shared checkout. Commit each candidate branch,
+preserve existing Git refs, and never reset someone else's work.
+The precheck itself obtains or inherits the same lock, rejects alternate paths
+(even if supplied via legacy --pool), checks the pinned local dependency cache,
+and checks the proposed HEAD before invoking Lake. External Git commands can
+bypass this cooperative gate; all workspace agents must use it. This applies
+only to downstream LeanPool ports; owner repository proof development continues
+normally.
+
 ## Registry and research catalog changes
 
 After changing `projects.json` or `research/catalog.json`, run
@@ -31,7 +54,7 @@ Do not treat unchanged theorem names as proof-source parity: preserve reviewer
 refactors and optimizations as well as theorem types. Backport reviewer changes
 to the owner repositories and re-run their verification before a new port.
 Before submitting a LeanPool content update for any C19 derivation, run
-`python -X utf8 leanpool_precheck.py --pool <LeanPool checkout> --project <LeanPool module>`
+`python -X utf8 c19.py leanpool precheck --project <LeanPool module> --expected-head <full commit SHA> --wait 3600`
 against the exact proposed port. Require a passing import-index check, project
 build, challenge/submission pair check, declaration lint, style lint, and
 repository static quality check. Use `--full-pool` when the checkout has a

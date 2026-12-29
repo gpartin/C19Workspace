@@ -10,7 +10,7 @@ jobs:
       - run: python3 test_c19.py
       - run: python3 -m unittest research.test_discovery
       - run: python3 audit/test_compare.py
-      - run: python3 -m unittest test_leanpool_precheck test_leanpool_review_guard
+      - run: python3 -m unittest test_leanpool_precheck test_leanpool_review_guard test_leanpool_checkout
       - run: python3 c19.py clone --dry-run
       - run: python3 c19.py new LeanExample --dry-run
   clean-checkout:

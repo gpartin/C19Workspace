@@ -1,10 +1,33 @@
 # LeanPool handoff
 
+## One shared LeanPool checkout (required for every candidate)
+
+Run `python -X utf8 c19.py leanpool status` before any downstream port.
+Never clone LeanPool or use `git worktree add` per derivation. The maintainer
+configures one existing checkout once via
+`python -X utf8 c19.py leanpool configure --pool <existing checkout>`.
+The configuration is per machine/account, shared by all copies of C19Workspace.
+Use `python -X utf8 c19.py leanpool run --wait 3600 -- <command>` for the
+entire port-preparation job (branch switch, source changes, commit, precheck).
+Use an absolute path to any port script and to C19Workspace when executing it
+from inside the checkout. This command obtains an exclusive process lock, runs
+in the configured checkout, refuses to start if uncommitted work is present,
+and never creates a checkout. On busy or missing/mismatched cache, wait or queue;
+do not create a new checkout or download a duplicate dependency. Keep receipts,
+drafts and patches outside the shared checkout. Commit each candidate branch,
+preserve existing Git refs, and never reset someone else's work.
+The precheck itself obtains or inherits the same lock, rejects alternate paths
+(even if supplied via legacy --pool), checks the pinned local dependency cache,
+and checks the proposed HEAD before invoking Lake. External Git commands can
+bypass this cooperative gate; all workspace agents must use it. This applies
+only to downstream LeanPool ports; owner repository proof development continues
+normally.
+
 For every derivation repository, assemble its proposed LeanPool port in a
 LeanPool checkout and run the shared gate before pushing:
 
 ```sh
-python -X utf8 leanpool_precheck.py --pool <LeanPool checkout> --project <LeanPool module>
+python -X utf8 c19.py leanpool precheck --project <LeanPool module> --expected-head <full commit SHA> --wait 3600
 ```
 
 This checks generated indexes, builds the project's public imports, validates
@@ -65,8 +88,8 @@ the full base SHA and a changes mapping of each existing path to the specific
 statement/proof-body comparison explaining why the change retains or extends
 the reviewed work. This is a review acknowledgement, not a mathematical
 equivalence proof; the compiled proof and existing registry gates still run.
-The precheck integrates the same guard for real Git checkouts. Scratch exports
-without Git metadata must be checked in the actual PR branch before submission.
+The precheck requires the configured real Git checkout and integrates the same
+review guard. Scratch exports without Git metadata are rejected.
 ## Review snapshot
 
 `leanpool_review_snapshot_20261223.json` records all 456 accepted files across the
