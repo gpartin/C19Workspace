@@ -320,12 +320,12 @@ Exact V3.7 occupied slow acoustic tangent has a signed cubic phase correction an
 
 ## LeanLandauDerivation
 
-[Reviewed revision f42c9e9b0](https://github.com/gpartin/LeanLandauDerivation/tree/f42c9e9b0be732a8792015d91898ee06537512e9)
+[Reviewed revision 83b269dfb](https://github.com/gpartin/LeanLandauDerivation/tree/83b269dfb5469a6f4aa5e382cad78e07cacc17d2)
 
-Initial public exact-action research stages. Reuses the occupied live Bogoliubov branch and holds out the spectral speed result pending proof. No moving-source or superfluid claim.
+Exact V3.7 live first-variation modes on one fixed marginal occupied background have native phase speeds with infimum zero in the large-box limit. Every positive moving phase-comparison speed has a negative-phase witness. This does not establish nonlinear stability, physical emission or superfluidity.
 
-- [LANDAU-RESOLVED-THRESHOLD](https://github.com/gpartin/LeanLandauDerivation/blob/f42c9e9b0be732a8792015d91898ee06537512e9/DERIVATION.md) · Tracked · **Does the exact occupied near-threshold branch yield Landau's spectral critical speed?**
-  Import the exact live Bogoliubov limit, derive the phase-speed infimum without fitting it, and preserve the fixed-wave-number-then-refine quantifiers. Full finite-band and moving-source claims require separate proofs.
+- [LANDAU-RESOLVED-THRESHOLD](https://github.com/gpartin/LeanLandauDerivation/blob/83b269dfb5469a6f4aa5e382cad78e07cacc17d2/DERIVATION.md) · Tracked · **What fixed-background Landau spectral threshold follows from the exact occupied action, and does physical moving-source emission follow?**
+  Lean proves a positive infimum only across a family of different preparations, and zero phase-speed infimum for exact live first variations on one fixed marginal background in the large-box limit. Stability of that background, a wave-built clock and ruler, and actual source-wave energy transfer remain open for physical Landau emission claims.
 
 ## LeanLensingDerivation
 
