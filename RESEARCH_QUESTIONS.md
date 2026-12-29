@@ -1,6 +1,6 @@
 # Research questions across C19 repositories
 
-Reviewed 49 repositories. The register contains **34 tracked questions** and **60 possible extensions**.
+Reviewed 50 repositories. The register contains **34 tracked questions** and **60 possible extensions**.
 
 **13 answered in scope, 18 partial, 63 without a reviewed application here.** The categories below describe how each question entered the register. The proof links describe progress on the pinned revisions. An entry without a proof link means the review has no linked application. Search results alone never close an item.
 
@@ -19,6 +19,7 @@ Links record the reviewed revisions. The [live workflow](https://github.com/gpar
 | [LeanEhrenfestDerivation](#leanehrenfestderivation) | 0 | 0 |
 | [LeanFeynmanKacDerivation](#leanfeynmankacderivation) | 0 | 0 |
 | [LeanGaugeDerivation](#leangaugederivation) | 1 | 4 |
+| [LeanGouyDerivation](#leangouyderivation) | 0 | 0 |
 | [LeanGravityDerivation](#leangravityderivation) | 0 | 3 |
 | [LeanGrossPitaevskiiDerivation](#leangrosspitaevskiiderivation) | 1 | 0 |
 | [leanheisenbergderivation](#leanheisenbergderivation) | 1 | 0 |
@@ -217,6 +218,12 @@ Public owner project; no matching LeanPool submission or acceptance located at r
 
 - [GAUGE-SOURCE](https://github.com/gpartin/LeanGaugeDerivation/blob/f6de20bd2b62e6c4960f279b0f2e3745242ec32e/FACE_FIELDS.md) · Extension · **Which contributions to the face source are due to moving matter?**
   Separate the signal that survives with zero matter before claiming a sourced field law.
+
+## LeanGouyDerivation
+
+[Reviewed revision 7c2b85573](https://github.com/gpartin/LeanGouyDerivation/tree/7c2b85573d86afb807fa2ea672f6f03984ca8e44)
+
+The exact centered free packet yields the arctangent phase in a controlled anisotropic Gaussian zoom. Complex amplitude and principal phase converge at actual integer ticks. A finite-scale bound separates dispersion, residual transverse spreading, and omitted Gaussian mass. No earliest certified tick, nonlinear interaction, or physical clock calibration is claimed.
 
 ## LeanGravityDerivation
 

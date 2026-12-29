@@ -44,7 +44,8 @@
     "LeanSuperoscillationDerivation": "v40.5 · free transverse superoscillations at committed ticks with a strict spectrum and normalized intensity bounds",
     "LeanJeansDerivation": "v40.5 · occupied live density ripples, a real growing branch and cold-wave Jeans dispersion",
     "LeanBogoliubovDerivation": "v40.5 · live acoustic density modes and the near-threshold Bogoliubov dispersion",
-    "LeanGrossPitaevskiiDerivation": "v40.5 · occupied density frequency shift and the scalar cubic dispersion obstruction"
+    "LeanGrossPitaevskiiDerivation": "v40.5 · occupied density frequency shift and the scalar cubic dispersion obstruction",
+    "LeanGouyDerivation": "v40.5 · free transverse Gaussian phase and exact-tick error bounds"
   },
   "aliases": {
     "deflection": [
@@ -1825,6 +1826,10 @@
     "LeanGrossPitaevskiiDerivation": {
       "rev": "c4dab595c65c6e80eb347b942f9e6dcc6db09d09",
       "note": "Exact live occupied tracks give the first density derivative and positive threshold frequency curvature. Separate amplitude and phase gradient weights explain why the cubic model fixed by the native readouts matches sound but underpredicts the quartic term. The two-gradient linear law recovers native Bogoliubov dispersion."
+    },
+    "LeanGouyDerivation": {
+      "rev": "7c2b85573d86afb807fa2ea672f6f03984ca8e44",
+      "note": "The exact centered free packet yields the arctangent phase in a controlled anisotropic Gaussian zoom. Complex amplitude and principal phase converge at actual integer ticks. A finite-scale bound separates dispersion, residual transverse spreading, and omitted Gaussian mass. No earliest certified tick, nonlinear interaction, or physical clock calibration is claimed."
     }
   },
   "reviewed_results": {
