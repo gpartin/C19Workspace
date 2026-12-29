@@ -513,7 +513,7 @@ Native energy-current and centered work-defect theorems, reciprocal local update
 
 ## LeanTalbotDerivation
 
-[Reviewed revision 13df2c979](https://github.com/gpartin/LeanTalbotDerivation/tree/13df2c97943ed614514273b3843d0419ac47c068)
+[Reviewed revision 1a747f09e](https://github.com/gpartin/LeanTalbotDerivation/tree/1a747f09e381de0f6479f3cd3bbd06c3958e70e8)
 
 Exact quarter and general rational Talbot profiles with quadratic Gauss weights. A uniform finite-band error bound compares the same free transverse packet on actual C19 ticks to each translated profile.
 
