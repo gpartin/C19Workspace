@@ -1862,7 +1862,7 @@
       "note": "Exact V3.7 occupied slow acoustic tangent has a signed cubic phase correction and a cubic slow-time phase limit. The exact centered step gives its nonlinear quadratic source and modal solvability test. The projected nonlinear KdV closure remains open."
     },
     "LeanLandauDerivation": {
-      "rev": "f2e5b6f6041bfe940eae175fcbf6532da46c2f89",
+      "rev": "f42c9e9b0be732a8792015d91898ee06537512e9",
       "note": "Initial public exact-action research stages. Reuses the occupied live Bogoliubov branch and holds out the spectral speed result pending proof. No moving-source or superfluid claim."
     }
   },

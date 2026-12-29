@@ -320,11 +320,11 @@ Exact V3.7 occupied slow acoustic tangent has a signed cubic phase correction an
 
 ## LeanLandauDerivation
 
-[Reviewed revision f2e5b6f60](https://github.com/gpartin/LeanLandauDerivation/tree/f2e5b6f6041bfe940eae175fcbf6532da46c2f89)
+[Reviewed revision f42c9e9b0](https://github.com/gpartin/LeanLandauDerivation/tree/f42c9e9b0be732a8792015d91898ee06537512e9)
 
 Initial public exact-action research stages. Reuses the occupied live Bogoliubov branch and holds out the spectral speed result pending proof. No moving-source or superfluid claim.
 
-- [LANDAU-RESOLVED-THRESHOLD](https://github.com/gpartin/LeanLandauDerivation/blob/f2e5b6f6041bfe940eae175fcbf6532da46c2f89/DERIVATION.md) · Tracked · **Does the exact occupied near-threshold branch yield Landau's spectral critical speed?**
+- [LANDAU-RESOLVED-THRESHOLD](https://github.com/gpartin/LeanLandauDerivation/blob/f42c9e9b0be732a8792015d91898ee06537512e9/DERIVATION.md) · Tracked · **Does the exact occupied near-threshold branch yield Landau's spectral critical speed?**
   Import the exact live Bogoliubov limit, derive the phase-speed infimum without fitting it, and preserve the fixed-wave-number-then-refine quantifiers. Full finite-band and moving-source claims require separate proofs.
 
 ## LeanLensingDerivation
