@@ -1,8 +1,8 @@
 # Research questions across C19 repositories
 
-Reviewed 50 repositories. The register contains **34 tracked questions** and **60 possible extensions**.
+Reviewed 51 repositories. The register contains **35 tracked questions** and **60 possible extensions**.
 
-**13 answered in scope, 18 partial, 63 without a reviewed application here.** The categories below describe how each question entered the register. The proof links describe progress on the pinned revisions. An entry without a proof link means the review has no linked application. Search results alone never close an item.
+**13 answered in scope, 18 partial, 64 without a reviewed application here.** The categories below describe how each question entered the register. The proof links describe progress on the pinned revisions. An entry without a proof link means the review has no linked application. Search results alone never close an item.
 
 Links record the reviewed revisions. The [live workflow](https://github.com/gpartin/C19Workspace/actions/workflows/discovery.yml) searches current public branches, including additional owner questions in research-needs.json. Matches require review. To revise this list, edit [the catalog](research/catalog.json) and run `python -m research.inventory`.
 
@@ -29,6 +29,7 @@ Links record the reviewed revisions. The [live workflow](https://github.com/gpar
 | [LeanKleinGordonDerivation](#leankleingordonderivation) | 1 | 6 |
 | [LeanKleinGordonLax](#leankleingordonlax) | 0 | 0 |
 | [LeanKleinGordonPalomar](#leankleingordonpalomar) | 0 | 0 |
+| [LeanKortewegDeVriesDerivation](#leankortewegdevriesderivation) | 1 | 0 |
 | [LeanLensingDerivation](#leanlensingderivation) | 10 | 1 |
 | [LeanLiouvilleDerivation](#leanliouvillederivation) | 0 | 0 |
 | [LeanLorentzInvariance](#leanlorentzinvariance) | 0 | 5 |
@@ -313,6 +314,15 @@ Submission copy. Follow LeanKleinGordonDerivation for questions.
 [Reviewed revision 957ed546c](https://github.com/gpartin/LeanKleinGordonPalomar/tree/957ed546c7d6de1c88dc82eb6ce85d9c3124ee9d)
 
 Submission copy. Follow LeanKleinGordonDerivation for questions.
+
+## LeanKortewegDeVriesDerivation
+
+[Reviewed revision be76ad79a](https://github.com/gpartin/LeanKortewegDeVriesDerivation/tree/be76ad79aa2059e3c9e50d04ac510c6d004a9a72)
+
+Exact V3.7 occupied slow acoustic tangent has a signed cubic phase correction and a cubic slow-time phase limit. The exact centered step gives its nonlinear quadratic source and modal solvability test. The projected nonlinear KdV closure remains open.
+
+- [KDV-LIVE-SLOW-CLOSURE](https://github.com/gpartin/LeanKortewegDeVriesDerivation/blob/be76ad79aa2059e3c9e50d04ac510c6d004a9a72/DERIVATION.md) · Tracked · **Does the live slow acoustic branch yield nonlinear KdV at cubic slow time?**
+  Evaluate the forced-row projection on the multiscale quadratic source, resolve the mean and harmonic correctors, and prove control over the nonlinear slow time interval.
 
 ## LeanLensingDerivation
 

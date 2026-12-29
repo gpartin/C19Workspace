@@ -45,6 +45,7 @@
     "LeanJeansDerivation": "v40.5 · occupied live density ripples, a real growing branch and cold-wave Jeans dispersion",
     "LeanBogoliubovDerivation": "v40.5 · live acoustic density modes and the near-threshold Bogoliubov dispersion",
     "LeanGrossPitaevskiiDerivation": "v40.5 · occupied density frequency shift and the scalar cubic dispersion obstruction",
+    "LeanKortewegDeVriesDerivation": "v40.5 · occupied cubic acoustic phase and the live modal forcing test",
     "LeanGouyDerivation": "v40.5 · free transverse Gaussian phase and exact-tick error bounds"
   },
   "aliases": {
@@ -1628,6 +1629,25 @@
         "C19GrossPitaevskii.two_gradient_recovers_native"
       ],
       "kind": "open"
+    },
+    {
+      "id": "KDV-LIVE-SLOW-CLOSURE",
+      "project": "LeanKortewegDeVriesDerivation",
+      "question": "Does the live slow acoustic branch yield nonlinear KdV at cubic slow time?",
+      "gap": "Evaluate the forced-row projection on the multiscale quadratic source, resolve the mean and harmonic correctors, and prove control over the nonlinear slow time interval.",
+      "source": "DERIVATION.md",
+      "topics": [
+        "action",
+        "continuum",
+        "waves"
+      ],
+      "known": [
+        "C19KdV.slow_live_cubic",
+        "C19KdV.comoving_phase_limit",
+        "C19KdV.native_step_quadratic_coefficient",
+        "C19KdV.slow_periodic_forcing_test"
+      ],
+      "kind": "open"
     }
   ],
   "review": {
@@ -1826,6 +1846,10 @@
     "LeanGrossPitaevskiiDerivation": {
       "rev": "c4dab595c65c6e80eb347b942f9e6dcc6db09d09",
       "note": "Exact live occupied tracks give the first density derivative and positive threshold frequency curvature. Separate amplitude and phase gradient weights explain why the cubic model fixed by the native readouts matches sound but underpredicts the quartic term. The two-gradient linear law recovers native Bogoliubov dispersion."
+    },
+    "LeanKortewegDeVriesDerivation": {
+      "rev": "be76ad79aa2059e3c9e50d04ac510c6d004a9a72",
+      "note": "Exact V3.7 occupied slow acoustic tangent has a signed cubic phase correction and a cubic slow-time phase limit. The exact centered step gives its nonlinear quadratic source and modal solvability test. The projected nonlinear KdV closure remains open."
     },
     "LeanGouyDerivation": {
       "rev": "7c2b85573d86afb807fa2ea672f6f03984ca8e44",
