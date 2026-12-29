@@ -195,7 +195,7 @@
     },
     "LeanQuantumSpeedLimitDerivation": {
       "path": "Derivations/LeanQuantumSpeedLimitDerivation",
-      "commit": "b5cb5f6c0ccda17d4ed7de04f11eca807d61ce19",
+      "commit": "be0a2a6d3b591b20b37a5423a0f9c8b8323d4862",
       "lane": "shared"
     },
     "LeanQuantumRecurrenceDerivation": {
