@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "checked_utc": "2026-12-29T20:04:45.334704+00:00",
+  "checked_utc": "2026-12-29T21:51:17.711577+00:00",
   "description": "One entry per Zenodo concept DOI family. The latest verified version DOI identifies an immutable preprint edition. Source pins identify the edition only where verified; missing pins are explicit. Review status concerns paper maintenance, not empirical validation or peer review.",
   "papers": [
     {
@@ -951,23 +951,44 @@
       ],
       "title": "Quantum Backflow at Native Ticks in a Reciprocal Cubic Lattice: Exact two-mode current reversal and finite-interval phase-charge balance in Lean 4",
       "concept_doi": "10.5281/zenodo.25767442",
-      "version_doi": "10.5281/zenodo.25767443",
-      "version": "1.0",
+      "version_doi": "10.5281/zenodo.25770393",
+      "version": "1.1",
       "license": "cc-by-nc-nd-4.0",
       "publication_date": "2026-12-29",
       "source_pins": [
-        "https://github.com/gpartin/LeanBackflowDerivation/tree/fe6b871616623a20063995fe6706092e2b360f13"
+        "https://github.com/gpartin/LeanBackflowDerivation/tree/295f968139b947175e52c32c5e420bd67a734324",
+        "https://github.com/gpartin/LeanBackflowDerivation/tree/bb8c9853c5214bc9c9c43ec2414ddea0ca211d85"
       ],
       "leanpool_references": [],
       "file_checksums": {
-        "Backflow-v1.pdf": "md5:8d2eab688af869b98e11b687dea3ac2f",
-        "Backflow-v1.tex": "md5:9c48e50766fd7cf93c468ce921d6e3cb",
+        "Backflow-v1.1.tex": "md5:c791782ba6b9ccba405a55e398146ec6",
+        "Backflow-v1.1.pdf": "md5:70a295a3c94f536deb0c372fbc1186ac",
         "Backflow-illustration.png": "md5:49e487ecfe778bac2d15f9268747e931"
       },
       "review_status": "owner_verified_not_submitted",
-      "review_note": "Preprint and exact public owner source verified December 29, 2026; no LeanPool submission at publication. Hosted owner verification passed: https://github.com/gpartin/LeanBackflowDerivation/actions/runs/52597460952/job/162754400241. Two individually forward native modes exhibit reversed coherent current at one selected plane; exact sixteen-tick transfer and slab staggered matter phase-charge bound in a prepared periodic free transverse tangent. Not a continuum probability-backflow bound, Born density, nonlinear finite-amplitude backflow or empirical validation. Website publication and LeanPool submission are separate milestones.",
+      "review_note": "Preprint and exact public owner source verified; not submitted to LeanPool at publication. Hosted verification passed https://github.com/gpartin/LeanBackflowDerivation/actions/runs/52615434827/job/162816142323. Version 1.1 extends the exact periodic free transverse two-mode history with conserved specimen spatial-average intensity 41/25, an increasing four-slice spatial intensity at the first committed tick, and an open weight interval 799/1000 < w < 801/1000 in which right-cut current stays negative through tick 16 at h=10^-6. A uniform explicit two-root residual bounds the difference between staggered phase charge and scaled spatial intensity at every site and across the four-slice region. The prior specimen current and charge-transfer results are retained. Neither Born-density identification, nonlinear finite-amplitude backflow nor a continuum backflow bound follows. Exact mathematical proof pin is first; later immutable public owner paper/receipt archive: https://github.com/gpartin/LeanBackflowDerivation/tree/bb8c9853c5214bc9c9c43ec2414ddea0ca211d85/paper.",
       "source_pin_status": "verified",
-      "prior_versions": []
+      "prior_versions": [
+        {
+          "title": "Quantum Backflow at Native Ticks in a Reciprocal Cubic Lattice: Exact two-mode current reversal and finite-interval phase-charge balance in Lean 4",
+          "version_doi": "10.5281/zenodo.25767443",
+          "version": "1.0",
+          "license": "cc-by-nc-nd-4.0",
+          "publication_date": "2026-12-29",
+          "source_pins": [
+            "https://github.com/gpartin/LeanBackflowDerivation/tree/fe6b871616623a20063995fe6706092e2b360f13"
+          ],
+          "leanpool_references": [],
+          "file_checksums": {
+            "Backflow-v1.pdf": "md5:8d2eab688af869b98e11b687dea3ac2f",
+            "Backflow-v1.tex": "md5:9c48e50766fd7cf93c468ce921d6e3cb",
+            "Backflow-illustration.png": "md5:49e487ecfe778bac2d15f9268747e931"
+          },
+          "review_status": "owner_verified_not_submitted",
+          "review_note": "Preprint and exact public owner source verified December 29, 2026; no LeanPool submission at publication. Hosted owner verification passed: https://github.com/gpartin/LeanBackflowDerivation/actions/runs/52597460952/job/162754400241. Two individually forward native modes exhibit reversed coherent current at one selected plane; exact sixteen-tick transfer and slab staggered matter phase-charge bound in a prepared periodic free transverse tangent. Not a continuum probability-backflow bound, Born density, nonlinear finite-amplitude backflow or empirical validation. Website publication and LeanPool submission are separate milestones.",
+          "source_pin_status": "verified"
+        }
+      ]
     },
     {
       "repositories": [
@@ -1014,6 +1035,31 @@
       },
       "review_status": "owner_verified_not_submitted",
       "review_note": "Public preprint and exact owner proof revision verified December 29, 2026; no LeanPool submission at publication. Hosted owner verification passed: https://github.com/gpartin/LeanKortewegDeVriesDerivation/actions/runs/52597622350/job/162754952035. Prepared occupied slow acoustic branch supplies signed cubic frequency correction, negative right-moving steepening coefficient, conserved coercive frozen-tangent energy and forced amplitude estimate. Finite numerical packet screen is separate from proof, not a full nonlinear slow-time convergence theorem or empirical validation. The nonlinear convergence gate remains open.",
+      "source_pin_status": "verified",
+      "prior_versions": []
+    },
+    {
+      "repositories": [
+        "LeanLandauDerivation"
+      ],
+      "title": "Positive and Zero Landau-Type Spectral Thresholds in a Reciprocal Cubic Lattice: A resolved preparation family and a fixed critical medium distinguished in Lean 4",
+      "concept_doi": "10.5281/zenodo.25770483",
+      "version_doi": "10.5281/zenodo.25770484",
+      "version": "1.0",
+      "license": "cc-by-nc-nd-4.0",
+      "publication_date": "2026-12-29",
+      "source_pins": [
+        "https://github.com/gpartin/LeanLandauDerivation/tree/83b269dfb5469a6f4aa5e382cad78e07cacc17d2",
+        "https://github.com/gpartin/LeanLandauDerivation/tree/15cd856c0d33978760f01fd77e627d8f40b1027c"
+      ],
+      "leanpool_references": [],
+      "file_checksums": {
+        "Landau-v1.pdf": "md5:7ac1ae1fd98bc17417e6159c79ffea3f",
+        "Landau-v1.tex": "md5:41e92762e23348e20deae3bd5cc732a1",
+        "Landau-illustration.png": "md5:33a269240bc9d21d15db47e01947ded5"
+      },
+      "review_status": "owner_verified_not_submitted",
+      "review_note": "Preprint and exact public owner source verified; not submitted to LeanPool at publication. Hosted verification passed https://github.com/gpartin/LeanLandauDerivation/actions/runs/52616525369/job/162819872468. A jointly prepared near-threshold occupied two-field lattice family has a positive limiting phase-speed infimum and a moving receiver sign criterion. For every fixed positive resolved wave number, exact native live first-variation witnesses approach the predicted speed. Two resolved wave numbers require distinct occupied native backgrounds at every finite grid, so the family infimum is not the critical speed of a single native medium. On a separate fixed critical occupied background, live axial positive-frequency modes have arbitrarily small native phase speed in the large-box limit; the greatest lower bound is zero, and every positive receiver speed admits a negative shifted phase rate. A separate fixed occupied seed supplies a one-sided superacoustic witness. No drag, emission, full-band stability, physical superfluidity, continuum refinement for the fixed critical limit or empirical calibration is claimed. Exact mathematical proof pin is first; later immutable public owner paper/receipt archive: https://github.com/gpartin/LeanLandauDerivation/tree/15cd856c0d33978760f01fd77e627d8f40b1027c/paper.",
       "source_pin_status": "verified",
       "prior_versions": []
     }
