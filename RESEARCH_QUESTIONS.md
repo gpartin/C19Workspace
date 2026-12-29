@@ -1,6 +1,6 @@
 # Research questions across C19 repositories
 
-Reviewed 42 repositories. The register contains **33 tracked questions** and **60 possible extensions**.
+Reviewed 43 repositories. The register contains **33 tracked questions** and **60 possible extensions**.
 
 **13 answered in scope, 18 partial, 62 without a reviewed application here.** The categories below describe how each question entered the register. The proof links describe progress on the pinned revisions. An entry without a proof link means the review has no linked application. Search results alone never close an item.
 
@@ -30,6 +30,7 @@ Links record the reviewed revisions. The [live workflow](https://github.com/gpar
 | [LeanMadelungDerivation](#leanmadelungderivation) | 1 | 0 |
 | [LeanMaxwellDerivation](#leanmaxwellderivation) | 0 | 6 |
 | [LeanMetricDerivation](#leanmetricderivation) | 0 | 4 |
+| [LeanMoshinskyDerivation](#leanmoshinskyderivation) | 0 | 0 |
 | [LeanMuonDerivation](#leanmuonderivation) | 0 | 0 |
 | [LeanNewtonDerivation](#leannewtonderivation) | 1 | 0 |
 | [LeanNoetherDerivation](#leannoetherderivation) | 0 | 0 |
@@ -381,6 +382,12 @@ The exact polarized native bond-current balance retains both live action forces.
 
 - [METRIC-UNIVERSAL](https://github.com/gpartin/LeanMetricDerivation/blob/78c2e905633ab54fa332d88a42b35d6fb9e3e9d6/README.md) · Extension · **Do different signals and freely moving massive probes infer one metric?**
   Compare branches and derive probe paths rather than assigning geodesics.
+
+## LeanMoshinskyDerivation
+
+[Reviewed revision 797cd255f](https://github.com/gpartin/LeanMoshinskyDerivation/tree/797cd255f24681fb258b36e23009d75c4446b748)
+
+The action-derived free transverse packet approaches a finite illuminated shutter's Fresnel profile at actual ticks. An oscillatory tail estimate proves the undamped widening and spatial Abel limits agree, and the same native readout approaches quarter intensity.
 
 ## LeanMuonDerivation
 
