@@ -215,7 +215,7 @@
     },
     "LeanMoshinskyDerivation": {
       "path": "Derivations/LeanMoshinskyDerivation",
-      "commit": "797cd255f24681fb258b36e23009d75c4446b748",
+      "commit": "7377f0b6339c162465942cb3a3fd36e4ec5dd297",
       "lane": "shared"
     }
   },

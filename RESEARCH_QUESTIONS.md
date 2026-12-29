@@ -385,9 +385,9 @@ The exact polarized native bond-current balance retains both live action forces.
 
 ## LeanMoshinskyDerivation
 
-[Reviewed revision 797cd255f](https://github.com/gpartin/LeanMoshinskyDerivation/tree/797cd255f24681fb258b36e23009d75c4446b748)
+[Reviewed revision 7377f0b63](https://github.com/gpartin/LeanMoshinskyDerivation/tree/7377f0b6339c162465942cb3a3fd36e4ec5dd297)
 
-The action-derived free transverse packet approaches a finite illuminated shutter's Fresnel profile at actual ticks. An oscillatory tail estimate proves the undamped widening and spatial Abel limits agree, and the same native readout approaches quarter intensity.
+The action-derived free transverse packet approaches a finite illuminated shutter's Fresnel profile at actual ticks. An oscillatory tail estimate proves the undamped widening and spatial Abel limits agree, and one fixed moving-beam preparation controls an entire observation window and the quarter-intensity front.
 
 ## LeanMuonDerivation
 
