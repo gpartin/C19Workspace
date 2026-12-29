@@ -1,8 +1,8 @@
 # Research questions across C19 repositories
 
-Reviewed 54 repositories. The register contains **35 tracked questions** and **60 possible extensions**.
+Reviewed 54 repositories. The register contains **36 tracked questions** and **60 possible extensions**.
 
-**13 answered in scope, 18 partial, 64 without a reviewed application here.** The categories below describe how each question entered the register. The proof links describe progress on the pinned revisions. An entry without a proof link means the review has no linked application. Search results alone never close an item.
+**13 answered in scope, 18 partial, 65 without a reviewed application here.** The categories below describe how each question entered the register. The proof links describe progress on the pinned revisions. An entry without a proof link means the review has no linked application. Search results alone never close an item.
 
 Links record the reviewed revisions. The [live workflow](https://github.com/gpartin/C19Workspace/actions/workflows/discovery.yml) searches current public branches, including additional owner questions in research-needs.json. Matches require review. To revise this list, edit [the catalog](research/catalog.json) and run `python -m research.inventory`.
 
@@ -32,7 +32,7 @@ Links record the reviewed revisions. The [live workflow](https://github.com/gpar
 | [LeanKleinGordonLax](#leankleingordonlax) | 0 | 0 |
 | [LeanKleinGordonPalomar](#leankleingordonpalomar) | 0 | 0 |
 | [LeanKortewegDeVriesDerivation](#leankortewegdevriesderivation) | 1 | 0 |
-| [LeanLandauDerivation](#leanlandauderivation) | 0 | 0 |
+| [LeanLandauDerivation](#leanlandauderivation) | 1 | 0 |
 | [LeanLensingDerivation](#leanlensingderivation) | 10 | 1 |
 | [LeanLiouvilleDerivation](#leanliouvillederivation) | 0 | 0 |
 | [LeanLorentzInvariance](#leanlorentzinvariance) | 0 | 5 |
@@ -343,7 +343,10 @@ Exact V3.7 occupied slow acoustic tangent has a signed cubic phase correction an
 
 [Reviewed revision 83b269dfb](https://github.com/gpartin/LeanLandauDerivation/tree/83b269dfb5469a6f4aa5e382cad78e07cacc17d2)
 
-Published research branch: the resolved jointly prepared family has positive phase-speed infimum, but distinct wave numbers use distinct backgrounds. On one fixed critical medium the exact live first-variation phase-speed infimum is zero. No drag-free material transport claim.
+Exact V3.7 live first-variation modes on one fixed marginal occupied background have native phase speeds with infimum zero in the large-box limit. The jointly prepared family has a separate positive infimum but varies the background with wave number. This does not establish nonlinear stability, physical emission or superfluidity.
+
+- [LANDAU-RESOLVED-THRESHOLD](https://github.com/gpartin/LeanLandauDerivation/blob/83b269dfb5469a6f4aa5e382cad78e07cacc17d2/DERIVATION.md) · Tracked · **What fixed-background Landau spectral threshold follows from the exact occupied action, and does physical moving-source emission follow?**
+  Lean proves a positive infimum only across a family of different preparations, and zero phase-speed infimum for exact live first variations on one fixed marginal background in the large-box limit. Stability of that background, a wave-built clock and ruler, and actual source-wave energy transfer remain open for physical Landau emission claims.
 
 ## LeanLensingDerivation
 

@@ -1653,6 +1653,16 @@
         "C19KdV.Packet.forced_axis_energy_accumulation"
       ],
       "kind": "open"
+    },
+    {
+      "id": "LANDAU-RESOLVED-THRESHOLD",
+      "project": "LeanLandauDerivation",
+      "question": "What fixed-background Landau spectral threshold follows from the exact occupied action, and does physical moving-source emission follow?",
+      "gap": "Lean proves a positive infimum only across a family of different preparations, and zero phase-speed infimum for exact live first variations on one fixed marginal background in the large-box limit. Stability of that background, a wave-built clock and ruler, and actual source-wave energy transfer remain open for physical Landau emission claims.",
+      "source": "DERIVATION.md",
+      "topics": ["action", "continuum", "waves"],
+      "known": ["C19Landau.distinct_native_preparations", "C19Landau.critical_native_speed_glb", "C19Landau.critical_any_positive_receiver_negative"],
+      "kind": "open"
     }
   ],
   "review": {
@@ -1870,7 +1880,7 @@
     },
     "LeanLandauDerivation": {
       "rev": "83b269dfb5469a6f4aa5e382cad78e07cacc17d2",
-      "note": "Published research branch: the resolved jointly prepared family has positive phase-speed infimum, but distinct wave numbers use distinct backgrounds. On one fixed critical medium the exact live first-variation phase-speed infimum is zero. No drag-free material transport claim."
+      "note": "Exact V3.7 live first-variation modes on one fixed marginal occupied background have native phase speeds with infimum zero in the large-box limit. The jointly prepared family has a separate positive infimum but varies the background with wave number. This does not establish nonlinear stability, physical emission or superfluidity."
     }
   },
   "reviewed_results": {
