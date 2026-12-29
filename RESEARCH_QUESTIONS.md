@@ -539,9 +539,9 @@ Exact periodic C19 action and Hamiltonian inversion symmetry is a control. No na
 
 ## LeanWignerDerivation
 
-[Reviewed revision 5becc5503](https://github.com/gpartin/LeanWignerDerivation/tree/5becc55034a356b094f99387268048a51bd42f89)
+[Reviewed revision 85913c371](https://github.com/gpartin/LeanWignerDerivation/tree/85913c3715a2ef8f3e4dcc72bae81f32d5b13ca2)
 
-Closed native tick Wigner update, both marginals and two-site kernel on odd periodic free transverse C19 packets, and the long-wave beat-symbol limit cross-checked with Ehrenfest.
+Closed Wigner update and both marginals on odd periodic free transverse C19 packets. Fixed-band streaming converges uniformly on actual ticks, native Wigner overlap is conserved and reversible, and a two-mode interference witness stays negative somewhere on every tick.
 
 ## LeanYoungInterferenceDerivation
 

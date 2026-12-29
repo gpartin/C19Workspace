@@ -205,7 +205,7 @@
     },
     "LeanWignerDerivation": {
       "path": "Derivations/LeanWignerDerivation",
-      "commit": "5becc55034a356b094f99387268048a51bd42f89",
+      "commit": "85913c3715a2ef8f3e4dcc72bae81f32d5b13ca2",
       "lane": "shared"
     }
   },

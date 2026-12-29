@@ -1758,8 +1758,8 @@
       "note": "Arbitrarily late spatial-overlap returns for normalized finite periodic positive-frequency packets, exact tick-eight revival, and a nonzero infinite Ehrenfest packet with overlap bounded by 4/n. All claims concern the action-derived free transverse sector."
     },
     "LeanWignerDerivation": {
-      "rev": "5becc55034a356b094f99387268048a51bd42f89",
-      "note": "Closed native tick Wigner update, both marginals and two-site kernel on odd periodic free transverse C19 packets, and the long-wave beat-symbol limit cross-checked with Ehrenfest."
+      "rev": "85913c3715a2ef8f3e4dcc72bae81f32d5b13ca2",
+      "note": "Closed Wigner update and both marginals on odd periodic free transverse C19 packets. Fixed-band streaming converges uniformly on actual ticks, native Wigner overlap is conserved and reversible, and a two-mode interference witness stays negative somewhere on every tick."
     }
   },
   "reviewed_results": {
