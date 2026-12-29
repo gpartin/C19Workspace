@@ -232,6 +232,11 @@
       "path": "Derivations/LeanSuperoscillationDerivation",
       "commit": "0590489012965688c780e7a4092c309e71dbf9a5",
       "lane": "shared"
+    },
+    "LeanJeansDerivation": {
+      "path": "Derivations/LeanJeansDerivation",
+      "commit": "2e951cf3c679f26bfd233023913093be4ff5c7f7",
+      "lane": "shared"
     }
   },
   "dependency_pins": {

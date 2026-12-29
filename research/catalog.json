@@ -41,7 +41,8 @@
     "LeanTalbotDerivation": "V3.7 C19 free periodic matter-wave fractional Talbot revivals",
     "LeanRydbergDerivation": "V3.7 C19 coupled transverse probe and scalar radial Rydberg control",
     "LeanMoshinskyDerivation": "v40.5 · finite-aperture Fresnel diffraction and moving-front uniform native tick observations",
-    "LeanSuperoscillationDerivation": "v40.5 · free transverse superoscillations at committed ticks with a strict spectrum and normalized intensity bounds"
+    "LeanSuperoscillationDerivation": "v40.5 · free transverse superoscillations at committed ticks with a strict spectrum and normalized intensity bounds",
+    "LeanJeansDerivation": "v40.5 · occupied live density ripples, a real growing branch and cold-wave Jeans dispersion"
   },
   "aliases": {
     "deflection": [
@@ -1792,6 +1793,10 @@
     "LeanSuperoscillationDerivation": {
       "rev": "0590489012965688c780e7a4092c309e71dbf9a5",
       "note": "Public owner proof. Fixed finite Fourier weights in the unit band mimic twice the cutoff on a bounded window. Exact centered tick drift and native Parseval bound the guaranteed lifetime and normalized intensity."
+    },
+    "LeanJeansDerivation": {
+      "rev": "2e951cf3c679f26bfd233023913093be4ff5c7f7",
+      "note": "Exact polarized live histories on one occupied C19 orbit give a growing long-wave and bounded short-wave density tangent. Lean proves the real growing-mode cutoff and exact root enclosures in the weak-occupation resolved-axis dispersion limit. Nonlinear collapse and all-branch stability are outside scope."
     }
   },
   "reviewed_results": {

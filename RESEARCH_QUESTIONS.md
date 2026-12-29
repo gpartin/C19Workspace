@@ -1,6 +1,6 @@
 # Research questions across C19 repositories
 
-Reviewed 46 repositories. The register contains **33 tracked questions** and **60 possible extensions**.
+Reviewed 47 repositories. The register contains **33 tracked questions** and **60 possible extensions**.
 
 **13 answered in scope, 18 partial, 62 without a reviewed application here.** The categories below describe how each question entered the register. The proof links describe progress on the pinned revisions. An entry without a proof link means the review has no linked application. Search results alone never close an item.
 
@@ -22,6 +22,7 @@ Links record the reviewed revisions. The [live workflow](https://github.com/gpar
 | [leanheisenbergderivation](#leanheisenbergderivation) | 1 | 0 |
 | [LeanHiggsDerivation](#leanhiggsderivation) | 1 | 0 |
 | [LeanHiggsSelfCouplingDerivation](#leanhiggsselfcouplingderivation) | 0 | 0 |
+| [LeanJeansDerivation](#leanjeansderivation) | 0 | 0 |
 | [LeanKleinGordonDerivation](#leankleingordonderivation) | 1 | 6 |
 | [LeanKleinGordonLax](#leankleingordonlax) | 0 | 0 |
 | [LeanKleinGordonPalomar](#leankleingordonpalomar) | 0 | 0 |
@@ -245,6 +246,12 @@ Uniform C19 vacuum and scalar-sector diagnostics. Electroweak matching open.
 [Reviewed revision 451d833f6](https://github.com/gpartin/LeanHiggsSelfCouplingDerivation/tree/451d833f671b8da36f9ec0a478998ca0e468c33c)
 
 Placeholder. No published proof or research plan to index.
+
+## LeanJeansDerivation
+
+[Reviewed revision 2e951cf3c](https://github.com/gpartin/LeanJeansDerivation/tree/2e951cf3c679f26bfd233023913093be4ff5c7f7)
+
+Exact polarized live histories on one occupied C19 orbit give a growing long-wave and bounded short-wave density tangent. Lean proves the real growing-mode cutoff and exact root enclosures in the weak-occupation resolved-axis dispersion limit. Nonlinear collapse and all-branch stability are outside scope.
 
 ## LeanKleinGordonDerivation
 
