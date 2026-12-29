@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "checked_utc": "2026-12-29T19:39:58.128121+00:00",
+  "checked_utc": "2026-12-29T19:52:30.008095+00:00",
   "description": "One entry per Zenodo concept DOI family. The latest verified version DOI identifies an immutable preprint edition. Source pins identify the edition only where verified; missing pins are explicit. Review status concerns paper maintenance, not empirical validation or peer review.",
   "papers": [
     {
@@ -942,6 +942,30 @@
       },
       "review_status": "submitted_not_accepted",
       "review_note": "First-edition preprint published and independently verified December 29, 2026, while LeanPool #1768 remained open and unmerged. Exact submitted formal source: https://github.com/gpartin/lean-pool/tree/f6d88ac18c3239cdce83b8aefd25cec467280fed. A constructed smooth finite-aperture free transverse packet has exact stationary intensity center and a three-tick detector scan witness whose maximizing sites have positive coordinate second difference. No force-free particle acceleration, arbitrary nonlinear dynamics or measured parabola. Website research note and paper landing published, with review pending explicitly preserved.",
+      "source_pin_status": "verified",
+      "prior_versions": []
+    },
+    {
+      "repositories": [
+        "LeanBackflowDerivation"
+      ],
+      "title": "Quantum Backflow at Native Ticks in a Reciprocal Cubic Lattice: Exact two-mode current reversal and finite-interval phase-charge balance in Lean 4",
+      "concept_doi": "10.5281/zenodo.25767442",
+      "version_doi": "10.5281/zenodo.25767443",
+      "version": "1.0",
+      "license": "cc-by-nc-nd-4.0",
+      "publication_date": "2026-12-29",
+      "source_pins": [
+        "https://github.com/gpartin/LeanBackflowDerivation/tree/fe6b871616623a20063995fe6706092e2b360f13"
+      ],
+      "leanpool_references": [],
+      "file_checksums": {
+        "Backflow-v1.pdf": "md5:8d2eab688af869b98e11b687dea3ac2f",
+        "Backflow-v1.tex": "md5:9c48e50766fd7cf93c468ce921d6e3cb",
+        "Backflow-illustration.png": "md5:49e487ecfe778bac2d15f9268747e931"
+      },
+      "review_status": "owner_verified_not_submitted",
+      "review_note": "Preprint and exact public owner source verified December 29, 2026; no LeanPool submission at publication. Hosted owner verification passed: https://github.com/gpartin/LeanBackflowDerivation/actions/runs/52597460952/job/162754400241. Two individually forward native modes exhibit reversed coherent current at one selected plane; exact sixteen-tick transfer and slab staggered matter phase-charge bound in a prepared periodic free transverse tangent. Not a continuum probability-backflow bound, Born density, nonlinear finite-amplitude backflow or empirical validation. Website publication and LeanPool submission are separate milestones.",
       "source_pin_status": "verified",
       "prior_versions": []
     }
