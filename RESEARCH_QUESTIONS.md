@@ -1,8 +1,8 @@
 # Research questions across C19 repositories
 
-Reviewed 48 repositories. The register contains **33 tracked questions** and **60 possible extensions**.
+Reviewed 49 repositories. The register contains **34 tracked questions** and **60 possible extensions**.
 
-**13 answered in scope, 18 partial, 62 without a reviewed application here.** The categories below describe how each question entered the register. The proof links describe progress on the pinned revisions. An entry without a proof link means the review has no linked application. Search results alone never close an item.
+**13 answered in scope, 18 partial, 63 without a reviewed application here.** The categories below describe how each question entered the register. The proof links describe progress on the pinned revisions. An entry without a proof link means the review has no linked application. Search results alone never close an item.
 
 Links record the reviewed revisions. The [live workflow](https://github.com/gpartin/C19Workspace/actions/workflows/discovery.yml) searches current public branches, including additional owner questions in research-needs.json. Matches require review. To revise this list, edit [the catalog](research/catalog.json) and run `python -m research.inventory`.
 
@@ -20,6 +20,7 @@ Links record the reviewed revisions. The [live workflow](https://github.com/gpar
 | [LeanFeynmanKacDerivation](#leanfeynmankacderivation) | 0 | 0 |
 | [LeanGaugeDerivation](#leangaugederivation) | 1 | 4 |
 | [LeanGravityDerivation](#leangravityderivation) | 0 | 3 |
+| [LeanGrossPitaevskiiDerivation](#leangrosspitaevskiiderivation) | 1 | 0 |
 | [leanheisenbergderivation](#leanheisenbergderivation) | 1 | 0 |
 | [LeanHiggsDerivation](#leanhiggsderivation) | 1 | 0 |
 | [LeanHiggsSelfCouplingDerivation](#leanhiggsselfcouplingderivation) | 0 | 0 |
@@ -229,6 +230,15 @@ Public owner project; no matching LeanPool submission or acceptance located at r
 
 - [GR-TWO](https://github.com/gpartin/LeanGravityDerivation/blob/dc0c63d353f2d241147eff7d3fd59e23cf5a8c4d/README.md) · Extension · **Can two live bodies generate and respond to each other's field?**
   Derive mutual acceleration including backreaction rather than a prescribed source.
+
+## LeanGrossPitaevskiiDerivation
+
+[Reviewed revision c4dab595c](https://github.com/gpartin/LeanGrossPitaevskiiDerivation/tree/c4dab595c65c6e80eb347b942f9e6dcc6db09d09)
+
+Exact live occupied tracks give the first density derivative and positive threshold frequency curvature. Separate amplitude and phase gradient weights explain why the cubic model fixed by the native readouts matches sound but underpredicts the quartic term. The two-gradient linear law recovers native Bogoliubov dispersion.
+
+- [GP-LIVE-GRADIENT-CLOSURE](https://github.com/gpartin/LeanGrossPitaevskiiDerivation/blob/c4dab595c65c6e80eb347b942f9e6dcc6db09d09/DERIVATION.md) · Tracked · **Does a nonlinear slow envelope with the native amplitude and phase gradient responses follow from the exact live V3.7 update?**
+  The scalar cubic closure has too little quartic dispersion on the fixed density and phase readout. Derive higher-order spatial and density interactions and bound the live nonlinear error.
 
 ## leanheisenbergderivation
 
