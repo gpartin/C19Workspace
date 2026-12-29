@@ -1,8 +1,8 @@
 # Research questions across C19 repositories
 
-Reviewed 50 repositories. The register contains **35 tracked questions** and **60 possible extensions**.
+Reviewed 51 repositories. The register contains **36 tracked questions** and **60 possible extensions**.
 
-**13 answered in scope, 18 partial, 64 without a reviewed application here.** The categories below describe how each question entered the register. The proof links describe progress on the pinned revisions. An entry without a proof link means the review has no linked application. Search results alone never close an item.
+**13 answered in scope, 18 partial, 65 without a reviewed application here.** The categories below describe how each question entered the register. The proof links describe progress on the pinned revisions. An entry without a proof link means the review has no linked application. Search results alone never close an item.
 
 Links record the reviewed revisions. The [live workflow](https://github.com/gpartin/C19Workspace/actions/workflows/discovery.yml) searches current public branches, including additional owner questions in research-needs.json. Matches require review. To revise this list, edit [the catalog](research/catalog.json) and run `python -m research.inventory`.
 
@@ -29,6 +29,7 @@ Links record the reviewed revisions. The [live workflow](https://github.com/gpar
 | [LeanKleinGordonLax](#leankleingordonlax) | 0 | 0 |
 | [LeanKleinGordonPalomar](#leankleingordonpalomar) | 0 | 0 |
 | [LeanKortewegDeVriesDerivation](#leankortewegdevriesderivation) | 1 | 0 |
+| [LeanLandauDerivation](#leanlandauderivation) | 1 | 0 |
 | [LeanLensingDerivation](#leanlensingderivation) | 10 | 1 |
 | [LeanLiouvilleDerivation](#leanliouvillederivation) | 0 | 0 |
 | [LeanLorentzInvariance](#leanlorentzinvariance) | 0 | 5 |
@@ -316,6 +317,15 @@ Exact V3.7 occupied slow acoustic tangent has a signed cubic phase correction an
 
 - [KDV-LIVE-SLOW-CLOSURE](https://github.com/gpartin/LeanKortewegDeVriesDerivation/blob/be76ad79aa2059e3c9e50d04ac510c6d004a9a72/DERIVATION.md) · Tracked · **Does the live slow acoustic branch yield nonlinear KdV at cubic slow time?**
   Evaluate the forced-row projection on the multiscale quadratic source, resolve the mean and harmonic correctors, and prove control over the nonlinear slow time interval.
+
+## LeanLandauDerivation
+
+[Reviewed revision f2e5b6f60](https://github.com/gpartin/LeanLandauDerivation/tree/f2e5b6f6041bfe940eae175fcbf6532da46c2f89)
+
+Initial public exact-action research stages. Reuses the occupied live Bogoliubov branch and holds out the spectral speed result pending proof. No moving-source or superfluid claim.
+
+- [LANDAU-RESOLVED-THRESHOLD](https://github.com/gpartin/LeanLandauDerivation/blob/f2e5b6f6041bfe940eae175fcbf6532da46c2f89/DERIVATION.md) · Tracked · **Does the exact occupied near-threshold branch yield Landau's spectral critical speed?**
+  Import the exact live Bogoliubov limit, derive the phase-speed infimum without fitting it, and preserve the fixed-wave-number-then-refine quantifiers. Full finite-band and moving-source claims require separate proofs.
 
 ## LeanLensingDerivation
 

@@ -252,6 +252,11 @@
       "path": "Derivations/LeanKortewegDeVriesDerivation",
       "commit": "be76ad79aa2059e3c9e50d04ac510c6d004a9a72",
       "lane": "shared"
+    },
+    "LeanLandauDerivation": {
+      "path": "Derivations/LeanLandauDerivation",
+      "commit": "f2e5b6f6041bfe940eae175fcbf6532da46c2f89",
+      "lane": "shared"
     }
   },
   "dependency_pins": {

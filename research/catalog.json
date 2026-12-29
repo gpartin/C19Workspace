@@ -45,7 +45,8 @@
     "LeanJeansDerivation": "v40.5 · occupied live density ripples, a real growing branch and cold-wave Jeans dispersion",
     "LeanBogoliubovDerivation": "v40.5 · live acoustic density modes and the near-threshold Bogoliubov dispersion",
     "LeanGrossPitaevskiiDerivation": "v40.5 · occupied density frequency shift and the scalar cubic dispersion obstruction",
-    "LeanKortewegDeVriesDerivation": "v40.5 · occupied cubic acoustic phase and the live modal forcing test"
+    "LeanKortewegDeVriesDerivation": "v40.5 · occupied cubic acoustic phase and the live modal forcing test",
+    "LeanLandauDerivation": "v40.5 · occupied spectral critical-velocity criterion"
   },
   "aliases": {
     "deflection": [
@@ -1647,6 +1648,19 @@
         "C19KdV.slow_periodic_forcing_test"
       ],
       "kind": "open"
+    },
+    {
+      "id": "LANDAU-RESOLVED-THRESHOLD",
+      "project": "LeanLandauDerivation",
+      "question": "Does the exact occupied near-threshold branch yield Landau's spectral critical speed?",
+      "gap": "Import the exact live Bogoliubov limit, derive the phase-speed infimum without fitting it, and preserve the fixed-wave-number-then-refine quantifiers. Full finite-band and moving-source claims require separate proofs.",
+      "source": "DERIVATION.md",
+      "topics": ["action", "continuum", "waves"],
+      "known": [
+        "C19Bogoliubov.bogoliubov_live_limit",
+        "C19Bogoliubov.bogoliubov_coefficients_positive"
+      ],
+      "kind": "open"
     }
   ],
   "review": {
@@ -1849,6 +1863,10 @@
     "LeanKortewegDeVriesDerivation": {
       "rev": "be76ad79aa2059e3c9e50d04ac510c6d004a9a72",
       "note": "Exact V3.7 occupied slow acoustic tangent has a signed cubic phase correction and a cubic slow-time phase limit. The exact centered step gives its nonlinear quadratic source and modal solvability test. The projected nonlinear KdV closure remains open."
+    },
+    "LeanLandauDerivation": {
+      "rev": "f2e5b6f6041bfe940eae175fcbf6532da46c2f89",
+      "note": "Initial public exact-action research stages. Reuses the occupied live Bogoliubov branch and holds out the spectral speed result pending proof. No moving-source or superfluid claim."
     }
   },
   "reviewed_results": {
