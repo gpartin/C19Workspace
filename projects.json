@@ -237,6 +237,11 @@
       "path": "Derivations/LeanJeansDerivation",
       "commit": "2e951cf3c679f26bfd233023913093be4ff5c7f7",
       "lane": "shared"
+    },
+    "LeanAiryDerivation": {
+      "path": "Derivations/LeanAiryDerivation",
+      "commit": "826b7b154aeaefd45b6814cf9b9aa12187b63653",
+      "lane": "shared"
     }
   },
   "dependency_pins": {
