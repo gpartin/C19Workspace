@@ -420,9 +420,9 @@ Spin uncertainty for the imported cubical generators with the common four-compon
 
 ## LeanQuantumRecurrenceDerivation
 
-[Reviewed revision ccf798703](https://github.com/gpartin/LeanQuantumRecurrenceDerivation/tree/ccf798703bb7ae84781caf6db914337ca4202e9f)
+[Reviewed revision 2797776c6](https://github.com/gpartin/LeanQuantumRecurrenceDerivation/tree/2797776c6b6a9d3bf2848253a60bd1049c41741b)
 
-Arbitrarily late spatial-overlap returns for normalized finite periodic positive-frequency packets, exact tick-eight revival, and a nonzero infinite Ehrenfest packet with overlap bounded by 4/n. All claims concern the action-derived free transverse sector.
+Accepted LeanPool #1747 at a2e60558956de285c7ee8f2ca9de5902e7717ca2. Exact accepted owner source 7694e1138e22cc9a1cb4679e0617f6d92a237369 preserved by merged archive PR #2 at 2797776c6b6a9d3bf2848253a60bd1049c41741b. Normalized positive-frequency free transverse finite periodic packets recur arbitrarily late under strict full-band stability; quantitative returns count distinct occupied reference-relative roots. A selected balanced spectral-edge pair has zero overlap at tick four and exact common-phase revival at tick eight. Infinite spectra with absolutely continuous phase pushforward dephase; a special spectrum has unnormalized 4/n bound. Grid-normalized conjugated samples converge at each fixed tick, uniformly on prescribed finite windows, including post-dephasing normalized overlap below 3/4 under stated hypotheses. No permanent decay on fixed grids, physical decoherence, universal decay rate, arbitrary nonlinear dynamics or empirical validation.
 
 ## LeanQuantumSpeedLimitDerivation
 
