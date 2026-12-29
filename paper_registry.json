@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "checked_utc": "2026-12-29T06:25:54.892282+00:00",
+  "checked_utc": "2026-12-29T19:39:58.128121+00:00",
   "description": "One entry per Zenodo concept DOI family. The latest verified version DOI identifies an immutable preprint edition. Source pins identify the edition only where verified; missing pins are explicit. Review status concerns paper maintenance, not empirical validation or peer review.",
   "papers": [
     {
@@ -840,6 +840,108 @@
       },
       "review_status": "current",
       "review_note": "First-edition preprint verified December 29. Accepted LeanPool #1750 at cd998d25c19ed77188e022a62fb3b3efdfd31294. The synced owner proof e76216a8500f49b490377b2030d5fe6c4fb54452 is preserved in merged paper archive PR #2 at 76ea75d455937ed6f760a4e370fbcc98c073877b. Positive-frequency free transverse packets on odd periodic grids with compatible layers and strict stable timestep have a closed native Wigner tick, exact marginals and overlap, reversible readout evolution, every-tick negativity for two-mode interference, and controlled finite-band slow-time tracking with explicit tick rounding and alias-free shear. Not arbitrary nonlinear evolution, detector probabilities or empirical validation.",
+      "source_pin_status": "verified",
+      "prior_versions": []
+    },
+    {
+      "repositories": [
+        "LeanRydbergDerivation"
+      ],
+      "title": "Two Live Radial Binding Frequencies on a Reciprocal Cubic Lattice: A shared weak-source history and a quarter-ratio limit in Lean 4",
+      "concept_doi": "10.5281/zenodo.25766724",
+      "version_doi": "10.5281/zenodo.25766725",
+      "version": "1.0",
+      "license": "cc-by-nc-nd-4.0",
+      "publication_date": "2026-12-29",
+      "source_pins": [],
+      "leanpool_references": [
+        "https://github.com/LeanPool/lean-pool/pull/1762"
+      ],
+      "file_checksums": {
+        "RydbergBinding.pdf": "md5:0ad1882222b1315907df779520f872e4",
+        "RydbergBinding.tex": "md5:0b20924ce2c8919a9f35f11d62b4c551",
+        "RydbergBinding-illustration.png": "md5:e7c76a6b4cf130cfe28ac6f322c5dd12"
+      },
+      "review_status": "submitted_not_accepted",
+      "review_note": "First-edition preprint published and independently verified December 29, 2026, while LeanPool #1762 remained open and unmerged. Exact submitted formal source: https://github.com/gpartin/lean-pool/tree/32656da3314722e1e2a89b58b7b44b33e08bad27. The archive explicitly did not identify an immutable owner proof revision; do not infer one from current owner main. Two prepared radial wave probes propagate on one exact weak point-source history; individually controlled binding-frequency limits give a ratio of 1/4. No nonlinear self-binding, physical hydrogen or full Rydberg spectrum. Website research note and paper landing published, with review pending explicitly preserved.",
+      "source_pin_status": "missing",
+      "prior_versions": []
+    },
+    {
+      "repositories": [
+        "LeanTalbotDerivation"
+      ],
+      "title": "Fractional Talbot Revivals from a Reciprocal Cubic Lattice Action: Exact Gauss-weight translations and committed-tick quadratic error in Lean 4",
+      "concept_doi": "10.5281/zenodo.25766806",
+      "version_doi": "10.5281/zenodo.25766807",
+      "version": "1.0",
+      "license": "cc-by-nc-nd-4.0",
+      "publication_date": "2026-12-29",
+      "source_pins": [
+        "https://github.com/gpartin/LeanTalbotDerivation/tree/1a747f09e381de0f6479f3cd3bbd06c3958e70e8"
+      ],
+      "leanpool_references": [
+        "https://github.com/LeanPool/lean-pool/pull/1764"
+      ],
+      "file_checksums": {
+        "TalbotRevival.pdf": "md5:77ab38acb6ab835434a79f440f1e0141",
+        "TalbotRevival.tex": "md5:3e12a565b18d5f58712e2b166d611ab9",
+        "TalbotRevival-illustration.png": "md5:ff6dd0619ff76d4d4e517d745e4f26d4"
+      },
+      "review_status": "submitted_not_accepted",
+      "review_note": "First-edition preprint published and independently verified December 29, 2026, while LeanPool #1764 remained open and unmerged. Exact submitted formal source: https://github.com/gpartin/lean-pool/tree/025a61d118e0441c0cfdd580a7f3c1cdee7a4a9a. A fixed finite Fourier band on the stable free positive-frequency transverse sector gives rational-time weighted translations, quarter revival with eight terms in three dimensions and an actual committed-tick quadratic spacing error. No exact general finite-grid revival or nonlinear or empirical result. Website research note and paper landing published, with review pending explicitly preserved.",
+      "source_pin_status": "verified",
+      "prior_versions": []
+    },
+    {
+      "repositories": [
+        "LeanJeansDerivation"
+      ],
+      "title": "A Jeans-Type Density Instability in a Reciprocal Cubic Lattice: Occupied native histories, a unique static cutoff, and resolved cold-wave dispersion in Lean 4",
+      "concept_doi": "10.5281/zenodo.25766827",
+      "version_doi": "10.5281/zenodo.25766828",
+      "version": "1.0",
+      "license": "cc-by-nc-nd-4.0",
+      "publication_date": "2026-12-29",
+      "source_pins": [
+        "https://github.com/gpartin/LeanJeansDerivation/tree/2e951cf3c679f26bfd233023913093be4ff5c7f7"
+      ],
+      "leanpool_references": [
+        "https://github.com/LeanPool/lean-pool/pull/1766"
+      ],
+      "file_checksums": {
+        "JeansInstability.pdf": "md5:73cf374608339ae6eb91be6901e11779",
+        "JeansInstability.tex": "md5:b91b009b2fc143f5aa3f71a0c3173d51",
+        "JeansInstability-illustration.png": "md5:9138b6a32ee85ee22a745719a4786eb1"
+      },
+      "review_status": "submitted_not_accepted",
+      "review_note": "First-edition preprint published and independently verified December 29, 2026, while LeanPool #1766 remained open and unmerged. Exact submitted formal source: https://github.com/gpartin/lean-pool/tree/f7a588107f7ea4542ffb797bfe828a2b608f0020. A common occupied periodic native history gives distinct growing and bounded oscillating first-variation density and regulator witnesses, a unique positive static cutoff under admissibility, and resolved cold-wave quartic dispersion. No nonlinear collapse or empirical physical Jeans scale. Website research note and paper landing published, with review pending explicitly preserved.",
+      "source_pin_status": "verified",
+      "prior_versions": []
+    },
+    {
+      "repositories": [
+        "LeanAiryDerivation"
+      ],
+      "title": "An Accelerating Peak with a Stationary Intensity Center on a Reciprocal Cubic Lattice: A finite-aperture Airy comparison and a three-tick native witness in Lean 4",
+      "concept_doi": "10.5281/zenodo.25766903",
+      "version_doi": "10.5281/zenodo.25766904",
+      "version": "1.0",
+      "license": "cc-by-nc-nd-4.0",
+      "publication_date": "2026-12-29",
+      "source_pins": [
+        "https://github.com/gpartin/LeanAiryDerivation/tree/fc6ebb883a2912835c0bf1161ee4070dd4468fab"
+      ],
+      "leanpool_references": [
+        "https://github.com/LeanPool/lean-pool/pull/1768"
+      ],
+      "file_checksums": {
+        "AiryWavePackets.pdf": "md5:61169201e8cd009bbc663e3446167c0c",
+        "AiryWavePackets.tex": "md5:9ec19ea66d6f3ce2149d302ac31d422b",
+        "AiryWavePackets-illustration.png": "md5:b0b1623a31d7ca00c6550c7c91412757"
+      },
+      "review_status": "submitted_not_accepted",
+      "review_note": "First-edition preprint published and independently verified December 29, 2026, while LeanPool #1768 remained open and unmerged. Exact submitted formal source: https://github.com/gpartin/lean-pool/tree/f6d88ac18c3239cdce83b8aefd25cec467280fed. A constructed smooth finite-aperture free transverse packet has exact stationary intensity center and a three-tick detector scan witness whose maximizing sites have positive coordinate second difference. No force-free particle acceleration, arbitrary nonlinear dynamics or measured parabola. Website research note and paper landing published, with review pending explicitly preserved.",
       "source_pin_status": "verified",
       "prior_versions": []
     }
