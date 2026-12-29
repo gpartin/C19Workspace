@@ -1,6 +1,6 @@
 # Research questions across C19 repositories
 
-Reviewed 40 repositories. The register contains **33 tracked questions** and **60 possible extensions**.
+Reviewed 44 repositories. The register contains **33 tracked questions** and **60 possible extensions**.
 
 **13 answered in scope, 18 partial, 62 without a reviewed application here.** The categories below describe how each question entered the register. The proof links describe progress on the pinned revisions. An entry without a proof link means the review has no linked application. Search results alone never close an item.
 
@@ -16,6 +16,7 @@ Links record the reviewed revisions. The [live workflow](https://github.com/gpar
 | [LeanDarkMatterDerivation](#leandarkmatterderivation) | 6 | 6 |
 | [LeanDiracDerivation](#leandiracderivation) | 1 | 8 |
 | [LeanEhrenfestDerivation](#leanehrenfestderivation) | 0 | 0 |
+| [LeanFeynmanKacDerivation](#leanfeynmankacderivation) | 0 | 0 |
 | [LeanGaugeDerivation](#leangaugederivation) | 1 | 4 |
 | [LeanGravityDerivation](#leangravityderivation) | 0 | 3 |
 | [leanheisenbergderivation](#leanheisenbergderivation) | 1 | 0 |
@@ -40,13 +41,16 @@ Links record the reviewed revisions. The [live workflow](https://github.com/gpar
 | [LeanRedShiftDerivation](#leanredshiftderivation) | 0 | 5 |
 | [LeanRedShiftPalomar](#leanredshiftpalomar) | 0 | 0 |
 | [leanrhdetivation](#leanrhdetivation) | 2 | 2 |
+| [LeanRydbergDerivation](#leanrydbergderivation) | 0 | 0 |
 | [LeanSchrodingerDerivation](#leanschrodingerderivation) | 0 | 5 |
 | [LeanSchrodingerPalomar](#leanschrodingerpalomar) | 0 | 0 |
 | [LeanSchrodingerPoissonDerivation](#leanschrodingerpoissonderivation) | 1 | 0 |
 | [LeanStressEnergyDerivation](#leanstressenergyderivation) | 0 | 0 |
+| [LeanTalbotDerivation](#leantalbotderivation) | 0 | 0 |
 | [LeanTeleportationDerivation](#leanteleportationderivation) | 1 | 0 |
 | [LeanTunnelingDerivation](#leantunnelingderivation) | 1 | 0 |
 | [LeanWeakForceDerivation](#leanweakforcederivation) | 1 | 0 |
+| [LeanWignerDerivation](#leanwignerderivation) | 0 | 0 |
 | [LeanYoungInterferenceDerivation](#leanyounginterferencederivation) | 0 | 0 |
 
 ## C19Core
@@ -177,6 +181,12 @@ Two simultaneous arms in the native V3.7 update have equal projection weights an
 [Reviewed revision 8b64ef6d1](https://github.com/gpartin/LeanEhrenfestDerivation/tree/8b64ef6d1ae76ebd04482969c3f6ae8ee760d26b)
 
 Covers exact free transverse packet drift, conserved bond momentum, a quantitative long-wave comparison, and a prepared homogeneous constant-radius regulator reference.
+
+## LeanFeynmanKacDerivation
+
+[Reviewed revision 94ceba32c](https://github.com/gpartin/LeanFeynmanKacDerivation/tree/94ceba32c656abc6a5eefeb2f55401c21e5a5558)
+
+Public owner project; no matching LeanPool submission or acceptance located at review. Finite periodic leading free transverse Schrödinger generator and an externally declared bounded nonnegative static killing potential; not an interacting electron trajectory or evolving potential.
 
 ## LeanGaugeDerivation
 
@@ -469,6 +479,12 @@ Separate arithmetic project. Its questions do not assert a physical result.
 - [RH-GLOBAL](https://github.com/gpartin/leanrhdetivation/blob/03fc0704e7e024985036788ef97f327de2b4f4d6/docs/PLAN.md) · Extension · **Does a local gain transfer to all heights with compatible reference data?**
   Prove uniformity and check the final implication independently.
 
+## LeanRydbergDerivation
+
+[Reviewed revision 6e32736f0](https://github.com/gpartin/LeanRydbergDerivation/tree/6e32736f0125c0c8e52f6a223a834a880038a885)
+
+Public owner research, no matching LeanPool submission or acceptance located at review. Exact native coupled transverse tangent and scalar radial reference ratio one quarter; full native bound-state and spectral convergence for one nonuniform occupied source remain open.
+
 ## LeanSchrodingerDerivation
 
 [Reviewed revision 27c3d0b03](https://github.com/gpartin/LeanSchrodingerDerivation/tree/27c3d0b032cb0b7c6a372ef8279217545df042cf)
@@ -509,6 +525,12 @@ The standing case is proved and accepted in LeanPool #1718: one nonzero weighted
 
 Native energy-current and centered work-defect theorems, reciprocal local update causality, finite C19 energy halos, and hop-path bounds on the current C19Core pin. Physical momentum stress and a continuum tensor limit remain open.
 
+## LeanTalbotDerivation
+
+[Reviewed revision 13df2c979](https://github.com/gpartin/LeanTalbotDerivation/tree/13df2c97943ed614514273b3843d0419ac47c068)
+
+Public owner project; no matching LeanPool submission or acceptance located at review. Exact limiting rational-time Gauss-sum translation and actual-tick finite-band error bounds at a fixed stable step along a cube axis; not exact general finite-spacing revivals.
+
 ## LeanTeleportationDerivation
 
 [Reviewed revision 2ce5cec94](https://github.com/gpartin/LeanTeleportationDerivation/tree/2ce5cec9443dea9d4963b02dd38afdae9751f388)
@@ -535,6 +557,12 @@ Exact periodic C19 action and Hamiltonian inversion symmetry is a control. No na
 
 - [WEAK-CHIRAL](https://github.com/gpartin/LeanWeakForceDerivation/blob/62d31452bd68836d4883915b4651a6700eb5b096/PLAN.md) · Tracked · **Can the unchanged C19 action on one freely evolving occupied background produce a native left/right Dirac-response difference and the charged weak current?**
   The exact full native action is invariant under C19 spatial inversion. The derived chiral readout has not been linked to matched native perturbations on one occupied history. No parity-breaking selected state, weak doublet, charged current, mediator, or physical coupling is derived.
+
+## LeanWignerDerivation
+
+[Reviewed revision 85913c371](https://github.com/gpartin/LeanWignerDerivation/tree/85913c3715a2ef8f3e4dcc72bae81f32d5b13ca2)
+
+LeanPool #1750 open at review; not yet accepted. Owner reports exact marginals, native tick transport, reconstruction, negative Wigner values and finite-band convergence on odd periodic lattices; this concerns the prepared free transverse sector, not general interacting dynamics.
 
 ## LeanYoungInterferenceDerivation
 

@@ -35,7 +35,11 @@
     "LeanSchrodingerPoissonDerivation": "v40.5: live coupled residuals, static Green response, and nonvanishing standing Schrödinger-Poisson convergence",
     "LeanMadelungDerivation": "v40.5 · native live matter-current momentum and weak charge moments",
     "LeanQuantumSpeedLimitDerivation": "v40.5 · sharp four-tick periodic free transverse Mandelstam–Tamm limit, fixed-step resonance, and separate live two-field orbit",
-    "LeanQuantumRecurrenceDerivation": "v40.5 · finite periodic quantum recurrence, exact revival, and infinite-lattice Fourier dephasing"
+    "LeanQuantumRecurrenceDerivation": "v40.5 · finite periodic quantum recurrence, exact revival, and infinite-lattice Fourier dephasing",
+    "LeanWignerDerivation": "V3.7 C19 free transverse periodic Wigner transport and interference",
+    "LeanFeynmanKacDerivation": "C19 finite periodic imaginary-time Feynman-Kac path formula",
+    "LeanTalbotDerivation": "V3.7 C19 free periodic matter-wave fractional Talbot revivals",
+    "LeanRydbergDerivation": "V3.7 C19 coupled transverse probe and scalar radial Rydberg control"
   },
   "aliases": {
     "deflection": [
@@ -347,8 +351,15 @@
       "question": "Can the unchanged C19 action on one freely evolving occupied background produce a native left/right Dirac-response difference and the charged weak current?",
       "gap": "The exact full native action is invariant under C19 spatial inversion. The derived chiral readout has not been linked to matched native perturbations on one occupied history. No parity-breaking selected state, weak doublet, charged current, mediator, or physical coupling is derived.",
       "source": "PLAN.md",
-      "topics": ["action", "waves", "geometry"],
-      "known": ["LeanWeakForce.periodic_action_invariant", "LeanWeakForce.periodic_hamiltonian_invariant"],
+      "topics": [
+        "action",
+        "waves",
+        "geometry"
+      ],
+      "known": [
+        "LeanWeakForce.periodic_action_invariant",
+        "LeanWeakForce.periodic_hamiltonian_invariant"
+      ],
       "kind": "open"
     },
     {
@@ -1755,6 +1766,22 @@
     "LeanQuantumRecurrenceDerivation": {
       "rev": "ccf798703bb7ae84781caf6db914337ca4202e9f",
       "note": "Arbitrarily late spatial-overlap returns for normalized finite periodic positive-frequency packets, exact tick-eight revival, and a nonzero infinite Ehrenfest packet with overlap bounded by 4/n. All claims concern the action-derived free transverse sector."
+    },
+    "LeanWignerDerivation": {
+      "rev": "85913c3715a2ef8f3e4dcc72bae81f32d5b13ca2",
+      "note": "LeanPool #1750 open at review; not yet accepted. Owner reports exact marginals, native tick transport, reconstruction, negative Wigner values and finite-band convergence on odd periodic lattices; this concerns the prepared free transverse sector, not general interacting dynamics."
+    },
+    "LeanFeynmanKacDerivation": {
+      "rev": "94ceba32c656abc6a5eefeb2f55401c21e5a5558",
+      "note": "Public owner project; no matching LeanPool submission or acceptance located at review. Finite periodic leading free transverse Schrödinger generator and an externally declared bounded nonnegative static killing potential; not an interacting electron trajectory or evolving potential."
+    },
+    "LeanTalbotDerivation": {
+      "rev": "13df2c97943ed614514273b3843d0419ac47c068",
+      "note": "Public owner project; no matching LeanPool submission or acceptance located at review. Exact limiting rational-time Gauss-sum translation and actual-tick finite-band error bounds at a fixed stable step along a cube axis; not exact general finite-spacing revivals."
+    },
+    "LeanRydbergDerivation": {
+      "rev": "6e32736f0125c0c8e52f6a223a834a880038a885",
+      "note": "Public owner research, no matching LeanPool submission or acceptance located at review. Exact native coupled transverse tangent and scalar radial reference ratio one quarter; full native bound-state and spectral convergence for one nonuniform occupied source remain open."
     }
   },
   "reviewed_results": {
