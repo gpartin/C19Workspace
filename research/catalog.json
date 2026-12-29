@@ -1656,10 +1656,7 @@
       "gap": "Import the exact live Bogoliubov limit, derive the phase-speed infimum without fitting it, and preserve the fixed-wave-number-then-refine quantifiers. Full finite-band and moving-source claims require separate proofs.",
       "source": "DERIVATION.md",
       "topics": ["action", "continuum", "waves"],
-      "known": [
-        "C19Bogoliubov.bogoliubov_live_limit",
-        "C19Bogoliubov.bogoliubov_coefficients_positive"
-      ],
+      "known": [],
       "kind": "open"
     }
   ],
