@@ -200,7 +200,12 @@
     },
     "LeanQuantumRecurrenceDerivation": {
       "path": "Derivations/LeanQuantumRecurrenceDerivation",
-      "commit": "ccf798703bb7ae84781caf6db914337ca4202e9f",
+      "commit": "7694e1138e22cc9a1cb4679e0617f6d92a237369",
+      "lane": "shared"
+    },
+    "LeanFeynmanKacDerivation": {
+      "path": "Derivations/LeanFeynmanKacDerivation",
+      "commit": "94ceba32c656abc6a5eefeb2f55401c21e5a5558",
       "lane": "shared"
     }
   },
