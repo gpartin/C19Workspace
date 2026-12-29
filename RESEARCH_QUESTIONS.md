@@ -1,6 +1,6 @@
 # Research questions across C19 repositories
 
-Reviewed 40 repositories. The register contains **33 tracked questions** and **60 possible extensions**.
+Reviewed 41 repositories. The register contains **33 tracked questions** and **60 possible extensions**.
 
 **13 answered in scope, 18 partial, 62 without a reviewed application here.** The categories below describe how each question entered the register. The proof links describe progress on the pinned revisions. An entry without a proof link means the review has no linked application. Search results alone never close an item.
 
@@ -16,6 +16,7 @@ Links record the reviewed revisions. The [live workflow](https://github.com/gpar
 | [LeanDarkMatterDerivation](#leandarkmatterderivation) | 6 | 6 |
 | [LeanDiracDerivation](#leandiracderivation) | 1 | 8 |
 | [LeanEhrenfestDerivation](#leanehrenfestderivation) | 0 | 0 |
+| [LeanFeynmanKacDerivation](#leanfeynmankacderivation) | 0 | 0 |
 | [LeanGaugeDerivation](#leangaugederivation) | 1 | 4 |
 | [LeanGravityDerivation](#leangravityderivation) | 0 | 3 |
 | [leanheisenbergderivation](#leanheisenbergderivation) | 1 | 0 |
@@ -177,6 +178,12 @@ Two simultaneous arms in the native V3.7 update have equal projection weights an
 [Reviewed revision 8b64ef6d1](https://github.com/gpartin/LeanEhrenfestDerivation/tree/8b64ef6d1ae76ebd04482969c3f6ae8ee760d26b)
 
 Covers exact free transverse packet drift, conserved bond momentum, a quantitative long-wave comparison, and a prepared homogeneous constant-radius regulator reference.
+
+## LeanFeynmanKacDerivation
+
+[Reviewed revision 94ceba32c](https://github.com/gpartin/LeanFeynmanKacDerivation/tree/94ceba32c656abc6a5eefeb2f55401c21e5a5558)
+
+An exact Poisson-weighted path formula for the imaginary-time C19 Schrödinger generator. Native force and mass-shell bounds identify the leading kinetic coefficient, and a declared nonnegative static potential enters as a killing rate.
 
 ## LeanGaugeDerivation
 
@@ -410,9 +417,9 @@ Spin uncertainty for the imported cubical generators with the common four-compon
 
 ## LeanQuantumRecurrenceDerivation
 
-[Reviewed revision ccf798703](https://github.com/gpartin/LeanQuantumRecurrenceDerivation/tree/ccf798703bb7ae84781caf6db914337ca4202e9f)
+[Reviewed revision 7694e1138](https://github.com/gpartin/LeanQuantumRecurrenceDerivation/tree/7694e1138e22cc9a1cb4679e0617f6d92a237369)
 
-Arbitrarily late spatial-overlap returns for normalized finite periodic positive-frequency packets, exact tick-eight revival, and a nonzero infinite Ehrenfest packet with overlap bounded by 4/n. All claims concern the action-derived free transverse sector.
+Arbitrarily late finite periodic returns with an explicit distinct-phase bound, exact tick-eight revival, general infinite-lattice dephasing, and finite-to-infinite same-spectrum overlap convergence. Scope is the action-derived free transverse sector.
 
 ## LeanQuantumSpeedLimitDerivation
 

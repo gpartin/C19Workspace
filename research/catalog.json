@@ -35,7 +35,8 @@
     "LeanSchrodingerPoissonDerivation": "v40.5: live coupled residuals, static Green response, and nonvanishing standing Schrödinger-Poisson convergence",
     "LeanMadelungDerivation": "v40.5 · native live matter-current momentum and weak charge moments",
     "LeanQuantumSpeedLimitDerivation": "v40.5 · finite-mode Mandelstam–Tamm and exact first-tick saturation in the free tangent and a live two-field orbit",
-    "LeanQuantumRecurrenceDerivation": "v40.5 · finite periodic quantum recurrence, exact revival, and infinite-lattice Fourier dephasing"
+    "LeanQuantumRecurrenceDerivation": "v40.5 · finite periodic quantum recurrence, exact revival, and infinite-lattice Fourier dephasing",
+    "LeanFeynmanKacDerivation": "v40.5 · finite periodic imaginary-time Feynman–Kac for the leading free transverse Schrödinger generator, with static killing"
   },
   "aliases": {
     "deflection": [
@@ -1753,8 +1754,12 @@
       "note": "Mandelstam–Tamm for normalized finite centered modes, with first zero overlap at tick 128 on analytically selected steps for an exact C19 action tangent and a separate freely evolving finite-amplitude two-field history. The frequency variance comes from the centered phase generator."
     },
     "LeanQuantumRecurrenceDerivation": {
-      "rev": "ccf798703bb7ae84781caf6db914337ca4202e9f",
-      "note": "Arbitrarily late spatial-overlap returns for normalized finite periodic positive-frequency packets, exact tick-eight revival, and a nonzero infinite Ehrenfest packet with overlap bounded by 4/n. All claims concern the action-derived free transverse sector."
+      "rev": "7694e1138e22cc9a1cb4679e0617f6d92a237369",
+      "note": "Arbitrarily late finite periodic returns with an explicit distinct-phase bound, exact tick-eight revival, general infinite-lattice dephasing, and finite-to-infinite same-spectrum overlap convergence. Scope is the action-derived free transverse sector."
+    },
+    "LeanFeynmanKacDerivation": {
+      "rev": "94ceba32c656abc6a5eefeb2f55401c21e5a5558",
+      "note": "An exact Poisson-weighted path formula for the imaginary-time C19 Schrödinger generator. Native force and mass-shell bounds identify the leading kinetic coefficient, and a declared nonnegative static potential enters as a killing rate."
     }
   },
   "reviewed_results": {
