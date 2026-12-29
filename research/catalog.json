@@ -34,7 +34,8 @@
     "LeanRadiationPressureDerivation": "v40.5 · first material recoil under a Maxwell carrier pulse",
     "LeanSchrodingerPoissonDerivation": "v40.5: live coupled residuals, static Green response, and nonvanishing standing Schrödinger-Poisson convergence",
     "LeanMadelungDerivation": "v40.5 · native live matter-current momentum and weak charge moments",
-    "LeanQuantumSpeedLimitDerivation": "v40.5 · finite-mode Mandelstam–Tamm and exact first-tick saturation in the free tangent and a live two-field orbit"
+    "LeanQuantumSpeedLimitDerivation": "v40.5 · finite-mode Mandelstam–Tamm and exact first-tick saturation in the free tangent and a live two-field orbit",
+    "LeanQuantumRecurrenceDerivation": "v40.5 · finite periodic quantum recurrence, exact revival, and infinite-lattice Fourier dephasing"
   },
   "aliases": {
     "deflection": [
@@ -1750,6 +1751,10 @@
     "LeanQuantumSpeedLimitDerivation": {
       "rev": "b5cb5f6c0ccda17d4ed7de04f11eca807d61ce19",
       "note": "Mandelstam–Tamm for normalized finite centered modes, with first zero overlap at tick 128 on analytically selected steps for an exact C19 action tangent and a separate freely evolving finite-amplitude two-field history. The frequency variance comes from the centered phase generator."
+    },
+    "LeanQuantumRecurrenceDerivation": {
+      "rev": "ccf798703bb7ae84781caf6db914337ca4202e9f",
+      "note": "Arbitrarily late spatial-overlap returns for normalized finite periodic positive-frequency packets, exact tick-eight revival, and a nonzero infinite Ehrenfest packet with overlap bounded by 4/n. All claims concern the action-derived free transverse sector."
     }
   },
   "reviewed_results": {

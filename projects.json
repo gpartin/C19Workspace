@@ -197,9 +197,17 @@
       "path": "Derivations/LeanQuantumSpeedLimitDerivation",
       "commit": "b5cb5f6c0ccda17d4ed7de04f11eca807d61ce19",
       "lane": "shared"
+    },
+    "LeanQuantumRecurrenceDerivation": {
+      "path": "Derivations/LeanQuantumRecurrenceDerivation",
+      "commit": "ccf798703bb7ae84781caf6db914337ca4202e9f",
+      "lane": "shared"
     }
   },
   "dependency_pins": {
+    "LeanQuantumSpeedLimitDerivation": [
+      "b1d48f215dc5f649bb2c41dc993bbb6c33948c09"
+    ],
     "C19Core": [
       "0bf8f898a7d44ce08b3eb03e52262fed489e6a40",
       "256162ba4119650411258c4776638458ad21a481",
