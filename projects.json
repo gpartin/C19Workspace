@@ -247,6 +247,11 @@
       "path": "Derivations/LeanGrossPitaevskiiDerivation",
       "commit": "c4dab595c65c6e80eb347b942f9e6dcc6db09d09",
       "lane": "shared"
+    },
+    "LeanKortewegDeVriesDerivation": {
+      "path": "Derivations/LeanKortewegDeVriesDerivation",
+      "commit": "be76ad79aa2059e3c9e50d04ac510c6d004a9a72",
+      "lane": "shared"
     }
   },
   "dependency_pins": {
