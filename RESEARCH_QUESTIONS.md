@@ -1,6 +1,6 @@
 # Research questions across C19 repositories
 
-Reviewed 50 repositories. The register contains **35 tracked questions** and **60 possible extensions**.
+Reviewed 51 repositories. The register contains **35 tracked questions** and **60 possible extensions**.
 
 **13 answered in scope, 18 partial, 64 without a reviewed application here.** The categories below describe how each question entered the register. The proof links describe progress on the pinned revisions. An entry without a proof link means the review has no linked application. Search results alone never close an item.
 
@@ -10,6 +10,7 @@ Links record the reviewed revisions. The [live workflow](https://github.com/gpar
 |---|---:|---:|
 | [C19Core](#c19core) | 0 | 0 |
 | [C19FieldSectors](#c19fieldsectors) | 0 | 1 |
+| [LeanBackflowDerivation](#leanbackflowderivation) | 0 | 0 |
 | [LeanBellDerivation](#leanbellderivation) | 1 | 0 |
 | [LeanBogoliubovDerivation](#leanbogoliubovderivation) | 0 | 0 |
 | [LeanBornRuleDerivation](#leanbornrulederivation) | 1 | 0 |
@@ -73,6 +74,12 @@ Integration example. See the Dirac, Maxwell and Gravity repositories for individ
 
 - [FIELD-JOINT](https://github.com/gpartin/C19FieldSectors/blob/c099487f0c91faddb242539acdfcc6f17c121903/results/stage2/THREE_SECTORS.md) · Extension · **Which sector readouts can coexist on one nontrivial preparation?**
   Respect the obstruction for the tested data. Separate launches do not establish coexistence.
+
+## LeanBackflowDerivation
+
+[Reviewed revision fe6b87161](https://github.com/gpartin/LeanBackflowDerivation/tree/fe6b871616623a20063995fe6706092e2b360f13)
+
+Two forward-current modes produce strict reverse transfer at one periodic plane for 16 native ticks. The action-derived C19 flux balances the regional staggered matter phase charge across both cuts. The initial sign holds on an exact open amplitude interval. This establishes phase-charge backflow on the free tangent branch.
 
 ## LeanBellDerivation
 
