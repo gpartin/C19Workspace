@@ -242,6 +242,11 @@
       "path": "Derivations/LeanBogoliubovDerivation",
       "commit": "49bc04b5bfc5b7b417d068f0439aea312151efdf",
       "lane": "shared"
+    },
+    "LeanGrossPitaevskiiDerivation": {
+      "path": "Derivations/LeanGrossPitaevskiiDerivation",
+      "commit": "c4dab595c65c6e80eb347b942f9e6dcc6db09d09",
+      "lane": "shared"
     }
   },
   "dependency_pins": {

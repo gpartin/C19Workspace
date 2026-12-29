@@ -43,7 +43,8 @@
     "LeanMoshinskyDerivation": "v40.5 · finite-aperture Fresnel diffraction and moving-front uniform native tick observations",
     "LeanSuperoscillationDerivation": "v40.5 · free transverse superoscillations at committed ticks with a strict spectrum and normalized intensity bounds",
     "LeanJeansDerivation": "v40.5 · occupied live density ripples, a real growing branch and cold-wave Jeans dispersion",
-    "LeanBogoliubovDerivation": "v40.5 · live acoustic density modes and the near-threshold Bogoliubov dispersion"
+    "LeanBogoliubovDerivation": "v40.5 · live acoustic density modes and the near-threshold Bogoliubov dispersion",
+    "LeanGrossPitaevskiiDerivation": "v40.5 · occupied density frequency shift and the scalar cubic dispersion obstruction"
   },
   "aliases": {
     "deflection": [
@@ -1608,6 +1609,24 @@
         "C19Madelung.Launch.chargeMoment_second_difference"
       ],
       "kind": "open"
+    },
+    {
+      "id": "GP-LIVE-GRADIENT-CLOSURE",
+      "project": "LeanGrossPitaevskiiDerivation",
+      "question": "Does a nonlinear slow envelope with the native amplitude and phase gradient responses follow from the exact live V3.7 update?",
+      "gap": "The scalar cubic closure has too little quartic dispersion on the fixed density and phase readout. Derive higher-order spatial and density interactions and bound the live nonlinear error.",
+      "source": "DERIVATION.md",
+      "topics": [
+        "action",
+        "continuum",
+        "waves"
+      ],
+      "known": [
+        "C19GrossPitaevskii.density_frequency_derivative",
+        "C19GrossPitaevskii.wave_rows_with_strict_spatial_split",
+        "C19GrossPitaevskii.two_gradient_recovers_native"
+      ],
+      "kind": "open"
     }
   ],
   "review": {
@@ -1802,6 +1821,10 @@
     "LeanBogoliubovDerivation": {
       "rev": "49bc04b5bfc5b7b417d068f0439aea312151efdf",
       "note": "Two density-visible acoustic speeds on one prepared occupied orbit. Exact live first variations and principal-phase convergence give the Bogoliubov quadratic-plus-quartic dispersion under joint near-threshold scaling at fixed resolved axis wave number. Nonlinear stability and absolute physical calibration remain open."
+    },
+    "LeanGrossPitaevskiiDerivation": {
+      "rev": "c4dab595c65c6e80eb347b942f9e6dcc6db09d09",
+      "note": "Exact live occupied tracks give the first density derivative and positive threshold frequency curvature. Separate amplitude and phase gradient weights explain why the cubic model fixed by the native readouts matches sound but underpredicts the quartic term. The two-gradient linear law recovers native Bogoliubov dispersion."
     }
   },
   "reviewed_results": {
