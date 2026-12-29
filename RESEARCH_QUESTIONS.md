@@ -1,6 +1,6 @@
 # Research questions across C19 repositories
 
-Reviewed 47 repositories. The register contains **33 tracked questions** and **60 possible extensions**.
+Reviewed 48 repositories. The register contains **33 tracked questions** and **60 possible extensions**.
 
 **13 answered in scope, 18 partial, 62 without a reviewed application here.** The categories below describe how each question entered the register. The proof links describe progress on the pinned revisions. An entry without a proof link means the review has no linked application. Search results alone never close an item.
 
@@ -11,6 +11,7 @@ Links record the reviewed revisions. The [live workflow](https://github.com/gpar
 | [C19Core](#c19core) | 0 | 0 |
 | [C19FieldSectors](#c19fieldsectors) | 0 | 1 |
 | [LeanBellDerivation](#leanbellderivation) | 1 | 0 |
+| [LeanBogoliubovDerivation](#leanbogoliubovderivation) | 0 | 0 |
 | [LeanBornRuleDerivation](#leanbornrulederivation) | 1 | 0 |
 | [LeanDarkEnergyDerivation](#leandarkenergyderivation) | 1 | 4 |
 | [LeanDarkMatterDerivation](#leandarkmatterderivation) | 6 | 6 |
@@ -79,6 +80,12 @@ V3.7 histories give a sharp CHSH bound of 2 for separated bounded records on a c
 
 - [BELL-CHSH](https://github.com/gpartin/LeanBellDerivation/blob/a1084ef86da6621f56663863a1e8cfa473cbe45a/STAGES.md) · Tracked · **Can two separated V3.7 detectors attain the single-system optical score on a common ensemble?**
   **Answered in scope.** [`C19Bell.comparison`](https://github.com/gpartin/LeanBellDerivation/blob/a1084ef86da6621f56663863a1e8cfa473cbe45a/LeanBellDerivation.lean#L99) The joint score is bounded by 2. Some entry differs from the two-preparation optical table by at least (sqrt 2 - 1)/2. This requires bounded local records, settings outside the remote causal past and one common average. Optical contrasts alone do not supply joint outcomes.
+
+## LeanBogoliubovDerivation
+
+[Reviewed revision 49bc04b5b](https://github.com/gpartin/LeanBogoliubovDerivation/tree/49bc04b5bfc5b7b417d068f0439aea312151efdf)
+
+Two density-visible acoustic speeds on one prepared occupied orbit. Exact live first variations and principal-phase convergence give the Bogoliubov quadratic-plus-quartic dispersion under joint near-threshold scaling at fixed resolved axis wave number. Nonlinear stability and absolute physical calibration remain open.
 
 ## LeanBornRuleDerivation
 

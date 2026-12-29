@@ -237,6 +237,11 @@
       "path": "Derivations/LeanJeansDerivation",
       "commit": "2e951cf3c679f26bfd233023913093be4ff5c7f7",
       "lane": "shared"
+    },
+    "LeanBogoliubovDerivation": {
+      "path": "Derivations/LeanBogoliubovDerivation",
+      "commit": "49bc04b5bfc5b7b417d068f0439aea312151efdf",
+      "lane": "shared"
     }
   },
   "dependency_pins": {
