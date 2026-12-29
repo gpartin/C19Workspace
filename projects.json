@@ -222,6 +222,16 @@
       "path": "Derivations/LeanRydbergDerivation",
       "commit": "6e32736f0125c0c8e52f6a223a834a880038a885",
       "lane": "shared"
+    },
+    "LeanMoshinskyDerivation": {
+      "path": "Derivations/LeanMoshinskyDerivation",
+      "commit": "7377f0b6339c162465942cb3a3fd36e4ec5dd297",
+      "lane": "shared"
+    },
+    "LeanSuperoscillationDerivation": {
+      "path": "Derivations/LeanSuperoscillationDerivation",
+      "commit": "0590489012965688c780e7a4092c309e71dbf9a5",
+      "lane": "shared"
     }
   },
   "dependency_pins": {
@@ -309,6 +319,9 @@
     ],
     "LeanSchrodingerPoissonDerivation": [
       "c3f32afee05230e9efe7eefd585f81a0fec39e6e"
+    ],
+    "LeanTalbotDerivation": [
+      "1a747f09e381de0f6479f3cd3bbd06c3958e70e8"
     ]
   }
 }
