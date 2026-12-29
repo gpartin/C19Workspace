@@ -222,9 +222,9 @@ Public owner project; no matching LeanPool submission or acceptance located at r
 
 ## LeanGouyDerivation
 
-[Reviewed revision 7c2b85573](https://github.com/gpartin/LeanGouyDerivation/tree/7c2b85573d86afb807fa2ea672f6f03984ca8e44)
+[Reviewed revision 51259ccc5](https://github.com/gpartin/LeanGouyDerivation/tree/51259ccc5caf09e91c60e84f6ff1cda6b4120af1)
 
-The exact centered free packet yields the arctangent phase in a controlled anisotropic Gaussian zoom. Complex amplitude and principal phase converge at actual integer ticks. A finite-scale bound separates dispersion, residual transverse spreading, and omitted Gaussian mass. No earliest certified tick, nonlinear interaction, or physical clock calibration is claimed.
+Exact native free Gaussian packets at one fixed timestep per preparation. At every integer tick through 10^20, the normalized central amplitude is at least 0.49 and the angle error is at most 0.002 radians. The one-axis and two-axis endpoints resolve -pi/8 and -pi/4, respectively. Analytic Gaussian-tail, dispersion and amplitude bounds use no trajectory simulations.
 
 ## LeanGravityDerivation
 

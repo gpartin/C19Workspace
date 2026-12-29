@@ -255,7 +255,7 @@
     },
     "LeanGouyDerivation": {
       "path": "Derivations/LeanGouyDerivation",
-      "commit": "7c2b85573d86afb807fa2ea672f6f03984ca8e44",
+      "commit": "51259ccc5caf09e91c60e84f6ff1cda6b4120af1",
       "lane": "shared"
     }
   },
