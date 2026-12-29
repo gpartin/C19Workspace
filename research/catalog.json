@@ -45,7 +45,11 @@
     "LeanJeansDerivation": "v40.5 · occupied live density ripples, a real growing branch and cold-wave Jeans dispersion",
     "LeanBogoliubovDerivation": "v40.5 · live acoustic density modes and the near-threshold Bogoliubov dispersion",
     "LeanGrossPitaevskiiDerivation": "v40.5 · occupied density frequency shift and the scalar cubic dispersion obstruction",
-    "LeanKortewegDeVriesDerivation": "v40.5 · occupied cubic acoustic phase and the live modal forcing test"
+    "LeanKortewegDeVriesDerivation": "v40.5 · occupied cubic acoustic phase and the live modal forcing test",
+    "LeanAiryDerivation": "v40.5 · free transverse Airy lobe and stationary intensity center",
+    "LeanBackflowDerivation": "v40.5 · free transverse two-mode backflow and native charge/intensity readout",
+    "LeanGouyDerivation": "v40.5 · free matter-wave Gouy phase at committed C19 ticks",
+    "LeanLandauDerivation": "v40.5 · occupied native spectral critical-velocity research and fixed-background zero threshold"
   },
   "aliases": {
     "deflection": [
@@ -1851,6 +1855,22 @@
     "LeanKortewegDeVriesDerivation": {
       "rev": "3cd002aa78d816dd308888ac0a5beabca7ce647e",
       "note": "Exact V3.7 occupied slow acoustic tangent has a signed cubic phase correction and a cubic slow-time phase limit. The exact moving-profile phase residual derives the packet steepening coefficient, and the frozen live tangent has a forced energy bound. Full nonlinear slow-time KdV convergence remains open."
+    },
+    "LeanAiryDerivation": {
+      "rev": "bf381bb7ee779f41684697808569a62f2b7c6e94",
+      "note": "Published free transverse packet witness: the Airy intensity lobe accelerates at three native observations while the same packet has a stationary intensity center. No interacting electron or nonlinear self-binding claim."
+    },
+    "LeanBackflowDerivation": {
+      "rev": "295f968139b947175e52c32c5e420bd67a734324",
+      "note": "Published finite periodic free transverse two-mode packet: native right-cut current reverses over a certified 16-tick interval for an open amplitude window. Regional spatial intensity rises on the first tick; native staggered charge has a separate quantitative readout bound."
+    },
+    "LeanGouyDerivation": {
+      "rev": "a6082140987fd584486a8356abcd3ffc55a44de7",
+      "note": "Published free transverse Gaussian packet: the normalized center amplitude has a certified matter-wave Gouy phase and finite-tick error bounds. No interacting particle response is claimed."
+    },
+    "LeanLandauDerivation": {
+      "rev": "83b269dfb5469a6f4aa5e382cad78e07cacc17d2",
+      "note": "Published research branch: the resolved jointly prepared family has positive phase-speed infimum, but distinct wave numbers use distinct backgrounds. On one fixed critical medium the exact live first-variation phase-speed infimum is zero. No drag-free material transport claim."
     }
   },
   "reviewed_results": {
