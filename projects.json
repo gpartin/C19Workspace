@@ -253,6 +253,21 @@
       "commit": "3cd002aa78d816dd308888ac0a5beabca7ce647e",
       "lane": "shared"
     },
+    "LeanAiryDerivation": {
+      "path": "Derivations/LeanAiryDerivation",
+      "commit": "bf381bb7ee779f41684697808569a62f2b7c6e94",
+      "lane": "shared"
+    },
+    "LeanBackflowDerivation": {
+      "path": "Derivations/LeanBackflowDerivation",
+      "commit": "295f968139b947175e52c32c5e420bd67a734324",
+      "lane": "shared"
+    },
+    "LeanGouyDerivation": {
+      "path": "Derivations/LeanGouyDerivation",
+      "commit": "a6082140987fd584486a8356abcd3ffc55a44de7",
+      "lane": "shared"
+    },
     "LeanLandauDerivation": {
       "path": "Derivations/LeanLandauDerivation",
       "commit": "83b269dfb5469a6f4aa5e382cad78e07cacc17d2",

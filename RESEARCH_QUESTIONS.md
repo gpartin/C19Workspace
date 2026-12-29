@@ -1,6 +1,6 @@
 # Research questions across C19 repositories
 
-Reviewed 51 repositories. The register contains **36 tracked questions** and **60 possible extensions**.
+Reviewed 54 repositories. The register contains **36 tracked questions** and **60 possible extensions**.
 
 **13 answered in scope, 18 partial, 65 without a reviewed application here.** The categories below describe how each question entered the register. The proof links describe progress on the pinned revisions. An entry without a proof link means the review has no linked application. Search results alone never close an item.
 
@@ -10,6 +10,8 @@ Links record the reviewed revisions. The [live workflow](https://github.com/gpar
 |---|---:|---:|
 | [C19Core](#c19core) | 0 | 0 |
 | [C19FieldSectors](#c19fieldsectors) | 0 | 1 |
+| [LeanAiryDerivation](#leanairyderivation) | 0 | 0 |
+| [LeanBackflowDerivation](#leanbackflowderivation) | 0 | 0 |
 | [LeanBellDerivation](#leanbellderivation) | 1 | 0 |
 | [LeanBogoliubovDerivation](#leanbogoliubovderivation) | 0 | 0 |
 | [LeanBornRuleDerivation](#leanbornrulederivation) | 1 | 0 |
@@ -19,6 +21,7 @@ Links record the reviewed revisions. The [live workflow](https://github.com/gpar
 | [LeanEhrenfestDerivation](#leanehrenfestderivation) | 0 | 0 |
 | [LeanFeynmanKacDerivation](#leanfeynmankacderivation) | 0 | 0 |
 | [LeanGaugeDerivation](#leangaugederivation) | 1 | 4 |
+| [LeanGouyDerivation](#leangouyderivation) | 0 | 0 |
 | [LeanGravityDerivation](#leangravityderivation) | 0 | 3 |
 | [LeanGrossPitaevskiiDerivation](#leangrosspitaevskiiderivation) | 1 | 0 |
 | [leanheisenbergderivation](#leanheisenbergderivation) | 1 | 0 |
@@ -74,6 +77,18 @@ Integration example. See the Dirac, Maxwell and Gravity repositories for individ
 
 - [FIELD-JOINT](https://github.com/gpartin/C19FieldSectors/blob/c099487f0c91faddb242539acdfcc6f17c121903/results/stage2/THREE_SECTORS.md) · Extension · **Which sector readouts can coexist on one nontrivial preparation?**
   Respect the obstruction for the tested data. Separate launches do not establish coexistence.
+
+## LeanAiryDerivation
+
+[Reviewed revision bf381bb7e](https://github.com/gpartin/LeanAiryDerivation/tree/bf381bb7ee779f41684697808569a62f2b7c6e94)
+
+Published free transverse packet witness: the Airy intensity lobe accelerates at three native observations while the same packet has a stationary intensity center. No interacting electron or nonlinear self-binding claim.
+
+## LeanBackflowDerivation
+
+[Reviewed revision 295f96813](https://github.com/gpartin/LeanBackflowDerivation/tree/295f968139b947175e52c32c5e420bd67a734324)
+
+Published finite periodic free transverse two-mode packet: native right-cut current reverses over a certified 16-tick interval for an open amplitude window. Regional spatial intensity rises on the first tick; native staggered charge has a separate quantitative readout bound.
 
 ## LeanBellDerivation
 
@@ -220,6 +235,12 @@ Public owner project; no matching LeanPool submission or acceptance located at r
 - [GAUGE-SOURCE](https://github.com/gpartin/LeanGaugeDerivation/blob/f6de20bd2b62e6c4960f279b0f2e3745242ec32e/FACE_FIELDS.md) · Extension · **Which contributions to the face source are due to moving matter?**
   Separate the signal that survives with zero matter before claiming a sourced field law.
 
+## LeanGouyDerivation
+
+[Reviewed revision a60821409](https://github.com/gpartin/LeanGouyDerivation/tree/a6082140987fd584486a8356abcd3ffc55a44de7)
+
+Published free transverse Gaussian packet: the normalized center amplitude has a certified matter-wave Gouy phase and finite-tick error bounds. No interacting particle response is claimed.
+
 ## LeanGravityDerivation
 
 [Reviewed revision dc0c63d35](https://github.com/gpartin/LeanGravityDerivation/tree/dc0c63d353f2d241147eff7d3fd59e23cf5a8c4d)
@@ -322,7 +343,7 @@ Exact V3.7 occupied slow acoustic tangent has a signed cubic phase correction an
 
 [Reviewed revision 83b269dfb](https://github.com/gpartin/LeanLandauDerivation/tree/83b269dfb5469a6f4aa5e382cad78e07cacc17d2)
 
-Exact V3.7 live first-variation modes on one fixed marginal occupied background have native phase speeds with infimum zero in the large-box limit. Every positive moving phase-comparison speed has a negative-phase witness. This does not establish nonlinear stability, physical emission or superfluidity.
+Exact V3.7 live first-variation modes on one fixed marginal occupied background have native phase speeds with infimum zero in the large-box limit. The jointly prepared family has a separate positive infimum but varies the background with wave number. This does not establish nonlinear stability, physical emission or superfluidity.
 
 - [LANDAU-RESOLVED-THRESHOLD](https://github.com/gpartin/LeanLandauDerivation/blob/83b269dfb5469a6f4aa5e382cad78e07cacc17d2/DERIVATION.md) · Tracked · **What fixed-background Landau spectral threshold follows from the exact occupied action, and does physical moving-source emission follow?**
   Lean proves a positive infimum only across a family of different preparations, and zero phase-speed infimum for exact live first variations on one fixed marginal background in the large-box limit. Stability of that background, a wave-built clock and ruler, and actual source-wave energy transfer remain open for physical Landau emission claims.
