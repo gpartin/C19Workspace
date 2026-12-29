@@ -12,7 +12,7 @@ import re
 ROOT = Path(__file__).resolve().parent
 DOI = re.compile(r"10\.5281/zenodo\.[1-9]\d*")
 PIN = re.compile(r"https://github\.com/gpartin/([A-Za-z0-9_.-]+)/tree/[0-9a-f]{40}")
-STATUSES = {"current", "revision_required", "submitted_not_accepted"}
+STATUSES = {"current", "revision_required", "submitted_not_accepted", "owner_verified_not_submitted"}
 
 
 def validate(data):
@@ -52,6 +52,11 @@ def validate(data):
         owners |= mapped
         if paper.get("review_status") not in STATUSES:
             errors.append(f"{c}: unknown review status")
+        if paper.get("review_status") == "owner_verified_not_submitted":
+            if paper.get("leanpool_references") != []:
+                errors.append(f"{c}: unsubmitted owner release must not identify a LeanPool submission")
+            if paper.get("source_pin_status") != "verified" or not paper.get("source_pins"):
+                errors.append(f"{c}: unsubmitted owner release requires a verified owner source pin")
         history = paper.get("prior_versions")
         if not isinstance(history, list):
             errors.append(f"{c}: prior_versions must be a list")
