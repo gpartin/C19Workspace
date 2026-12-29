@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "checked_utc": "2026-12-29T03:56:46.114769+00:00",
+  "checked_utc": "2026-12-29T06:25:54.892282+00:00",
   "description": "One entry per Zenodo concept DOI family. The latest verified version DOI identifies an immutable preprint edition. Source pins identify the edition only where verified; missing pins are explicit. Review status concerns paper maintenance, not empirical validation or peer review.",
   "papers": [
     {
@@ -788,6 +788,32 @@
       },
       "review_status": "current",
       "review_note": "First-edition preprint verified December 28. Accepted LeanPool #1736 at 354079e0995d4aee528b0df0e7598dcd9c2ecc71; exact accepted source synchronized by owner PR #1 at be0a2a6d3b591b20b37a5423a0f9c8b8323d4862. A normalized positive-frequency periodic free transverse tangent packet under h > 0 and 425 h² < 4 cannot have zero native spatial matter overlap at ticks 0–3. A balanced spectral-edge pair first reaches zero at tick four for an analytically selected stable step, attaining its frequency-variance bound. The separate exact finite-amplitude witness evolves both fields and saturates at tick 128 at its own selected step. Four ticks is a minimum over admissible steps in the stated free sector, not an SI time scale, operational measurement, arbitrary nonlinear energy bound, or empirical validation.",
+      "source_pin_status": "verified",
+      "prior_versions": []
+    },
+    {
+      "repositories": [
+        "LeanQuantumRecurrenceDerivation"
+      ],
+      "title": "Quantum Recurrence and Infinite-Lattice Dephasing from a Reciprocal C19 Action: Quantitative finite returns, exact eight-tick revival, and the fixed-window infinite-volume limit in Lean 4",
+      "concept_doi": "10.5281/zenodo.25741642",
+      "version_doi": "10.5281/zenodo.25741643",
+      "version": "1.0",
+      "license": "cc-by-nc-nd-4.0",
+      "publication_date": "2026-12-28",
+      "source_pins": [
+        "https://github.com/gpartin/LeanQuantumRecurrenceDerivation/tree/7694e1138e22cc9a1cb4679e0617f6d92a237369",
+        "https://github.com/gpartin/C19Core/tree/c4cc12f3c6b4e99cc7c6a2ce7bc9d0134d7729b7"
+      ],
+      "leanpool_references": [
+        "https://github.com/LeanPool/lean-pool/pull/1747"
+      ],
+      "file_checksums": {
+        "QuantumRecurrence-v1.pdf": "md5:50a7f563c0ad081971cf624129eeb261",
+        "QuantumRecurrence-v1.tex": "md5:1157efe5da03c16c800661cca31b415f"
+      },
+      "review_status": "current",
+      "review_note": "First-edition preprint verified December 28. Accepted LeanPool #1747 at a2e60558956de285c7ee8f2ca9de5902e7717ca2. Exact accepted owner source 7694e1138e22cc9a1cb4679e0617f6d92a237369 preserved by merged archive PR #2 at 2797776c6b6a9d3bf2848253a60bd1049c41741b. Normalized positive-frequency free transverse finite periodic packets recur arbitrarily late under strict full-band stability; quantitative returns count distinct occupied reference-relative roots. A selected balanced spectral-edge pair has zero overlap at tick four and exact common-phase revival at tick eight. Infinite spectra with absolutely continuous phase pushforward dephase; a special spectrum has unnormalized 4/n bound. Grid-normalized conjugated samples converge at each fixed tick, uniformly on prescribed finite windows, including post-dephasing normalized overlap below 3/4 under stated hypotheses. No permanent decay on fixed grids, physical decoherence, universal decay rate, arbitrary nonlinear dynamics or empirical validation.",
       "source_pin_status": "verified",
       "prior_versions": []
     }

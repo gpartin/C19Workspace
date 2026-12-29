@@ -200,7 +200,7 @@
     },
     "LeanQuantumRecurrenceDerivation": {
       "path": "Derivations/LeanQuantumRecurrenceDerivation",
-      "commit": "ccf798703bb7ae84781caf6db914337ca4202e9f",
+      "commit": "2797776c6b6a9d3bf2848253a60bd1049c41741b",
       "lane": "shared"
     },
     "LeanWignerDerivation": {

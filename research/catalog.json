@@ -35,7 +35,7 @@
     "LeanSchrodingerPoissonDerivation": "v40.5: live coupled residuals, static Green response, and nonvanishing standing Schrödinger-Poisson convergence",
     "LeanMadelungDerivation": "v40.5 · native live matter-current momentum and weak charge moments",
     "LeanQuantumSpeedLimitDerivation": "v40.5 · sharp four-tick periodic free transverse Mandelstam–Tamm limit, fixed-step resonance, and separate live two-field orbit",
-    "LeanQuantumRecurrenceDerivation": "v40.5 · finite periodic quantum recurrence, exact revival, and infinite-lattice Fourier dephasing",
+    "LeanQuantumRecurrenceDerivation": "v40.5 · quantitative finite periodic recurrence, exact eight-tick revival, infinite-lattice dephasing and fixed-window convergence",
     "LeanWignerDerivation": "V3.7 C19 free transverse periodic Wigner transport and interference",
     "LeanFeynmanKacDerivation": "C19 finite periodic imaginary-time Feynman-Kac path formula",
     "LeanTalbotDerivation": "V3.7 C19 free periodic matter-wave fractional Talbot revivals",
@@ -1764,8 +1764,8 @@
       "note": "Accepted LeanPool #1736. Under strict full-band stability and normalized positive-frequency periodic free transverse tangent data, no zero native matter overlap before tick four; a balanced spectral-edge pair attains the lower bound at an interior stable step. Angle and fixed-step resonance bounds are exact. A distinct full reciprocal finite-amplitude orbit first saturates at tick 128 at its own step. Frequency variance is branch-selected, not general nonlinear energy variance or calibrated physical time."
     },
     "LeanQuantumRecurrenceDerivation": {
-      "rev": "ccf798703bb7ae84781caf6db914337ca4202e9f",
-      "note": "Arbitrarily late spatial-overlap returns for normalized finite periodic positive-frequency packets, exact tick-eight revival, and a nonzero infinite Ehrenfest packet with overlap bounded by 4/n. All claims concern the action-derived free transverse sector."
+      "rev": "2797776c6b6a9d3bf2848253a60bd1049c41741b",
+      "note": "Accepted LeanPool #1747 at a2e60558956de285c7ee8f2ca9de5902e7717ca2. Exact accepted owner source 7694e1138e22cc9a1cb4679e0617f6d92a237369 preserved by merged archive PR #2 at 2797776c6b6a9d3bf2848253a60bd1049c41741b. Normalized positive-frequency free transverse finite periodic packets recur arbitrarily late under strict full-band stability; quantitative returns count distinct occupied reference-relative roots. A selected balanced spectral-edge pair has zero overlap at tick four and exact common-phase revival at tick eight. Infinite spectra with absolutely continuous phase pushforward dephase; a special spectrum has unnormalized 4/n bound. Grid-normalized conjugated samples converge at each fixed tick, uniformly on prescribed finite windows, including post-dephasing normalized overlap below 3/4 under stated hypotheses. No permanent decay on fixed grids, physical decoherence, universal decay rate, arbitrary nonlinear dynamics or empirical validation."
     },
     "LeanWignerDerivation": {
       "rev": "85913c3715a2ef8f3e4dcc72bae81f32d5b13ca2",
