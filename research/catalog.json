@@ -35,7 +35,8 @@
     "LeanSchrodingerPoissonDerivation": "v40.5: live coupled residuals, static Green response, and nonvanishing standing Schrödinger-Poisson convergence",
     "LeanMadelungDerivation": "v40.5 · native live matter-current momentum and weak charge moments",
     "LeanQuantumSpeedLimitDerivation": "v40.5 · finite-mode Mandelstam–Tamm and exact first-tick saturation in the free tangent and a live two-field orbit",
-    "LeanQuantumRecurrenceDerivation": "v40.5 · finite periodic quantum recurrence, exact revival, and infinite-lattice Fourier dephasing"
+    "LeanQuantumRecurrenceDerivation": "v40.5 · finite periodic quantum recurrence, exact revival, and infinite-lattice Fourier dephasing",
+    "LeanWignerDerivation": "v40.5 · exact Wigner transport and long-wave free streaming on periodic C19"
   },
   "aliases": {
     "deflection": [
@@ -1755,6 +1756,10 @@
     "LeanQuantumRecurrenceDerivation": {
       "rev": "ccf798703bb7ae84781caf6db914337ca4202e9f",
       "note": "Arbitrarily late spatial-overlap returns for normalized finite periodic positive-frequency packets, exact tick-eight revival, and a nonzero infinite Ehrenfest packet with overlap bounded by 4/n. All claims concern the action-derived free transverse sector."
+    },
+    "LeanWignerDerivation": {
+      "rev": "5becc55034a356b094f99387268048a51bd42f89",
+      "note": "Closed native tick Wigner update, both marginals and two-site kernel on odd periodic free transverse C19 packets, and the long-wave beat-symbol limit cross-checked with Ehrenfest."
     }
   },
   "reviewed_results": {

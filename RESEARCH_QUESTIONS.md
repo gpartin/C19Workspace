@@ -1,6 +1,6 @@
 # Research questions across C19 repositories
 
-Reviewed 40 repositories. The register contains **33 tracked questions** and **60 possible extensions**.
+Reviewed 41 repositories. The register contains **33 tracked questions** and **60 possible extensions**.
 
 **13 answered in scope, 18 partial, 62 without a reviewed application here.** The categories below describe how each question entered the register. The proof links describe progress on the pinned revisions. An entry without a proof link means the review has no linked application. Search results alone never close an item.
 
@@ -47,6 +47,7 @@ Links record the reviewed revisions. The [live workflow](https://github.com/gpar
 | [LeanTeleportationDerivation](#leanteleportationderivation) | 1 | 0 |
 | [LeanTunnelingDerivation](#leantunnelingderivation) | 1 | 0 |
 | [LeanWeakForceDerivation](#leanweakforcederivation) | 1 | 0 |
+| [LeanWignerDerivation](#leanwignerderivation) | 0 | 0 |
 | [LeanYoungInterferenceDerivation](#leanyounginterferencederivation) | 0 | 0 |
 
 ## C19Core
@@ -535,6 +536,12 @@ Exact periodic C19 action and Hamiltonian inversion symmetry is a control. No na
 
 - [WEAK-CHIRAL](https://github.com/gpartin/LeanWeakForceDerivation/blob/62d31452bd68836d4883915b4651a6700eb5b096/PLAN.md) · Tracked · **Can the unchanged C19 action on one freely evolving occupied background produce a native left/right Dirac-response difference and the charged weak current?**
   The exact full native action is invariant under C19 spatial inversion. The derived chiral readout has not been linked to matched native perturbations on one occupied history. No parity-breaking selected state, weak doublet, charged current, mediator, or physical coupling is derived.
+
+## LeanWignerDerivation
+
+[Reviewed revision 5becc5503](https://github.com/gpartin/LeanWignerDerivation/tree/5becc55034a356b094f99387268048a51bd42f89)
+
+Closed native tick Wigner update, both marginals and two-site kernel on odd periodic free transverse C19 packets, and the long-wave beat-symbol limit cross-checked with Ehrenfest.
 
 ## LeanYoungInterferenceDerivation
 

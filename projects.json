@@ -202,6 +202,11 @@
       "path": "Derivations/LeanQuantumRecurrenceDerivation",
       "commit": "ccf798703bb7ae84781caf6db914337ca4202e9f",
       "lane": "shared"
+    },
+    "LeanWignerDerivation": {
+      "path": "Derivations/LeanWignerDerivation",
+      "commit": "5becc55034a356b094f99387268048a51bd42f89",
+      "lane": "shared"
     }
   },
   "dependency_pins": {
