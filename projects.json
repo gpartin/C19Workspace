@@ -252,6 +252,11 @@
       "path": "Derivations/LeanKortewegDeVriesDerivation",
       "commit": "be76ad79aa2059e3c9e50d04ac510c6d004a9a72",
       "lane": "shared"
+    },
+    "LeanBackflowDerivation": {
+      "path": "Derivations/LeanBackflowDerivation",
+      "commit": "fe6b871616623a20063995fe6706092e2b360f13",
+      "lane": "shared"
     }
   },
   "dependency_pins": {

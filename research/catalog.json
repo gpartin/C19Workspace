@@ -45,7 +45,8 @@
     "LeanJeansDerivation": "v40.5 · occupied live density ripples, a real growing branch and cold-wave Jeans dispersion",
     "LeanBogoliubovDerivation": "v40.5 · live acoustic density modes and the near-threshold Bogoliubov dispersion",
     "LeanGrossPitaevskiiDerivation": "v40.5 · occupied density frequency shift and the scalar cubic dispersion obstruction",
-    "LeanKortewegDeVriesDerivation": "v40.5 · occupied cubic acoustic phase and the live modal forcing test"
+    "LeanKortewegDeVriesDerivation": "v40.5 · occupied cubic acoustic phase and the live modal forcing test",
+    "LeanBackflowDerivation": "v40.5 · fixed-plane quantum backflow on the native free transverse branch"
   },
   "aliases": {
     "deflection": [
@@ -1849,6 +1850,10 @@
     "LeanKortewegDeVriesDerivation": {
       "rev": "be76ad79aa2059e3c9e50d04ac510c6d004a9a72",
       "note": "Exact V3.7 occupied slow acoustic tangent has a signed cubic phase correction and a cubic slow-time phase limit. The exact centered step gives its nonlinear quadratic source and modal solvability test. The projected nonlinear KdV closure remains open."
+    },
+    "LeanBackflowDerivation": {
+      "rev": "fe6b871616623a20063995fe6706092e2b360f13",
+      "note": "Two forward-current modes produce strict reverse transfer at one periodic plane for 16 native ticks. The action-derived C19 flux balances the regional staggered matter phase charge across both cuts. The initial sign holds on an exact open amplitude interval. This establishes phase-charge backflow on the free tangent branch."
     }
   },
   "reviewed_results": {
