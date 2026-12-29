@@ -1,6 +1,6 @@
 # Research questions across C19 repositories
 
-Reviewed 44 repositories. The register contains **33 tracked questions** and **60 possible extensions**.
+Reviewed 46 repositories. The register contains **33 tracked questions** and **60 possible extensions**.
 
 **13 answered in scope, 18 partial, 62 without a reviewed application here.** The categories below describe how each question entered the register. The proof links describe progress on the pinned revisions. An entry without a proof link means the review has no linked application. Search results alone never close an item.
 
@@ -31,6 +31,7 @@ Links record the reviewed revisions. The [live workflow](https://github.com/gpar
 | [LeanMadelungDerivation](#leanmadelungderivation) | 1 | 0 |
 | [LeanMaxwellDerivation](#leanmaxwellderivation) | 0 | 6 |
 | [LeanMetricDerivation](#leanmetricderivation) | 0 | 4 |
+| [LeanMoshinskyDerivation](#leanmoshinskyderivation) | 0 | 0 |
 | [LeanMuonDerivation](#leanmuonderivation) | 0 | 0 |
 | [LeanNewtonDerivation](#leannewtonderivation) | 1 | 0 |
 | [LeanNoetherDerivation](#leannoetherderivation) | 0 | 0 |
@@ -46,6 +47,7 @@ Links record the reviewed revisions. The [live workflow](https://github.com/gpar
 | [LeanSchrodingerPalomar](#leanschrodingerpalomar) | 0 | 0 |
 | [LeanSchrodingerPoissonDerivation](#leanschrodingerpoissonderivation) | 1 | 0 |
 | [LeanStressEnergyDerivation](#leanstressenergyderivation) | 0 | 0 |
+| [LeanSuperoscillationDerivation](#leansuperoscillationderivation) | 0 | 0 |
 | [LeanTalbotDerivation](#leantalbotderivation) | 0 | 0 |
 | [LeanTeleportationDerivation](#leanteleportationderivation) | 1 | 0 |
 | [LeanTunnelingDerivation](#leantunnelingderivation) | 1 | 0 |
@@ -390,6 +392,12 @@ The exact polarized native bond-current balance retains both live action forces.
 - [METRIC-UNIVERSAL](https://github.com/gpartin/LeanMetricDerivation/blob/78c2e905633ab54fa332d88a42b35d6fb9e3e9d6/README.md) · Extension · **Do different signals and freely moving massive probes infer one metric?**
   Compare branches and derive probe paths rather than assigning geodesics.
 
+## LeanMoshinskyDerivation
+
+[Reviewed revision 7377f0b63](https://github.com/gpartin/LeanMoshinskyDerivation/tree/7377f0b6339c162465942cb3a3fd36e4ec5dd297)
+
+Public owner proof. A single moving-beam preparation yields a uniform detector-window Fresnel limit and the quarter-intensity front. LeanPool is downstream.
+
 ## LeanMuonDerivation
 
 [Reviewed revision c6130102a](https://github.com/gpartin/LeanMuonDerivation/tree/c6130102ad4aa19314812ea0788d842e3fe1b922)
@@ -524,6 +532,12 @@ The standing case is proved and accepted in LeanPool #1718: one nonzero weighted
 [Reviewed revision fafdcd9bf](https://github.com/gpartin/LeanStressEnergyDerivation/tree/fafdcd9bffcc3a0e0457168619d78bc5fb8c193c)
 
 Native energy-current and centered work-defect theorems, reciprocal local update causality, finite C19 energy halos, and hop-path bounds on the current C19Core pin. Physical momentum stress and a continuum tensor limit remain open.
+
+## LeanSuperoscillationDerivation
+
+[Reviewed revision 059048901](https://github.com/gpartin/LeanSuperoscillationDerivation/tree/0590489012965688c780e7a4092c309e71dbf9a5)
+
+Public owner proof. Fixed finite Fourier weights in the unit band mimic twice the cutoff on a bounded window. Exact centered tick drift and native Parseval bound the guaranteed lifetime and normalized intensity.
 
 ## LeanTalbotDerivation
 
