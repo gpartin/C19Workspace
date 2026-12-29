@@ -180,7 +180,7 @@ def run_build(name, verify):
         elif name in ("LeanTeleportationDerivation", "LeanBellDerivation", "LeanBornRuleDerivation", "LeanPauliDerivation", "leanheisenbergderivation", "C19Core", "LeanGravityDerivation",
                       "LeanMuonDerivation", "LeanNewtonDerivation", "LeanEhrenfestDerivation", "LeanMaxwellDerivation",
                       "LeanYoungInterferenceDerivation", "LeanQuantumSpeedLimitDerivation", "LeanQuantumRecurrenceDerivation",
-                      "LeanWignerDerivation",
+                      "LeanWignerDerivation", "LeanTalbotDerivation",
                       "LeanDarkMatterDerivation", "LeanLensingDerivation"):
             run(sys.executable, "-B", "verify.py", opt)
             if name == "LeanDarkMatterDerivation":

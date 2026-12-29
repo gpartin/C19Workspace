@@ -1,6 +1,6 @@
 # Research questions across C19 repositories
 
-Reviewed 41 repositories. The register contains **33 tracked questions** and **60 possible extensions**.
+Reviewed 42 repositories. The register contains **33 tracked questions** and **60 possible extensions**.
 
 **13 answered in scope, 18 partial, 62 without a reviewed application here.** The categories below describe how each question entered the register. The proof links describe progress on the pinned revisions. An entry without a proof link means the review has no linked application. Search results alone never close an item.
 
@@ -44,6 +44,7 @@ Links record the reviewed revisions. The [live workflow](https://github.com/gpar
 | [LeanSchrodingerPalomar](#leanschrodingerpalomar) | 0 | 0 |
 | [LeanSchrodingerPoissonDerivation](#leanschrodingerpoissonderivation) | 1 | 0 |
 | [LeanStressEnergyDerivation](#leanstressenergyderivation) | 0 | 0 |
+| [LeanTalbotDerivation](#leantalbotderivation) | 0 | 0 |
 | [LeanTeleportationDerivation](#leanteleportationderivation) | 1 | 0 |
 | [LeanTunnelingDerivation](#leantunnelingderivation) | 1 | 0 |
 | [LeanWeakForceDerivation](#leanweakforcederivation) | 1 | 0 |
@@ -509,6 +510,12 @@ The standing case is proved and accepted in LeanPool #1718: one nonzero weighted
 [Reviewed revision fafdcd9bf](https://github.com/gpartin/LeanStressEnergyDerivation/tree/fafdcd9bffcc3a0e0457168619d78bc5fb8c193c)
 
 Native energy-current and centered work-defect theorems, reciprocal local update causality, finite C19 energy halos, and hop-path bounds on the current C19Core pin. Physical momentum stress and a continuum tensor limit remain open.
+
+## LeanTalbotDerivation
+
+[Reviewed revision 13df2c979](https://github.com/gpartin/LeanTalbotDerivation/tree/13df2c97943ed614514273b3843d0419ac47c068)
+
+Exact quarter and general rational Talbot profiles with quadratic Gauss weights. A uniform finite-band error bound compares the same free transverse packet on actual C19 ticks to each translated profile.
 
 ## LeanTeleportationDerivation
 

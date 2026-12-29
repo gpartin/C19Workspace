@@ -207,6 +207,11 @@
       "path": "Derivations/LeanWignerDerivation",
       "commit": "85913c3715a2ef8f3e4dcc72bae81f32d5b13ca2",
       "lane": "shared"
+    },
+    "LeanTalbotDerivation": {
+      "path": "Derivations/LeanTalbotDerivation",
+      "commit": "13df2c97943ed614514273b3843d0419ac47c068",
+      "lane": "shared"
     }
   },
   "dependency_pins": {

@@ -36,7 +36,8 @@
     "LeanMadelungDerivation": "v40.5 · native live matter-current momentum and weak charge moments",
     "LeanQuantumSpeedLimitDerivation": "v40.5 · sharp four-tick periodic free transverse Mandelstam–Tamm limit, fixed-step resonance, and separate live two-field orbit",
     "LeanQuantumRecurrenceDerivation": "v40.5 · finite periodic quantum recurrence, exact revival, and infinite-lattice Fourier dephasing",
-    "LeanWignerDerivation": "v40.5 · exact Wigner transport and long-wave free streaming on periodic C19"
+    "LeanWignerDerivation": "v40.5 · exact Wigner transport and long-wave free streaming on periodic C19",
+    "LeanTalbotDerivation": "v40.5 · fractional Talbot revivals and rational Gauss-sum translation law"
   },
   "aliases": {
     "deflection": [
@@ -1760,6 +1761,10 @@
     "LeanWignerDerivation": {
       "rev": "85913c3715a2ef8f3e4dcc72bae81f32d5b13ca2",
       "note": "Closed Wigner update and both marginals on odd periodic free transverse C19 packets. Fixed-band streaming converges uniformly on actual ticks, native Wigner overlap is conserved and reversible, and a two-mode interference witness stays negative somewhere on every tick."
+    },
+    "LeanTalbotDerivation": {
+      "rev": "13df2c97943ed614514273b3843d0419ac47c068",
+      "note": "Exact quarter and general rational Talbot profiles with quadratic Gauss weights. A uniform finite-band error bound compares the same free transverse packet on actual C19 ticks to each translated profile."
     }
   },
   "reviewed_results": {
