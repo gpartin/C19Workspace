@@ -311,12 +311,12 @@ Submission copy. Follow LeanKleinGordonDerivation for questions.
 
 ## LeanKortewegDeVriesDerivation
 
-[Reviewed revision be76ad79a](https://github.com/gpartin/LeanKortewegDeVriesDerivation/tree/be76ad79aa2059e3c9e50d04ac510c6d004a9a72)
+[Reviewed revision 3cd002aa7](https://github.com/gpartin/LeanKortewegDeVriesDerivation/tree/3cd002aa78d816dd308888ac0a5beabca7ce647e)
 
-Exact V3.7 occupied slow acoustic tangent has a signed cubic phase correction and a cubic slow-time phase limit. The exact centered step gives its nonlinear quadratic source and modal solvability test. The projected nonlinear KdV closure remains open.
+Exact V3.7 occupied slow acoustic tangent has a signed cubic phase correction and a cubic slow-time phase limit. The exact moving-profile phase residual derives the packet steepening coefficient, and the frozen live tangent has a forced energy bound. Full nonlinear slow-time KdV convergence remains open.
 
-- [KDV-LIVE-SLOW-CLOSURE](https://github.com/gpartin/LeanKortewegDeVriesDerivation/blob/be76ad79aa2059e3c9e50d04ac510c6d004a9a72/DERIVATION.md) · Tracked · **Does the live slow acoustic branch yield nonlinear KdV at cubic slow time?**
-  Evaluate the forced-row projection on the multiscale quadratic source, resolve the mean and harmonic correctors, and prove control over the nonlinear slow time interval.
+- [KDV-LIVE-SLOW-CLOSURE](https://github.com/gpartin/LeanKortewegDeVriesDerivation/blob/3cd002aa78d816dd308888ac0a5beabca7ce647e/DERIVATION.md) · Tracked · **Does the live slow acoustic branch yield nonlinear KdV at cubic slow time?**
+  Resolve the complete moving-packet residual, including mean and harmonic modes, and control the changing nonlinear tangent uniformly over cubic slow time. The existing forced energy estimate applies to the frozen occupied tangent only.
 
 ## LeanLandauDerivation
 

@@ -47,6 +47,10 @@ from merged work, and do not describe formal verification as experimental or
 journal validation. A missing source pin remains `missing`; never infer an old
 paper's source commit from current owner or workspace main.
 
+## Finished proof release and independent review
+
+A completed owner proof and its independent LeanPool acceptance are separate milestones. Once the scoped owner proof has passed its own build and verification gates on public `main`, the approved release may include its public preprint and exact verified Zenodo DOI, owner repository citation, website research note, and research-first social distribution. Do not wait for LeanPool review solely to release an otherwise finished owner package. Record the exact archived source, proof scope and review limitations; set a submitted paper's `review_status` to `submitted_not_accepted` until the actual downstream review and merge are verified. For a finished proof not yet submitted, use `owner_verified_not_submitted`, an exact verified owner source pin, and an empty `leanpool_references` list; state the scope and proof verification evidence in its review note rather than inventing a PR. Active experiments or incomplete R&D are not finished releases. A paper publication or a public owner build does not change an accepted-project count or imply journal peer review or empirical validation. Reconcile the downstream acceptance and any reviewer changes separately after they occur.
+
 ## Publish and reconcile an approved revision
 
 1. Record the old version DOI, concept DOI, title/version, license, publication
@@ -67,7 +71,7 @@ paper's source commit from current owner or workspace main.
    supply a version label. `source_pin_status: missing` means no exact owner
    commit was verified for that edition; keep `source_pins: []` rather than
    substituting main or the most recent proof. `current` marks assessed paper
-   scope, not proof of physics; `submitted_not_accepted` preserves pending status.
+   scope, not proof of physics; `submitted_not_accepted` preserves pending submission status and `owner_verified_not_submitted` identifies a finished pinned owner release before submission.
 4. Keep the original paper PDF/source and the new version's archive accessible
    through their immutable Zenodo links. Sync the public paper archive and the
    owners' README/CITATION.cff references after the new edition is verified. For

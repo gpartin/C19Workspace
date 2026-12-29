@@ -1634,7 +1634,7 @@
       "id": "KDV-LIVE-SLOW-CLOSURE",
       "project": "LeanKortewegDeVriesDerivation",
       "question": "Does the live slow acoustic branch yield nonlinear KdV at cubic slow time?",
-      "gap": "Evaluate the forced-row projection on the multiscale quadratic source, resolve the mean and harmonic correctors, and prove control over the nonlinear slow time interval.",
+      "gap": "Resolve the complete moving-packet residual, including mean and harmonic modes, and control the changing nonlinear tangent uniformly over cubic slow time. The existing forced energy estimate applies to the frozen occupied tangent only.",
       "source": "DERIVATION.md",
       "topics": [
         "action",
@@ -1645,7 +1645,9 @@
         "C19KdV.slow_live_cubic",
         "C19KdV.comoving_phase_limit",
         "C19KdV.native_step_quadratic_coefficient",
-        "C19KdV.slow_periodic_forcing_test"
+        "C19KdV.slow_periodic_forcing_test",
+        "C19KdV.Packet.native_projected_steepening",
+        "C19KdV.Packet.forced_axis_energy_accumulation"
       ],
       "kind": "open"
     },
@@ -1858,8 +1860,8 @@
       "note": "Exact live occupied tracks give the first density derivative and positive threshold frequency curvature. Separate amplitude and phase gradient weights explain why the cubic model fixed by the native readouts matches sound but underpredicts the quartic term. The two-gradient linear law recovers native Bogoliubov dispersion."
     },
     "LeanKortewegDeVriesDerivation": {
-      "rev": "be76ad79aa2059e3c9e50d04ac510c6d004a9a72",
-      "note": "Exact V3.7 occupied slow acoustic tangent has a signed cubic phase correction and a cubic slow-time phase limit. The exact centered step gives its nonlinear quadratic source and modal solvability test. The projected nonlinear KdV closure remains open."
+      "rev": "3cd002aa78d816dd308888ac0a5beabca7ce647e",
+      "note": "Exact V3.7 occupied slow acoustic tangent has a signed cubic phase correction and a cubic slow-time phase limit. The exact moving-profile phase residual derives the packet steepening coefficient, and the frozen live tangent has a forced energy bound. Full nonlinear slow-time KdV convergence remains open."
     },
     "LeanLandauDerivation": {
       "rev": "f42c9e9b0be732a8792015d91898ee06537512e9",
