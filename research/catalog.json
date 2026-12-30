@@ -1679,8 +1679,8 @@
   ],
   "review": {
     "LeanLanglandDerivation": {
-      "rev": "835c0b3b4f1ec57f22053f7c01796261277b9d61",
-      "note": "Exact selected C19 spectral curve, quartic arithmetic, nearest-neighbor same-Jacobian control, rank-two versus rank-three refinement counts, and a prime-three planar pullback obstruction. Classical modular identification is external; no native Hecke mechanism is proved."
+      "rev": "e31dc87cc90234b9fd819edcf289ae6a32f28316",
+      "note": "Exact selected C19 spectral curve, quartic arithmetic, nearest-neighbor same-Jacobian control, rank-two versus rank-three refinement counts, prime-three planar pullback obstruction, and a single-plane stencil-leak test. Classical modular identification is external; no native Hecke mechanism is proved."
     },
     "LeanTunnelingDerivation": {
       "rev": "f4425ea289a7f7da5fcffb7d2e9f9586c9a7c826",
