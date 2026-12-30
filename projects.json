@@ -282,6 +282,11 @@
       "path": "Derivations/LeanGoldstoneDerivation",
       "commit": "f09d589af3185a4defd0c603f5ddede08e913eb8",
       "lane": "shared"
+    },
+    "LeanBesselDerivation": {
+      "path": "Derivations/LeanBesselDerivation",
+      "commit": "b3cbbbfee6da54145a03f5d0b6a79b3c09a29722",
+      "lane": "shared"
     }
   },
   "dependency_pins": {
