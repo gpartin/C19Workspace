@@ -1,8 +1,8 @@
 # Research questions across C19 repositories
 
-Reviewed 56 repositories. The register contains **37 tracked questions** and **60 possible extensions**.
+Reviewed 56 repositories. The register contains **38 tracked questions** and **60 possible extensions**.
 
-**13 answered in scope, 18 partial, 66 without a reviewed application here.** The categories below describe how each question entered the register. The proof links describe progress on the pinned revisions. An entry without a proof link means the review has no linked application. Search results alone never close an item.
+**13 answered in scope, 18 partial, 67 without a reviewed application here.** The categories below describe how each question entered the register. The proof links describe progress on the pinned revisions. An entry without a proof link means the review has no linked application. Search results alone never close an item.
 
 Links record the reviewed revisions. The [live workflow](https://github.com/gpartin/C19Workspace/actions/workflows/discovery.yml) searches current public branches, including additional owner questions in research-needs.json. Matches require review. To revise this list, edit [the catalog](research/catalog.json) and run `python -m research.inventory`.
 
@@ -34,7 +34,7 @@ Links record the reviewed revisions. The [live workflow](https://github.com/gpar
 | [LeanKleinGordonPalomar](#leankleingordonpalomar) | 0 | 0 |
 | [LeanKortewegDeVriesDerivation](#leankortewegdevriesderivation) | 1 | 0 |
 | [LeanLandauDerivation](#leanlandauderivation) | 1 | 0 |
-| [LeanLanglandDerivation](#leanlanglandderivation) | 1 | 0 |
+| [LeanLanglandDerivation](#leanlanglandderivation) | 2 | 0 |
 | [LeanLensingDerivation](#leanlensingderivation) | 10 | 1 |
 | [LeanLiouvilleDerivation](#leanliouvillederivation) | 0 | 0 |
 | [LeanLorentzInvariance](#leanlorentzinvariance) | 0 | 5 |
@@ -358,12 +358,15 @@ Exact V3.7 live first-variation modes on one fixed marginal occupied background 
 
 ## LeanLanglandDerivation
 
-[Reviewed revision 374bd48c5](https://github.com/gpartin/LeanLanglandDerivation/tree/374bd48c57907c2d1b8150cbd8c1e7aec2316716)
+[Reviewed revision d9f324d76](https://github.com/gpartin/LeanLanglandDerivation/tree/d9f324d76c45f7f117255e8ef08ddda2a75fcfb7)
 
-Exact selected C19 spectral curve, quartic arithmetic, nearest-neighbor same-Jacobian control, prime-refinement and plane-leak obstructions, and an action-level fixed-magnitude chi surface-mass bound. Classical modular identification is external; no native Hecke mechanism is proved.
+Exact selected C19 spectral curve, quartic arithmetic, nearest-neighbor same-Jacobian control, prime-refinement and plane-leak obstructions. The pinned action also yields an exact homogeneous occupied rotating history and conditional native lift of coupled planar profiles; a bond-centered interface is numerical only. No infinite interface, confined Dirac mode, or native Hecke mechanism is proved.
 
-- [LANGLAND-HECKE](https://github.com/gpartin/LeanLanglandDerivation/blob/374bd48c57907c2d1b8150cbd8c1e7aec2316716/DERIVATION.md) · Tracked · **Does the unchanged C19 action generate prime-indexed Hecke operators independently of modular forms?**
+- [LANGLAND-HECKE](https://github.com/gpartin/LeanLanglandDerivation/blob/d9f324d76c45f7f117255e8ef08ddda2a75fcfb7/DERIVATION.md) · Tracked · **Does the unchanged C19 action generate prime-indexed Hecke operators independently of modular forms?**
   The selected spectral curve has an externally identified modular Jacobian, but ordinary nearest-neighbor dispersion gives the same Jacobian. Literal Fourier squaring changes spectral level. Derive native correspondences and their Hecke relations without importing the coefficients as definitions, or give a broader obstruction.
+
+- [LANGLAND-SURFACE-DIRAC](https://github.com/gpartin/LeanLanglandDerivation/blob/d9f324d76c45f7f117255e8ef08ddda2a75fcfb7/DERIVATION.md) · Tracked · **Does the native occupied action support an infinite planar interface with a normalizable two-dimensional Dirac mode?**
+  The exact homogeneous occupied history, coupled planar recurrence, and conditional native time lift are proved. A finite-slab bond-centered chi sign change is only numerical. Prove an infinite self-consistent interface, then its full coupled tangent and a normalizable in-plane Dirac mode with chi-calibrated measurements, or identify the obstruction.
 
 ## LeanLensingDerivation
 

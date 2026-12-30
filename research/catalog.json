@@ -7,7 +7,7 @@
     "LeanDarkMatterDerivation": "v40.5 · prepared histories and clock inference",
     "LeanDarkEnergyDerivation": "v40.5 · independent V1 action comparison",
     "LeanLensingDerivation": "v40.5 · optical response on specified backgrounds",
-    "LeanLanglandDerivation": "v40.5 · exact stencil arithmetic; nearest-neighbor control and native Hecke mechanism open",
+    "LeanLanglandDerivation": "v40.5 · exact stencil arithmetic and occupied-layer dynamics; native Hecke and surface modes open",
     "LeanDiracDerivation": "Mixed · historical reference and v40.5 FieldBridge",
     "LeanGaugeDerivation": "v40.5 · gauge and phase sector",
     "LeanMetricDerivation": "v40.5 · optical metric, chosen clock and frame",
@@ -1675,12 +1675,22 @@
       "topics": ["action", "arithmetic", "transport"],
       "known": ["LeanLanglandDerivation.character_square_not_level40_endomorphism"],
       "kind": "open"
+    },
+    {
+      "id": "LANGLAND-SURFACE-DIRAC",
+      "project": "LeanLanglandDerivation",
+      "question": "Does the native occupied action support an infinite planar interface with a normalizable two-dimensional Dirac mode?",
+      "gap": "The exact homogeneous occupied history, coupled planar recurrence, and conditional native time lift are proved. A finite-slab bond-centered chi sign change is only numerical. Prove an infinite self-consistent interface, then its full coupled tangent and a normalizable in-plane Dirac mode with chi-calibrated measurements, or identify the obstruction.",
+      "source": "DERIVATION.md",
+      "topics": ["action", "dirac"],
+      "known": ["LeanLanglandDerivation.rotating_profile_freely_evolves", "LeanLanglandDerivation.occupied_quadratures_split"],
+      "kind": "open"
     }
   ],
   "review": {
     "LeanLanglandDerivation": {
-      "rev": "374bd48c57907c2d1b8150cbd8c1e7aec2316716",
-      "note": "Exact selected C19 spectral curve, quartic arithmetic, nearest-neighbor same-Jacobian control, prime-refinement and plane-leak obstructions, and an action-level fixed-magnitude chi surface-mass bound. Classical modular identification is external; no native Hecke mechanism is proved."
+      "rev": "d9f324d76c45f7f117255e8ef08ddda2a75fcfb7",
+      "note": "Exact selected C19 spectral curve, quartic arithmetic, nearest-neighbor same-Jacobian control, prime-refinement and plane-leak obstructions. The pinned action also yields an exact homogeneous occupied rotating history and conditional native lift of coupled planar profiles; a bond-centered interface is numerical only. No infinite interface, confined Dirac mode, or native Hecke mechanism is proved."
     },
     "LeanTunnelingDerivation": {
       "rev": "f4425ea289a7f7da5fcffb7d2e9f9586c9a7c826",
