@@ -280,7 +280,7 @@
     },
     "LeanBesselDerivation": {
       "path": "Derivations/LeanBesselDerivation",
-      "commit": "3e458458f05d001274a997d9b75dd84024b1f21c",
+      "commit": "b3cbbbfee6da54145a03f5d0b6a79b3c09a29722",
       "lane": "shared"
     }
   },

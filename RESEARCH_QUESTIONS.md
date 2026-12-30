@@ -103,12 +103,12 @@ V3.7 histories give a sharp CHSH bound of 2 for separated bounded records on a c
 
 ## LeanBesselDerivation
 
-[Reviewed revision 3e458458f](https://github.com/gpartin/LeanBesselDerivation/tree/3e458458f05d001274a997d9b75dd84024b1f21c)
+[Reviewed revision b3cbbbfee](https://github.com/gpartin/LeanBesselDerivation/tree/b3cbbbfee6da54145a03f5d0b6a79b3c09a29722)
 
 Conditional exact free-transverse C19 packet evolution, finite-tick transverse-ring profile error, and an exact finite spatial-aperture central cone. No explicit nonzero ring preparation, standard J0 profile, longitudinal travel readout, or nonlinear beam closure yet.
 
-- [BESSEL-PREPARED-PROFILE](https://github.com/gpartin/LeanBesselDerivation/blob/3e458458f05d001274a997d9b75dd84024b1f21c/STAGES.md) · Tracked · **Does one explicit nonzero finite-aperture C19 preparation have an order-zero Bessel transverse profile and retain it within a certified finite propagation window?**
-  The current theorem assumes a continuous spectrum on a transverse ring, proves finite-aperture central agreement through the C19 cone, and bounds native tick evolution. Construct a nonzero annular spectrum and prove its angular integral equals or approximates the standard J0 profile for that same field. A nonzero longitudinal propagation readout also remains open.
+- [BESSEL-PREPARED-PROFILE](https://github.com/gpartin/LeanBesselDerivation/blob/b3cbbbfee6da54145a03f5d0b6a79b3c09a29722/STAGES.md) · Tracked · **Does one explicit nonzero finite-aperture C19 preparation have an order-zero Bessel transverse profile and retain it within a certified finite propagation window?**
+  The conditional continuous-ring theorem proves finite-aperture central agreement and a native tick bound. A separate explicit nonzero four-direction ring has exact native evolution and finite-aperture causal agreement, but is not a continuous annular spectrum or a standard J0 profile. Construct a nonzero continuous annular preparation, prove its angular integral equals or approximates J0 for that same field, and derive a longitudinal propagation-distance readout.
 
 ## LeanBogoliubovDerivation
 
