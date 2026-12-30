@@ -358,15 +358,15 @@ Exact V3.7 live first-variation modes on one fixed marginal occupied background 
 
 ## LeanLanglandDerivation
 
-[Reviewed revision d9f324d76](https://github.com/gpartin/LeanLanglandDerivation/tree/d9f324d76c45f7f117255e8ef08ddda2a75fcfb7)
+[Reviewed revision a2d59c1ae](https://github.com/gpartin/LeanLanglandDerivation/tree/a2d59c1ae5c5299355a0f3e5a4a097a038c8e3b8)
 
-Exact selected C19 spectral curve, quartic arithmetic, nearest-neighbor same-Jacobian control, prime-refinement and plane-leak obstructions. The pinned action also yields an exact homogeneous occupied rotating history and conditional native lift of coupled planar profiles; a bond-centered interface is numerical only. No infinite interface, confined Dirac mode, or native Hecke mechanism is proved.
+Exact C19 spectral arithmetic with nearest-neighbor controls and no native Hecke mechanism. The pinned action yields an exact occupied rotating history, a global co-rotating on-site well, native phase derivative and same-phase negative-curvature control, plus full wedge variation. An opposite-phase infinite interface has a paper-level variational argument, not a Lean existence theorem; no full stable 2D Dirac mode is proved.
 
-- [LANGLAND-HECKE](https://github.com/gpartin/LeanLanglandDerivation/blob/d9f324d76c45f7f117255e8ef08ddda2a75fcfb7/DERIVATION.md) · Tracked · **Does the unchanged C19 action generate prime-indexed Hecke operators independently of modular forms?**
+- [LANGLAND-HECKE](https://github.com/gpartin/LeanLanglandDerivation/blob/a2d59c1ae5c5299355a0f3e5a4a097a038c8e3b8/DERIVATION.md) · Tracked · **Does the unchanged C19 action generate prime-indexed Hecke operators independently of modular forms?**
   The selected spectral curve has an externally identified modular Jacobian, but ordinary nearest-neighbor dispersion gives the same Jacobian. Literal Fourier squaring changes spectral level. Derive native correspondences and their Hecke relations without importing the coefficients as definitions, or give a broader obstruction.
 
-- [LANGLAND-SURFACE-DIRAC](https://github.com/gpartin/LeanLanglandDerivation/blob/d9f324d76c45f7f117255e8ef08ddda2a75fcfb7/DERIVATION.md) · Tracked · **Does the native occupied action support an infinite planar interface with a normalizable two-dimensional Dirac mode?**
-  The exact homogeneous occupied history, coupled planar recurrence, and conditional native time lift are proved. A finite-slab bond-centered chi sign change is only numerical. Prove an infinite self-consistent interface, then its full coupled tangent and a normalizable in-plane Dirac mode with chi-calibrated measurements, or identify the obstruction.
+- [LANGLAND-SURFACE-DIRAC](https://github.com/gpartin/LeanLanglandDerivation/blob/a2d59c1ae5c5299355a0f3e5a4a097a038c8e3b8/DERIVATION.md) · Tracked · **Does the native occupied action support an infinite planar interface with a normalizable two-dimensional Dirac mode?**
+  Lean proves the occupied on-site global well, native phase derivative, a negative same-phase curvature criterion, exact axial Fourier coefficients, and full wedge variation. A paper-level variational argument proposes an infinite opposite-phase interface but is not Lean formalized. Prove its infinite-volume minimizer and full coupled tangent, then a normalizable 2D Dirac spinor mode with chi-calibrated measurements, or identify the obstruction.
 
 ## LeanLensingDerivation
 
