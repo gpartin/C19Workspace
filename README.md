@@ -154,7 +154,7 @@ their original immutable pins.
 | Derivations/LeanDarkEnergyDerivation | Preserved V1 snapshot, action bridge and delayed receiver. The comparison command checks its finite action and periodic geometry on the shared compiler. The active port uses the shared toolchain; the historical V1 environment remains archived |
 | Derivations/LeanDarkMatterDerivation | Local and regional clock inference, transient surplus and separate V3 optical trials |
 | Derivations/LeanLensingDerivation | Light deflection and propagation on stated preparations. V3 Dark Matter has a separate research revision requirement |
-| Derivations/LeanLanglandDerivation | Exact C19 stencil arithmetic, genus-one companion curve and nearest-neighbor control; native Hecke mechanism remains open |
+| Derivations/LeanLanglandDerivation | Exact selected C19 stencil arithmetic, genus-one companion curve and nearest-neighbor same-Jacobian control; modular identification is external and a native Hecke mechanism remains open |
 | Derivations/leanrhdetivation | Public GitHub spelling for LeanRHDerivation. C19 directional sampling and divisibility bounds |
 | Derivations/LeanHiggsSelfCouplingDerivation | Reserved upstream repository with no proof target |
 | Submissions/Palomar and Submissions/Lax | Four independent distributions with their own pins and checks |
