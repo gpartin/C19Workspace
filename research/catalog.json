@@ -7,6 +7,7 @@
     "LeanDarkMatterDerivation": "v40.5 · prepared histories and clock inference",
     "LeanDarkEnergyDerivation": "v40.5 · independent V1 action comparison",
     "LeanLensingDerivation": "v40.5 · optical response on specified backgrounds",
+    "LeanLanglandDerivation": "v40.5 · exact stencil arithmetic; nearest-neighbor control and native Hecke mechanism open",
     "LeanDiracDerivation": "Mixed · historical reference and v40.5 FieldBridge",
     "LeanGaugeDerivation": "v40.5 · gauge and phase sector",
     "LeanMetricDerivation": "v40.5 · optical metric, chosen clock and frame",
@@ -1675,9 +1676,23 @@
       "topics": ["waves", "geometry", "continuum"],
       "known": ["C19Bessel.native_transverse_ring_window", "C19Bessel.four_beam_nonzero", "C19Bessel.four_beam_native_step", "C19Bessel.four_beam_aperture_cone"],
       "kind": "open"
+    },
+    {
+      "id": "LANGLAND-HECKE",
+      "project": "LeanLanglandDerivation",
+      "question": "Does the unchanged C19 action generate prime-indexed Hecke operators independently of modular forms?",
+      "gap": "The selected spectral curve has an externally identified modular Jacobian, but ordinary nearest-neighbor dispersion gives the same Jacobian. Literal Fourier squaring changes spectral level. Derive native correspondences and their Hecke relations without importing the coefficients as definitions, or give a broader obstruction.",
+      "source": "DERIVATION.md",
+      "topics": ["action", "arithmetic", "transport"],
+      "known": ["LeanLanglandDerivation.character_square_not_level40_endomorphism"],
+      "kind": "open"
     }
   ],
   "review": {
+    "LeanLanglandDerivation": {
+      "rev": "81f02cb09a58dfab3e4116792e6a8f586ef544ad",
+      "note": "Exact selected C19 spectral curve, quartic arithmetic and nearest-neighbor same-Jacobian control. Classical modular identification is external; no native Hecke mechanism is proved."
+    },
     "LeanTunnelingDerivation": {
       "rev": "f4425ea289a7f7da5fcffb7d2e9f9586c9a7c826",
       "note": "Exact scoped transmission bounds, an action-derived planar current, and a static harmonic lead-splicing obstruction. A positive live-barrier witness remains open."
@@ -1900,7 +1915,7 @@
     },
     "LeanBesselDerivation": {
       "rev": "b3cbbbfee6da54145a03f5d0b6a79b3c09a29722",
-      "note": "Conditional exact free-transverse C19 packet evolution, finite-tick transverse-ring profile error, and an exact finite spatial-aperture central cone. No explicit nonzero ring preparation, standard J0 profile, longitudinal travel readout, or nonlinear beam closure yet."
+      "note": "Conditional continuous transverse-ring native tick bound and finite-aperture central cone; a separate explicit nonzero four-direction ring has exact native evolution and finite-aperture causal agreement. A continuous annular preparation, standard J0 profile, longitudinal travel readout, and nonlinear beam closure remain open."
     }
   },
   "reviewed_results": {

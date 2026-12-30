@@ -108,6 +108,11 @@
       "commit": "bc3fb4514bdcdf4044143e77aced55b651c296c3",
       "lane": "shared"
     },
+    "LeanLanglandDerivation": {
+      "path": "Derivations/LeanLanglandDerivation",
+      "commit": "81f02cb09a58dfab3e4116792e6a8f586ef544ad",
+      "lane": "shared"
+    },
     "leanrhdetivation": {
       "path": "Derivations/leanrhdetivation",
       "commit": "110153f0ac4cb76187c17f6b7fb8d2e304a47079",
@@ -275,7 +280,7 @@
     },
     "LeanGoldstoneDerivation": {
       "path": "Derivations/LeanGoldstoneDerivation",
-      "commit": "12a55a5de8750fd97420e2425f026f19a5b094ce",
+      "commit": "f09d589af3185a4defd0c603f5ddede08e913eb8",
       "lane": "shared"
     },
     "LeanBesselDerivation": {

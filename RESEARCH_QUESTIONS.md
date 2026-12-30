@@ -1,8 +1,8 @@
 # Research questions across C19 repositories
 
-Reviewed 56 repositories. The register contains **37 tracked questions** and **60 possible extensions**.
+Reviewed 57 repositories. The register contains **38 tracked questions** and **60 possible extensions**.
 
-**13 answered in scope, 18 partial, 66 without a reviewed application here.** The categories below describe how each question entered the register. The proof links describe progress on the pinned revisions. An entry without a proof link means the review has no linked application. Search results alone never close an item.
+**13 answered in scope, 18 partial, 67 without a reviewed application here.** The categories below describe how each question entered the register. The proof links describe progress on the pinned revisions. An entry without a proof link means the review has no linked application. Search results alone never close an item.
 
 Links record the reviewed revisions. The [live workflow](https://github.com/gpartin/C19Workspace/actions/workflows/discovery.yml) searches current public branches, including additional owner questions in research-needs.json. Matches require review. To revise this list, edit [the catalog](research/catalog.json) and run `python -m research.inventory`.
 
@@ -35,6 +35,7 @@ Links record the reviewed revisions. The [live workflow](https://github.com/gpar
 | [LeanKleinGordonPalomar](#leankleingordonpalomar) | 0 | 0 |
 | [LeanKortewegDeVriesDerivation](#leankortewegdevriesderivation) | 1 | 0 |
 | [LeanLandauDerivation](#leanlandauderivation) | 1 | 0 |
+| [LeanLanglandDerivation](#leanlanglandderivation) | 1 | 0 |
 | [LeanLensingDerivation](#leanlensingderivation) | 10 | 1 |
 | [LeanLiouvilleDerivation](#leanliouvillederivation) | 0 | 0 |
 | [LeanLorentzInvariance](#leanlorentzinvariance) | 0 | 5 |
@@ -105,7 +106,7 @@ V3.7 histories give a sharp CHSH bound of 2 for separated bounded records on a c
 
 [Reviewed revision b3cbbbfee](https://github.com/gpartin/LeanBesselDerivation/tree/b3cbbbfee6da54145a03f5d0b6a79b3c09a29722)
 
-Conditional exact free-transverse C19 packet evolution, finite-tick transverse-ring profile error, and an exact finite spatial-aperture central cone. No explicit nonzero ring preparation, standard J0 profile, longitudinal travel readout, or nonlinear beam closure yet.
+Conditional continuous transverse-ring native tick bound and finite-aperture central cone; a separate explicit nonzero four-direction ring has exact native evolution and finite-aperture causal agreement. A continuous annular preparation, standard J0 profile, longitudinal travel readout, and nonlinear beam closure remain open.
 
 - [BESSEL-PREPARED-PROFILE](https://github.com/gpartin/LeanBesselDerivation/blob/b3cbbbfee6da54145a03f5d0b6a79b3c09a29722/STAGES.md) · Tracked · **Does one explicit nonzero finite-aperture C19 preparation have an order-zero Bessel transverse profile and retain it within a certified finite propagation window?**
   The conditional continuous-ring theorem proves finite-aperture central agreement and a native tick bound. A separate explicit nonzero four-direction ring has exact native evolution and finite-aperture causal agreement, but is not a continuous annular spectrum or a standard J0 profile. Construct a nonzero continuous annular preparation, prove its angular integral equals or approximates J0 for that same field, and derive a longitudinal propagation-distance readout.
@@ -364,6 +365,15 @@ Exact V3.7 live first-variation modes on one fixed marginal occupied background 
 
 - [LANDAU-RESOLVED-THRESHOLD](https://github.com/gpartin/LeanLandauDerivation/blob/83b269dfb5469a6f4aa5e382cad78e07cacc17d2/DERIVATION.md) · Tracked · **What fixed-background Landau spectral threshold follows from the exact occupied action, and does physical moving-source emission follow?**
   Lean proves a positive infimum only across a family of different preparations, and zero phase-speed infimum for exact live first variations on one fixed marginal background in the large-box limit. Stability of that background, a wave-built clock and ruler, and actual source-wave energy transfer remain open for physical Landau emission claims.
+
+## LeanLanglandDerivation
+
+[Reviewed revision 81f02cb09](https://github.com/gpartin/LeanLanglandDerivation/tree/81f02cb09a58dfab3e4116792e6a8f586ef544ad)
+
+Exact selected C19 spectral curve, quartic arithmetic and nearest-neighbor same-Jacobian control. Classical modular identification is external; no native Hecke mechanism is proved.
+
+- [LANGLAND-HECKE](https://github.com/gpartin/LeanLanglandDerivation/blob/81f02cb09a58dfab3e4116792e6a8f586ef544ad/DERIVATION.md) · Tracked · **Does the unchanged C19 action generate prime-indexed Hecke operators independently of modular forms?**
+  The selected spectral curve has an externally identified modular Jacobian, but ordinary nearest-neighbor dispersion gives the same Jacobian. Literal Fourier squaring changes spectral level. Derive native correspondences and their Hecke relations without importing the coefficients as definitions, or give a broader obstruction.
 
 ## LeanLensingDerivation
 

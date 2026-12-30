@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "checked_utc": "2026-12-30T00:56:01.065002+00:00",
+  "checked_utc": "2026-12-30T03:57:02.485360+00:00",
   "description": "One entry per Zenodo concept DOI family. The latest verified version DOI identifies an immutable preprint edition. Source pins identify the edition only where verified; missing pins are explicit. Review status concerns paper maintenance, not empirical validation or peer review.",
   "papers": [
     {
@@ -1069,24 +1069,46 @@
       ],
       "title": "Classical Gapless Phase Modes of an Occupied Reciprocal Cubic Lattice: A symmetry-to-gapless-mode certificate in Lean 4",
       "concept_doi": "10.5281/zenodo.25774006",
-      "version_doi": "10.5281/zenodo.25774007",
-      "version": "1.0",
+      "version_doi": "10.5281/zenodo.25777391",
+      "version": "1.1",
       "license": "cc-by-nc-nd-4.0",
       "publication_date": "2026-12-29",
       "source_pins": [
-        "https://github.com/gpartin/LeanGoldstoneDerivation/tree/12a55a5de8750fd97420e2425f026f19a5b094ce",
-        "https://github.com/gpartin/LeanGoldstoneDerivation/tree/019d328ab4ae0e3182de6690951b01f9786efa7e"
+        "https://github.com/gpartin/LeanGoldstoneDerivation/tree/f09d589af3185a4defd0c603f5ddede08e913eb8",
+        "https://github.com/gpartin/LeanGoldstoneDerivation/tree/01eee8fffb32436ba5b275b06e58bfea48d452fe"
       ],
       "leanpool_references": [],
       "file_checksums": {
-        "Goldstone-v1.pdf": "md5:962c04d0b6daa741f0a9be5306e316b8",
-        "Goldstone-v1.tex": "md5:a738d71814b7a6b06f5404855f3a8516",
-        "Goldstone-illustration.png": "md5:8fb8064e2576d0dbb812c909a790619f"
+        "Goldstone-illustration.png": "md5:8fb8064e2576d0dbb812c909a790619f",
+        "Goldstone-v1.1.tex": "md5:aab39fda496279ed0314038e29855794",
+        "Goldstone-v1.1.pdf": "md5:ca6626bb3dcbeda0dde1ea4e641fd75d",
+        "Goldstone-v1.1-stability.png": "md5:19642c5deef76e8b17eebe1feb38e5e4"
       },
       "review_status": "owner_verified_not_submitted",
-      "review_note": "Preprint and exact public owner proof verified; no LeanPool submission at publication. Owner verification passed: https://github.com/gpartin/LeanGoldstoneDerivation/actions/runs/52641520773. On one prepared occupied classical V3.7 orbit, two live acoustic modes approach zero native frequency and nonzero angular matter directions, linked to derivatives of exact nonlinear histories. No dynamically selected symmetry breaking, quantum Goldstone particle, physical continuum refinement, or observational calibration. Exact proof pin first; later immutable owner paper archive: https://github.com/gpartin/LeanGoldstoneDerivation/tree/019d328ab4ae0e3182de6690951b01f9786efa7e/paper.",
+      "review_note": "Preprint and exact owner proof verified; not submitted to LeanPool. Version 1.1 retains the prepared classical gapless phase-mode certificate and proves four separated real roots in the strict unit-multiplier band for 0<k<48 on the prepared four-real-component polarized tangent. Nearby distinct exact occupied densities exclude unrestricted attraction to the seed; the native cycle grows, not fixed measured-scale convergence. Nonlinear orbital stability, quantum Goldstone particles, dynamically selected symmetry breaking and empirical validation are not established. Hosted proof audit: https://github.com/gpartin/LeanGoldstoneDerivation/actions/runs/52654995479. Exact proof pin first; later immutable public archive: https://github.com/gpartin/LeanGoldstoneDerivation/tree/01eee8fffb32436ba5b275b06e58bfea48d452fe/paper.",
       "source_pin_status": "verified",
-      "prior_versions": []
+      "prior_versions": [
+        {
+          "title": "Classical Gapless Phase Modes of an Occupied Reciprocal Cubic Lattice: A symmetry-to-gapless-mode certificate in Lean 4",
+          "version_doi": "10.5281/zenodo.25774007",
+          "version": "1.0",
+          "license": "cc-by-nc-nd-4.0",
+          "publication_date": "2026-12-29",
+          "source_pins": [
+            "https://github.com/gpartin/LeanGoldstoneDerivation/tree/12a55a5de8750fd97420e2425f026f19a5b094ce",
+            "https://github.com/gpartin/LeanGoldstoneDerivation/tree/019d328ab4ae0e3182de6690951b01f9786efa7e"
+          ],
+          "leanpool_references": [],
+          "file_checksums": {
+            "Goldstone-v1.pdf": "md5:962c04d0b6daa741f0a9be5306e316b8",
+            "Goldstone-v1.tex": "md5:a738d71814b7a6b06f5404855f3a8516",
+            "Goldstone-illustration.png": "md5:8fb8064e2576d0dbb812c909a790619f"
+          },
+          "review_status": "owner_verified_not_submitted",
+          "review_note": "Preprint and exact public owner proof verified; no LeanPool submission at publication. Owner verification passed: https://github.com/gpartin/LeanGoldstoneDerivation/actions/runs/52641520773. On one prepared occupied classical V3.7 orbit, two live acoustic modes approach zero native frequency and nonzero angular matter directions, linked to derivatives of exact nonlinear histories. No dynamically selected symmetry breaking, quantum Goldstone particle, physical continuum refinement, or observational calibration. Exact proof pin first; later immutable owner paper archive: https://github.com/gpartin/LeanGoldstoneDerivation/tree/019d328ab4ae0e3182de6690951b01f9786efa7e/paper.",
+          "source_pin_status": "verified"
+        }
+      ]
     }
   ]
 }
