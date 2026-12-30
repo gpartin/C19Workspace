@@ -108,6 +108,11 @@
       "commit": "bc3fb4514bdcdf4044143e77aced55b651c296c3",
       "lane": "shared"
     },
+    "LeanLanglandDerivation": {
+      "path": "Derivations/LeanLanglandDerivation",
+      "commit": "81f02cb09a58dfab3e4116792e6a8f586ef544ad",
+      "lane": "shared"
+    },
     "leanrhdetivation": {
       "path": "Derivations/leanrhdetivation",
       "commit": "110153f0ac4cb76187c17f6b7fb8d2e304a47079",
