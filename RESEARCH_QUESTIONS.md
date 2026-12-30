@@ -358,11 +358,11 @@ Exact V3.7 live first-variation modes on one fixed marginal occupied background 
 
 ## LeanLanglandDerivation
 
-[Reviewed revision 81f02cb09](https://github.com/gpartin/LeanLanglandDerivation/tree/81f02cb09a58dfab3e4116792e6a8f586ef544ad)
+[Reviewed revision 905ba8839](https://github.com/gpartin/LeanLanglandDerivation/tree/905ba8839c7db402f0dea36384306c8c01ed7563)
 
-Exact selected C19 spectral curve, quartic arithmetic and nearest-neighbor same-Jacobian control. Classical modular identification is external; no native Hecke mechanism is proved.
+Exact selected C19 spectral curve, quartic arithmetic, nearest-neighbor same-Jacobian control, and rank-two versus rank-three prime-refinement counts. Classical modular identification is external; no native Hecke mechanism is proved.
 
-- [LANGLAND-HECKE](https://github.com/gpartin/LeanLanglandDerivation/blob/81f02cb09a58dfab3e4116792e6a8f586ef544ad/DERIVATION.md) · Tracked · **Does the unchanged C19 action generate prime-indexed Hecke operators independently of modular forms?**
+- [LANGLAND-HECKE](https://github.com/gpartin/LeanLanglandDerivation/blob/905ba8839c7db402f0dea36384306c8c01ed7563/DERIVATION.md) · Tracked · **Does the unchanged C19 action generate prime-indexed Hecke operators independently of modular forms?**
   The selected spectral curve has an externally identified modular Jacobian, but ordinary nearest-neighbor dispersion gives the same Jacobian. Literal Fourier squaring changes spectral level. Derive native correspondences and their Hecke relations without importing the coefficients as definitions, or give a broader obstruction.
 
 ## LeanLensingDerivation

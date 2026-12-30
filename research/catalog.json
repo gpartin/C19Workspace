@@ -1679,8 +1679,8 @@
   ],
   "review": {
     "LeanLanglandDerivation": {
-      "rev": "81f02cb09a58dfab3e4116792e6a8f586ef544ad",
-      "note": "Exact selected C19 spectral curve, quartic arithmetic and nearest-neighbor same-Jacobian control. Classical modular identification is external; no native Hecke mechanism is proved."
+      "rev": "905ba8839c7db402f0dea36384306c8c01ed7563",
+      "note": "Exact selected C19 spectral curve, quartic arithmetic, nearest-neighbor same-Jacobian control, and rank-two versus rank-three prime-refinement counts. Classical modular identification is external; no native Hecke mechanism is proved."
     },
     "LeanTunnelingDerivation": {
       "rev": "f4425ea289a7f7da5fcffb7d2e9f9586c9a7c826",
