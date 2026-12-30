@@ -1,6 +1,6 @@
 # Research questions across C19 repositories
 
-Reviewed 54 repositories. The register contains **36 tracked questions** and **60 possible extensions**.
+Reviewed 55 repositories. The register contains **36 tracked questions** and **60 possible extensions**.
 
 **13 answered in scope, 18 partial, 65 without a reviewed application here.** The categories below describe how each question entered the register. The proof links describe progress on the pinned revisions. An entry without a proof link means the review has no linked application. Search results alone never close an item.
 
@@ -21,6 +21,7 @@ Links record the reviewed revisions. The [live workflow](https://github.com/gpar
 | [LeanEhrenfestDerivation](#leanehrenfestderivation) | 0 | 0 |
 | [LeanFeynmanKacDerivation](#leanfeynmankacderivation) | 0 | 0 |
 | [LeanGaugeDerivation](#leangaugederivation) | 1 | 4 |
+| [LeanGoldstoneDerivation](#leangoldstonederivation) | 0 | 0 |
 | [LeanGouyDerivation](#leangouyderivation) | 0 | 0 |
 | [LeanGravityDerivation](#leangravityderivation) | 0 | 3 |
 | [LeanGrossPitaevskiiDerivation](#leangrosspitaevskiiderivation) | 1 | 0 |
@@ -234,6 +235,12 @@ Public owner project; no matching LeanPool submission or acceptance located at r
 
 - [GAUGE-SOURCE](https://github.com/gpartin/LeanGaugeDerivation/blob/f6de20bd2b62e6c4960f279b0f2e3745242ec32e/FACE_FIELDS.md) · Extension · **Which contributions to the face source are due to moving matter?**
   Separate the signal that survives with zero matter before claiming a sourced field law.
+
+## LeanGoldstoneDerivation
+
+[Reviewed revision 12a55a5de](https://github.com/gpartin/LeanGoldstoneDerivation/tree/12a55a5de8750fd97420e2425f026f19a5b094ce)
+
+On one prepared occupied V3.7 orbit, the exact first variation has nonzero phase tangents; two finite-pitch acoustic modes are derivatives of exact nonlinear histories and tend to nonzero phase-only directions as native frequency tends to zero. Classical first-variation result, not a quantum particle or thermodynamic symmetry-breaking proof.
 
 ## LeanGouyDerivation
 
