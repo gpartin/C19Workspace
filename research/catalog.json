@@ -1679,7 +1679,7 @@
   ],
   "review": {
     "LeanLanglandDerivation": {
-      "rev": "aa5b43f2378d4a52e1687c7b67ade5d73d96349e",
+      "rev": "374bd48c57907c2d1b8150cbd8c1e7aec2316716",
       "note": "Exact selected C19 spectral curve, quartic arithmetic, nearest-neighbor same-Jacobian control, prime-refinement and plane-leak obstructions, and an action-level fixed-magnitude chi surface-mass bound. Classical modular identification is external; no native Hecke mechanism is proved."
     },
     "LeanTunnelingDerivation": {
