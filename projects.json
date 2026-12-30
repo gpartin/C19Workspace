@@ -110,7 +110,7 @@
     },
     "LeanLanglandDerivation": {
       "path": "Derivations/LeanLanglandDerivation",
-      "commit": "905ba8839c7db402f0dea36384306c8c01ed7563",
+      "commit": "835c0b3b4f1ec57f22053f7c01796261277b9d61",
       "lane": "shared"
     },
     "leanrhdetivation": {
