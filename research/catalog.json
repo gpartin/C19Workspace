@@ -50,7 +50,8 @@
     "LeanBackflowDerivation": "v40.5 · free transverse two-mode backflow and native charge/intensity readout",
     "LeanGouyDerivation": "v40.5 · free matter-wave Gouy phase at committed C19 ticks",
     "LeanLandauDerivation": "v40.5 · occupied native spectral critical-velocity research and fixed-background zero threshold",
-    "LeanGoldstoneDerivation": "v40.5 · classical occupied phase tangents and exact live gapless phase-branch limits"
+    "LeanGoldstoneDerivation": "v40.5 · classical occupied phase tangents and exact live gapless phase-branch limits",
+    "LeanBesselDerivation": "v40.5 · conditional free transverse-ring finite-tick profile bound; explicit Bessel preparation open"
   },
   "aliases": {
     "deflection": [
@@ -1664,6 +1665,16 @@
       "topics": ["action", "continuum", "waves"],
       "known": ["C19Landau.distinct_native_preparations", "C19Landau.critical_native_speed_glb", "C19Landau.critical_any_positive_receiver_negative"],
       "kind": "open"
+    },
+    {
+      "id": "BESSEL-PREPARED-PROFILE",
+      "project": "LeanBesselDerivation",
+      "question": "Does one explicit nonzero finite-aperture C19 preparation have an order-zero Bessel transverse profile and retain it within a certified finite propagation window?",
+      "gap": "The current theorem assumes a continuous spectrum on a transverse ring and bounds its native tick evolution. Construct a nonzero annular spectrum, control spatial truncation, and prove the angular integral equals or approximates the standard J0 profile for that same field.",
+      "source": "STAGES.md",
+      "topics": ["waves", "geometry", "continuum"],
+      "known": ["C19Bessel.native_transverse_ring_window"],
+      "kind": "open"
     }
   ],
   "review": {
@@ -1886,6 +1897,10 @@
     "LeanGoldstoneDerivation": {
       "rev": "12a55a5de8750fd97420e2425f026f19a5b094ce",
       "note": "On one prepared occupied V3.7 orbit, the exact first variation has nonzero phase tangents; two finite-pitch acoustic modes are derivatives of exact nonlinear histories and tend to nonzero phase-only directions as native frequency tends to zero. Classical first-variation result, not a quantum particle or thermodynamic symmetry-breaking proof."
+    },
+    "LeanBesselDerivation": {
+      "rev": "f940bb8b5e1ae193058ca90a4e7512a8235b77ec",
+      "note": "Conditional exact free-transverse C19 packet evolution and finite-tick profile error for a two-dimensional spectral ring with separate longitudinal band. No explicit nonzero ring preparation, finite spatial aperture, standard J0 profile, or nonlinear beam closure yet."
     }
   },
   "reviewed_results": {

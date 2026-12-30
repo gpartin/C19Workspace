@@ -1,8 +1,8 @@
 # Research questions across C19 repositories
 
-Reviewed 55 repositories. The register contains **36 tracked questions** and **60 possible extensions**.
+Reviewed 56 repositories. The register contains **37 tracked questions** and **60 possible extensions**.
 
-**13 answered in scope, 18 partial, 65 without a reviewed application here.** The categories below describe how each question entered the register. The proof links describe progress on the pinned revisions. An entry without a proof link means the review has no linked application. Search results alone never close an item.
+**13 answered in scope, 18 partial, 66 without a reviewed application here.** The categories below describe how each question entered the register. The proof links describe progress on the pinned revisions. An entry without a proof link means the review has no linked application. Search results alone never close an item.
 
 Links record the reviewed revisions. The [live workflow](https://github.com/gpartin/C19Workspace/actions/workflows/discovery.yml) searches current public branches, including additional owner questions in research-needs.json. Matches require review. To revise this list, edit [the catalog](research/catalog.json) and run `python -m research.inventory`.
 
@@ -13,6 +13,7 @@ Links record the reviewed revisions. The [live workflow](https://github.com/gpar
 | [LeanAiryDerivation](#leanairyderivation) | 0 | 0 |
 | [LeanBackflowDerivation](#leanbackflowderivation) | 0 | 0 |
 | [LeanBellDerivation](#leanbellderivation) | 1 | 0 |
+| [LeanBesselDerivation](#leanbesselderivation) | 1 | 0 |
 | [LeanBogoliubovDerivation](#leanbogoliubovderivation) | 0 | 0 |
 | [LeanBornRuleDerivation](#leanbornrulederivation) | 1 | 0 |
 | [LeanDarkEnergyDerivation](#leandarkenergyderivation) | 1 | 4 |
@@ -99,6 +100,15 @@ V3.7 histories give a sharp CHSH bound of 2 for separated bounded records on a c
 
 - [BELL-CHSH](https://github.com/gpartin/LeanBellDerivation/blob/a1084ef86da6621f56663863a1e8cfa473cbe45a/STAGES.md) · Tracked · **Can two separated V3.7 detectors attain the single-system optical score on a common ensemble?**
   **Answered in scope.** [`C19Bell.comparison`](https://github.com/gpartin/LeanBellDerivation/blob/a1084ef86da6621f56663863a1e8cfa473cbe45a/LeanBellDerivation.lean#L99) The joint score is bounded by 2. Some entry differs from the two-preparation optical table by at least (sqrt 2 - 1)/2. This requires bounded local records, settings outside the remote causal past and one common average. Optical contrasts alone do not supply joint outcomes.
+
+## LeanBesselDerivation
+
+[Reviewed revision f940bb8b5](https://github.com/gpartin/LeanBesselDerivation/tree/f940bb8b5e1ae193058ca90a4e7512a8235b77ec)
+
+Conditional exact free-transverse C19 packet evolution and finite-tick profile error for a two-dimensional spectral ring with separate longitudinal band. No explicit nonzero ring preparation, finite spatial aperture, standard J0 profile, or nonlinear beam closure yet.
+
+- [BESSEL-PREPARED-PROFILE](https://github.com/gpartin/LeanBesselDerivation/blob/f940bb8b5e1ae193058ca90a4e7512a8235b77ec/STAGES.md) · Tracked · **Does one explicit nonzero finite-aperture C19 preparation have an order-zero Bessel transverse profile and retain it within a certified finite propagation window?**
+  The current theorem assumes a continuous spectrum on a transverse ring and bounds its native tick evolution. Construct a nonzero annular spectrum, control spatial truncation, and prove the angular integral equals or approximates the standard J0 profile for that same field.
 
 ## LeanBogoliubovDerivation
 
