@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "checked_utc": "2026-12-29T21:51:17.711577+00:00",
+  "checked_utc": "2026-12-30T00:56:01.065002+00:00",
   "description": "One entry per Zenodo concept DOI family. The latest verified version DOI identifies an immutable preprint edition. Source pins identify the edition only where verified; missing pins are explicit. Review status concerns paper maintenance, not empirical validation or peer review.",
   "papers": [
     {
@@ -1060,6 +1060,31 @@
       },
       "review_status": "owner_verified_not_submitted",
       "review_note": "Preprint and exact public owner source verified; not submitted to LeanPool at publication. Hosted verification passed https://github.com/gpartin/LeanLandauDerivation/actions/runs/52616525369/job/162819872468. A jointly prepared near-threshold occupied two-field lattice family has a positive limiting phase-speed infimum and a moving receiver sign criterion. For every fixed positive resolved wave number, exact native live first-variation witnesses approach the predicted speed. Two resolved wave numbers require distinct occupied native backgrounds at every finite grid, so the family infimum is not the critical speed of a single native medium. On a separate fixed critical occupied background, live axial positive-frequency modes have arbitrarily small native phase speed in the large-box limit; the greatest lower bound is zero, and every positive receiver speed admits a negative shifted phase rate. A separate fixed occupied seed supplies a one-sided superacoustic witness. No drag, emission, full-band stability, physical superfluidity, continuum refinement for the fixed critical limit or empirical calibration is claimed. Exact mathematical proof pin is first; later immutable public owner paper/receipt archive: https://github.com/gpartin/LeanLandauDerivation/tree/15cd856c0d33978760f01fd77e627d8f40b1027c/paper.",
+      "source_pin_status": "verified",
+      "prior_versions": []
+    },
+    {
+      "repositories": [
+        "LeanGoldstoneDerivation"
+      ],
+      "title": "Classical Gapless Phase Modes of an Occupied Reciprocal Cubic Lattice: A symmetry-to-gapless-mode certificate in Lean 4",
+      "concept_doi": "10.5281/zenodo.25774006",
+      "version_doi": "10.5281/zenodo.25774007",
+      "version": "1.0",
+      "license": "cc-by-nc-nd-4.0",
+      "publication_date": "2026-12-29",
+      "source_pins": [
+        "https://github.com/gpartin/LeanGoldstoneDerivation/tree/12a55a5de8750fd97420e2425f026f19a5b094ce",
+        "https://github.com/gpartin/LeanGoldstoneDerivation/tree/019d328ab4ae0e3182de6690951b01f9786efa7e"
+      ],
+      "leanpool_references": [],
+      "file_checksums": {
+        "Goldstone-v1.pdf": "md5:962c04d0b6daa741f0a9be5306e316b8",
+        "Goldstone-v1.tex": "md5:a738d71814b7a6b06f5404855f3a8516",
+        "Goldstone-illustration.png": "md5:8fb8064e2576d0dbb812c909a790619f"
+      },
+      "review_status": "owner_verified_not_submitted",
+      "review_note": "Preprint and exact public owner proof verified; no LeanPool submission at publication. Owner verification passed: https://github.com/gpartin/LeanGoldstoneDerivation/actions/runs/52641520773. On one prepared occupied classical V3.7 orbit, two live acoustic modes approach zero native frequency and nonzero angular matter directions, linked to derivatives of exact nonlinear histories. No dynamically selected symmetry breaking, quantum Goldstone particle, physical continuum refinement, or observational calibration. Exact proof pin first; later immutable owner paper archive: https://github.com/gpartin/LeanGoldstoneDerivation/tree/019d328ab4ae0e3182de6690951b01f9786efa7e/paper.",
       "source_pin_status": "verified",
       "prior_versions": []
     }
