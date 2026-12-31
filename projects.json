@@ -283,6 +283,11 @@
       "commit": "6b3ab6b9c747613d04ad975720037104b0a19b0e",
       "lane": "shared"
     },
+    "LeanWardIdentityDerivation": {
+      "path": "Derivations/LeanWardIdentityDerivation",
+      "commit": "fe1d43e2005c407f2e54014bd55f69c2c051907f",
+      "lane": "shared"
+    },
     "LeanBesselDerivation": {
       "path": "Derivations/LeanBesselDerivation",
       "commit": "05a74dc6c1625e834cf92087fb8d77d64c744694",

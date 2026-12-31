@@ -180,7 +180,7 @@ def run_build(name, verify):
         elif name in ("LeanTeleportationDerivation", "LeanBellDerivation", "LeanBornRuleDerivation", "LeanPauliDerivation", "leanheisenbergderivation", "C19Core", "LeanGravityDerivation",
                       "LeanMuonDerivation", "LeanNewtonDerivation", "LeanEhrenfestDerivation", "LeanMaxwellDerivation",
                       "LeanYoungInterferenceDerivation", "LeanQuantumSpeedLimitDerivation", "LeanQuantumRecurrenceDerivation",
-                      "LeanDarkMatterDerivation", "LeanLensingDerivation"):
+                      "LeanDarkMatterDerivation", "LeanLensingDerivation", "LeanWardIdentityDerivation"):
             run(sys.executable, "-B", "verify.py", opt)
             if name == "LeanDarkMatterDerivation":
                 print("Base audit only. V3 has a separate lensing pin and V3/verify.py.")

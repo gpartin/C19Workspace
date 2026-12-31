@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "checked_utc": "2026-12-30T03:57:02.485360+00:00",
+  "checked_utc": "2026-12-31T15:29:28.998620+00:00",
   "description": "One entry per Zenodo concept DOI family. The latest verified version DOI identifies an immutable preprint edition. Source pins identify the edition only where verified; missing pins are explicit. Review status concerns paper maintenance, not empirical validation or peer review.",
   "papers": [
     {
@@ -1109,6 +1109,31 @@
           "source_pin_status": "verified"
         }
       ]
+    },
+    {
+      "repositories": [
+        "LeanWardIdentityDerivation"
+      ],
+      "title": "Classical Phase Ward Identities on an Occupied Reciprocal Cubic Lattice: Exact two-field force covariance and distinct gapless phase directions in Lean 4",
+      "concept_doi": "10.5281/zenodo.25838760",
+      "version_doi": "10.5281/zenodo.25838761",
+      "version": "1.0",
+      "license": "cc-by-nc-nd-4.0",
+      "publication_date": "2026-12-31",
+      "source_pins": [
+        "https://github.com/gpartin/LeanWardIdentityDerivation/tree/fe1d43e2005c407f2e54014bd55f69c2c051907f",
+        "https://github.com/gpartin/LeanWardIdentityDerivation/tree/fc4d5e19acc68f963097e2d848cecc1a9e92c957"
+      ],
+      "leanpool_references": [],
+      "file_checksums": {
+        "Ward-v1.pdf": "md5:df759d2c208b2ec3cbe8c6c9d7425464",
+        "Ward-v1.tex": "md5:4a7ebc618eede5b53f532dec79fa8bd9",
+        "Ward-schematic.png": "md5:dd72cf1d140c7dcd97eba943b8fc42ea"
+      },
+      "review_status": "owner_verified_not_submitted",
+      "review_note": "Exact public owner proof and preprint verified; no LeanPool submission. Lean 4.37.0 hosted owner audit: https://github.com/gpartin/LeanWardIdentityDerivation/actions/runs/52988856483. Classical complete native force covariance under independent global phases, prepared occupied force-defect zero directional derivatives and distinct gapless mixtures from previously certified spectral branches. No quantum Ward-Takahashi identity, dynamically selected background, full Frechet Hessian or physical validation. Exact archive: https://github.com/gpartin/LeanWardIdentityDerivation/tree/fc4d5e19acc68f963097e2d848cecc1a9e92c957/paper.",
+      "source_pin_status": "verified",
+      "prior_versions": []
     }
   ]
 }
