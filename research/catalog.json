@@ -15,6 +15,7 @@
     "LeanRedShiftDerivation": "Independent redshift release · check root action",
     "LeanKleinGordonDerivation": "v40.5 · transverse branch",
     "LeanMaxwellDerivation": "v40.5 · prepared radiation",
+    "LeanHuygensDerivation": "v40.5 · C19 locality and proposed sharp 3D massless wavefront limit",
     "LeanSchrodingerDerivation": "c40 · conditional mass-shell handoff",
     "LeanMuonDerivation": "v40.5 · homogeneous rest-spectrum constraints",
     "LeanNewtonDerivation": "v40.5 - material release and Newtonian motion",
@@ -1688,9 +1689,23 @@
       "topics": ["action", "arithmetic", "transport"],
       "known": ["LeanLanglandDerivation.character_square_not_level40_endomorphism"],
       "kind": "open"
+    },
+    {
+      "id": "HUYGENS-SHARP",
+      "project": "LeanHuygensDerivation",
+      "question": "Does a localized massless sector of the exact V3.7 action converge to the sharp three-dimensional Huygens wavefront at fixed measured scale?",
+      "gap": "Native C19 locality, exact massless vacuum χ tangent and retarded tangent impulse cone support are proved. An occupied-background kernel, interior-tail estimate, fixed-scale convergence and sharp continuum shell theorem are still open.",
+      "source": "PLAN.md",
+      "topics": ["action", "waves", "continuum", "transport"],
+      "known": ["Huygens.linkStencil_eq_bond_sum", "Huygens.vacuum_transverse_native_step_derivative", "Huygens.tangent_no_signal_outside_cone", "Huygens.impulseKernel_outside_cone"],
+      "kind": "open"
     }
   ],
   "review": {
+    "LeanHuygensDerivation": {
+      "rev": "bdfb7c59dc34872ae90ddb9f1b84a686da5994fa",
+      "note": "Compiled theorems establish C19 bond locality, the exact massless transverse χ first variation on a uniform empty-matter reference, and retarded tangent impulse cone support. No occupied-background kernel, interior-tail estimate, fixed-scale convergence or sharp Huygens support result is yet proved."
+    },
     "C19DeterministicRuntime": {
       "rev": "c1af7e4dfadebe1e5d1c2d2f1baf564bd8e9f7b2",
       "note": "Active computational/runtime experiment, not a completed derivation publication or LeanPool submission. The exact pinned Lean 4.36.0/Mathlib/Core snapshot proves a prepared two-step positive-receiver response and one-step neighborhood/port locality. Rust first-step translation has separately passed tests; full arbitrary-history Rust/Lean equivalence, native restoration, fan-out, composable logic, intelligence and effects isolation remain unproved. Owner Lean and Rust CI succeeded at this exact revision; discovery reads source as data only, not a shared 4.37.0 verification."

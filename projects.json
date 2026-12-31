@@ -33,6 +33,11 @@
       "commit": "b2fd2bfb1285f35e5f693111e87df043bb861239",
       "lane": "shared"
     },
+    "LeanHuygensDerivation": {
+      "path": "Derivations/LeanHuygensDerivation",
+      "commit": "bdfb7c59dc34872ae90ddb9f1b84a686da5994fa",
+      "lane": "shared"
+    },
     "LeanHiggsSelfCouplingDerivation": {
       "path": "Derivations/LeanHiggsSelfCouplingDerivation",
       "commit": "451d833f671b8da36f9ec0a478998ca0e468c33c",
