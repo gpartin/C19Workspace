@@ -504,9 +504,9 @@ LeanPool #1806 accepted. The exact native signed phase-current moment balance re
 
 ## LeanMoshinskyDerivation
 
-[Reviewed revision 7377f0b63](https://github.com/gpartin/LeanMoshinskyDerivation/tree/7377f0b6339c162465942cb3a3fd36e4ec5dd297)
+[Reviewed revision aee197ad3](https://github.com/gpartin/LeanMoshinskyDerivation/tree/aee197ad3d3644daf1c0f07f2a841be6f7a9319f)
 
-Public owner proof. A single moving-beam preparation yields a uniform detector-window Fresnel limit and the quarter-intensity front. LeanPool is downstream.
+Owner proof, not a new LeanPool acceptance. Original finite-aperture and moving-front native tick observations now converge to the independently implemented Tau Ceti complex Fresnel C/S functions, with exact oriented integral identity, normalized scale and Gaussian prefactor, and a strictly positive nonzero aperture witness. The fixed preparation works throughout the stated moving window under free transverse first-variation and stable native-step hypotheses. Physical material shutter, nonlinear beam and empirical calibration remain outside scope.
 
 ## LeanMuonDerivation
 

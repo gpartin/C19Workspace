@@ -43,7 +43,7 @@
     "LeanFeynmanKacDerivation": "C19 finite periodic imaginary-time Feynman-Kac path formula",
     "LeanTalbotDerivation": "Carrier-removed finite-band rational Talbot profiles and committed-tick quadratic grid error",
     "LeanRydbergDerivation": "Prepared live radial binding frequencies on one exact quiet weak-source history",
-    "LeanMoshinskyDerivation": "v40.5 · finite-aperture Fresnel diffraction and moving-front uniform native tick observations",
+    "LeanMoshinskyDerivation": "Native finite-aperture and moving Fresnel diffraction with independent C/S function bridge",
     "LeanSuperoscillationDerivation": "v40.5 · free transverse superoscillations at committed ticks with a strict spectrum and normalized intensity bounds",
     "LeanJeansDerivation": "v40.5 · occupied live density ripples, a real growing branch and cold-wave Jeans dispersion",
     "LeanBogoliubovDerivation": "v40.5 · live acoustic density modes and the near-threshold Bogoliubov dispersion",
@@ -1891,8 +1891,8 @@
       "note": "LeanPool #1762 accepted. For every positive slow-time duration, two prepared radial modes share one exact quiet weak-source history; each binding-scaled live phase-frequency limit is established, then the second-to-first ratio tends to 1/4. The coupled transverse first variation retains the regulator phase correction. No full hydrogen spectrum, physical absolute frequencies, fixed-strength stationary eigenstates, nonlinear self-binding or empirical validation."
     },
     "LeanMoshinskyDerivation": {
-      "rev": "7377f0b6339c162465942cb3a3fd36e4ec5dd297",
-      "note": "Public owner proof. A single moving-beam preparation yields a uniform detector-window Fresnel limit and the quarter-intensity front. LeanPool is downstream."
+      "rev": "aee197ad3d3644daf1c0f07f2a841be6f7a9319f",
+      "note": "Owner proof, not a new LeanPool acceptance. Original finite-aperture and moving-front native tick observations now converge to the independently implemented Tau Ceti complex Fresnel C/S functions, with exact oriented integral identity, normalized scale and Gaussian prefactor, and a strictly positive nonzero aperture witness. The fixed preparation works throughout the stated moving window under free transverse first-variation and stable native-step hypotheses. Physical material shutter, nonlinear beam and empirical calibration remain outside scope."
     },
     "LeanSuperoscillationDerivation": {
       "rev": "0590489012965688c780e7a4092c309e71dbf9a5",

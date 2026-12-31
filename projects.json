@@ -235,7 +235,7 @@
     },
     "LeanMoshinskyDerivation": {
       "path": "Derivations/LeanMoshinskyDerivation",
-      "commit": "b2216108de9c5ab2a741c7a01c9ef967cc22c42e",
+      "commit": "aee197ad3d3644daf1c0f07f2a841be6f7a9319f",
       "lane": "shared"
     },
     "LeanSuperoscillationDerivation": {
@@ -396,7 +396,8 @@
       "7c2a706c62d2556b2d981471bea23f2f3c3837eb"
     ],
     "LeanTalbotDerivation": [
-      "1a747f09e381de0f6479f3cd3bbd06c3958e70e8"
+      "1a747f09e381de0f6479f3cd3bbd06c3958e70e8",
+      "1ff10d20360f9b26996eded7651bb37e2ed1c18b"
     ],
     "LeanSchrodingerDerivation": [
       "26a7fdf43bffd103690571b182a1311c12757060",
