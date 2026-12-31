@@ -30,7 +30,24 @@ def lean_path(name):
     return Path(name)
 
 
+def publication_lock():
+    """Read the frozen publication build's pins, independent of the active lane."""
+    root = c19.HERE / "publication-build"
+    toolchain = (root / "lean-toolchain").read_text(encoding="utf8").strip()
+    manifest = json.loads((root / "lake-manifest.json").read_text(encoding="utf8"))
+    entries = [entry for entry in manifest["packages"] if entry["name"] == "mathlib"]
+    check(len(entries) == 1, "historical publication must pin exactly one Mathlib")
+    entry = entries[0]
+    check(entry["type"] == "git" and
+          re.fullmatch(r"[0-9a-f]{40}", entry["rev"]) and
+          entry["inputRev"] == entry["rev"],
+          "historical publication Mathlib pin is not an immutable full revision")
+    check(bool(toolchain), "historical publication toolchain is empty")
+    return toolchain, entry["rev"]
+
+
 def plans():
+    toolchain, mathlib = publication_lock()
     seen = set()
     lock = json.loads((c19.HERE / "publication.json").read_text(encoding="utf8"))
     check(len(lock) == 9, "incomplete publication map")
@@ -43,7 +60,7 @@ def plans():
         manifest = owner / "publication/sources.json"
         spec = json.loads(manifest.read_text(encoding="utf8"))
         check(spec["repository"] == name and spec["project"] == project, name)
-        check(spec["toolchain"] == c19.LOCK["lean"] and spec["mathlib"] == c19.LOCK["mathlib"], name)
+        check(spec["toolchain"] == toolchain and spec["mathlib"] == mathlib, name)
         yield owner, spec
 
 
