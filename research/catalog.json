@@ -36,7 +36,7 @@
     "LeanTunnelingDerivation": "v40.5 · action-derived planar profile and finite transmission",
     "LeanRadiationPressureDerivation": "v40.5 · first material recoil under a Maxwell carrier pulse",
     "LeanSchrodingerPoissonDerivation": "v40.5: live coupled residuals, static Green response, and nonvanishing standing Schrödinger-Poisson convergence",
-    "LeanMadelungDerivation": "v40.5 · native live matter-current momentum and weak charge moments",
+    "LeanMadelungDerivation": "Exact polarized native momentum, smooth-envelope Madelung stress, and one controlled moving Choquard profile",
     "LeanQuantumSpeedLimitDerivation": "v40.5 · sharp four-tick periodic free transverse Mandelstam–Tamm limit, fixed-step resonance, and separate live two-field orbit",
     "LeanQuantumRecurrenceDerivation": "v40.5 · quantitative finite periodic recurrence, exact eight-tick revival, infinite-lattice dephasing and fixed-window convergence",
     "LeanWignerDerivation": "V3.7 C19 free transverse periodic Wigner transport and interference",
@@ -1666,8 +1666,16 @@
       "question": "What fixed-background Landau spectral threshold follows from the exact occupied action, and does physical moving-source emission follow?",
       "gap": "Lean proves a positive infimum only across a family of different preparations, and zero phase-speed infimum for exact live first variations on one fixed marginal background in the large-box limit. Stability of that background, a wave-built clock and ruler, and actual source-wave energy transfer remain open for physical Landau emission claims.",
       "source": "DERIVATION.md",
-      "topics": ["action", "continuum", "waves"],
-      "known": ["C19Landau.distinct_native_preparations", "C19Landau.critical_native_speed_glb", "C19Landau.critical_any_positive_receiver_negative"],
+      "topics": [
+        "action",
+        "continuum",
+        "waves"
+      ],
+      "known": [
+        "C19Landau.distinct_native_preparations",
+        "C19Landau.critical_native_speed_glb",
+        "C19Landau.critical_any_positive_receiver_negative"
+      ],
       "kind": "open"
     },
     {
@@ -1676,8 +1684,17 @@
       "question": "Does one explicit nonzero finite-aperture C19 preparation have an order-zero Bessel transverse profile and retain it within a certified finite propagation window?",
       "gap": "The conditional continuous-ring theorem proves finite-aperture central agreement and a native tick bound. A separate explicit nonzero four-direction ring has exact native evolution and finite-aperture causal agreement, but is not a continuous annular spectrum or a standard J0 profile. Construct a nonzero continuous annular preparation, prove its angular integral equals or approximates J0 for that same field, and derive a longitudinal propagation-distance readout.",
       "source": "STAGES.md",
-      "topics": ["waves", "geometry", "continuum"],
-      "known": ["C19Bessel.native_transverse_ring_window", "C19Bessel.four_beam_nonzero", "C19Bessel.four_beam_native_step", "C19Bessel.four_beam_aperture_cone"],
+      "topics": [
+        "waves",
+        "geometry",
+        "continuum"
+      ],
+      "known": [
+        "C19Bessel.native_transverse_ring_window",
+        "C19Bessel.four_beam_nonzero",
+        "C19Bessel.four_beam_native_step",
+        "C19Bessel.four_beam_aperture_cone"
+      ],
       "kind": "open"
     },
     {
@@ -1686,8 +1703,14 @@
       "question": "Does the unchanged C19 action generate prime-indexed Hecke operators independently of modular forms?",
       "gap": "The selected spectral curve has an externally identified modular Jacobian, but ordinary nearest-neighbor dispersion gives the same Jacobian. Literal Fourier squaring changes spectral level. Derive native correspondences and their Hecke relations without importing the coefficients as definitions, or give a broader obstruction.",
       "source": "DERIVATION.md",
-      "topics": ["action", "arithmetic", "transport"],
-      "known": ["LeanLanglandDerivation.character_square_not_level40_endomorphism"],
+      "topics": [
+        "action",
+        "arithmetic",
+        "transport"
+      ],
+      "known": [
+        "LeanLanglandDerivation.character_square_not_level40_endomorphism"
+      ],
       "kind": "open"
     },
     {
@@ -1696,8 +1719,18 @@
       "question": "Does a localized massless sector of the exact V3.7 action converge to the sharp three-dimensional Huygens wavefront at fixed measured scale?",
       "gap": "Native C19 locality, exact massless vacuum χ tangent and retarded tangent impulse cone support are proved. An occupied-background kernel, interior-tail estimate, fixed-scale convergence and sharp continuum shell theorem are still open.",
       "source": "PLAN.md",
-      "topics": ["action", "waves", "continuum", "transport"],
-      "known": ["Huygens.linkStencil_eq_bond_sum", "Huygens.vacuum_transverse_native_step_derivative", "Huygens.tangent_no_signal_outside_cone", "Huygens.impulseKernel_outside_cone"],
+      "topics": [
+        "action",
+        "waves",
+        "continuum",
+        "transport"
+      ],
+      "known": [
+        "Huygens.linkStencil_eq_bond_sum",
+        "Huygens.vacuum_transverse_native_step_derivative",
+        "Huygens.tangent_no_signal_outside_cone",
+        "Huygens.impulseKernel_outside_cone"
+      ],
       "kind": "open"
     }
   ],
@@ -1863,8 +1896,8 @@
       "note": "Exact periodic C19 action and Hamiltonian inversion symmetry is a control. No native chiral weak current, parity-breaking selected state, mediator or physical coupling is derived."
     },
     "LeanMadelungDerivation": {
-      "rev": "738a2046639deb1de31cc2fbbf0a5e3654f19dd0",
-      "note": "The exact polarized native bond-current balance retains both live action forces. Its charge-moment identity uses finite matter propagation. Continuum stress and force identification remain open."
+      "rev": "3449eec58b281509d9b4384b0c2e47199478b1de",
+      "note": "LeanPool #1806 accepted. The exact native signed phase-current moment balance retains both live action forces; smooth weak-envelope polynomial quantum stress and reciprocal regulator force combine with one prepared axially boosted Choquard reference on a fixed slow-time window. Both joint field and directed-bond errors are bounded. General differentiated live momentum convergence, physical clock/ruler calibration and empirical validation are outside scope."
     },
     "LeanQuantumSpeedLimitDerivation": {
       "rev": "be0a2a6d3b591b20b37a5423a0f9c8b8323d4862",
