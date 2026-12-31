@@ -316,12 +316,12 @@ Placeholder. No published proof or research plan to index.
 
 ## LeanHuygensDerivation
 
-[Reviewed revision b8bf9a741](https://github.com/gpartin/LeanHuygensDerivation/tree/b8bf9a74131aaa1f114f2579e8a462083047b816)
+[Reviewed revision bdfb7c59d](https://github.com/gpartin/LeanHuygensDerivation/tree/bdfb7c59dc34872ae90ddb9f1b84a686da5994fa)
 
-Compiled theorems establish C19 bond locality, the exact massless transverse χ first variation on a uniform empty-matter reference, and finite propagation of that tangent. No occupied-background impulse kernel, fixed-scale convergence or sharp Huygens support result is yet proved.
+Compiled theorems establish C19 bond locality, the exact massless transverse χ first variation on a uniform empty-matter reference, and retarded tangent impulse cone support. No occupied-background kernel, interior-tail estimate, fixed-scale convergence or sharp Huygens support result is yet proved.
 
-- [HUYGENS-SHARP](https://github.com/gpartin/LeanHuygensDerivation/blob/b8bf9a74131aaa1f114f2579e8a462083047b816/PLAN.md) · Tracked · **Does a localized massless sector of the exact V3.7 action converge to the sharp three-dimensional Huygens wavefront at fixed measured scale?**
-  Native C19 neighborhood locality, the exact massless vacuum χ tangent and finite propagation are proved. An occupied-background retarded impulse kernel, fixed-scale convergence and the sharp continuum shell theorem are still open.
+- [HUYGENS-SHARP](https://github.com/gpartin/LeanHuygensDerivation/blob/bdfb7c59dc34872ae90ddb9f1b84a686da5994fa/PLAN.md) · Tracked · **Does a localized massless sector of the exact V3.7 action converge to the sharp three-dimensional Huygens wavefront at fixed measured scale?**
+  Native C19 locality, exact massless vacuum χ tangent and retarded tangent impulse cone support are proved. An occupied-background kernel, interior-tail estimate, fixed-scale convergence and sharp continuum shell theorem are still open.
 
 ## LeanJeansDerivation
 
