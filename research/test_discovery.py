@@ -12,6 +12,48 @@ from research.parse import parse
 
 
 class DiscoveryTests(unittest.TestCase):
+    def test_experimental_public_coverage_preserves_unregistered_owner_guard(self):
+        from research.cli import main
+        from contextlib import redirect_stdout
+        from io import StringIO
+        with TemporaryDirectory() as tmp:
+            inventory = Path(tmp) / "repositories.json"
+            rows = [dict(name="C19DeterministicRuntime", language="Lean", fork=False, private=False)]
+            inventory.write_text(json.dumps(rows), encoding="utf8")
+            with redirect_stdout(StringIO()) as stdout:
+                main(["coverage", "--inventory", str(inventory)])
+            self.assertIn("Missing owner repositories: none", stdout.getvalue())
+            rows.append(dict(name="UnregisteredPublicLean", language="Lean", fork=False, private=False))
+            inventory.write_text(json.dumps(rows), encoding="utf8")
+            with redirect_stdout(StringIO()) as stdout, self.assertRaises(SystemExit) as exc:
+                main(["coverage", "--inventory", str(inventory)])
+            self.assertEqual(exc.exception.code, 1)
+            self.assertIn("UnregisteredPublicLean", stdout.getvalue())
+
+    def test_experimental_source_only_discovery_and_no_compiled_inspection(self):
+        name = "C19DeterministicRuntime"
+        spec = sources.PROJECTS[name]
+        files = {"lean-toolchain": spec["toolchain"], "Proof.lean": "theorem prepared_response : True := by trivial"}
+        with patch.object(index, "PROJECTS", {name: spec}), patch.dict(index.BOOK, {"needs": []}), \
+                patch.object(index, "snapshot", return_value=(spec["commit"], files, set())), \
+                patch.object(index, "link", side_effect=lambda *args: "https://example.test/exact"), \
+                patch.object(compiler, "overlay") as overlay:
+            for mode in ("local", "public", "pinned"):
+                d = index.build(mode)
+                self.assertEqual(d["projects"][name]["lane"], "experimental")
+                self.assertIn("Experimental software", d["projects"][name]["scope"])
+                self.assertEqual(d["projects"][name]["lean"], spec["toolchain"])
+                self.assertEqual(d["rows"][0]["status"], "source")
+            overlay.assert_not_called()
+        with patch.object(compiler, "checkout") as checkout, patch.object(compiler.subprocess, "run") as run:
+            with self.assertRaisesRegex(ValueError, "indexed as data only"):
+                compiler.collect(name)
+            with patch.dict(compiler.EXTRAS, {"RuntimeBranch": {"owner": name}}):
+                with self.assertRaisesRegex(ValueError, "indexed as data only"):
+                    compiler.collect("RuntimeBranch")
+            checkout.assert_not_called()
+            run.assert_not_called()
+
     def test_redshift_companion_respects_action_scope(self):
         project = "LeanRedShiftDerivation"
         self.assertIn("Historical", index.action(project, "Bridge/ClockBridge.lean"))

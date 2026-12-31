@@ -8,6 +8,48 @@ import c19
 
 
 class Registry(unittest.TestCase):
+    def test_experimental_runtime_is_discoverable_but_not_a_shared_consumer(self):
+        import core_matrix
+        import research_preflight
+        name = "C19DeterministicRuntime"
+        spec = c19.PROJECTS[name]
+        self.assertEqual(spec["lane"], "experimental")
+        self.assertEqual(spec["path"], "Experiments/C19DeterministicRuntime")
+        self.assertEqual(spec["commit"], "c1af7e4dfadebe1e5d1c2d2f1baf564bd8e9f7b2")
+        self.assertNotEqual(spec["toolchain"], c19.LOCK["lean"])
+        self.assertNotEqual(spec["mathlib"], c19.LOCK["mathlib"])
+        self.assertIn(spec["core"], c19.LOCK["dependency_pins"]["C19Core"])
+        with self.assertRaisesRegex(ValueError, "cannot be a shared dependency"):
+            c19.dependency(name, spec["commit"])
+        with patch.object(core_matrix, "consumer_entries", side_effect=lambda item: [dict(name=item[0])]) as consumers:
+            _, matrix = core_matrix.plan(None)
+            self.assertNotIn(name, [entry["name"] for entry in matrix["include"]])
+            self.assertNotIn(name, [call.args[0][0] for call in consumers.call_args_list])
+        with self.assertRaisesRegex(ValueError, "not registered in the shared lane"):
+            research_preflight.preflight(name, Path("not-read"), Path("not-read"))
+        for command in ("build", "verify"):
+            with patch.object(c19.sys, "argv", ["c19.py", command, name]), patch.object(c19, "run_build") as build:
+                with self.assertRaises(SystemExit) as exc:
+                    c19.main()
+                self.assertEqual(exc.exception.code, 2)
+                build.assert_not_called()
+        with patch.object(c19.sys, "argv", ["c19.py", "link", name]), patch.object(c19, "link") as link:
+            c19.main()
+            link.assert_not_called()
+
+    def test_unknown_lane_and_unpinned_experimental_registry_fail_closed(self):
+        name = "C19DeterministicRuntime"
+        spec = c19.PROJECTS[name]
+        with patch.dict(c19.PROJECTS, {name: dict(spec, lane="typo")}):
+            with self.assertRaisesRegex(ValueError, "unknown project lane"):
+                c19.validate()
+        with patch.dict(c19.PROJECTS, {name: dict(spec, mathlib="main")}):
+            with self.assertRaisesRegex(ValueError, "lacks exact mathlib pin"):
+                c19.validate()
+        with patch.dict(c19.PROJECTS, {name: dict(spec, core="0" * 40)}):
+            with self.assertRaisesRegex(ValueError, "unregistered Core revision"):
+                c19.validate()
+
     def test_dark_energy_uses_shared_lock_and_rejects_original_toolchain(self):
         with TemporaryDirectory() as tmp, patch.object(c19, "ROOT", Path(tmp)), \
                 patch.object(c19, "check_pin"):

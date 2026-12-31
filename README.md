@@ -102,6 +102,28 @@ builds can read changed sibling worktrees. Run doctor again before release.
 
 `python Workspace/c19.py research-preflight <owner-repository> --checkout <checkout>` checks an existing research checkout against the shared registry, exact dependency configurations, installed compiler, compiled Mathlib and local package revisions. Add `--build` only to run a normal `lake build` with explicit shared package overrides; it does not replace the project-specific owner audit. The check permits edits to research Lean files, not local dependency drift. Missing or mismatched dependencies, another physical Mathlib directory, and conflicting overrides fail closed. Use hosted CI or coordinate the shared lock/cache update rather than running bare Lake. This local entrypoint never installs toolchains or fetches dependencies. The maintainer's single central bootstrap remains separate.
 
+### Experimental software (source-only discovery)
+
+`C19DeterministicRuntime` is an active Rust/Lean computational experiment, not a
+completed derivation publication, LeanPool submission, or a shared-lane build.
+The `experimental` lane registers a source snapshot and its exact, separate
+Lean/toolchain, Mathlib and Core pins. The workspace can clone and index that
+source as data; it neither compiles it in the 4.37.0 shared matrix/cache nor
+runs its code through research discovery or local compiled inspection. Do not
+install a second local package cache to satisfy discovery. Use the owner's
+pinned hosted checks while its research is active. Compatibility with the
+current shared lock needs a separate, reviewed migration before promotion.
+
+The reviewed initial runtime revision is
+[`c1af7e4`](https://github.com/gpartin/C19DeterministicRuntime/tree/c1af7e4dfadebe1e5d1c2d2f1baf564bd8e9f7b2)
+(Lean 4.36.0, Mathlib `fc4f59e577feb1a4956671bc04ac18aaaf8cd842`, Core
+`49a92eebe11889fa9c152906d7bf5aa3e10b93ff`), with successful
+[Lean proofs](https://github.com/gpartin/C19DeterministicRuntime/actions/runs/53019577842)
+and [Rust checks](https://github.com/gpartin/C19DeterministicRuntime/actions/runs/53019577862)
+at that exact revision. These checks establish scoped formal statements and
+prototype tests, not arbitrary Rust/Lean equivalence, native gate composition,
+intelligence, or physical validity.
+
 ### Reproduce the updated derivations
 
 The top-level commits in `projects.json` select the owner checkouts. Some
