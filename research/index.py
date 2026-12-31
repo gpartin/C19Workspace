@@ -331,7 +331,10 @@ def build(mode="local", previous=None, *, pushed=None):
             if item.get("project") != name:
                 raise ValueError("Wrong owner of " + item["id"])
             needs.append(item)
-        evidence = compiler.overlay(name, files) if mode == "local" else {}
+        # Experimental software is indexed as source data, never promoted by local compiled overlays.
+        owner = EXTRAS.get(name, {}).get("owner", name)
+        experimental = PROJECTS.get(owner, {}).get("lane") == "experimental"
+        evidence = compiler.overlay(name, files) if mode == "local" and not experimental else {}
         deps = json.loads(files.get("lake-manifest.json", "{}")).get("packages", [])
         project = dict(sha=sha, pin=spec["commit"], lane=spec["lane"], scope=action(name, ""),
                        dirty=sorted(dirty), files=0, count=0, evidence=0, imports=[],

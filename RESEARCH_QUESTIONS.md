@@ -1,6 +1,6 @@
 # Research questions across C19 repositories
 
-Reviewed 58 repositories. The register contains **38 tracked questions** and **60 possible extensions**.
+Reviewed 59 repositories. The register contains **38 tracked questions** and **60 possible extensions**.
 
 **13 answered in scope, 18 partial, 67 without a reviewed application here.** The categories below describe how each question entered the register. The proof links describe progress on the pinned revisions. An entry without a proof link means the review has no linked application. Search results alone never close an item.
 
@@ -9,6 +9,7 @@ Links record the reviewed revisions. The [live workflow](https://github.com/gpar
 | Repository | Tracked | Extensions |
 |---|---:|---:|
 | [C19Core](#c19core) | 0 | 0 |
+| [C19DeterministicRuntime](#c19deterministicruntime) | 0 | 0 |
 | [C19FieldSectors](#c19fieldsectors) | 0 | 1 |
 | [LeanAiryDerivation](#leanairyderivation) | 0 | 0 |
 | [LeanBackflowDerivation](#leanbackflowderivation) | 0 | 0 |
@@ -72,6 +73,12 @@ Links record the reviewed revisions. The [live workflow](https://github.com/gpar
 [Reviewed revision 256162ba4](https://github.com/gpartin/C19Core/tree/256162ba4119650411258c4776638458ad21a481)
 
 Shared definitions and results. Applications are indexed with the derivation that needs them.
+
+## C19DeterministicRuntime
+
+[Reviewed revision c1af7e4df](https://github.com/gpartin/C19DeterministicRuntime/tree/c1af7e4dfadebe1e5d1c2d2f1baf564bd8e9f7b2)
+
+Active computational/runtime experiment, not a completed derivation publication or LeanPool submission. The exact pinned Lean 4.36.0/Mathlib/Core snapshot proves a prepared two-step positive-receiver response and one-step neighborhood/port locality. Rust first-step translation has separately passed tests; full arbitrary-history Rust/Lean equivalence, native restoration, fan-out, composable logic, intelligence and effects isolation remain unproved. Owner Lean and Rust CI succeeded at this exact revision; discovery reads source as data only, not a shared 4.37.0 verification.
 
 ## C19FieldSectors
 

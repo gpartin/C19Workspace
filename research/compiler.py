@@ -7,7 +7,7 @@ import re
 import subprocess
 import tempfile
 
-from research.sources import BASE, LOCAL, DOWNSTREAM, checkout, snapshot
+from research.sources import BASE, LOCAL, DOWNSTREAM, PROJECTS, EXTRAS, checkout, snapshot
 
 
 def digest(files):
@@ -27,6 +27,8 @@ def paths(root):
 
 
 def collect(name):
+    if PROJECTS.get(EXTRAS.get(name, {}).get("owner", name), {}).get("lane") == "experimental":
+        raise ValueError("Experimental source is indexed as data only; use its pinned owner CI")
     root = checkout(name)
     sha, files, dirty = snapshot(name, "local")
     roots = list(paths(root))
