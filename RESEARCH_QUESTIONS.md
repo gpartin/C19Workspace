@@ -1,6 +1,6 @@
 # Research questions across C19 repositories
 
-Reviewed 57 repositories. The register contains **38 tracked questions** and **60 possible extensions**.
+Reviewed 58 repositories. The register contains **38 tracked questions** and **60 possible extensions**.
 
 **13 answered in scope, 18 partial, 67 without a reviewed application here.** The categories below describe how each question entered the register. The proof links describe progress on the pinned revisions. An entry without a proof link means the review has no linked application. Search results alone never close an item.
 
@@ -62,6 +62,7 @@ Links record the reviewed revisions. The [live workflow](https://github.com/gpar
 | [LeanTalbotDerivation](#leantalbotderivation) | 0 | 0 |
 | [LeanTeleportationDerivation](#leanteleportationderivation) | 1 | 0 |
 | [LeanTunnelingDerivation](#leantunnelingderivation) | 1 | 0 |
+| [LeanWardIdentityDerivation](#leanwardidentityderivation) | 0 | 0 |
 | [LeanWeakForceDerivation](#leanweakforcederivation) | 1 | 0 |
 | [LeanWignerDerivation](#leanwignerderivation) | 0 | 0 |
 | [LeanYoungInterferenceDerivation](#leanyounginterferencederivation) | 0 | 0 |
@@ -654,6 +655,12 @@ Exact scoped transmission bounds, an action-derived planar current, and a static
 
 - [TUNNEL-LIVE](https://github.com/gpartin/LeanTunnelingDerivation/blob/f4425ea289a7f7da5fcffb7d2e9f9586c9a7c826/DERIVATION.md) · Tracked · **Can one freely evolving coupled history transmit matter current through an evanescent region?**
   The scalar transfer law and static exact-lead obstruction are proved. Construct one live time-dependent barrier or a coupled asymptotic lead with positive transmitted current.
+
+## LeanWardIdentityDerivation
+
+[Reviewed revision fe1d43e20](https://github.com/gpartin/LeanWardIdentityDerivation/tree/fe1d43e2005c407f2e54014bd55f69c2c051907f)
+
+The complete native force is equivariant under independent global phases. On one prepared occupied orbit both nonzero independent phase tangents give zero directional derivative of the rotating-frame force defect, and inherited Goldstone branches approach distinct angular mixtures. Quantum Ward-Takahashi identity, nonlinear stability, full Frechet Hessian, and calibrated physical limit remain open.
 
 ## LeanWeakForceDerivation
 

@@ -52,6 +52,7 @@
     "LeanGouyDerivation": "v40.5 · free matter-wave Gouy phase at committed C19 ticks",
     "LeanLandauDerivation": "v40.5 · occupied native spectral critical-velocity research and fixed-background zero threshold",
     "LeanGoldstoneDerivation": "v40.5 · classical occupied phase tangents and exact live gapless phase-branch limits",
+    "LeanWardIdentityDerivation": "v40.5 - exact two-field phase force covariance, prepared occupied force-defect directional derivatives and distinct classical gapless mixtures",
     "LeanBesselDerivation": "v40.5 · conditional continuous-ring tick bound and nonzero finite-mode aperture control; standard Bessel profile open"
   },
   "aliases": {
@@ -1912,6 +1913,10 @@
     "LeanGoldstoneDerivation": {
       "rev": "12a55a5de8750fd97420e2425f026f19a5b094ce",
       "note": "On one prepared occupied V3.7 orbit, the exact first variation has nonzero phase tangents; two finite-pitch acoustic modes are derivatives of exact nonlinear histories and tend to nonzero phase-only directions as native frequency tends to zero. Classical first-variation result, not a quantum particle or thermodynamic symmetry-breaking proof."
+    },
+    "LeanWardIdentityDerivation": {
+      "rev": "fe1d43e2005c407f2e54014bd55f69c2c051907f",
+      "note": "The complete native force is equivariant under independent global phases. On one prepared occupied orbit both nonzero independent phase tangents give zero directional derivative of the rotating-frame force defect, and inherited Goldstone branches approach distinct angular mixtures. Quantum Ward-Takahashi identity, nonlinear stability, full Frechet Hessian, and calibrated physical limit remain open."
     },
     "LeanBesselDerivation": {
       "rev": "b3cbbbfee6da54145a03f5d0b6a79b3c09a29722",
