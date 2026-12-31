@@ -316,12 +316,12 @@ Placeholder. No published proof or research plan to index.
 
 ## LeanHuygensDerivation
 
-[Reviewed revision bdfb7c59d](https://github.com/gpartin/LeanHuygensDerivation/tree/bdfb7c59dc34872ae90ddb9f1b84a686da5994fa)
+[Reviewed revision 731cdcc85](https://github.com/gpartin/LeanHuygensDerivation/tree/731cdcc85663740436dcaed54b805c0372866bf2)
 
-Compiled theorems establish C19 bond locality, the exact massless transverse χ first variation on a uniform empty-matter reference, and retarded tangent impulse cone support. No occupied-background kernel, interior-tail estimate, fixed-scale convergence or sharp Huygens support result is yet proved.
+Compiled theorems establish C19 bond locality, the exact massless transverse χ first variation on a uniform empty-matter reference, retarded tangent impulse cone support, and an order-ε² fixed-momentum spatial-symbol bound. No occupied-background kernel, full fixed-scale convergence or sharp Huygens support result is yet proved.
 
-- [HUYGENS-SHARP](https://github.com/gpartin/LeanHuygensDerivation/blob/bdfb7c59dc34872ae90ddb9f1b84a686da5994fa/PLAN.md) · Tracked · **Does a localized massless sector of the exact V3.7 action converge to the sharp three-dimensional Huygens wavefront at fixed measured scale?**
-  Native C19 locality, exact massless vacuum χ tangent and retarded tangent impulse cone support are proved. An occupied-background kernel, interior-tail estimate, fixed-scale convergence and sharp continuum shell theorem are still open.
+- [HUYGENS-SHARP](https://github.com/gpartin/LeanHuygensDerivation/blob/731cdcc85663740436dcaed54b805c0372866bf2/PLAN.md) · Tracked · **Does a localized massless sector of the exact V3.7 action converge to the sharp three-dimensional Huygens wavefront at fixed measured scale?**
+  Native C19 locality, exact massless vacuum χ tangent, retarded impulse cone support and fixed-momentum spatial-symbol consistency are proved. An occupied-background kernel, interior-tail estimate, full fixed-scale convergence and sharp continuum shell theorem are still open.
 
 ## LeanJeansDerivation
 
