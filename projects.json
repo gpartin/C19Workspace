@@ -297,6 +297,14 @@
       "path": "Derivations/LeanBesselDerivation",
       "commit": "05a74dc6c1625e834cf92087fb8d77d64c744694",
       "lane": "shared"
+    },
+    "C19DeterministicRuntime": {
+      "path": "Experiments/C19DeterministicRuntime",
+      "commit": "c1af7e4dfadebe1e5d1c2d2f1baf564bd8e9f7b2",
+      "lane": "experimental",
+      "toolchain": "leanprover/lean4:v4.36.0",
+      "mathlib": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+      "core": "49a92eebe11889fa9c152906d7bf5aa3e10b93ff"
     }
   },
   "dependency_pins": {

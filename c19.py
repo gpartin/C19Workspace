@@ -27,6 +27,8 @@ COMPANIONS = {
 
 def dependency(name, rev):
     """Resolve only revisions explicitly reviewed in the workspace lock."""
+    if PROJECTS[name]["lane"] == "experimental":
+        raise ValueError("experimental project cannot be a shared dependency: " + name)
     if rev == PROJECTS[name]["commit"]:
         return source(name)
     if rev not in LOCK["dependency_pins"].get(name, []) or not re.fullmatch("[a-f0-9]{40}", rev):
@@ -220,6 +222,18 @@ def validate():
         source(n)
         if not re.fullmatch("[a-f0-9]{40}", spec["commit"]):
             raise ValueError(n)
+        if spec["lane"] not in {"shared", "submission", "placeholder", "experimental"}:
+            raise ValueError("unknown project lane " + n)
+        if spec["lane"] == "experimental":
+            if not re.fullmatch(r"leanprover/lean4:v[0-9]+\.[0-9]+\.[0-9]+(?:-[A-Za-z0-9.-]+)?",
+                                spec.get("toolchain", "")):
+                raise ValueError("experimental project lacks exact toolchain " + n)
+            for key in ("mathlib", "core"):
+                if not re.fullmatch("[a-f0-9]{40}", spec.get(key, "")):
+                    raise ValueError("experimental project lacks exact " + key + " pin " + n)
+            if spec["core"] not in [PROJECTS["C19Core"]["commit"],
+                                    *LOCK["dependency_pins"].get("C19Core", [])]:
+                raise ValueError("experimental project uses an unregistered Core revision " + n)
     for name, revisions in LOCK["dependency_pins"].items():
         if name not in PROJECTS or not revisions or len(set(revisions)) != len(revisions):
             raise ValueError("invalid dependency pins " + name)

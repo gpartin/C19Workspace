@@ -180,7 +180,7 @@ def main(argv):
               sum(p["evidence"] for p in d["projects"].values()), "compiled type matches,",
               len(d["needs"]), "needs,", len(d["duplicates"]), "similar signature groups")
     if command == "before":
-        unregistered = [p.name for group in ("Core", "Derivations", "Integration")
+        unregistered = [p.name for group in ("Core", "Derivations", "Integration", "Experiments")
                         for p in (BASE.parent / group).glob("*") if (p / "lean-toolchain").exists()
                         and p.name not in PROJECTS and p.name not in EXTRAS]
         if unregistered and args.terms[0] != "NEW":

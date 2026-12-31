@@ -1,5 +1,6 @@
 {
   "families": {
+    "C19DeterministicRuntime": "Experimental software — prepared native product and exact locality; separate Lean 4.36.0 pin; arbitrary Rust/Lean equivalence and composable native output remain open",
     "LeanEhrenfestDerivation": "v40.5 · free transverse packet motion and quantitative long-wave limit",
     "LeanBellDerivation": "V3.7 · causal cones, separated records and CHSH",
     "C19Core": "v40.5 · FlatV37 shared action",
@@ -1704,6 +1705,10 @@
     "LeanHuygensDerivation": {
       "rev": "a828e8d98902cf07166b4d090e60acdbc9a81190",
       "note": "The C19 bond-geometry scalar link stencil has a compiled local-neighborhood theorem. No action-to-localized-wave bridge, retarded kernel convergence or sharp Huygens support result is yet proved."
+    },
+    "C19DeterministicRuntime": {
+      "rev": "c1af7e4dfadebe1e5d1c2d2f1baf564bd8e9f7b2",
+      "note": "Active computational/runtime experiment, not a completed derivation publication or LeanPool submission. The exact pinned Lean 4.36.0/Mathlib/Core snapshot proves a prepared two-step positive-receiver response and one-step neighborhood/port locality. Rust first-step translation has separately passed tests; full arbitrary-history Rust/Lean equivalence, native restoration, fan-out, composable logic, intelligence and effects isolation remain unproved. Owner Lean and Rust CI succeeded at this exact revision; discovery reads source as data only, not a shared 4.37.0 verification."
     },
     "LeanLanglandDerivation": {
       "rev": "81f02cb09a58dfab3e4116792e6a8f586ef544ad",
