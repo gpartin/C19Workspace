@@ -309,11 +309,11 @@ Placeholder. No published proof or research plan to index.
 
 ## LeanHuygensDerivation
 
-[Reviewed revision 219d1dc9f](https://github.com/gpartin/LeanHuygensDerivation/tree/219d1dc9f8f1cc9a87b58d231a9fa19f8edc56ed)
+[Reviewed revision a828e8d98](https://github.com/gpartin/LeanHuygensDerivation/tree/a828e8d98902cf07166b4d090e60acdbc9a81190)
 
 The C19 bond-geometry scalar link stencil has a compiled local-neighborhood theorem. No action-to-localized-wave bridge, retarded kernel convergence or sharp Huygens support result is yet proved.
 
-- [HUYGENS-SHARP](https://github.com/gpartin/LeanHuygensDerivation/blob/219d1dc9f8f1cc9a87b58d231a9fa19f8edc56ed/PLAN.md) · Tracked · **Does a localized massless sector of the exact V3.7 action converge to the sharp three-dimensional Huygens wavefront at fixed measured scale?**
+- [HUYGENS-SHARP](https://github.com/gpartin/LeanHuygensDerivation/blob/a828e8d98902cf07166b4d090e60acdbc9a81190/PLAN.md) · Tracked · **Does a localized massless sector of the exact V3.7 action converge to the sharp three-dimensional Huygens wavefront at fixed measured scale?**
   Native C19 neighborhood locality is proved. An action-derived localized massless kernel, fixed-scale convergence and the sharp continuum shell theorem are still open.
 
 ## LeanJeansDerivation
