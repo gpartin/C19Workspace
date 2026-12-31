@@ -1,3 +1,7 @@
+## Shared local owner research environment
+
+Before any local Lean proof build, run `python -X utf8 <Workspace>/c19.py research-preflight <owner-repository> --checkout <checkout>` using the verified current Workspace checkout; add `--build` to run the exact shared compiler with all pinned package overrides. Research source edits are allowed, but changed dependency declarations/locks, mismatched toolchains, missing dependencies, separate Mathlib directories, and stale overrides stop the local build. If blocked, use hosted CI or coordinate a reviewed shared registry update; never run bare `lake`, `lake update`, `lake exe cache get`, or `elan toolchain install` in an owner research checkout to bypass the gate. Only the maintainer's coordinated central bootstrap may provision the shared cache/compiler. The guard is cooperative and does not alter published proofs or replace the owner audit.
+
 ## One shared LeanPool checkout (required for every candidate)
 
 Run `python -X utf8 c19.py leanpool status` before any downstream port.

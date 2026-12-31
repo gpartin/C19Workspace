@@ -98,6 +98,10 @@ commits. It never overwrites the portable manifests. When upgrading, review
 and retire obsolete local override files before re-linking. Ordinary Lake
 builds can read changed sibling worktrees. Run doctor again before release.
 
+### Local research without a duplicate Mathlib installation
+
+`python Workspace/c19.py research-preflight <owner-repository> --checkout <checkout>` checks an existing research checkout against the shared registry, exact dependency configurations, installed compiler, compiled Mathlib and local package revisions. Add `--build` only to run a normal `lake build` with explicit shared package overrides; it does not replace the project-specific owner audit. The check permits edits to research Lean files, not local dependency drift. Missing or mismatched dependencies, another physical Mathlib directory, and conflicting overrides fail closed. Use hosted CI or coordinate the shared lock/cache update rather than running bare Lake. This local entrypoint never installs toolchains or fetches dependencies. The maintainer's single central bootstrap remains separate.
+
 ### Reproduce the updated derivations
 
 The top-level commits in `projects.json` select the owner checkouts. Some

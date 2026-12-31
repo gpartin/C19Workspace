@@ -273,6 +273,9 @@ def scaffold(name, dry_run=False):
 
 
 def main():
+    if len(sys.argv) > 1 and sys.argv[1] == "research-preflight":
+        from research_preflight import main as research_preflight_main
+        raise SystemExit(research_preflight_main(sys.argv[2:]))
     if len(sys.argv) > 2 and sys.argv[1] == "leanpool":
         if sys.argv[2] == "precheck":
             from leanpool_precheck import main as precheck_main
