@@ -1,36 +1,36 @@
 {
-  "lean": "leanprover/lean4:v4.36.0",
-  "mathlib": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
-  "leanpool_reference": "3bd5a9a3fa55fc75099ac90a48da4cafe8e08151",
+  "lean": "leanprover/lean4:v4.37.0",
+  "mathlib": "b19a33db3379b26e9dd8e640ee93c4f0548fca0a",
+  "leanpool_reference": "c82bdde246492673c0b210845445110d781c01f0",
   "projects": {
     "LeanEhrenfestDerivation": {
       "path": "Derivations/LeanEhrenfestDerivation",
-      "commit": "8445176d4218d2212964e44f7324bbfc7f1dc6f5",
+      "commit": "2eb46302bfcd9a310312a8da2253eae2bb25d1e1",
       "lane": "shared"
     },
     "C19FieldSectors": {
       "path": "Integration/C19FieldSectors",
-      "commit": "70d67e1be6be6bfe539cfb0420c679697e926ffd",
+      "commit": "c4a71629c5ae23afaeac3064600a90a4711d3457",
       "lane": "shared"
     },
     "LeanDarkEnergyDerivation": {
       "path": "Derivations/LeanDarkEnergyDerivation",
-      "commit": "81f27fdd79fb48131edc8eb31684cf3672788d29",
+      "commit": "ca2c18eef99d593788c538f18e829a89cbf0862f",
       "lane": "shared"
     },
     "LeanDiracDerivation": {
       "path": "Derivations/LeanDiracDerivation",
-      "commit": "9b54f451301d18e31cd03aba5b3ec68f23e60e01",
+      "commit": "2f6c5c4ba171ca7acf96c89e79a9ff3a8f90a2d2",
       "lane": "shared"
     },
     "LeanGaugeDerivation": {
       "path": "Derivations/LeanGaugeDerivation",
-      "commit": "eb4e72a644e3478c88a260aa84e27401b36d3ba3",
+      "commit": "0b48f689787f00e81dfdaffc685d26e2f01d7b82",
       "lane": "shared"
     },
     "LeanHiggsDerivation": {
       "path": "Derivations/LeanHiggsDerivation",
-      "commit": "6cd82d1c34a5a2ef9c1b4b963eb43f620b616138",
+      "commit": "b2fd2bfb1285f35e5f693111e87df043bb861239",
       "lane": "shared"
     },
     "LeanHiggsSelfCouplingDerivation": {
@@ -40,7 +40,7 @@
     },
     "LeanKleinGordonDerivation": {
       "path": "Derivations/LeanKleinGordonDerivation",
-      "commit": "68ee2006b5df5cbb25a820acd02ca84ae6a93973",
+      "commit": "4720d3c9e989ef0d6e3d31e24eb5c07d7d486520",
       "lane": "shared"
     },
     "LeanKleinGordonLax": {
@@ -55,17 +55,17 @@
     },
     "LeanLorentzInvariance": {
       "path": "Derivations/LeanLorentzInvariance",
-      "commit": "86fa67a4c0ce5b3149cb52ae6348fec9be9fb5eb",
+      "commit": "b484aa77e9b63ec933726576cd8821890541602f",
       "lane": "shared"
     },
     "LeanMetricDerivation": {
       "path": "Derivations/LeanMetricDerivation",
-      "commit": "40f56059727f89eca37046f72d9d1c0356a06bf3",
+      "commit": "83030554a9bf36d0312b07d648def332041a4270",
       "lane": "shared"
     },
     "LeanRedShiftDerivation": {
       "path": "Derivations/LeanRedShiftDerivation",
-      "commit": "7a3df8881670cc77863dac6bbc0edf25d2ff9031",
+      "commit": "7801788a3d58940110b35eafee2a3abeccb12d41",
       "lane": "shared"
     },
     "LeanRedShiftPalomar": {
@@ -75,7 +75,7 @@
     },
     "LeanSchrodingerDerivation": {
       "path": "Derivations/LeanSchrodingerDerivation",
-      "commit": "27c3d0b032cb0b7c6a372ef8279217545df042cf",
+      "commit": "5353d889b0983107073d1c4f38c816cbb1fac87a",
       "lane": "shared"
     },
     "LeanSchrodingerPalomar": {
@@ -85,207 +85,207 @@
     },
     "C19Core": {
       "path": "Core/C19Core",
-      "commit": "c4cc12f3c6b4e99cc7c6a2ce7bc9d0134d7729b7",
+      "commit": "0604380407f4bf6806e378802ae226bcc0826383",
       "lane": "shared"
     },
     "LeanMaxwellDerivation": {
       "path": "Derivations/LeanMaxwellDerivation",
-      "commit": "09666f7158464a48744995223f975a528ea52dc8",
+      "commit": "9bd9bd764eb1b6edd9339b5c1c73b6f474fdb491",
       "lane": "shared"
     },
     "LeanGravityDerivation": {
       "path": "Derivations/LeanGravityDerivation",
-      "commit": "7c16ec8802cbe3a516bfa3deba586ba26a862400",
+      "commit": "4fc5cf89c0687e7eacaf38d5c24e7237914336ec",
       "lane": "shared"
     },
     "LeanDarkMatterDerivation": {
       "path": "Derivations/LeanDarkMatterDerivation",
-      "commit": "9591a74ea2794bdb80290d8415365b205df63f48",
+      "commit": "6a04973f589d12e953ee17d98bf91a8de5234782",
       "lane": "shared"
     },
     "LeanLensingDerivation": {
       "path": "Derivations/LeanLensingDerivation",
-      "commit": "bc3fb4514bdcdf4044143e77aced55b651c296c3",
+      "commit": "25542c6b67ea8bf33b4a947ca3a97e07feec52eb",
       "lane": "shared"
     },
     "LeanLanglandDerivation": {
       "path": "Derivations/LeanLanglandDerivation",
-      "commit": "81f02cb09a58dfab3e4116792e6a8f586ef544ad",
+      "commit": "5157b792fa40d236dc0683f7938cedc66cd52f14",
       "lane": "shared"
     },
     "leanrhdetivation": {
       "path": "Derivations/leanrhdetivation",
-      "commit": "110153f0ac4cb76187c17f6b7fb8d2e304a47079",
+      "commit": "ee1bda8cdf6e4e072a4e5f6339d8e8c423559b31",
       "lane": "shared"
     },
     "LeanMuonDerivation": {
       "path": "Derivations/LeanMuonDerivation",
-      "commit": "c6130102ad4aa19314812ea0788d842e3fe1b922",
+      "commit": "e00bf3fb37e331b24296a10287d8d66fd8941692",
       "lane": "shared"
     },
     "LeanNewtonDerivation": {
       "path": "Derivations/LeanNewtonDerivation",
-      "commit": "fbc7ec2181f23927fac093c00ab30a5fb9061138",
+      "commit": "04612a8691d5fe60079223bcaf858540e7a29f92",
       "lane": "shared"
     },
     "LeanNoetherDerivation": {
       "path": "Derivations/LeanNoetherDerivation",
-      "commit": "fc98dad580327efc749863520940860a82a27bbf",
+      "commit": "9e65a09ad93c69622c6a8d0d4e4b70edbe407df1",
       "lane": "shared"
     },
     "LeanStressEnergyDerivation": {
       "path": "Derivations/LeanStressEnergyDerivation",
-      "commit": "fafdcd9bffcc3a0e0457168619d78bc5fb8c193c",
+      "commit": "41ea17e4f1a4869203bd84ae8ef2165b323d87f8",
       "lane": "shared"
     },
     "LeanYoungInterferenceDerivation": {
       "path": "Derivations/LeanYoungInterferenceDerivation",
-      "commit": "c41089206a80e976072b93596f40a4834781598d",
+      "commit": "e7702e42eb68480c14e00905e66e7049f422c8d2",
       "lane": "shared"
     },
     "LeanLiouvilleDerivation": {
       "path": "Derivations/LeanLiouvilleDerivation",
-      "commit": "86dbed59e99bcf054f984d4868a74b8915736294",
+      "commit": "5808aa9c6880c6164ef7b8c4a422e59f42795ac7",
       "lane": "shared"
     },
     "leanheisenbergderivation": {
       "path": "Derivations/leanheisenbergderivation",
-      "commit": "9bdcee18bf3d11e533caaf3e474da397fd340e1f",
+      "commit": "d4db001e354488dc94e33ba4712c8003ebfb1e3b",
       "lane": "shared"
     },
     "LeanPauliDerivation": {
       "path": "Derivations/LeanPauliDerivation",
-      "commit": "3ccb929513f32d5f95e7b36a1084a7e864e8f8f4",
+      "commit": "eafd496834b8dbd69543ee6ddbc3512b1dd192f8",
       "lane": "shared"
     },
     "LeanBornRuleDerivation": {
       "path": "Derivations/LeanBornRuleDerivation",
-      "commit": "138a68399669ef53b4cddafb681d03114f873922",
+      "commit": "2ed639e49a7a34d7d8ec5805de29caa96e034497",
       "lane": "shared"
     },
     "LeanBellDerivation": {
       "path": "Derivations/LeanBellDerivation",
-      "commit": "df36529406d29fa8baa2578b0916a7db1bce51ac",
+      "commit": "ea38cf9721584091e9734c2c976c67b131f38878",
       "lane": "shared"
     },
     "LeanTeleportationDerivation": {
       "path": "Derivations/LeanTeleportationDerivation",
-      "commit": "3c29abf2d587b519d003e4e93e184e5e2e557e11",
+      "commit": "4c69cec3ef13ded5a552f25b1796df6bafa52ef8",
       "lane": "shared"
     },
     "LeanTunnelingDerivation": {
       "path": "Derivations/LeanTunnelingDerivation",
-      "commit": "f4425ea289a7f7da5fcffb7d2e9f9586c9a7c826",
+      "commit": "1cee28df1d208675a8afceb4e9bba1430aeceacf",
       "lane": "shared"
     },
     "LeanRadiationPressureDerivation": {
       "path": "Derivations/LeanRadiationPressureDerivation",
-      "commit": "d03a7408e13b3ad992e5b757a2aa9fb1e375633e",
+      "commit": "ff1a05327df9dfdd74b38cd40f57d8666776963a",
       "lane": "shared"
     },
     "LeanSchrodingerPoissonDerivation": {
       "path": "Derivations/LeanSchrodingerPoissonDerivation",
-      "commit": "7c2a706c62d2556b2d981471bea23f2f3c3837eb",
+      "commit": "d42cf5db2f4e28dad276ec8cc4f998eda64cebc3",
       "lane": "shared"
     },
     "LeanWeakForceDerivation": {
       "path": "Derivations/LeanWeakForceDerivation",
-      "commit": "62d31452bd68836d4883915b4651a6700eb5b096",
+      "commit": "d8ba2dafd24b23e7330913f88e50cec123049497",
       "lane": "shared"
     },
     "LeanMadelungDerivation": {
       "path": "Derivations/LeanMadelungDerivation",
-      "commit": "738a2046639deb1de31cc2fbbf0a5e3654f19dd0",
+      "commit": "3983d0db4b8e389d53458577f6e453e71526ac9e",
       "lane": "shared"
     },
     "LeanQuantumSpeedLimitDerivation": {
       "path": "Derivations/LeanQuantumSpeedLimitDerivation",
-      "commit": "be0a2a6d3b591b20b37a5423a0f9c8b8323d4862",
+      "commit": "7135d81a17b7de38b225460d8df198ad1e6d0669",
       "lane": "shared"
     },
     "LeanQuantumRecurrenceDerivation": {
       "path": "Derivations/LeanQuantumRecurrenceDerivation",
-      "commit": "2797776c6b6a9d3bf2848253a60bd1049c41741b",
+      "commit": "08a114317a2c35251b73f8866806d0be36292ff1",
       "lane": "shared"
     },
     "LeanWignerDerivation": {
       "path": "Derivations/LeanWignerDerivation",
-      "commit": "76ea75d455937ed6f760a4e370fbcc98c073877b",
+      "commit": "7767063a984b5df7571ce3db84440424f0773471",
       "lane": "shared"
     },
     "LeanFeynmanKacDerivation": {
       "path": "Derivations/LeanFeynmanKacDerivation",
-      "commit": "94ceba32c656abc6a5eefeb2f55401c21e5a5558",
+      "commit": "66ed47042bc19c9468b8c44aee166a559a15a7b8",
       "lane": "shared"
     },
     "LeanTalbotDerivation": {
       "path": "Derivations/LeanTalbotDerivation",
-      "commit": "13df2c97943ed614514273b3843d0419ac47c068",
+      "commit": "1ff10d20360f9b26996eded7651bb37e2ed1c18b",
       "lane": "shared"
     },
     "LeanRydbergDerivation": {
       "path": "Derivations/LeanRydbergDerivation",
-      "commit": "6e32736f0125c0c8e52f6a223a834a880038a885",
+      "commit": "344c81e3d24f27f02924df65f548d7623cec8285",
       "lane": "shared"
     },
     "LeanMoshinskyDerivation": {
       "path": "Derivations/LeanMoshinskyDerivation",
-      "commit": "7377f0b6339c162465942cb3a3fd36e4ec5dd297",
+      "commit": "b2216108de9c5ab2a741c7a01c9ef967cc22c42e",
       "lane": "shared"
     },
     "LeanSuperoscillationDerivation": {
       "path": "Derivations/LeanSuperoscillationDerivation",
-      "commit": "0590489012965688c780e7a4092c309e71dbf9a5",
+      "commit": "98dc1c80e14029142f40e777a96b95393d572c05",
       "lane": "shared"
     },
     "LeanJeansDerivation": {
       "path": "Derivations/LeanJeansDerivation",
-      "commit": "2e951cf3c679f26bfd233023913093be4ff5c7f7",
+      "commit": "b413e9e6c3c2df8d5cc97e73b3f4f234c4de4c3f",
       "lane": "shared"
     },
     "LeanBogoliubovDerivation": {
       "path": "Derivations/LeanBogoliubovDerivation",
-      "commit": "49bc04b5bfc5b7b417d068f0439aea312151efdf",
+      "commit": "0e5b9b86b5a9b23f5c8ae4e85e8b29f0f220e720",
       "lane": "shared"
     },
     "LeanGrossPitaevskiiDerivation": {
       "path": "Derivations/LeanGrossPitaevskiiDerivation",
-      "commit": "c4dab595c65c6e80eb347b942f9e6dcc6db09d09",
+      "commit": "2e9d43b26932b44db75d014148ef64f5030dabab",
       "lane": "shared"
     },
     "LeanKortewegDeVriesDerivation": {
       "path": "Derivations/LeanKortewegDeVriesDerivation",
-      "commit": "3cd002aa78d816dd308888ac0a5beabca7ce647e",
+      "commit": "2717c866be1a70c42c51a7a6e66bdab7a41b4e52",
       "lane": "shared"
     },
     "LeanAiryDerivation": {
       "path": "Derivations/LeanAiryDerivation",
-      "commit": "bf381bb7ee779f41684697808569a62f2b7c6e94",
+      "commit": "4edef5aa3b5ffb196af5de85ec268ece763d0d56",
       "lane": "shared"
     },
     "LeanBackflowDerivation": {
       "path": "Derivations/LeanBackflowDerivation",
-      "commit": "295f968139b947175e52c32c5e420bd67a734324",
+      "commit": "29a60c6c4b05c10163694341b15db3d9414e14c3",
       "lane": "shared"
     },
     "LeanGouyDerivation": {
       "path": "Derivations/LeanGouyDerivation",
-      "commit": "a6082140987fd584486a8356abcd3ffc55a44de7",
+      "commit": "49bc67e299bd37b2a6eea9afd11982cc17486782",
       "lane": "shared"
     },
     "LeanLandauDerivation": {
       "path": "Derivations/LeanLandauDerivation",
-      "commit": "83b269dfb5469a6f4aa5e382cad78e07cacc17d2",
+      "commit": "e8413e474431562bd5a2bd05f4eacb6b6283ddb1",
       "lane": "shared"
     },
     "LeanGoldstoneDerivation": {
       "path": "Derivations/LeanGoldstoneDerivation",
-      "commit": "f09d589af3185a4defd0c603f5ddede08e913eb8",
+      "commit": "6b3ab6b9c747613d04ad975720037104b0a19b0e",
       "lane": "shared"
     },
     "LeanBesselDerivation": {
       "path": "Derivations/LeanBesselDerivation",
-      "commit": "b3cbbbfee6da54145a03f5d0b6a79b3c09a29722",
+      "commit": "05a74dc6c1625e834cf92087fb8d77d64c744694",
       "lane": "shared"
     }
   },
@@ -325,7 +325,8 @@
     "LeanMaxwellDerivation": [
       "8ba1c40fa36fa88d01a8c658680f2f33d920c64f",
       "d449d19b82332a442e2d974a8455f0fb38c575c5",
-      "880d86a25bf6af6e7746e4ba72f451f371d12b4a"
+      "880d86a25bf6af6e7746e4ba72f451f371d12b4a",
+      "fbf44950579a604367eb020520e65dd03b62cf77"
     ],
     "LeanPauliDerivation": [
       "4d6ca526f85882fa2899958dbd1c8ad18bd9f071",
@@ -373,10 +374,21 @@
       "049346ea26f5c6586df445a10e1ab30d898239d9"
     ],
     "LeanSchrodingerPoissonDerivation": [
-      "c3f32afee05230e9efe7eefd585f81a0fec39e6e"
+      "c3f32afee05230e9efe7eefd585f81a0fec39e6e",
+      "7c2a706c62d2556b2d981471bea23f2f3c3837eb"
     ],
     "LeanTalbotDerivation": [
       "1a747f09e381de0f6479f3cd3bbd06c3958e70e8"
+    ],
+    "LeanSchrodingerDerivation": [
+      "26a7fdf43bffd103690571b182a1311c12757060",
+      "27c3d0b032cb0b7c6a372ef8279217545df042cf"
+    ],
+    "LeanRedShiftDerivation": [
+      "7a3df8881670cc77863dac6bbc0edf25d2ff9031"
+    ],
+    "LeanMuonDerivation": [
+      "c6130102ad4aa19314812ea0788d842e3fe1b922"
     ]
   }
 }

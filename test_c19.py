@@ -180,6 +180,57 @@ class Publication(unittest.TestCase):
             with self.assertRaises(ValueError):
                 p.lean_path(path)
 
+    def test_historical_publication_uses_frozen_lock_after_active_upgrade(self):
+        import publication as p
+        historic_lean = "leanprover/lean4:v4.36.0"
+        historic_mathlib = "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            build = root / "publication-build"
+            build.mkdir()
+            (build / "lean-toolchain").write_text(historic_lean + "\n", encoding="utf8")
+            manifest = {"packages": [{"name": "mathlib", "type": "git",
+                                     "rev": historic_mathlib, "inputRev": historic_mathlib}]}
+            (build / "lake-manifest.json").write_text(json.dumps(manifest), encoding="utf8")
+            projects = {f"Project{i}": f"Owner{i}" for i in range(9)}
+            historic = {"projects": {owner: f"{i:040x}"
+                                     for i, owner in enumerate(projects.values(), 1)}}
+            (root / "publication.json").write_text(json.dumps(projects), encoding="utf8")
+            for project, name in projects.items():
+                owner = root / name / "publication"
+                owner.mkdir(parents=True)
+                spec = dict(repository=name, project=project, toolchain=historic_lean,
+                            mathlib=historic_mathlib)
+                (owner / "sources.json").write_text(json.dumps(spec), encoding="utf8")
+
+            with patch.object(c19, "HERE", root), \
+                    patch.object(c19, "PROJECTS", dict.fromkeys(projects.values())), \
+                    patch.object(c19, "HISTORICAL", historic), \
+                    patch.object(c19, "dependency", side_effect=lambda name, rev: root / name), \
+                    patch.object(c19, "check_pin"), \
+                    patch.dict(c19.LOCK, {"lean": "leanprover/lean4:v4.37.0",
+                                         "mathlib": "b19a33db3379b26e9dd8e640ee93c4f0548fca0a"}):
+                self.assertEqual(len(list(p.plans())), 9)
+                wrong = root / projects["Project0"] / "publication/sources.json"
+                spec = json.loads(wrong.read_text())
+                for field, value in (("toolchain", c19.LOCK["lean"]),
+                                     ("mathlib", c19.LOCK["mathlib"])):
+                    changed = dict(spec, **{field: value})
+                    wrong.write_text(json.dumps(changed), encoding="utf8")
+                    with self.assertRaises(ValueError):
+                        list(p.plans())
+                wrong.write_text(json.dumps(spec), encoding="utf8")
+                self.assertEqual(len(list(p.plans())), 9)
+                manifest["packages"][0]["inputRev"] = "main"
+                (build / "lake-manifest.json").write_text(json.dumps(manifest), encoding="utf8")
+                with self.assertRaises(ValueError):
+                    list(p.plans())
+                manifest["packages"][0]["inputRev"] = historic_mathlib
+                manifest["packages"].append(dict(manifest["packages"][0]))
+                (build / "lake-manifest.json").write_text(json.dumps(manifest), encoding="utf8")
+                with self.assertRaises(ValueError):
+                    list(p.plans())
+
     def test_reconstruction(self):
         import publication as p
         with TemporaryDirectory() as tmp:

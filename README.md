@@ -54,9 +54,8 @@ python Workspace/c19.py compare
 
 The clone command checks out pinned commits with detached HEADs. It leaves
 existing directories alone and reports drift. Create a topic branch before
-editing. The shared lane targets Lean 4.36.0 and Mathlib
-`fc4f59e577feb1a4956671bc04ac18aaaf8cd842`. The reference for the toolchain
-is recorded in projects.json. Use a clean commit for each dependency.
+editing. The exact Lean toolchain and Mathlib revision for the active shared
+lane are recorded in `projects.json`. Use a clean commit for each dependency.
 The CLI checks out no LeanPool repository. For downstream LeanPool work, configure
 one existing shared checkout with `c19.py leanpool configure --pool PATH`,
 then use `c19.py leanpool status`, `run` and `precheck` (see [handoff](LEANPOOL.md)).
@@ -109,6 +108,21 @@ before linking. The checked-out parent supplies the local package in each
 Bridge or Packets manifest. Both `doctor` and `link` check the separate
 pins. Any other revision or dirty dependency fails verification.
 
+The Lean 4.37.0 migration uses the same active toolchain and Mathlib lock across
+all shared projects. The separately reviewed Maxwell and Schrödinger root
+revisions remain source-only dependency pins for consumers that depend on
+those exact roots; their later companion-package metadata leaves the root
+sources unchanged. Existing historical dependency pins remain available for
+review and publication reconstruction. The four external submission lanes and
+the empty placeholder retain their original pins.
+
+The registered Langlands snapshot is a compatible port of the previously
+reviewed stable research snapshot, not a migration or replacement of the
+newer active owner research branch. The public discovery view follows the
+repository's current default branch; the pinned view follows this registry.
+The immutable research register, original inventory and archived paper
+source links continue to identify their original reviewed versions.
+
 Run these commands from the workspace parent after the setup above.
 
 ```sh
@@ -122,9 +136,8 @@ python Workspace/c19.py verify LeanLorentzInvariance
 ```
 
 These checks include both bridge packages, both packet packages and the
-aperture and material pickup audits. Dark Energy uses the shared Lean
-4.36.0/Mathlib lock for the active port; its original V1 environment is
-archived in the owner repository. Verify V1 and the action bridge using
+aperture and material pickup audits. Dark Energy uses the active shared Lean
+and Mathlib lock; its original V1 environment is archived in the owner repository. Verify V1 and the action bridge using
 the same shared cache, not another dependency installation:
 
 ```sh

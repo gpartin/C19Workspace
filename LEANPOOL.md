@@ -111,7 +111,11 @@ registry pins before opening the next PR. Keep historical evidence pins intact.
 The archived nine-project publication and its inventory remain pinned by
 historical_pins.json. The current registry can advance while the original
 publication evidence remains immutable. To reconstruct the historical edition
-use the explicit historical dependency checkouts. For current PRs, begin with
+use the explicit historical dependency checkouts. Its source specifications are
+validated against the frozen `publication-build/lean-toolchain` and
+`publication-build/lake-manifest.json`, not the active shared lock. Build that
+edition separately on its recorded toolchain if a historical replay is needed;
+do not repin or overwrite its archived sources. For current PRs, begin with
 fresh official LeanPool main and submit incremental owner-source changes;
 never regenerate today's port from the archived edition.diff snapshots.
 
