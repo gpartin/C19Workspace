@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "checked_utc": "2026-12-31T19:58:03.269951+00:00",
+  "checked_utc": "2026-12-31T20:53:23.954890+00:00",
   "description": "One entry per Zenodo concept DOI family. The latest verified version DOI identifies an immutable preprint edition. Source pins identify the edition only where verified; missing pins are explicit. Review status concerns paper maintenance, not empirical validation or peer review.",
   "papers": [
     {
@@ -914,8 +914,8 @@
         "JeansInstability.tex": "md5:b91b009b2fc143f5aa3f71a0c3173d51",
         "JeansInstability-illustration.png": "md5:9138b6a32ee85ee22a745719a4786eb1"
       },
-      "review_status": "submitted_not_accepted",
-      "review_note": "First-edition preprint published and independently verified December 29, 2026, while LeanPool #1766 remained open and unmerged. Exact submitted formal source: https://github.com/gpartin/lean-pool/tree/f7a588107f7ea4542ffb797bfe828a2b608f0020. A common occupied periodic native history gives distinct growing and bounded oscillating first-variation density and regulator witnesses, a unique positive static cutoff under admissibility, and resolved cold-wave quartic dispersion. No nonlinear collapse or empirical physical Jeans scale. Website research note and paper landing published, with review pending explicitly preserved.",
+      "review_status": "current",
+      "review_note": "LeanPool PR #1766 merged 2026-12-31T20:45:01Z (merge 76222498eba0d6e26190e2a8743d9516378e78f7, exact accepted head f7a588107f7ea4542ffb797bfe828a2b608f0020). The first-edition preprint was archived December 29 while the submission was open; original owner source pin, DOI, version, license, dates and all three file checksums remain unchanged and verified against public Zenodo on December 31. Scope of the principal accepted theorems is unchanged; no new paper edition required. Scoped Lean 4.37.0 owner parity backport is https://github.com/gpartin/LeanJeansDerivation/tree/61ad8c810021cb9d1bb1510dcc74e58255713336 (owner PR #3). Vasily Ilin clarified the literature reference (J. T. Mendonça alone, equation (20), DOI 10.1088/1367-2630/ab0045) and refactored real-cutoff and live density/force derivations into reusable helpers; the immutable manuscript has a bibliographic erratum in the owner archive README. Growing and bounded first-variation witnesses on a prepared polarized occupied orbit, unique real growing-mode cutoff and resolved cold-wave dispersion, not nonlinear collapse or empirical calibration. Formal acceptance is not journal peer review or empirical verification.",
       "source_pin_status": "verified",
       "prior_versions": []
     },
@@ -940,8 +940,8 @@
         "AiryWavePackets.tex": "md5:9ec19ea66d6f3ce2149d302ac31d422b",
         "AiryWavePackets-illustration.png": "md5:b0b1623a31d7ca00c6550c7c91412757"
       },
-      "review_status": "submitted_not_accepted",
-      "review_note": "First-edition preprint published and independently verified December 29, 2026, while LeanPool #1768 remained open and unmerged. Exact submitted formal source: https://github.com/gpartin/lean-pool/tree/f6d88ac18c3239cdce83b8aefd25cec467280fed. A constructed smooth finite-aperture free transverse packet has exact stationary intensity center and a three-tick detector scan witness whose maximizing sites have positive coordinate second difference. No force-free particle acceleration, arbitrary nonlinear dynamics or measured parabola. Website research note and paper landing published, with review pending explicitly preserved.",
+      "review_status": "current",
+      "review_note": "LeanPool PR #1768 merged 2026-12-31T20:45:01Z (merge da266647343fef24afa636adace7e0e2ff1b2c6f, exact accepted head f6d88ac18c3239cdce83b8aefd25cec467280fed). The first-edition preprint was archived December 29 while the submission was open; original owner source pin, DOI, version, license, dates and all three file checksums remain unchanged and verified against public Zenodo on December 31. Scope of the principal accepted theorems is unchanged; no new paper edition required. Scoped Lean 4.37.0 owner parity backport is https://github.com/gpartin/LeanAiryDerivation/tree/1806f8a60fec984077902b668d028f8deccafd57 (owner PR #4). Vasily Ilin simplified the existing kernel_real_zero proof without changing its statement. The fixed-center free transverse packet and exact three-tick scan maxima witness remain unchanged; no physical material acceleration or measured experiment. Formal acceptance is not journal peer review or empirical verification.",
       "source_pin_status": "verified",
       "prior_versions": []
     },
