@@ -599,9 +599,9 @@ Separate arithmetic project. Its questions do not assert a physical result.
 
 ## LeanRydbergDerivation
 
-[Reviewed revision 6e32736f0](https://github.com/gpartin/LeanRydbergDerivation/tree/6e32736f0125c0c8e52f6a223a834a880038a885)
+[Reviewed revision effacd500](https://github.com/gpartin/LeanRydbergDerivation/tree/effacd500f5c7681355be5c8feb239b90fd2bae0)
 
-Public owner research, no matching LeanPool submission or acceptance located at review. Exact native coupled transverse tangent and scalar radial reference ratio one quarter; full native bound-state and spectral convergence for one nonuniform occupied source remain open.
+LeanPool #1762 accepted. For every positive slow-time duration, two prepared radial modes share one exact quiet weak-source history; each binding-scaled live phase-frequency limit is established, then the second-to-first ratio tends to 1/4. The coupled transverse first variation retains the regulator phase correction. No full hydrogen spectrum, physical absolute frequencies, fixed-strength stationary eigenstates, nonlinear self-binding or empirical validation.
 
 ## LeanSchrodingerDerivation
 
@@ -651,9 +651,9 @@ Public owner proof. Fixed finite Fourier weights in the unit band mimic twice th
 
 ## LeanTalbotDerivation
 
-[Reviewed revision 13df2c979](https://github.com/gpartin/LeanTalbotDerivation/tree/13df2c97943ed614514273b3843d0419ac47c068)
+[Reviewed revision 8d4207b2d](https://github.com/gpartin/LeanTalbotDerivation/tree/8d4207b2ddb76cebbaeab5f212e5cb91b6366a2d)
 
-Public owner project; no matching LeanPool submission or acceptance located at review. Exact limiting rational-time Gauss-sum translation and actual-tick finite-band error bounds at a fixed stable step along a cube axis; not exact general finite-spacing revivals.
+LeanPool #1764 accepted. A fixed finite scalar Fourier band on the stable free positive-frequency transverse branch has rational-time Gauss-weight translations, exact reduced-denominator support and eight weighted quarter-revival translates in three dimensions. The carrier-removed amplitude at committed ticks tracks the sampled limiting profile with quadratic grid error on sufficiently fine grids uniformly on bounded forward slow-time intervals. Not exact general finite-grid revival, nonlinear dynamics or empirical validation.
 
 ## LeanTeleportationDerivation
 

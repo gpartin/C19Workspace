@@ -41,8 +41,8 @@
     "LeanQuantumRecurrenceDerivation": "v40.5 · quantitative finite periodic recurrence, exact eight-tick revival, infinite-lattice dephasing and fixed-window convergence",
     "LeanWignerDerivation": "V3.7 C19 free transverse periodic Wigner transport and interference",
     "LeanFeynmanKacDerivation": "C19 finite periodic imaginary-time Feynman-Kac path formula",
-    "LeanTalbotDerivation": "V3.7 C19 free periodic matter-wave fractional Talbot revivals",
-    "LeanRydbergDerivation": "V3.7 C19 coupled transverse probe and scalar radial Rydberg control",
+    "LeanTalbotDerivation": "Carrier-removed finite-band rational Talbot profiles and committed-tick quadratic grid error",
+    "LeanRydbergDerivation": "Prepared live radial binding frequencies on one exact quiet weak-source history",
     "LeanMoshinskyDerivation": "v40.5 · finite-aperture Fresnel diffraction and moving-front uniform native tick observations",
     "LeanSuperoscillationDerivation": "v40.5 · free transverse superoscillations at committed ticks with a strict spectrum and normalized intensity bounds",
     "LeanJeansDerivation": "v40.5 · occupied live density ripples, a real growing branch and cold-wave Jeans dispersion",
@@ -1883,12 +1883,12 @@
       "note": "Public owner project; no matching LeanPool submission or acceptance located at review. Finite periodic leading free transverse Schrödinger generator and an externally declared bounded nonnegative static killing potential; not an interacting electron trajectory or evolving potential."
     },
     "LeanTalbotDerivation": {
-      "rev": "13df2c97943ed614514273b3843d0419ac47c068",
-      "note": "Public owner project; no matching LeanPool submission or acceptance located at review. Exact limiting rational-time Gauss-sum translation and actual-tick finite-band error bounds at a fixed stable step along a cube axis; not exact general finite-spacing revivals."
+      "rev": "8d4207b2ddb76cebbaeab5f212e5cb91b6366a2d",
+      "note": "LeanPool #1764 accepted. A fixed finite scalar Fourier band on the stable free positive-frequency transverse branch has rational-time Gauss-weight translations, exact reduced-denominator support and eight weighted quarter-revival translates in three dimensions. The carrier-removed amplitude at committed ticks tracks the sampled limiting profile with quadratic grid error on sufficiently fine grids uniformly on bounded forward slow-time intervals. Not exact general finite-grid revival, nonlinear dynamics or empirical validation."
     },
     "LeanRydbergDerivation": {
-      "rev": "6e32736f0125c0c8e52f6a223a834a880038a885",
-      "note": "Public owner research, no matching LeanPool submission or acceptance located at review. Exact native coupled transverse tangent and scalar radial reference ratio one quarter; full native bound-state and spectral convergence for one nonuniform occupied source remain open."
+      "rev": "effacd500f5c7681355be5c8feb239b90fd2bae0",
+      "note": "LeanPool #1762 accepted. For every positive slow-time duration, two prepared radial modes share one exact quiet weak-source history; each binding-scaled live phase-frequency limit is established, then the second-to-first ratio tends to 1/4. The coupled transverse first variation retains the regulator phase correction. No full hydrogen spectrum, physical absolute frequencies, fixed-strength stationary eigenstates, nonlinear self-binding or empirical validation."
     },
     "LeanMoshinskyDerivation": {
       "rev": "7377f0b6339c162465942cb3a3fd36e4ec5dd297",

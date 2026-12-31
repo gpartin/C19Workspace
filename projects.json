@@ -225,12 +225,12 @@
     },
     "LeanTalbotDerivation": {
       "path": "Derivations/LeanTalbotDerivation",
-      "commit": "1ff10d20360f9b26996eded7651bb37e2ed1c18b",
+      "commit": "8d4207b2ddb76cebbaeab5f212e5cb91b6366a2d",
       "lane": "shared"
     },
     "LeanRydbergDerivation": {
       "path": "Derivations/LeanRydbergDerivation",
-      "commit": "344c81e3d24f27f02924df65f548d7623cec8285",
+      "commit": "effacd500f5c7681355be5c8feb239b90fd2bae0",
       "lane": "shared"
     },
     "LeanMoshinskyDerivation": {
