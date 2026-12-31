@@ -457,11 +457,11 @@ Accepted LeanPool #1619 and verified owner backport: exact finite-site phase-spa
 
 ## LeanMadelungDerivation
 
-[Reviewed revision 738a20466](https://github.com/gpartin/LeanMadelungDerivation/tree/738a2046639deb1de31cc2fbbf0a5e3654f19dd0)
+[Reviewed revision 3449eec58](https://github.com/gpartin/LeanMadelungDerivation/tree/3449eec58b281509d9b4384b0c2e47199478b1de)
 
-The exact polarized native bond-current balance retains both live action forces. Its charge-moment identity uses finite matter propagation. Continuum stress and force identification remain open.
+LeanPool #1806 accepted. The exact native signed phase-current moment balance retains both live action forces; smooth weak-envelope polynomial quantum stress and reciprocal regulator force combine with one prepared axially boosted Choquard reference on a fixed slow-time window. Both joint field and directed-bond errors are bounded. General differentiated live momentum convergence, physical clock/ruler calibration and empirical validation are outside scope.
 
-- [MADELUNG-LIVE-STRESS](https://github.com/gpartin/LeanMadelungDerivation/blob/738a2046639deb1de31cc2fbbf0a5e3654f19dd0/STAGES.md) · Tracked · **Does the exact live polarized matter-current balance yield the Madelung stress and Poisson force in a controlled slow-time limit?**
+- [MADELUNG-LIVE-STRESS](https://github.com/gpartin/LeanMadelungDerivation/blob/3449eec58b281509d9b4384b0c2e47199478b1de/STAGES.md) · Tracked · **Does the exact live polarized matter-current balance yield the Madelung stress and Poisson force in a controlled slow-time limit?**
   Derive the stress and regulator force from the same histories, and identify the continuum density and flux with quantitative bounds.
 
 ## LeanMaxwellDerivation

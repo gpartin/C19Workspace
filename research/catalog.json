@@ -36,7 +36,7 @@
     "LeanTunnelingDerivation": "v40.5 · action-derived planar profile and finite transmission",
     "LeanRadiationPressureDerivation": "v40.5 · first material recoil under a Maxwell carrier pulse",
     "LeanSchrodingerPoissonDerivation": "v40.5: live coupled residuals, static Green response, and nonvanishing standing Schrödinger-Poisson convergence",
-    "LeanMadelungDerivation": "v40.5 · native live matter-current momentum and weak charge moments",
+    "LeanMadelungDerivation": "Exact polarized native momentum, smooth-envelope Madelung stress, and one controlled moving Choquard profile",
     "LeanQuantumSpeedLimitDerivation": "v40.5 · sharp four-tick periodic free transverse Mandelstam–Tamm limit, fixed-step resonance, and separate live two-field orbit",
     "LeanQuantumRecurrenceDerivation": "v40.5 · quantitative finite periodic recurrence, exact eight-tick revival, infinite-lattice dephasing and fixed-window convergence",
     "LeanWignerDerivation": "V3.7 C19 free transverse periodic Wigner transport and interference",
@@ -1863,8 +1863,8 @@
       "note": "Exact periodic C19 action and Hamiltonian inversion symmetry is a control. No native chiral weak current, parity-breaking selected state, mediator or physical coupling is derived."
     },
     "LeanMadelungDerivation": {
-      "rev": "738a2046639deb1de31cc2fbbf0a5e3654f19dd0",
-      "note": "The exact polarized native bond-current balance retains both live action forces. Its charge-moment identity uses finite matter propagation. Continuum stress and force identification remain open."
+      "rev": "3449eec58b281509d9b4384b0c2e47199478b1de",
+      "note": "LeanPool #1806 accepted. The exact native signed phase-current moment balance retains both live action forces; smooth weak-envelope polynomial quantum stress and reciprocal regulator force combine with one prepared axially boosted Choquard reference on a fixed slow-time window. Both joint field and directed-bond errors are bounded. General differentiated live momentum convergence, physical clock/ruler calibration and empirical validation are outside scope."
     },
     "LeanQuantumSpeedLimitDerivation": {
       "rev": "be0a2a6d3b591b20b37a5423a0f9c8b8323d4862",

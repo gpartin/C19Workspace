@@ -200,7 +200,7 @@
     },
     "LeanMadelungDerivation": {
       "path": "Derivations/LeanMadelungDerivation",
-      "commit": "3983d0db4b8e389d53458577f6e453e71526ac9e",
+      "commit": "3449eec58b281509d9b4384b0c2e47199478b1de",
       "lane": "shared"
     },
     "LeanQuantumSpeedLimitDerivation": {
