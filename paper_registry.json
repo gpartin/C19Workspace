@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "checked_utc": "2026-12-31T15:29:28.998620+00:00",
+  "checked_utc": "2026-12-31T19:58:03.269951+00:00",
   "description": "One entry per Zenodo concept DOI family. The latest verified version DOI identifies an immutable preprint edition. Source pins identify the edition only where verified; missing pins are explicit. Review status concerns paper maintenance, not empirical validation or peer review.",
   "papers": [
     {
@@ -1132,6 +1132,33 @@
       },
       "review_status": "owner_verified_not_submitted",
       "review_note": "Exact public owner proof and preprint verified; no LeanPool submission. Lean 4.37.0 hosted owner audit: https://github.com/gpartin/LeanWardIdentityDerivation/actions/runs/52988856483. Classical complete native force covariance under independent global phases, prepared occupied force-defect zero directional derivatives and distinct gapless mixtures from previously certified spectral branches. No quantum Ward-Takahashi identity, dynamically selected background, full Frechet Hessian or physical validation. Exact archive: https://github.com/gpartin/LeanWardIdentityDerivation/tree/fc4d5e19acc68f963097e2d848cecc1a9e92c957/paper.",
+      "source_pin_status": "verified",
+      "prior_versions": []
+    },
+    {
+      "repositories": [
+        "LeanMadelungDerivation"
+      ],
+      "title": "Madelung Stress and Live Choquard Profile Tracking from a Reciprocal Cubic Lattice: Exact native momentum, smooth-envelope stress, and one controlled moving witness in Lean 4",
+      "concept_doi": "10.5281/zenodo.25846271",
+      "version_doi": "10.5281/zenodo.25846272",
+      "version": "1.0",
+      "license": "cc-by-nc-nd-4.0",
+      "publication_date": "2026-12-31",
+      "source_pins": [
+        "https://github.com/gpartin/LeanMadelungDerivation/tree/6bccaa6d2096b5b45ddb7fbe34dbb6535e8d8635",
+        "https://github.com/gpartin/LeanMadelungDerivation/tree/3673194d754bcb7e626782961af8de2616bb160d"
+      ],
+      "leanpool_references": [
+        "https://github.com/LeanPool/lean-pool/pull/1806"
+      ],
+      "file_checksums": {
+        "Madelung-v1.pdf": "md5:147b1bb8470b274eb0c770e3ff4bd3b4",
+        "Madelung-v1.tex": "md5:e5df8c312b98e847dec24d29528413b0",
+        "Madelung-illustration.png": "md5:316c51ed0564841e7671eadb6146559d"
+      },
+      "review_status": "submitted_not_accepted",
+      "review_note": "Exact public owner proof and preprint verified December 31, 2026. LeanPool #1806 exact submitted source 8ad35e73e2378d4f6959b2a3f04b053636bf3c17 passed the displayed local and hosted checks; open at manuscript finalization. Lean 4.37.0 hosted owner audit https://github.com/gpartin/LeanMadelungDerivation/actions/runs/52918010773. Exact live native signed phase-current moment balance, smooth weak-envelope polynomial quantum stress and regulator force with reciprocal Poisson source, and one prepared axially boosted Choquard reference with controlled joint field and bond convergence. General differentiated live momentum convergence, measured clock and ruler calibration and empirical validation remain open. Exact archive: https://github.com/gpartin/LeanMadelungDerivation/tree/3673194d754bcb7e626782961af8de2616bb160d/paper.",
       "source_pin_status": "verified",
       "prior_versions": []
     }
