@@ -1,8 +1,8 @@
 # Research questions across C19 repositories
 
-Reviewed 58 repositories. The register contains **38 tracked questions** and **60 possible extensions**.
+Reviewed 59 repositories. The register contains **39 tracked questions** and **60 possible extensions**.
 
-**13 answered in scope, 18 partial, 67 without a reviewed application here.** The categories below describe how each question entered the register. The proof links describe progress on the pinned revisions. An entry without a proof link means the review has no linked application. Search results alone never close an item.
+**13 answered in scope, 18 partial, 68 without a reviewed application here.** The categories below describe how each question entered the register. The proof links describe progress on the pinned revisions. An entry without a proof link means the review has no linked application. Search results alone never close an item.
 
 Links record the reviewed revisions. The [live workflow](https://github.com/gpartin/C19Workspace/actions/workflows/discovery.yml) searches current public branches, including additional owner questions in research-needs.json. Matches require review. To revise this list, edit [the catalog](research/catalog.json) and run `python -m research.inventory`.
 
@@ -29,6 +29,7 @@ Links record the reviewed revisions. The [live workflow](https://github.com/gpar
 | [leanheisenbergderivation](#leanheisenbergderivation) | 1 | 0 |
 | [LeanHiggsDerivation](#leanhiggsderivation) | 1 | 0 |
 | [LeanHiggsSelfCouplingDerivation](#leanhiggsselfcouplingderivation) | 0 | 0 |
+| [LeanHuygensDerivation](#leanhuygensderivation) | 1 | 0 |
 | [LeanJeansDerivation](#leanjeansderivation) | 0 | 0 |
 | [LeanKleinGordonDerivation](#leankleingordonderivation) | 1 | 6 |
 | [LeanKleinGordonLax](#leankleingordonlax) | 0 | 0 |
@@ -305,6 +306,15 @@ Uniform C19 vacuum and scalar-sector diagnostics. Electroweak matching open.
 [Reviewed revision 451d833f6](https://github.com/gpartin/LeanHiggsSelfCouplingDerivation/tree/451d833f671b8da36f9ec0a478998ca0e468c33c)
 
 Placeholder. No published proof or research plan to index.
+
+## LeanHuygensDerivation
+
+[Reviewed revision 219d1dc9f](https://github.com/gpartin/LeanHuygensDerivation/tree/219d1dc9f8f1cc9a87b58d231a9fa19f8edc56ed)
+
+The C19 bond-geometry scalar link stencil has a compiled local-neighborhood theorem. No action-to-localized-wave bridge, retarded kernel convergence or sharp Huygens support result is yet proved.
+
+- [HUYGENS-SHARP](https://github.com/gpartin/LeanHuygensDerivation/blob/219d1dc9f8f1cc9a87b58d231a9fa19f8edc56ed/PLAN.md) · Tracked · **Does a localized massless sector of the exact V3.7 action converge to the sharp three-dimensional Huygens wavefront at fixed measured scale?**
+  Native C19 neighborhood locality is proved. An action-derived localized massless kernel, fixed-scale convergence and the sharp continuum shell theorem are still open.
 
 ## LeanJeansDerivation
 
