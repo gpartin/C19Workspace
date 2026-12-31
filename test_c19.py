@@ -281,5 +281,131 @@ class Publication(unittest.TestCase):
             self.assertIn("equal", csv.read_text())
 
 
+class ResearchPreflight(unittest.TestCase):
+    def setUp(self):
+        import research_preflight as guard
+        self.guard = guard
+        self.temp = TemporaryDirectory()
+        self.addCleanup(self.temp.cleanup)
+        self.root = Path(self.temp.name)
+        self.owner = "LeanBesselDerivation"
+        self.checkout = self.root / self.owner
+        self.checkout.mkdir()
+        self.cache = self.root / "shared"
+        self.mathlib = self.cache / "mathlib"
+        (self.mathlib / ".lake/build/lib/lean").mkdir(parents=True)
+        (self.mathlib / ".lake/build/lib/lean/Mathlib.olean").write_bytes(b"fixture")
+        (self.checkout / "lean-toolchain").write_text(c19.LOCK["lean"])
+        self.dep = dict(name="mathlib", scope="leanprover-community", inherited=False,
+                        rev=c19.LOCK["mathlib"], type="git",
+                        configFile="lakefile.lean", manifestFile="lake-manifest.json")
+        self.manifest = self.checkout / "lake-manifest.json"
+        self.write_manifest([self.dep])
+        self.pin = patch.object(c19, "check_pin").start()
+        self.addCleanup(patch.stopall)
+        patch.object(c19, "git", return_value=str(self.checkout)).start()
+        self.config = patch.object(guard, "unchanged_config").start()
+
+    def write_manifest(self, packages):
+        self.manifest.write_text(json.dumps(dict(version="1.3.0", packages=packages)))
+
+    def test_same_lock_uses_explicit_shared_mathlib_despite_research_edit(self):
+        (self.checkout / "NewProof.lean").write_text("theorem sample : True := trivial")
+        data = self.guard.preflight(self.owner, self.checkout, self.cache)
+        self.assertEqual(data["packages"][0]["dir"], self.mathlib.resolve().as_posix())
+        self.assertEqual(data["packages"][0]["type"], "path")
+        self.assertEqual(data["packages"][0]["name"], "mathlib")
+        self.config.assert_called_once_with(self.checkout.resolve(), c19.PROJECTS[self.owner]["commit"])
+
+    def test_refuses_mismatched_toolchain(self):
+        (self.checkout / "lean-toolchain").write_text("leanprover/lean4:v4.37.1")
+        with self.assertRaisesRegex(ValueError, "toolchain differs"):
+            self.guard.preflight(self.owner, self.checkout, self.cache)
+
+    def test_refuses_changed_config(self):
+        self.config.side_effect = ValueError("dependency configuration differs")
+        with self.assertRaisesRegex(ValueError, "dependency configuration differs"):
+            self.guard.preflight(self.owner, self.checkout, self.cache)
+
+    def test_refuses_duplicate_local_mathlib(self):
+        (self.checkout / ".lake/packages/mathlib").mkdir(parents=True)
+        with self.assertRaisesRegex(ValueError, "separate local Mathlib"):
+            self.guard.preflight(self.owner, self.checkout, self.cache)
+
+    def test_refuses_missing_compiled_mathlib(self):
+        (self.mathlib / ".lake/build/lib/lean/Mathlib.olean").unlink()
+        with self.assertRaisesRegex(ValueError, "not been built"):
+            self.guard.preflight(self.owner, self.checkout, self.cache)
+
+    def test_refuses_wrong_manifest_pin(self):
+        self.write_manifest([dict(self.dep, rev="0"*40)])
+        with self.assertRaisesRegex(ValueError, "different Mathlib"):
+            self.guard.preflight(self.owner, self.checkout, self.cache)
+
+    def test_refuses_conflicting_existing_overrides(self):
+        f = self.checkout / ".lake/package-overrides.json"
+        f.parent.mkdir()
+        f.write_text(json.dumps({"packages": []}))
+        with self.assertRaisesRegex(ValueError, "existing overrides differ"):
+            self.guard.preflight(self.owner, self.checkout, self.cache)
+
+    def test_missing_compiler_never_invokes_subprocess(self):
+        import os
+        with patch.dict(os.environ, {"ELAN_HOME": str(self.root / "missing"), "ELAN_TOOLCHAIN": ""}), \
+                patch.object(self.guard.subprocess, "check_output") as invoke:
+            with self.assertRaisesRegex(ValueError, "not installed"):
+                self.guard.installed_compiler()
+            invoke.assert_not_called()
+
+    def test_cli_blocked_does_not_start_lake(self):
+        with patch.object(self.guard, "preflight", side_effect=ValueError("missing cache")), \
+                patch.object(self.guard, "installed_compiler") as compiler, \
+                patch.object(self.guard.subprocess, "run") as invoke:
+            result = self.guard.main([self.owner, "--checkout", str(self.checkout), "--build"])
+            self.assertEqual(result, 1)
+            compiler.assert_not_called()
+            invoke.assert_not_called()
+
+    def test_build_uses_only_exact_lake_and_explicit_overrides(self):
+        lake = self.root / "compiler/bin/lake"
+        wanted = {"packages": [{"name": "mathlib", "dir": str(self.mathlib)}]}
+        with patch.object(self.guard, "preflight", return_value=wanted), \
+                patch.object(self.guard, "installed_compiler", return_value=lake), \
+                patch.object(self.guard.subprocess, "run") as invoke:
+            def check(args, **kwargs):
+                self.assertEqual(args[0], str(lake))
+                self.assertEqual(args[-1], "build")
+                self.assertTrue(args[1].startswith("--packages="))
+                self.assertEqual(json.loads(Path(args[1].split("=",1)[1]).read_text()), wanted)
+                self.assertEqual(kwargs["cwd"], self.checkout.resolve())
+            invoke.side_effect = check
+            result = self.guard.main([self.owner, "--checkout", str(self.checkout), "--build"])
+            self.assertEqual(result, 0)
+            invoke.assert_called_once()
+
+
+class ResearchConfig(unittest.TestCase):
+    def test_exact_pin_allows_source_edit_but_rejects_lock_config_drift(self):
+        import research_preflight as guard
+        with TemporaryDirectory() as tmp:
+            checkout = Path(tmp)
+            files = {"lean-toolchain": b"leanprover/lean4:v4.37.0\n", "lakefile.toml": b"name = \"Example\"\n", "lake-manifest.json": b"{}\n"}
+            for name, data in files.items():
+                (checkout / name).write_bytes(data)
+            (checkout / "NewProof.lean").write_text("theorem example : True := trivial")
+            def read_pinned(args):
+                return files[args[-1].split(":", 1)[1]]
+            with patch.object(c19, "git", return_value="\n".join(files)), \
+                    patch.object(guard.subprocess, "check_output", side_effect=read_pinned):
+                guard.unchanged_config(checkout, "a"*40)
+                (checkout / "lake-manifest.json").write_bytes(b"changed")
+                with self.assertRaisesRegex(ValueError, "differs from the approved pin"):
+                    guard.unchanged_config(checkout, "a"*40)
+                (checkout / "lake-manifest.json").write_bytes(files["lake-manifest.json"])
+                (checkout / "lakefile.lean").write_text("unregistered configuration")
+                with self.assertRaisesRegex(ValueError, "unregistered dependency configuration"):
+                    guard.unchanged_config(checkout, "a"*40)
+
+
 if __name__ == "__main__":
     unittest.main()
