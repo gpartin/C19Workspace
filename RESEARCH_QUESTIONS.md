@@ -1,6 +1,6 @@
 # Research questions across C19 repositories
 
-Reviewed 60 repositories. The register contains **39 tracked questions** and **60 possible extensions**.
+Reviewed 61 repositories. The register contains **39 tracked questions** and **60 possible extensions**.
 
 **13 answered in scope, 18 partial, 68 without a reviewed application here.** The categories below describe how each question entered the register. The proof links describe progress on the pinned revisions. An entry without a proof link means the review has no linked application. Search results alone never close an item.
 
@@ -22,6 +22,7 @@ Links record the reviewed revisions. The [live workflow](https://github.com/gpar
 | [LeanDiracDerivation](#leandiracderivation) | 1 | 8 |
 | [LeanEhrenfestDerivation](#leanehrenfestderivation) | 0 | 0 |
 | [LeanFeynmanKacDerivation](#leanfeynmankacderivation) | 0 | 0 |
+| [LeanFluidComponentsDerivation](#leanfluidcomponentsderivation) | 0 | 0 |
 | [LeanGaugeDerivation](#leangaugederivation) | 1 | 4 |
 | [LeanGoldstoneDerivation](#leangoldstonederivation) | 0 | 0 |
 | [LeanGouyDerivation](#leangouyderivation) | 0 | 0 |
@@ -236,6 +237,12 @@ Covers exact free transverse packet drift, conserved bond momentum, a quantitati
 [Reviewed revision 94ceba32c](https://github.com/gpartin/LeanFeynmanKacDerivation/tree/94ceba32c656abc6a5eefeb2f55401c21e5a5558)
 
 Public owner project; no matching LeanPool submission or acceptance located at review. Finite periodic leading free transverse Schrödinger generator and an externally declared bounded nonnegative static killing potential; not an interacting electron trajectory or evolving potential.
+
+## LeanFluidComponentsDerivation
+
+[Reviewed revision 2a1d7a337](https://github.com/gpartin/LeanFluidComponentsDerivation/tree/2a1d7a337c379a872947152558e320828428e17d)
+
+Experimental source-only scaffold at the exact published MIT revision (Lean 4.37.0, Mathlib b19a33db3379b26e9dd8e640ee93c4f0548fca0a, Core 0604380407f4bf6806e378802ae226bcc0826383). The public root imports a Geometry module not present in this revision and no hosted verification run exists. The plan targets native density, momentum, stress and viscosity readouts; no derived viscosity, general fluid closure or Navier-Stokes proof is established. Discovery indexes source only; do not promote this scaffold to a verified shared dependency.
 
 ## LeanGaugeDerivation
 
