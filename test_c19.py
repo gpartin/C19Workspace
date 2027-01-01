@@ -426,6 +426,43 @@ class ResearchPreflight(unittest.TestCase):
             invoke.assert_called_once()
 
 
+class ResearchPreflightCLI(unittest.TestCase):
+    def invoke(self, *args):
+        # Exercise the actual script process, not main() imported by the
+        # existing mocked unit tests. A missing CLI entrypoint previously
+        # returned zero without ever parsing input or validating anything.
+        import subprocess
+        import sys
+        script = Path(__file__).with_name("research_preflight.py").resolve()
+        with TemporaryDirectory() as tmp:
+            return subprocess.run(
+                [sys.executable, str(script), *args],
+                cwd=tmp, capture_output=True, text=True, encoding="utf8",
+                timeout=30, check=False,
+            )
+
+    def test_script_help_executes_argument_parser(self):
+        result = self.invoke("--help")
+        self.assertEqual(result.returncode, 0)
+        self.assertIn("usage:", result.stdout)
+        self.assertIn("--checkout", result.stdout)
+        self.assertIn("--build", result.stdout)
+
+    def test_script_missing_owner_returns_argument_failure(self):
+        result = self.invoke()
+        self.assertEqual(result.returncode, 2)
+        self.assertIn("owner", result.stderr)
+        self.assertNotIn("Shared research preflight passed", result.stdout)
+
+    def test_script_unregistered_owner_fails_closed_even_with_build(self):
+        result = self.invoke("__unregistered_research_preflight_test__",
+                             "--checkout", ".", "--build")
+        self.assertEqual(result.returncode, 1)
+        self.assertIn("Local research blocked: owner is not registered in the shared lane",
+                      result.stdout)
+        self.assertNotIn("Shared research preflight passed", result.stdout)
+
+
 class ResearchConfig(unittest.TestCase):
     def test_exact_pin_allows_source_edit_but_rejects_lock_config_drift(self):
         import research_preflight as guard
