@@ -38,6 +38,7 @@
     "LeanRadiationPressureDerivation": "v40.5 · first material recoil under a Maxwell carrier pulse",
     "LeanSchrodingerPoissonDerivation": "v40.5: live coupled residuals, static Green response, and nonvanishing standing Schrödinger-Poisson convergence",
     "LeanMadelungDerivation": "Exact polarized native momentum, smooth-envelope Madelung stress, and one controlled moving Choquard profile",
+    "LeanFluidComponentsDerivation": "Reusable native conservation, spatial stress, pressure and viscosity gates for a later Navier-Stokes derivation; no Navier-Stokes claim",
     "LeanQuantumSpeedLimitDerivation": "v40.5 · sharp four-tick periodic free transverse Mandelstam–Tamm limit, fixed-step resonance, and separate live two-field orbit",
     "LeanQuantumRecurrenceDerivation": "v40.5 · quantitative finite periodic recurrence, exact eight-tick revival, infinite-lattice dephasing and fixed-window convergence",
     "LeanWignerDerivation": "V3.7 C19 free transverse periodic Wigner transport and interference",
@@ -1870,6 +1871,10 @@
     "LeanMadelungDerivation": {
       "rev": "3449eec58b281509d9b4384b0c2e47199478b1de",
       "note": "LeanPool #1806 accepted. The exact native signed phase-current moment balance retains both live action forces; smooth weak-envelope polynomial quantum stress and reciprocal regulator force combine with one prepared axially boosted Choquard reference on a fixed slow-time window. Both joint field and directed-bond errors are bounded. General differentiated live momentum convergence, physical clock/ruler calibration and empirical validation are outside scope."
+    },
+    "LeanFluidComponentsDerivation": {
+      "rev": "c2c3745c6c1beafe5fd4892586de57c0a4eb7a47",
+      "note": "Lean 4.37.0 proof of C19 third/fourth moments and isotropic tensor contraction, full-field finite-region phase-charge balance, and exact live full-vector directed bond-current increment. Spatial mechanical stress, pressure, viscosity and Navier-Stokes closure remain open."
     },
     "LeanQuantumSpeedLimitDerivation": {
       "rev": "be0a2a6d3b591b20b37a5423a0f9c8b8323d4862",
