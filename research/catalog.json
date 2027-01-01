@@ -1912,7 +1912,7 @@
     },
     "LeanKortewegDeVriesDerivation": {
       "rev": "5b42ea3a9e1daedccbb44375c7a79a561541055f",
-      "note": "Owner-verified; LeanPool PR #1811 submitted and under review. Prepared occupied slow acoustic tangent gives signed cubic correction, exact moving-profile residual and frozen-tangent forced energy. The new independent pinned Tau Ceti Lax operator commutator comparison verifies the native limiting harmonic's linearized time generator, with a nonzero witness on the strictly negative cubic branch. This is a linearized Lax identity, not nonlinear KdV convergence, isospectrality or empirical validation."
+      "note": "LeanPool #1811 accepted at immutable merge 1b61bf97895f000d977ee60a4d340301a28adba7. Prepared occupied slow acoustic tangent gives signed cubic correction, positive stationary-current curvature from the mixed moving-profile phase-defect derivative, distinct negative normalized right-moving steepening coefficient, and frozen-tangent forced energy. The independent pinned Tau Ceti Lax operator commutator comparison verifies the native limiting harmonic's linearized time generator after native rescaling, with a nonzero witness on the strictly negative cubic branch. Historical preprint DOI 10.5281/zenodo.25767689 covers the earlier coefficient-and-energy checkpoint; the later Lax identity is in pinned source. No nonlinear KdV convergence, isospectrality, journal peer review or empirical validation."
     },
     "LeanAiryDerivation": {
       "rev": "bf381bb7ee779f41684697808569a62f2b7c6e94",
