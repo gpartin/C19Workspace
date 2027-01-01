@@ -50,7 +50,7 @@
     },
     "LeanWeylLawDerivation": {
       "path": "Derivations/LeanWeylLawDerivation",
-      "commit": "927561b516f6905988c28f7c471de16c9b948f68",
+      "commit": "296b5932d438a7fc647dd6fbf52b5bcbc135e687",
       "lane": "shared"
     },
     "LeanKleinGordonLax": {
