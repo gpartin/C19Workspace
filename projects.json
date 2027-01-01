@@ -203,6 +203,11 @@
       "commit": "3449eec58b281509d9b4384b0c2e47199478b1de",
       "lane": "shared"
     },
+    "LeanFluidComponentsDerivation": {
+      "path": "Derivations/LeanFluidComponentsDerivation",
+      "commit": "1e3ad6de20bd709854457f89bf204029ed3e4d13",
+      "lane": "shared"
+    },
     "LeanQuantumSpeedLimitDerivation": {
       "path": "Derivations/LeanQuantumSpeedLimitDerivation",
       "commit": "7135d81a17b7de38b225460d8df198ad1e6d0669",
@@ -297,14 +302,6 @@
       "path": "Derivations/LeanBesselDerivation",
       "commit": "05a74dc6c1625e834cf92087fb8d77d64c744694",
       "lane": "shared"
-    },
-    "LeanFluidComponentsDerivation": {
-      "path": "Derivations/LeanFluidComponentsDerivation",
-      "commit": "2a1d7a337c379a872947152558e320828428e17d",
-      "lane": "experimental",
-      "toolchain": "leanprover/lean4:v4.37.0",
-      "mathlib": "b19a33db3379b26e9dd8e640ee93c4f0548fca0a",
-      "core": "0604380407f4bf6806e378802ae226bcc0826383"
     },
     "C19DeterministicRuntime": {
       "path": "Experiments/C19DeterministicRuntime",

@@ -240,9 +240,9 @@ Public owner project; no matching LeanPool submission or acceptance located at r
 
 ## LeanFluidComponentsDerivation
 
-[Reviewed revision 2a1d7a337](https://github.com/gpartin/LeanFluidComponentsDerivation/tree/2a1d7a337c379a872947152558e320828428e17d)
+[Reviewed revision 1e3ad6de2](https://github.com/gpartin/LeanFluidComponentsDerivation/tree/1e3ad6de20bd709854457f89bf204029ed3e4d13)
 
-Experimental source-only scaffold at the exact published MIT revision (Lean 4.37.0, Mathlib b19a33db3379b26e9dd8e640ee93c4f0548fca0a, Core 0604380407f4bf6806e378802ae226bcc0826383). The public root imports a Geometry module not present in this revision and no hosted verification run exists. The plan targets native density, momentum, stress and viscosity readouts; no derived viscosity, general fluid closure or Navier-Stokes proof is established. Discovery indexes source only; do not promote this scaffold to a verified shared dependency.
+Lean 4.37.0 proof of C19 third/fourth moments and isotropic tensor contraction, full-field finite-region phase-charge balance, and exact live full-vector directed bond-current and site-local directional moment increments. Spatial mechanical stress, pressure, viscosity and Navier-Stokes closure remain open.
 
 ## LeanGaugeDerivation
 
