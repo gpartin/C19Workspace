@@ -293,7 +293,15 @@ def reviewed_results(mode, rows, needs):
                 need["prior"] = list(dict.fromkeys([hits[0]["id"], *need["prior"]]))
 
 
-def build(mode="local", previous=None, *, pushed=None):
+def build(mode="local", previous=None, *, pushed=None, before_only=False):
+    """Fresh source index; only the local single-goal preflight skips catalog rankings.
+
+    The reduced index is intentionally not publishable as a full dashboard or
+    changes snapshot. Every need, provider, manifest, dirty overlay and reviewed
+    result is still validated and resolved, regardless of the requested goal.
+    """
+    if before_only and (mode != "local" or previous is not None or pushed is not None):
+        raise ValueError("Single-goal preflight requires a fresh local source index")
     rows, modules, projects, register = [], [], {}, {}
     needs = [dict(q) for q in BOOK["needs"]]
     private = LOCAL / "extra-needs.json"
@@ -378,19 +386,20 @@ def build(mode="local", previous=None, *, pushed=None):
         r["change"] = ("new" if r["key"] not in old else "changed" if old[r["key"]] != r["fingerprint"]
                        else "") if previous is not None else ""
         old.pop(r["key"], None)
-    idf = relevance.weights(rows)
+    idf = None if before_only else relevance.weights(rows)
     for need in needs:
         n = need["project"]
         need["url"] = link(n, projects[n]["sha"], need["source"], mode == "local")
         need["prior"] = [i for k in need.get("known", []) for i in names.get(k, []) if rows[i]["project"] == n]
         if len(need["prior"]) != len(need.get("known", [])):
             raise ValueError("Missing or ambiguous prior result for " + need["id"])
-        need["matches"] = rank(rows, need["question"], need["topics"], n, 9, True, True, gap=need["gap"], idf=idf)
-        need["alerts"] = [h for h in rank(rows, need["question"], need["topics"], n,
-                                      len(rows), True, True, only_changed=True, gap=need["gap"], idf=idf) if h["score"] >= 20]
+        if not before_only:
+            need["matches"] = rank(rows, need["question"], need["topics"], n, 9, True, True, gap=need["gap"], idf=idf)
+            need["alerts"] = [h for h in rank(rows, need["question"], need["topics"], n,
+                                        len(rows), True, True, only_changed=True, gap=need["gap"], idf=idf) if h["score"] >= 20]
     reviewed_results(mode, rows, needs)
     for r in rows:
-        del r["_fields"]
+        r.pop("_fields", None)
     return dict(mode=mode, projects=projects, rows=rows, modules=modules, needs=needs,
                 aliases=BOOK["aliases"], duplicates=duplicates(rows), removed=sorted(old))
 

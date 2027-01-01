@@ -48,7 +48,8 @@ def before(d, target, goal, top=6):
         followup = need["local_followup"]
         report += ["", "**Local follow-up**", followup["scope"], followup["limit"], ""]
     known = list(need["prior"] if need else [])
-    for hit in rank(rows, question, tags, gap=gap, idf=idf, limit=len(rows), proofs=True):
+    ranked = rank(rows, question, tags, gap=gap, idf=idf, limit=len(rows), proofs=True)
+    for hit in ranked:
         r = rows[hit["id"]]
         if r["project"] == target and r["id"] not in known:
             known.append(r["id"])
@@ -77,7 +78,7 @@ def before(d, target, goal, top=6):
     if not matches:
         report.append("No external match. Try another formulation.")
     report += ["", "## Counterexamples and scope limits"]
-    negatives = [rows[h["id"]] for h in rank(rows, question, tags, gap=gap, idf=idf, limit=len(rows), proofs=True)
+    negatives = [rows[h["id"]] for h in ranked
                  if rows[h["id"]]["negative"]][:4]
     report.extend([card(d, r) for r in negatives] or ["No indexed obstruction found."])
     report += ["", "## Missing implication", need["gap"] if need else
@@ -172,7 +173,7 @@ def main(argv):
         if not d:
             if args.cached:
                 p.error("No cached snapshot")
-            d = build(args.mode)
+            d = build(args.mode, before_only=(command == "before"))
     if command in ("scan", "dashboard"):
         save_dashboard(d)
         print(len(d["projects"]), "checkouts,", len(d["modules"]), "Lean files,",
@@ -201,6 +202,18 @@ def main(argv):
             text += "\n".join(card(public, public["rows"][hit["id"]]) for hit in hits)
         else:
             text += "\n\nPublic coverage unavailable. Run scan --mode public --refresh when online."
+        # Existing fresh owner scan and registry guard above are unchanged.
+        # Independent discovery is bounded, source-only and explicitly reports unavailable lanes.
+        from research.external import before_section
+        external_need = next((n for n in d["needs"] if n["id"].lower() == args.terms[1].lower()), None)
+        external_query = external_need["question"] if external_need else " ".join(args.terms[1:])
+        external_text, external_evidence = before_section(
+            target, d["projects"].get(target, {}).get("sha"), external_query,
+            args.limit, BASE, LOCAL, PROJECTS,
+            json.loads((BASE / "projects.json").read_text(encoding="utf8")))
+        text += "\n\n" + external_text
+        publish(LOCAL / "preflight" / (target + "-external.json"),
+                json.dumps(external_evidence, ensure_ascii=False, indent=2).encode("utf8"))
         path = LOCAL / "preflight" / (target + ".md")
         publish(path, text.encode())
         print(text, "\n\nSaved", path)
