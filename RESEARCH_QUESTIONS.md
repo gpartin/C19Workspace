@@ -316,12 +316,12 @@ Placeholder. No published proof or research plan to index.
 
 ## LeanHuygensDerivation
 
-[Reviewed revision 731cdcc85](https://github.com/gpartin/LeanHuygensDerivation/tree/731cdcc85663740436dcaed54b805c0372866bf2)
+[Reviewed revision c0dc5f3ae](https://github.com/gpartin/LeanHuygensDerivation/tree/c0dc5f3ae33d86dfdd776c1dd99d0ad0618c60b2)
 
-Compiled theorems establish C19 bond locality, the exact massless transverse χ first variation on a uniform empty-matter reference, retarded tangent impulse cone support, and an order-ε² fixed-momentum spatial-symbol bound. No occupied-background kernel, full fixed-scale convergence or sharp Huygens support result is yet proved.
+Compiled theorems establish C19 bond locality, the exact massless transverse χ first variation on a uniform empty-matter reference, retarded tangent impulse cone support, an order-ε² fixed-momentum spatial-symbol bound, a nonzero finite-spacing interior tail, and an exact occupied rotating reference with matching transverse clock and force coefficients. No occupied localized kernel, fixed-scale convergence or sharp Huygens support result is yet proved.
 
-- [HUYGENS-SHARP](https://github.com/gpartin/LeanHuygensDerivation/blob/731cdcc85663740436dcaed54b805c0372866bf2/PLAN.md) · Tracked · **Does a localized massless sector of the exact V3.7 action converge to the sharp three-dimensional Huygens wavefront at fixed measured scale?**
-  Native C19 locality, exact massless vacuum χ tangent, retarded impulse cone support and fixed-momentum spatial-symbol consistency are proved. An occupied-background kernel, interior-tail estimate, full fixed-scale convergence and sharp continuum shell theorem are still open.
+- [HUYGENS-SHARP](https://github.com/gpartin/LeanHuygensDerivation/blob/c0dc5f3ae33d86dfdd776c1dd99d0ad0618c60b2/PLAN.md) · Tracked · **Does a localized massless sector of the exact V3.7 action converge to the sharp three-dimensional Huygens wavefront at fixed measured scale?**
+  Native locality, vacuum transverse tangent, retarded cone support, fixed-momentum spatial consistency, a finite-spacing interior tail and an exact occupied rotating reference with transverse clock-force match are proved. Occupied localized evolution, full fixed-scale convergence and the sharp continuum shell theorem remain open.
 
 ## LeanJeansDerivation
 
