@@ -1952,6 +1952,55 @@
       "note": "Conditional continuous transverse-ring native tick bound and finite-aperture central cone; a separate explicit nonzero four-direction ring has exact native evolution and finite-aperture causal agreement. A continuous annular preparation, standard J0 profile, longitudinal travel readout, and nonlinear beam closure remain open."
     }
   },
+  "historical_results": [
+    {
+      "id": "DIRAC-ZITTERBEWEGUNG",
+      "project": "LeanDiracDerivation",
+      "name": "Zitterbewegung",
+      "aliases": [
+        "zitterbewegung",
+        "zitterbug",
+        "zitter movement",
+        "trembling motion",
+        "DIRAC-022",
+        "DIRAC-024"
+      ],
+      "status": "Historical owner proofs verified; current-action port and current LeanPool acceptance not yet verified",
+      "scope": "Historical free-continuum rest expectation: normalized coherent positive/negative branches give velocity sqrt(12) cos(38t), angular frequency 38, and position antiderivative amplitude sqrt(12)/38. Pure branches and incoherent or same-sign controls have zero current. The historical projective cycle negates the coherent state after one period and returns it after two; density/current/position return after one period.",
+      "limit": "Not a localized nonlinear electron trajectory, SI measurement, physical spin origin, or proof that time and rotation generators are identical. Historical action DIRAC002_COMPLEX_CHI_BASE_C19_V3 used B=1197, kappa=1/63 and the older quartic well; the exact proof ran on Lean 4.33.1. These results are not automatically current v40.5 or LeanPool results.",
+      "next": "Port/revalidate these exact prior certificates against the unchanged current C19Core action, current native free-Dirac readout and Lean 4.37.0, rather than derive from scratch. Only claim current or accepted status after exact verification.",
+      "sources": [
+        {
+          "rev": "fdf2d84c7f28ab6b6233ba13f0c22e3b92569047",
+          "path": "LeanDirac/Dirac022.lean",
+          "line": 365,
+          "declaration": "LeanDirac.dirac022_action_derived_zitterbewegung",
+          "run": 44420970860
+        },
+        {
+          "rev": "fdf2d84c7f28ab6b6233ba13f0c22e3b92569047",
+          "path": "LeanDirac/Dirac022.lean",
+          "line": 127,
+          "declaration": "LeanDirac.coherent_rest_velocity_cross_term",
+          "run": 44420970860
+        },
+        {
+          "rev": "fdf2d84c7f28ab6b6233ba13f0c22e3b92569047",
+          "path": "LeanDirac/Dirac022.lean",
+          "line": 192,
+          "declaration": "LeanDirac.native_zitter_position_has_velocity_derivative",
+          "run": 44420970860
+        },
+        {
+          "rev": "45e9d4cfc86c7697a433573d3f8b672a9abe4793",
+          "path": "LeanDirac/Dirac024.lean",
+          "line": 260,
+          "declaration": "LeanDirac.dirac024_projective_zitter_spin_cycle",
+          "run": 44440748789
+        }
+      ]
+    }
+  ],
   "reviewed_results": {
     "BELL-CHSH": {
       "path": "LeanBellDerivation.lean",
