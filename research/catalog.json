@@ -43,7 +43,7 @@
     "LeanFeynmanKacDerivation": "C19 finite periodic imaginary-time Feynman-Kac path formula",
     "LeanTalbotDerivation": "Carrier-removed finite-band rational Talbot profiles and committed-tick quadratic grid error",
     "LeanRydbergDerivation": "Prepared live radial binding frequencies on one exact quiet weak-source history",
-    "LeanMoshinskyDerivation": "v40.5 · finite-aperture Fresnel diffraction and moving-front uniform native tick observations",
+    "LeanMoshinskyDerivation": "Native finite-aperture and moving Fresnel diffraction with independent C/S function bridge",
     "LeanSuperoscillationDerivation": "v40.5 · free transverse superoscillations at committed ticks with a strict spectrum and normalized intensity bounds",
     "LeanJeansDerivation": "v40.5 · occupied live density ripples, a real growing branch and cold-wave Jeans dispersion",
     "LeanBogoliubovDerivation": "v40.5 · live acoustic density modes and the near-threshold Bogoliubov dispersion",
@@ -1791,8 +1791,8 @@
       "note": "Submission copy. Follow LeanSchrodingerDerivation for questions."
     },
     "C19Core": {
-      "rev": "256162ba4119650411258c4776638458ad21a481",
-      "note": "Shared definitions and results. Applications are indexed with the derivation that needs them."
+      "rev": "8a93eee2bf11813d8aabc2bec2dac035f96df7a2",
+      "note": "Unchanged V3.7 shared action; audited finite-cube sixth-order Sobolev bound, actual native spring/radial energy estimates and lower-power counterexamples in the sixth-order restoring-well selection extension. Applications remain indexed with the derivation that needs them. The finite-domain results do not force a physical sixth-power selection, prove full infinite-volume completion, or change the published action."
     },
     "LeanMaxwellDerivation": {
       "rev": "880d86a25bf6af6e7746e4ba72f451f371d12b4a",
@@ -1891,8 +1891,8 @@
       "note": "LeanPool #1762 accepted. For every positive slow-time duration, two prepared radial modes share one exact quiet weak-source history; each binding-scaled live phase-frequency limit is established, then the second-to-first ratio tends to 1/4. The coupled transverse first variation retains the regulator phase correction. No full hydrogen spectrum, physical absolute frequencies, fixed-strength stationary eigenstates, nonlinear self-binding or empirical validation."
     },
     "LeanMoshinskyDerivation": {
-      "rev": "7377f0b6339c162465942cb3a3fd36e4ec5dd297",
-      "note": "Public owner proof. A single moving-beam preparation yields a uniform detector-window Fresnel limit and the quarter-intensity front. LeanPool is downstream."
+      "rev": "aee197ad3d3644daf1c0f07f2a841be6f7a9319f",
+      "note": "Owner proof, not a new LeanPool acceptance. Original finite-aperture and moving-front native tick observations now converge to the independently implemented Tau Ceti complex Fresnel C/S functions, with exact oriented integral identity, normalized scale and Gaussian prefactor, and a strictly positive nonzero aperture witness. The fixed preparation works throughout the stated moving window under free transverse first-variation and stable native-step hypotheses. Physical material shutter, nonlinear beam and empirical calibration remain outside scope."
     },
     "LeanSuperoscillationDerivation": {
       "rev": "0590489012965688c780e7a4092c309e71dbf9a5",
@@ -1919,8 +1919,8 @@
       "note": "Published free transverse packet witness: the Airy intensity lobe accelerates at three native observations while the same packet has a stationary intensity center. No interacting electron or nonlinear self-binding claim."
     },
     "LeanBackflowDerivation": {
-      "rev": "295f968139b947175e52c32c5e420bd67a734324",
-      "note": "Published finite periodic free transverse two-mode packet: native right-cut current reverses over a certified 16-tick interval for an open amplitude window. Regional spatial intensity rises on the first tick; native staggered charge has a separate quantitative readout bound."
+      "rev": "1e5c915dce2bcbffa8ea67cf3f7a07f573d7ad5d",
+      "note": "LeanPool #1805 accepted. Periodic free transverse tangent two-mode packet: native matter action derivative assumes StableBand h; weighted time-link phase charge versus slow-root-imaginary-part-over-h scaled spatial intensity bound also assumes 0 <= w <= 1. At fixed specimen step 1/1000000, right-cut transfer is negative and regional staggered phase charge grows through sixteen ticks; weights 799/1000 < w < 801/1000 also have negative current through tick 16 and rising regional spatial intensity at the first tick. No nonlinear finite-amplitude, infinite-line backflow, Born-density or empirical claim."
     },
     "LeanGouyDerivation": {
       "rev": "a6082140987fd584486a8356abcd3ffc55a44de7",

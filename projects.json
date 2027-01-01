@@ -90,7 +90,7 @@
     },
     "C19Core": {
       "path": "Core/C19Core",
-      "commit": "0604380407f4bf6806e378802ae226bcc0826383",
+      "commit": "8a93eee2bf11813d8aabc2bec2dac035f96df7a2",
       "lane": "shared"
     },
     "LeanMaxwellDerivation": {
@@ -235,7 +235,7 @@
     },
     "LeanMoshinskyDerivation": {
       "path": "Derivations/LeanMoshinskyDerivation",
-      "commit": "b2216108de9c5ab2a741c7a01c9ef967cc22c42e",
+      "commit": "aee197ad3d3644daf1c0f07f2a841be6f7a9319f",
       "lane": "shared"
     },
     "LeanSuperoscillationDerivation": {
@@ -270,7 +270,7 @@
     },
     "LeanBackflowDerivation": {
       "path": "Derivations/LeanBackflowDerivation",
-      "commit": "29a60c6c4b05c10163694341b15db3d9414e14c3",
+      "commit": "1e5c915dce2bcbffa8ea67cf3f7a07f573d7ad5d",
       "lane": "shared"
     },
     "LeanGouyDerivation": {
@@ -318,7 +318,8 @@
       "49a92eebe11889fa9c152906d7bf5aa3e10b93ff",
       "08d4e14fc0b26857a08f631224cb58794a5abeae",
       "f7362a7c68a21b913292f2d4fd2f2abb8a95f629",
-      "57b1b5123c87c1682579c48e507bd1827476f6d5"
+      "57b1b5123c87c1682579c48e507bd1827476f6d5",
+      "0604380407f4bf6806e378802ae226bcc0826383"
     ],
     "LeanDiracDerivation": [
       "ea8060a4994a36c8b0f7c457f859759a680bc1de",
@@ -396,7 +397,11 @@
       "7c2a706c62d2556b2d981471bea23f2f3c3837eb"
     ],
     "LeanTalbotDerivation": [
-      "1a747f09e381de0f6479f3cd3bbd06c3958e70e8"
+      "1a747f09e381de0f6479f3cd3bbd06c3958e70e8",
+      "1ff10d20360f9b26996eded7651bb37e2ed1c18b"
+    ],
+    "LeanMoshinskyDerivation": [
+      "b2216108de9c5ab2a741c7a01c9ef967cc22c42e"
     ],
     "LeanSchrodingerDerivation": [
       "26a7fdf43bffd103690571b182a1311c12757060",

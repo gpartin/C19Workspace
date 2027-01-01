@@ -71,9 +71,9 @@ Links record the reviewed revisions. The [live workflow](https://github.com/gpar
 
 ## C19Core
 
-[Reviewed revision 256162ba4](https://github.com/gpartin/C19Core/tree/256162ba4119650411258c4776638458ad21a481)
+[Reviewed revision 8a93eee2b](https://github.com/gpartin/C19Core/tree/8a93eee2bf11813d8aabc2bec2dac035f96df7a2)
 
-Shared definitions and results. Applications are indexed with the derivation that needs them.
+Unchanged V3.7 shared action; audited finite-cube sixth-order Sobolev bound, actual native spring/radial energy estimates and lower-power counterexamples in the sixth-order restoring-well selection extension. Applications remain indexed with the derivation that needs them. The finite-domain results do not force a physical sixth-power selection, prove full infinite-volume completion, or change the published action.
 
 ## C19DeterministicRuntime
 
@@ -98,9 +98,9 @@ Published free transverse packet witness: the Airy intensity lobe accelerates at
 
 ## LeanBackflowDerivation
 
-[Reviewed revision 295f96813](https://github.com/gpartin/LeanBackflowDerivation/tree/295f968139b947175e52c32c5e420bd67a734324)
+[Reviewed revision 1e5c915dc](https://github.com/gpartin/LeanBackflowDerivation/tree/1e5c915dce2bcbffa8ea67cf3f7a07f573d7ad5d)
 
-Published finite periodic free transverse two-mode packet: native right-cut current reverses over a certified 16-tick interval for an open amplitude window. Regional spatial intensity rises on the first tick; native staggered charge has a separate quantitative readout bound.
+LeanPool #1805 accepted. Periodic free transverse tangent two-mode packet: native matter action derivative assumes StableBand h; weighted time-link phase charge versus slow-root-imaginary-part-over-h scaled spatial intensity bound also assumes 0 <= w <= 1. At fixed specimen step 1/1000000, right-cut transfer is negative and regional staggered phase charge grows through sixteen ticks; weights 799/1000 < w < 801/1000 also have negative current through tick 16 and rising regional spatial intensity at the first tick. No nonlinear finite-amplitude, infinite-line backflow, Born-density or empirical claim.
 
 ## LeanBellDerivation
 
@@ -504,9 +504,9 @@ LeanPool #1806 accepted. The exact native signed phase-current moment balance re
 
 ## LeanMoshinskyDerivation
 
-[Reviewed revision 7377f0b63](https://github.com/gpartin/LeanMoshinskyDerivation/tree/7377f0b6339c162465942cb3a3fd36e4ec5dd297)
+[Reviewed revision aee197ad3](https://github.com/gpartin/LeanMoshinskyDerivation/tree/aee197ad3d3644daf1c0f07f2a841be6f7a9319f)
 
-Public owner proof. A single moving-beam preparation yields a uniform detector-window Fresnel limit and the quarter-intensity front. LeanPool is downstream.
+Owner proof, not a new LeanPool acceptance. Original finite-aperture and moving-front native tick observations now converge to the independently implemented Tau Ceti complex Fresnel C/S functions, with exact oriented integral identity, normalized scale and Gaussian prefactor, and a strictly positive nonzero aperture witness. The fixed preparation works throughout the stated moving window under free transverse first-variation and stable native-step hypotheses. Physical material shutter, nonlinear beam and empirical calibration remain outside scope.
 
 ## LeanMuonDerivation
 
