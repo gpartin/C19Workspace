@@ -45,7 +45,7 @@
     },
     "LeanKleinGordonDerivation": {
       "path": "Derivations/LeanKleinGordonDerivation",
-      "commit": "a1016a619695604d593f6a50c0c79f40d85bbf77",
+      "commit": "e4a7c3414606333c4acebfe751b3504f89d95d02",
       "lane": "shared"
     },
     "LeanWeylLawDerivation": {
