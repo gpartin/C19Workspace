@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "checked_utc": "2027-01-01T03:33:59.893742+00:00",
+  "checked_utc": "2027-01-01T23:30:12.097689+00:00",
   "description": "One entry per Zenodo concept DOI family. The latest verified version DOI identifies an immutable preprint edition. Source pins identify the edition only where verified; missing pins are explicit. Review status concerns paper maintenance, not empirical validation or peer review.",
   "papers": [
     {
@@ -1248,6 +1248,58 @@
       },
       "review_status": "current",
       "review_note": "Exact owner proof 33524ff89b73a29a612d34523403aa634bd8b79f passed hosted build and declaration audit (run 52918041607). LeanPool #1814 open at publication preparation. Prepared occupied history, distinct native phase and radial gradient responses, shared sound coefficient but strictly larger native quartic coefficient at each fixed positive resolved axis wave number under refinement. The two-gradient effective law is linear; no general nonlinear Gross-Pitaevskii limit, universal no-go theorem, physical calibration, journal peer review or empirical validation. Published immutable v1.0 and checksums verified from Zenodo. Owner archive #2 merged 2027-01-01 02:54:43 UTC on exact signed source 7cbe5f11229a5df4557c752c8811c39b2a94b859 after both protected proof workflows passed. Published file bytes and original proof pin are unchanged. LeanPool #1814 actually merged 2027-01-01 03:29:34 UTC at 7d8657defadd309aec9be5ef4c5b75731d47cc2e, immutable accepted source https://github.com/LeanPool/lean-pool/tree/7d8657defadd309aec9be5ef4c5b75731d47cc2e/LeanPool/C19GrossPitaevskii. Maintainer final head dde6604941cde38972b89f46f8e7f77684983525 clarifies wording and Castin Eq.261 citation only; all production theorem code unchanged. The literal threshold theorem differentiates densityCoupling; the local frequency-derivative identity and positivity establish the second-derivative interpretation when combined. No general nonlinear limit, physical validation or alteration to the historical paper and owner/archive pins. Owner parity #3 merged 2027-01-01 03:37:22 UTC at 4b9f208067a419fc81474b5fe6c0ddea25af6ef2, exact signed tested source 677c6e3cc98965650d815142065faf83e43a765f after both full proof gates passed (53082858300, 53082863768). Wording and exact accepted proof doc comment only; archived file bytes and existing proof/archival pins remain unchanged.",
+      "source_pin_status": "verified",
+      "prior_versions": []
+    },
+    {
+      "repositories": [
+        "LeanFeynmanKacDerivation"
+      ],
+      "title": "Finite-Lattice Feynman-Kac Paths and Killed-Kernel Bounds from a Reciprocal Cubic Action: A path expansion and quantitative comparison in Lean 4",
+      "concept_doi": "10.5281/zenodo.25881903",
+      "version_doi": "10.5281/zenodo.25881904",
+      "version": "1.0",
+      "license": "cc-by-nc-nd-4.0",
+      "publication_date": "2027-01-01",
+      "source_pins": [
+        "https://github.com/gpartin/LeanFeynmanKacDerivation/tree/5bd567e6c142bdd0eca911b4f7ce247c3cb2244d",
+        "https://github.com/gpartin/LeanFeynmanKacDerivation/tree/0fa3f567e5d7d7f2be63dfc01c4e6189d86356c8"
+      ],
+      "leanpool_references": [
+        "https://github.com/LeanPool/lean-pool/pull/1820"
+      ],
+      "file_checksums": {
+        "FeynmanKac-v1.tex": "md5:87b1a4b630c1be2354f3cf8fbaa4a43e",
+        "FeynmanKac-v1.pdf": "md5:42ef1967e53744c043eca202d5623a62"
+      },
+      "review_status": "current",
+      "review_note": "Published v1.0 January 1, 2027. Exact owner source 5bd567e6c142bdd0eca911b4f7ce247c3cb2244d passed hosted Lean 4.37.0 proof/declaration audit (https://github.com/gpartin/LeanFeynmanKacDerivation/actions/runs/53127541334). The immutable manuscript and deposit metadata describe downstream review as pending at preparation. LeanPool #1820 actually merged January 1, 2027 at immutable revision 1ee8d8b0cce91527cbdc3431e70fb495ca33b397. Exact native finite-periodic leading free transverse generator yields imaginary-time Poisson path expansion and a declared nonnegative static killing extension, including nonzero killing control, symmetric composable killed kernel and signed-data exponential decay under a positive killing floor. A separate owner-only Tau Ceti/Mathlib transition and Poisson-expectation comparison is verified but was not included in LeanPool #1820. No measured physical randomness, live regulator potential, nonlinear particle trajectory, continuum convergence, journal peer review or empirical validation. Public Zenodo file checksums and sizes matched the exact PDF/TeX archive. The signed owner archive merge 0fa3f567e5d7d7f2be63dfc01c4e6189d86356c8 preserves the paper files and original proof pin; exact-main proof run https://github.com/gpartin/LeanFeynmanKacDerivation/actions/runs/53216035289 passed. No new paper revision or technical source changes.",
+      "source_pin_status": "verified",
+      "prior_versions": []
+    },
+    {
+      "repositories": [
+        "LeanSuperoscillationDerivation"
+      ],
+      "title": "Finite-Window Superoscillations and Intensity Costs in a Reciprocal Cubic Lattice: Certified bandwidth, native committed ticks and preparation cost in Lean 4",
+      "concept_doi": "10.5281/zenodo.25882169",
+      "version_doi": "10.5281/zenodo.25882170",
+      "version": "1.0",
+      "license": "cc-by-nc-nd-4.0",
+      "publication_date": "2027-01-01",
+      "source_pins": [
+        "https://github.com/gpartin/LeanSuperoscillationDerivation/tree/36323ac9fb434f7b49a30c01b11ef4904e3a318a",
+        "https://github.com/gpartin/LeanSuperoscillationDerivation/tree/53426e77bde03193936ed375429e44c90906c208"
+      ],
+      "leanpool_references": [
+        "https://github.com/LeanPool/lean-pool/pull/1822"
+      ],
+      "file_checksums": {
+        "Superoscillation-v1.tex": "md5:889249264982fada7cfb6c834f97b5c5",
+        "Superoscillation-v1.pdf": "md5:6f62687404afa987c348880e801b2498"
+      },
+      "review_status": "current",
+      "review_note": "Published v1.0 January 1, 2027. Exact owner source 36323ac9fb434f7b49a30c01b11ef4904e3a318a passed hosted Lean 4.37.0 proof/declaration audit (https://github.com/gpartin/LeanSuperoscillationDerivation/actions/runs/53127715305). The immutable manuscript and deposit metadata describe downstream review as pending at preparation. LeanPool #1822 actually merged January 1, 2027 at immutable revision c46e2914f17c29874ab66722d78abc7f9799d1b2. Prepared free transverse binomial packet in the legal normalized harmonic band; finite native committed-tick window, exact mean-intensity normalization and explicit preparation cost. LeanPool #1822 registers general_intensity_of_error (uniform amplitude error implies normalized intensity bounds) and includes general_native_lifetime_intensity in production and formalization metadata. No new Fourier modes, unlimited lifetime, nonlinear particle persistence, physical superresolution, journal peer review or empirical validation. Public Zenodo file checksums and sizes matched the exact PDF/TeX archive. The signed owner archive merge 53426e77bde03193936ed375429e44c90906c208 preserves the paper files and original proof pin; exact-main proof run https://github.com/gpartin/LeanSuperoscillationDerivation/actions/runs/53216041105 passed. No new paper revision or technical source changes.",
       "source_pin_status": "verified",
       "prior_versions": []
     }
