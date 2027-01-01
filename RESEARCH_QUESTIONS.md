@@ -260,7 +260,7 @@ Public owner project; no matching LeanPool submission or acceptance located at r
 
 [Reviewed revision e57581e88](https://github.com/gpartin/LeanGoldstoneDerivation/tree/e57581e88807c57e4f5d9735671dd72531716955)
 
-Owner-verified, LeanPool #1813 submitted and review pending. Two distinct prepared classical phase branches are exact-history derivatives and become gapless as native cycles enlarge. For positive spatial symbols below 48, every real temporal root in the scoped occupied four-row tangent has unit centered-step multiplier. Nearby exact occupied histories retain distinct substrate densities, so unrestricted attraction to a seed is excluded. No quantum particle, nonlinear orbital stability, dynamical selection, fixed measured-scale convergence or empirical validation.
+LeanPool #1813 accepted at immutable merge 1eabf8fc23090233056123384c2d39c25e39664f. Two distinct prepared classical phase branches are exact-history derivatives and become gapless as native cycles enlarge. For positive spatial symbols below 48, every real temporal root in the scoped occupied four-row tangent has unit centered-step multiplier. Nearby exact occupied histories retain distinct substrate densities, so unrestricted attraction to a seed is excluded. No quantum particle, nonlinear orbital stability, dynamical selection, fixed measured-scale convergence or empirical validation.
 
 ## LeanGouyDerivation
 
