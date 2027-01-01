@@ -698,9 +698,9 @@ Exact periodic C19 action and Hamiltonian inversion symmetry is a control. No na
 
 ## LeanWeylLawDerivation
 
-[Reviewed revision 296b5932d](https://github.com/gpartin/LeanWeylLawDerivation/tree/296b5932d438a7fc647dd6fbf52b5bcbc135e687)
+[Reviewed revision 399b7a0a8](https://github.com/gpartin/LeanWeylLawDerivation/tree/399b7a0a838b2614f23812a1cffc9a7e7127756b)
 
-Hosted Lean-verified V3.7 C19 normalized Fourier bond form, fixed-scale symbol error and scalar-difference eigenrelation. The earlier Dirac finite periodic action eigenvalue and complete basis are recorded as providers on an older Core pin. The finite Weyl count, high-mode exclusion, lattice-point asymptotic, operational scale and LeanPool submission remain open.
+Hosted Lean-verified V3.7 C19 normalized Fourier bond form, fixed-scale symbol error, scalar-difference eigenrelation, principal-coordinate lower bound and unique principal zero. The earlier Dirac finite periodic action eigenvalue and complete basis are recorded as providers on an older Core pin. The scaled finite-torus count, lattice-point asymptotic, operational clock/ruler scale and LeanPool submission remain open.
 
 ## LeanWignerDerivation
 
