@@ -235,7 +235,7 @@
     },
     "LeanMoshinskyDerivation": {
       "path": "Derivations/LeanMoshinskyDerivation",
-      "commit": "aee197ad3d3644daf1c0f07f2a841be6f7a9319f",
+      "commit": "7f194ba2f81659d082b48e427a6b3307e8358faf",
       "lane": "shared"
     },
     "LeanSuperoscillationDerivation": {
@@ -250,7 +250,7 @@
     },
     "LeanBogoliubovDerivation": {
       "path": "Derivations/LeanBogoliubovDerivation",
-      "commit": "0e5b9b86b5a9b23f5c8ae4e85e8b29f0f220e720",
+      "commit": "bee7f5d0f3cae8ac9c81e5d6540b81ededb86b5b",
       "lane": "shared"
     },
     "LeanGrossPitaevskiiDerivation": {
@@ -260,7 +260,7 @@
     },
     "LeanKortewegDeVriesDerivation": {
       "path": "Derivations/LeanKortewegDeVriesDerivation",
-      "commit": "2717c866be1a70c42c51a7a6e66bdab7a41b4e52",
+      "commit": "5b42ea3a9e1daedccbb44375c7a79a561541055f",
       "lane": "shared"
     },
     "LeanAiryDerivation": {
@@ -275,7 +275,7 @@
     },
     "LeanGouyDerivation": {
       "path": "Derivations/LeanGouyDerivation",
-      "commit": "49bc67e299bd37b2a6eea9afd11982cc17486782",
+      "commit": "c3575d0d4851de013b227e7c23e6bcc2e58c912f",
       "lane": "shared"
     },
     "LeanLandauDerivation": {
@@ -418,6 +418,9 @@
     ],
     "LeanAiryDerivation": [
       "4edef5aa3b5ffb196af5de85ec268ece763d0d56"
+    ],
+    "LeanBogoliubovDerivation": [
+      "0e5b9b86b5a9b23f5c8ae4e85e8b29f0f220e720"
     ]
   }
 }

@@ -122,9 +122,9 @@ Conditional continuous transverse-ring native tick bound and finite-aperture cen
 
 ## LeanBogoliubovDerivation
 
-[Reviewed revision 49bc04b5b](https://github.com/gpartin/LeanBogoliubovDerivation/tree/49bc04b5bfc5b7b417d068f0439aea312151efdf)
+[Reviewed revision bee7f5d0f](https://github.com/gpartin/LeanBogoliubovDerivation/tree/bee7f5d0f3cae8ac9c81e5d6540b81ededb86b5b)
 
-Two density-visible acoustic speeds on one prepared occupied orbit. Exact live first variations and principal-phase convergence give the Bogoliubov quadratic-plus-quartic dispersion under joint near-threshold scaling at fixed resolved axis wave number. Nonlinear stability and absolute physical calibration remain open.
+LeanPool #1810 accepted. Two density-visible acoustic branches have disjoint limiting speed intervals on one exact prepared occupied history. A separate near-threshold family with fixed positive resolved axis wave number gives the positive quadratic-plus-quartic principal-phase frequency limit. Conditional admissible threshold uniqueness and existence are proved separately; the owner includes their combined witness. Nonlinear stability, arbitrary-direction continuum convergence, absolute physical calibration and empirical validation remain open.
 
 ## LeanBornRuleDerivation
 
@@ -264,9 +264,9 @@ On one prepared occupied V3.7 orbit, the exact first variation has nonzero phase
 
 ## LeanGouyDerivation
 
-[Reviewed revision a60821409](https://github.com/gpartin/LeanGouyDerivation/tree/a6082140987fd584486a8356abcd3ffc55a44de7)
+[Reviewed revision c3575d0d4](https://github.com/gpartin/LeanGouyDerivation/tree/c3575d0d4851de013b227e7c23e6bcc2e58c912f)
 
-Published free transverse Gaussian packet: the normalized center amplitude has a certified matter-wave Gouy phase and finite-tick error bounds. No interacting particle response is claimed.
+Owner-verified, not submitted to LeanPool. The prepared free tangent Gaussian center has a finite-tick error witness and one/two-axis phase endpoints. The new one-axis independent Tau Ceti Schrodinger Gaussian comparison identifies the unique continuous representative of the evolved L2 class; its normalized center and principal phase agree in the specified native limit, with 0 < 4*c*T <= 1 and a nonzero one-spreading witness. This is a prepared central readout, not general L2 convergence, interacting dynamics, calibrated measurement or empirical validation.
 
 ## LeanGravityDerivation
 
@@ -368,11 +368,11 @@ Submission copy. Follow LeanKleinGordonDerivation for questions.
 
 ## LeanKortewegDeVriesDerivation
 
-[Reviewed revision 3cd002aa7](https://github.com/gpartin/LeanKortewegDeVriesDerivation/tree/3cd002aa78d816dd308888ac0a5beabca7ce647e)
+[Reviewed revision 5b42ea3a9](https://github.com/gpartin/LeanKortewegDeVriesDerivation/tree/5b42ea3a9e1daedccbb44375c7a79a561541055f)
 
-Exact V3.7 occupied slow acoustic tangent has a signed cubic phase correction and a cubic slow-time phase limit. The exact moving-profile phase residual derives the packet steepening coefficient, and the frozen live tangent has a forced energy bound. Full nonlinear slow-time KdV convergence remains open.
+Owner-verified; LeanPool PR #1811 submitted and under review. Prepared occupied slow acoustic tangent gives signed cubic correction, exact moving-profile residual and frozen-tangent forced energy. The new independent pinned Tau Ceti Lax operator commutator comparison verifies the native limiting harmonic's linearized time generator, with a nonzero witness on the strictly negative cubic branch. This is a linearized Lax identity, not nonlinear KdV convergence, isospectrality or empirical validation.
 
-- [KDV-LIVE-SLOW-CLOSURE](https://github.com/gpartin/LeanKortewegDeVriesDerivation/blob/3cd002aa78d816dd308888ac0a5beabca7ce647e/DERIVATION.md) · Tracked · **Does the live slow acoustic branch yield nonlinear KdV at cubic slow time?**
+- [KDV-LIVE-SLOW-CLOSURE](https://github.com/gpartin/LeanKortewegDeVriesDerivation/blob/5b42ea3a9e1daedccbb44375c7a79a561541055f/DERIVATION.md) · Tracked · **Does the live slow acoustic branch yield nonlinear KdV at cubic slow time?**
   Resolve the complete moving-packet residual, including mean and harmonic modes, and control the changing nonlinear tangent uniformly over cubic slow time. The existing forced energy estimate applies to the frozen occupied tangent only.
 
 ## LeanLandauDerivation
@@ -504,9 +504,9 @@ LeanPool #1806 accepted. The exact native signed phase-current moment balance re
 
 ## LeanMoshinskyDerivation
 
-[Reviewed revision aee197ad3](https://github.com/gpartin/LeanMoshinskyDerivation/tree/aee197ad3d3644daf1c0f07f2a841be6f7a9319f)
+[Reviewed revision 7f194ba2f](https://github.com/gpartin/LeanMoshinskyDerivation/tree/7f194ba2f81659d082b48e427a6b3307e8358faf)
 
-Owner proof, not a new LeanPool acceptance. Original finite-aperture and moving-front native tick observations now converge to the independently implemented Tau Ceti complex Fresnel C/S functions, with exact oriented integral identity, normalized scale and Gaussian prefactor, and a strictly positive nonzero aperture witness. The fixed preparation works throughout the stated moving window under free transverse first-variation and stable native-step hypotheses. Physical material shutter, nonlinear beam and empirical calibration remain outside scope.
+LeanPool #1809 accepted. The native finite-aperture and moving-front readouts converge to independently implemented pinned Tau Ceti complex Fresnel C/S functions by exact oriented-arc identity, normalized scale and Gaussian prefactor. One strictly positive aperture gives a nonzero comparison. One fixed preparation covers the stated bounded moving window; the separate aperture-widening limit yields quarter intensity. Free transverse first variations and stable native step only, not a material shutter, nonlinear wave, physical calibration or empirical validation.
 
 ## LeanMuonDerivation
 
