@@ -482,7 +482,7 @@ end B''')
             self.assertEqual(ex.exception.code,2)
             self.assertIn("Missing projects in registry: UnknownRepository",err.getvalue())
 
-    def test_historical_zitterbewegung_routes_aliases_without_claiming_current(self):
+    def test_historical_zitterbewegung_routes_verified_owner_without_claiming_pool_acceptance(self):
         from research import cli
         from contextlib import redirect_stdout
         from io import StringIO
@@ -496,7 +496,11 @@ end B''')
             self.assertIn("45e9d4cfc86c7697a433573d3f8b672a9abe4793/LeanDirac/Dirac024.lean#L260", report)
             self.assertIn("current LeanPool acceptance not yet verified", report)
             self.assertIn("rather than derive from scratch", report)
-            self.assertIn("No current candidate found", report)
+            self.assertIn("No matching declaration in this checkout snapshot", report)
+            self.assertIn("e9790fb49bdc4075f1af374918e24476be59d853/LeanDirac/Zitterbewegung.lean#L88", report)
+            self.assertIn("actions/runs/53165205455", report)
+            self.assertIn("Verified current owner evidence (not LeanPool acceptance)", report)
+            self.assertIn("LeanDirac/ZitterProjectiveCycle.lean#L44", report)
             self.assertNotIn("Unclassified goal", report)
             with patch.object(cli, "load", return_value=snapshot), redirect_stdout(StringIO()) as result:
                 cli.main(["search", query, "--cached"])
@@ -509,6 +513,46 @@ end B''')
         with patch.dict(index.BOOK, {"historical_results": [bad]}):
             with self.assertRaisesRegex(ValueError, "Invalid historical source"):
                 index.historical_results("zitterbug")
+
+    def test_historical_dirac_restoration_routes_verified_owner_without_pool_acceptance(self):
+        cases = {
+            "phase harmony": ("DIRAC-PHASE-HARMONY", "c4b7a9c4b46dbf0ab0f199cc02bdef2f5e3bcf36", "44433415506"),
+            "DIRAC-023": ("DIRAC-PHASE-HARMONY", "c4b7a9c4b46dbf0ab0f199cc02bdef2f5e3bcf36", "44433415506"),
+            "longitudinal velocity variance": ("DIRAC-LONGITUDINAL-VARIANCE", "54ce7925832a1596adbbff6e1b65ac613c9dca96", "44447621484"),
+            "DIRAC-025": ("DIRAC-LONGITUDINAL-VARIANCE", "54ce7925832a1596adbbff6e1b65ac613c9dca96", "44447621484"),
+            "Thomas-Wigner rotation": ("DIRAC-THOMAS-WIGNER", "867004142ada3eec464d5bd3088d7313fdad1613", "44458942089"),
+            "DIRAC-028": ("DIRAC-THOMAS-WIGNER", "867004142ada3eec464d5bd3088d7313fdad1613", "44458942089"),
+            "coherent spatial transport": ("DIRAC-FINITE-PACKET-TRANSPORT", "5cc58423edf7697a9a60df6aac32bb28f9508427", "44968932489"),
+            "DIRAC-020": ("DIRAC-FINITE-PACKET-TRANSPORT", "5cc58423edf7697a9a60df6aac32bb28f9508427", "44968932489"),
+        }
+        snapshot = dict(mode="local", projects={}, needs=[], rows=[])
+        for goal, (name, revision, run) in cases.items():
+            entries = index.historical_results(goal)
+            self.assertEqual([e["id"] for e in entries], [name])
+            report = before(snapshot, "NEW", goal)
+            self.assertIn(revision, report)
+            self.assertIn("actions/runs/" + run, report)
+            self.assertIn("not automatically a current v40.5 or accepted LeanPool result", report)
+            self.assertIn("Required next step", report)
+            self.assertIn("Verified current owner evidence (not LeanPool acceptance)", report)
+            self.assertIn("current LeanPool acceptance not yet verified", report)
+            self.assertNotIn("Unclassified goal", report)
+        thomas = before(snapshot, "NEW", "Thomas-Wigner")
+        self.assertIn("github.com/gpartin/LeanLorentzInvariance/blob/912b5d8e186a1c8c1bc644643b2ea4b439b9c597/LeanLorentz/ThomasWigner.lean#L408", thomas)
+        self.assertIn("github.com/gpartin/LeanLorentzInvariance/actions/runs/53166502650", thomas)
+        self.assertNotIn("github.com/gpartin/LeanDiracDerivation/blob/912b5d8e", thomas)
+        self.assertIn("abstract frames are not native action dynamics on every finite group", before(snapshot, "NEW", "DIRAC-020"))
+        self.assertFalse(index.historical_results("ordinary finite periodic lattices"))
+
+    def test_global_projected_impulse_curated_scope(self):
+        name = "LightDeflection.Dynamic.Flyby.GlobalImpulse.globalImpulse"
+        fact = index.BOOK["facts"][name]
+        self.assertIn("deflection", index.topics("global projected impulse balance"))
+        self.assertIn("deflection", index.topics("causal support projected impulse"))
+        self.assertIn("telescopes the exact native transfer law", fact[0])
+        self.assertIn("not total mechanical momentum", fact[1])
+        self.assertIn("physical scattering-angle", fact[1])
+        self.assertFalse(index.historical_results("global projected impulse balance"))
 
     def test_checkout_aliases_do_not_imply_duplicates(self):
         rows = [dict(name="theorem", id=i, kind="theorem", context="", project=n,

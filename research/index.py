@@ -48,8 +48,12 @@ def historical_results(query=None):
             raise ValueError("Invalid historical aliases " + item["id"])
         if not isinstance(item.get("sources"), list) or not item["sources"]:
             raise ValueError("Missing historical proof links " + item["id"])
-        for source in item["sources"]:
-            if (not re.fullmatch(r"[a-f0-9]{40}", source.get("rev", "")) or
+        current = item.get("current_sources", [])
+        if not isinstance(current, list) or (current and not isinstance(item.get("current_scope"), str)):
+            raise ValueError("Invalid current owner evidence " + item["id"])
+        for source in [*item["sources"], *current]:
+            if (source.get("project", item["project"]) not in PROJECTS or
+                not re.fullmatch(r"[a-f0-9]{40}", source.get("rev", "")) or
                 not re.fullmatch(r"(?:[A-Za-z0-9_]+/)*[A-Za-z0-9_]+\.lean", source.get("path", "")) or
                 not re.fullmatch(r"[A-Za-z0-9_.]+", source.get("declaration", "")) or
                 type(source.get("line")) is not int or source["line"] < 1 or
@@ -64,13 +68,20 @@ def historical_results(query=None):
 def historical_report(items):
     out = []
     for item in items:
-        root = "https://github.com/gpartin/" + item["project"]
         out += ["", "### " + item["name"] + " (" + item["id"] + ")", "",
                 "**" + item["status"] + ".**", item["scope"], "", "Scope limit: " + item["limit"]]
         for source in item["sources"]:
-            url = root + "/blob/" + source["rev"] + "/" + source["path"] + "#L" + str(source["line"])
-            run = root + "/actions/runs/" + str(source["run"])
+            archival_root = "https://github.com/gpartin/" + source.get("project", item["project"])
+            url = archival_root + "/blob/" + source["rev"] + "/" + source["path"] + "#L" + str(source["line"])
+            run = archival_root + "/actions/runs/" + str(source["run"])
             out.append(f"- [`{source['declaration']}`]({url}) | [historical exact proof run]({run})")
+        if item.get("current_sources"):
+            out += ["", "**Verified current owner evidence (not LeanPool acceptance).**", item["current_scope"]]
+            for source in item["current_sources"]:
+                current_root = "https://github.com/gpartin/" + source.get("project", item["project"])
+                url = current_root + "/blob/" + source["rev"] + "/" + source["path"] + "#L" + str(source["line"])
+                run = current_root + "/actions/runs/" + str(source["run"])
+                out.append(f"- [`{source['declaration']}`]({url}) | [current exact owner proof run]({run})")
         out += ["", "Required next step: " + item["next"]]
     return out
 

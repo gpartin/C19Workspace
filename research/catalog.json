@@ -75,7 +75,12 @@
       "ray",
       "keeps inward",
       "optical response",
-      "transverse momentum"
+      "transverse momentum",
+      "global projected impulse balance",
+      "causal support projected impulse",
+      "projected transverse impulse",
+      "polarization impulse",
+      "global impulse"
     ],
     "persistence": [
       "persistence",
@@ -311,6 +316,18 @@
     ]
   },
   "facts": {
+    "LightDeflection.Dynamic.Flyby.GlobalImpulse.noSpringImpulse": [
+      "Internal spring links cancel in the full finite causal support of the prepared compact carrier, for the projected transverse polarization readout.",
+      "Uses the defined causal cloud and compact launch; not cancellation of total mechanical momentum or an unconditional force law."
+    ],
+    "LightDeflection.Dynamic.Flyby.GlobalImpulse.transferLaw": [
+      "One native tick changes the projected transverse impulse by the explicit transfer separating local restoring-rate differences and area coupling.",
+      "Exact unchanged-action finite causal-support identity for the prepared compact carrier, not a physical scattering angle or late inward direction."
+    ],
+    "LightDeflection.Dynamic.Flyby.GlobalImpulse.globalImpulse": [
+      "Global projected impulse balance telescopes the exact native transfer law: momentum at any finite tick equals initial projected momentum plus the sum of transfers.",
+      "Finite causal support includes all contributing links. This polarization readout is not total mechanical momentum, a physical scattering-angle theorem or proof of late-time inward direction."
+    ],
     "Dent.Dynamic.no_floor": [
       "For finite initial support the total signed error cannot stay above any fixed positive floor indefinitely.",
       "Finite initial support and a growing box containing the rim. This is an obstruction to persistence.",
@@ -1970,10 +1987,10 @@
         "DIRAC-022",
         "DIRAC-024"
       ],
-      "status": "Historical owner proofs verified; current-action port and current LeanPool acceptance not yet verified",
+      "status": "Current owner rest-sector Zitterbewegung and projective cycle proofs verified; current LeanPool acceptance not yet verified",
       "scope": "Historical free-continuum rest expectation: normalized coherent positive/negative branches give velocity sqrt(12) cos(38t), angular frequency 38, and position antiderivative amplitude sqrt(12)/38. Pure branches and incoherent or same-sign controls have zero current. The historical projective cycle negates the coherent state after one period and returns it after two; density/current/position return after one period.",
       "limit": "Not a localized nonlinear electron trajectory, SI measurement, physical spin origin, or proof that time and rotation generators are identical. Historical action DIRAC002_COMPLEX_CHI_BASE_C19_V3 used B=1197, kappa=1/63 and the older quartic well; the exact proof ran on Lean 4.33.1. These results are not automatically current v40.5 or LeanPool results.",
-      "next": "Port/revalidate these exact prior certificates against the unchanged current C19Core action, current native free-Dirac readout and Lean 4.37.0, rather than derive from scratch. Only claim current or accepted status after exact verification.",
+      "next": "Reuse the exact verified current rest-sector and projective-cycle certificates rather than derive from scratch; preserve distinct time evolution and spatial rotation claims. Port/revalidate only any genuinely missing historical controls, not already verified results. No claim of accepted LeanPool or localized physical electron without exact further evidence.",
       "sources": [
         {
           "rev": "fdf2d84c7f28ab6b6233ba13f0c22e3b92569047",
@@ -2002,6 +2019,414 @@
           "line": 260,
           "declaration": "LeanDirac.dirac024_projective_zitter_spin_cycle",
           "run": 44440748789
+        }
+      ],
+      "current_scope": "Current unchanged action free rest-sector: coherent positive/negative eigenbranch superposition has unit density, pure branches have zero current, coherent current is sqrt(12) cos(38t), and the actual native action generator/readout and finite-periodic rest-action theorem support the real and imaginary time derivatives. The integrated current is an expectation readout of amplitude sqrt(12)/38, not a localized particle trajectory, nonlinear result or SI calibration. Historical projective cycle/incoherent and same-sign controls remain separately linked, not automatically revalidated here. The current projective-cycle restoration establishes one period negates the coherent spinor, two return it, observables return after one, nonreturn witness, both-copy 2π/4π endpoint signs and separate spatial spin behavior. It does not identify the time Hamiltonian with the spatial generator.",
+      "current_sources": [
+        {
+          "rev": "e9790fb49bdc4075f1af374918e24476be59d853",
+          "path": "LeanDirac/Zitterbewegung.lean",
+          "line": 88,
+          "declaration": "LeanDirac.Zitterbewegung.velocity_cross_term",
+          "run": 53165205455
+        },
+        {
+          "rev": "e9790fb49bdc4075f1af374918e24476be59d853",
+          "path": "LeanDirac/Zitterbewegung.lean",
+          "line": 127,
+          "declaration": "LeanDirac.Zitterbewegung.periodic_rest_action",
+          "run": 53165205455
+        },
+        {
+          "rev": "e9790fb49bdc4075f1af374918e24476be59d853",
+          "path": "LeanDirac/Zitterbewegung.lean",
+          "line": 153,
+          "declaration": "LeanDirac.Zitterbewegung.position_derivative",
+          "run": 53165205455
+        },
+        {
+          "rev": "e9790fb49bdc4075f1af374918e24476be59d853",
+          "path": "LeanDirac/Zitterbewegung.lean",
+          "line": 168,
+          "declaration": "LeanDirac.Zitterbewegung.frequency_and_amplitude",
+          "run": 53165205455
+        },
+        {
+          "rev": "e9790fb49bdc4075f1af374918e24476be59d853",
+          "path": "LeanDirac/ZitterProjectiveCycle.lean",
+          "line": 44,
+          "declaration": "LeanDirac.Zitterbewegung.one_cycle_negates",
+          "run": 53165205455
+        },
+        {
+          "rev": "e9790fb49bdc4075f1af374918e24476be59d853",
+          "path": "LeanDirac/ZitterProjectiveCycle.lean",
+          "line": 53,
+          "declaration": "LeanDirac.Zitterbewegung.two_cycles_return",
+          "run": 53165205455
+        },
+        {
+          "rev": "e9790fb49bdc4075f1af374918e24476be59d853",
+          "path": "LeanDirac/ZitterProjectiveCycle.lean",
+          "line": 60,
+          "declaration": "LeanDirac.Zitterbewegung.observables_return",
+          "run": 53165205455
+        },
+        {
+          "rev": "e9790fb49bdc4075f1af374918e24476be59d853",
+          "path": "LeanDirac/ZitterProjectiveCycle.lean",
+          "line": 91,
+          "declaration": "LeanDirac.Zitterbewegung.both_copy_two_pi_endpoints",
+          "run": 53165205455
+        },
+        {
+          "rev": "e9790fb49bdc4075f1af374918e24476be59d853",
+          "path": "LeanDirac/ZitterProjectiveCycle.lean",
+          "line": 104,
+          "declaration": "LeanDirac.Zitterbewegung.both_copy_four_pi_endpoints",
+          "run": 53165205455
+        },
+        {
+          "rev": "e9790fb49bdc4075f1af374918e24476be59d853",
+          "path": "LeanDirac/ZitterProjectiveCycle.lean",
+          "line": 114,
+          "declaration": "LeanDirac.Zitterbewegung.one_cycle_not_state_return",
+          "run": 53165205455
+        },
+        {
+          "rev": "e9790fb49bdc4075f1af374918e24476be59d853",
+          "path": "LeanDirac/ZitterProjectiveCycle.lean",
+          "line": 138,
+          "declaration": "LeanDirac.Zitterbewegung.same_spatial_spin_on_rest_branches",
+          "run": 53165205455
+        }
+      ]
+    },
+    {
+      "id": "DIRAC-PHASE-HARMONY",
+      "project": "LeanDiracDerivation",
+      "name": "Phase harmony and transport time dilation",
+      "aliases": [
+        "phase harmony",
+        "group phase reciprocity",
+        "moving phase clock",
+        "transport time dilation",
+        "DIRAC-023",
+        "DIRAC023"
+      ],
+      "status": "Current owner phase-harmony and transport time-dilation proof verified; current LeanPool acceptance not yet verified",
+      "scope": "For the historical free-continuum positive-frequency plane wave, phase motion at group velocity gives rate m²/E, rest-normalized m/E = sqrt(1-|v|²/c²). Directional phase velocity keeps the plane phase fixed; group and phase velocity components have reciprocal product c² for nonzero momentum component.",
+      "limit": "Prepared plane-wave phase readout only: not a localized physical clock, gravitational clock, or exact finite-spacing Lorentz covariance. Modern canonical spectral and transport modules supply ingredients, not yet the complete archived certificate. Historical action DIRAC002_COMPLEX_CHI_BASE_C19_V3 used B=1197, kappa=1/63 and the older quartic well; verification used Lean 4.33.1. The historical certificate is not automatically a current v40.5 or accepted LeanPool result.",
+      "next": "Reuse the verified current phase-harmony statements and actual tangent current readout rather than derive from scratch. For new physical applications compare preparations and scaling; do not claim accepted LeanPool or physical clock calibration without further verification.",
+      "sources": [
+        {
+          "rev": "c4b7a9c4b46dbf0ab0f199cc02bdef2f5e3bcf36",
+          "path": "LeanDirac/Dirac023.lean",
+          "line": 228,
+          "declaration": "LeanDirac.dirac023_phase_harmony_and_time_dilation",
+          "run": 44433415506
+        }
+      ],
+      "current_scope": "Current canonical tangent free-spinor plane-wave phase transported at the derived group velocity has rate m²/E, normalized clock ratio m/E and sqrt(1-|v|²/c²), reciprocity, nonzero directional phase motion, and at-rest/3-4-5 controls. This is not a physical observer clock or finite-spacing exact Lorentz invariance.",
+      "current_sources": [
+        {
+          "rev": "e9790fb49bdc4075f1af374918e24476be59d853",
+          "path": "LeanDirac/PhaseHarmonyAndVelocityVariance.lean",
+          "line": 85,
+          "declaration": "LeanDirac.PhaseHarmony.plane_phase_accumulates_clock",
+          "run": 53165205455
+        },
+        {
+          "rev": "e9790fb49bdc4075f1af374918e24476be59d853",
+          "path": "LeanDirac/PhaseHarmonyAndVelocityVariance.lean",
+          "line": 90,
+          "declaration": "LeanDirac.PhaseHarmony.transport_phase_rate_eq_mass_sq_div_energy",
+          "run": 53165205455
+        },
+        {
+          "rev": "e9790fb49bdc4075f1af374918e24476be59d853",
+          "path": "LeanDirac/PhaseHarmonyAndVelocityVariance.lean",
+          "line": 101,
+          "declaration": "LeanDirac.PhaseHarmony.transport_clock_ratio_eq_mass_div_energy",
+          "run": 53165205455
+        },
+        {
+          "rev": "e9790fb49bdc4075f1af374918e24476be59d853",
+          "path": "LeanDirac/PhaseHarmonyAndVelocityVariance.lean",
+          "line": 119,
+          "declaration": "LeanDirac.PhaseHarmony.directional_group_phase_reciprocity",
+          "run": 53165205455
+        },
+        {
+          "rev": "e9790fb49bdc4075f1af374918e24476be59d853",
+          "path": "LeanDirac/PhaseHarmonyAndVelocityVariance.lean",
+          "line": 140,
+          "declaration": "LeanDirac.PhaseHarmony.transport_clock_ratio_sqrt",
+          "run": 53165205455
+        }
+      ]
+    },
+    {
+      "id": "DIRAC-LONGITUDINAL-VARIANCE",
+      "project": "LeanDiracDerivation",
+      "name": "Longitudinal velocity operator variance",
+      "aliases": [
+        "longitudinal velocity variance",
+        "longitudinal operator variance",
+        "velocity variance clock identity",
+        "velocity uncertainty clock ratio",
+        "DIRAC-025",
+        "DIRAC025"
+      ],
+      "status": "Current owner longitudinal velocity variance proof verified; current LeanPool acceptance not yet verified",
+      "scope": "In the historical free positive-energy spinor sector, for nonzero momentum and normalized state, the longitudinal velocity operator squares to c² I and its expectation is c² |k|/E. Its variance is c² (m/E)²; RMS/c equals the operational transport phase ratio, with 3/5 speed yielding 4/5 phase factor.",
+      "limit": "This is operator variance within a free spinor state, not actual oscillatory classical motion, a localized electron, or a physical clock calibration. Current Hamiltonian square and current-density lemmas supply ingredients; the complete archived bridge is not verified in current source. Historical action DIRAC002_COMPLEX_CHI_BASE_C19_V3 used B=1197, kappa=1/63 and the older quartic well; verification used Lean 4.33.1. The historical certificate is not automatically a current v40.5 or accepted LeanPool result.",
+      "next": "Reuse the exact current operator expectation and RMS identity, retaining nonzero momentum and positive-energy/nonzero-density hypotheses. Do not repeat the old derivation or claim experimental measurement.",
+      "sources": [
+        {
+          "rev": "54ce7925832a1596adbbff6e1b65ac613c9dca96",
+          "path": "LeanDirac/Dirac025.lean",
+          "line": 383,
+          "declaration": "LeanDirac.dirac025_velocity_variance_clock_identity",
+          "run": 44447621484
+        }
+      ],
+      "current_scope": "The current operator square and arbitrary nonzero-density positive-energy eigenspinor mean give the longitudinal velocity variance c²(m/E)² and normalized RMS equal to the independently derived clock ratio, with the actual canonical native readout corollary. It is a free-sector operator identity, not a localized trajectory or physical clock.",
+      "current_sources": [
+        {
+          "rev": "e9790fb49bdc4075f1af374918e24476be59d853",
+          "path": "LeanDirac/PhaseHarmonyAndVelocityVariance.lean",
+          "line": 211,
+          "declaration": "LeanDirac.PhaseHarmony.longitudinal_operator_square",
+          "run": 53165205455
+        },
+        {
+          "rev": "e9790fb49bdc4075f1af374918e24476be59d853",
+          "path": "LeanDirac/PhaseHarmonyAndVelocityVariance.lean",
+          "line": 247,
+          "declaration": "LeanDirac.PhaseHarmony.longitudinal_mean_on_positive_eigenstate",
+          "run": 53165205455
+        },
+        {
+          "rev": "e9790fb49bdc4075f1af374918e24476be59d853",
+          "path": "LeanDirac/PhaseHarmonyAndVelocityVariance.lean",
+          "line": 268,
+          "declaration": "LeanDirac.PhaseHarmony.longitudinal_variance_is_clock_square",
+          "run": 53165205455
+        },
+        {
+          "rev": "e9790fb49bdc4075f1af374918e24476be59d853",
+          "path": "LeanDirac/PhaseHarmonyAndVelocityVariance.lean",
+          "line": 286,
+          "declaration": "LeanDirac.PhaseHarmony.normalized_longitudinal_rms_is_clock_ratio",
+          "run": 53165205455
+        },
+        {
+          "rev": "e9790fb49bdc4075f1af374918e24476be59d853",
+          "path": "LeanDirac/PhaseHarmonyAndVelocityVariance.lean",
+          "line": 309,
+          "declaration": "LeanDirac.PhaseHarmony.normalized_native_readout_rms_is_clock",
+          "run": 53165205455
+        }
+      ]
+    },
+    {
+      "id": "DIRAC-THOMAS-WIGNER",
+      "project": "LeanDiracDerivation",
+      "name": "Thomas–Wigner local half-factor",
+      "aliases": [
+        "Thomas-Wigner",
+        "Thomas Wigner",
+        "Wigner Thomas",
+        "Thomas precession",
+        "Wigner rotation",
+        "crossed boosts",
+        "crossed boost half-factor",
+        "DIRAC-028",
+        "DIRAC028"
+      ],
+      "status": "Current Lorentz owner finite cross-axis Thomas–Wigner spinor factorization and inherited half-commutator controls verified; current LeanPool acceptance not yet verified",
+      "scope": "Historical crossed-boost antisymmetric mixed product yields a half-rotation factor from the boost commutator; the nonzero witness fixes the normalization. Modern LorentzSpin retains exact boost/rotation commutator prerequisites.",
+      "limit": "Local mixed Lie algebra certificate, not finite successive-boost Thomas–Wigner dynamics, a physical precession rate, or exact finite-lattice covariance. Do not conflate this with the separate current Lorentz-invariance program. Historical action DIRAC002_COMPLEX_CHI_BASE_C19_V3 used B=1197, kappa=1/63 and the older quartic well; verification used Lean 4.33.1. The historical certificate is not automatically a current v40.5 or accepted LeanPool result.",
+      "next": "Reuse the verified current Lorentz finite cross-axis spinor factorization and inherited generator half-commutators, not a duplicate Dirac or new-card derivation. Treat the historical local normalization witness and new finite operator scope accurately; do not claim physical finite-lattice observer precession. Any additional native physical application requires separate conditions.",
+      "sources": [
+        {
+          "rev": "867004142ada3eec464d5bd3088d7313fdad1613",
+          "path": "LeanDirac/Dirac028.lean",
+          "line": 135,
+          "declaration": "LeanDirac.dirac028_wigner_thomas_half_factor",
+          "run": 44458942089
+        }
+      ],
+      "current_scope": "Two perpendicular finite inherited boosts of the four-component action-derived free Dirac readout have exact order defect and factorization into the derived Wigner rotor and a positive-scalar resultant boost with unit mass shell. The rotor equals the inherited continuous cubical turn at the computed angle. Cyclic generator half-commutators are explicit inherited controls. This does not establish localized live electron precession, exact finite-lattice Lorentz invariance or fixed-physical-scale packet convergence.",
+      "current_sources": [
+        {
+          "rev": "912b5d8e186a1c8c1bc644643b2ea4b439b9c597",
+          "path": "LeanLorentz/ThomasWigner.lean",
+          "line": 36,
+          "declaration": "LeanLorentz.inherited_half_commutator_01",
+          "run": 53166502650,
+          "project": "LeanLorentzInvariance"
+        },
+        {
+          "rev": "912b5d8e186a1c8c1bc644643b2ea4b439b9c597",
+          "path": "LeanLorentz/ThomasWigner.lean",
+          "line": 45,
+          "declaration": "LeanLorentz.inherited_half_commutator_12",
+          "run": 53166502650,
+          "project": "LeanLorentzInvariance"
+        },
+        {
+          "rev": "912b5d8e186a1c8c1bc644643b2ea4b439b9c597",
+          "path": "LeanLorentz/ThomasWigner.lean",
+          "line": 54,
+          "declaration": "LeanLorentz.inherited_half_commutator_20",
+          "run": 53166502650,
+          "project": "LeanLorentzInvariance"
+        },
+        {
+          "rev": "912b5d8e186a1c8c1bc644643b2ea4b439b9c597",
+          "path": "LeanLorentz/ThomasWigner.lean",
+          "line": 66,
+          "declaration": "LeanLorentz.finite_boost_order_defect_01",
+          "run": 53166502650,
+          "project": "LeanLorentzInvariance"
+        },
+        {
+          "rev": "912b5d8e186a1c8c1bc644643b2ea4b439b9c597",
+          "path": "LeanLorentz/ThomasWigner.lean",
+          "line": 263,
+          "declaration": "LeanLorentz.finite_wigner_spinor_factorization",
+          "run": 53166502650,
+          "project": "LeanLorentzInvariance"
+        },
+        {
+          "rev": "912b5d8e186a1c8c1bc644643b2ea4b439b9c597",
+          "path": "LeanLorentz/ThomasWigner.lean",
+          "line": 330,
+          "declaration": "LeanLorentz.finite_resultant_boost_mass_shell",
+          "run": 53166502650,
+          "project": "LeanLorentzInvariance"
+        },
+        {
+          "rev": "912b5d8e186a1c8c1bc644643b2ea4b439b9c597",
+          "path": "LeanLorentz/ThomasWigner.lean",
+          "line": 341,
+          "declaration": "LeanLorentz.finite_wigner_angle_ratio",
+          "run": 53166502650,
+          "project": "LeanLorentzInvariance"
+        },
+        {
+          "rev": "912b5d8e186a1c8c1bc644643b2ea4b439b9c597",
+          "path": "LeanLorentz/ThomasWigner.lean",
+          "line": 400,
+          "declaration": "LeanLorentz.finite_wigner_rotor_eq_inherited_turn",
+          "run": 53166502650,
+          "project": "LeanLorentzInvariance"
+        },
+        {
+          "rev": "912b5d8e186a1c8c1bc644643b2ea4b439b9c597",
+          "path": "LeanLorentz/ThomasWigner.lean",
+          "line": 408,
+          "declaration": "LeanLorentz.finite_wigner_inherited_turn_factorization",
+          "run": 53166502650,
+          "project": "LeanLorentzInvariance"
+        }
+      ]
+    },
+    {
+      "id": "DIRAC-FINITE-PACKET-TRANSPORT",
+      "project": "LeanDiracDerivation",
+      "name": "Finite packet and coherent spatial transport",
+      "aliases": [
+        "finite packet transport",
+        "coherent spatial transport",
+        "finite additive character frame",
+        "finite Fourier packet recurrence",
+        "stable modal phase rate",
+        "finite step phase error",
+        "DIRAC-019",
+        "DIRAC019",
+        "DIRAC-020",
+        "DIRAC020"
+      ],
+      "status": "Current owner finite-packet transport restoration verified; current LeanPool acceptance not yet verified",
+      "scope": "Historical finite additive-character frame is orthogonal with phase-compatible translations and Parseval density/current. The older continuum-frequency discrete recurrence preserves density for all stable ticks, with a pointwise n-times single-step phase error bound. Modern periodic Fourier basis, native packet current, centered-step characteristic root and controlled tangent-limit theorems partly replace these results.",
+      "limit": "The old recurrence uses continuum frequency, not the actual full-lattice dispersion. Historical and modern scope are not identical, and general finite-group transport or full nonlinear packet evolution remains unproved here. Historical action DIRAC002_COMPLEX_CHI_BASE_C19_V3 used B=1197, kappa=1/63 and the older quartic well; verification used Lean 4.33.1. The historical certificate is not automatically a current v40.5 or accepted LeanPool result.",
+      "next": "Reuse the current finite character frame and native periodic finite-tick estimates rather than derive them again. Keep stability and independent initial/spatial/temporal error terms; do not silently replace native dynamics by continuum frequency or infer nonlinear convergence.",
+      "sources": [
+        {
+          "rev": "5cc58423edf7697a9a60df6aac32bb28f9508427",
+          "path": "LeanDirac/Dirac019.lean",
+          "line": 407,
+          "declaration": "LeanDirac.dirac019_finite_packet_transport",
+          "run": 44968932489
+        },
+        {
+          "rev": "5cc58423edf7697a9a60df6aac32bb28f9508427",
+          "path": "LeanDirac/Dirac020.lean",
+          "line": 730,
+          "declaration": "LeanDirac.dirac020_coherent_spatial_transport",
+          "run": 44968932489
+        }
+      ],
+      "current_scope": "Verified current stable native characteristic root and recurrence, coherent Fourier synthesis pointwise estimate keeping actual temporal frequency gap, spatial tangent dispersion remainder and initial readout mismatch, abstract finite character frame orthogonality/Parseval/current identities and actual periodic native/tangent readout density and current preservation. General abstract frames are not native action dynamics on every finite group; nonlinear arbitrary packet evolution is not claimed.",
+      "current_sources": [
+        {
+          "rev": "e9790fb49bdc4075f1af374918e24476be59d853",
+          "path": "LeanDirac/FiniteStepPacketRecovery.lean",
+          "line": 46,
+          "declaration": "LeanDirac.FiniteStepPacketRecovery.normalized_finite_fourier_basis_orthonormal",
+          "run": 53165205455
+        },
+        {
+          "rev": "e9790fb49bdc4075f1af374918e24476be59d853",
+          "path": "LeanDirac/FiniteStepPacketRecovery.lean",
+          "line": 264,
+          "declaration": "LeanDirac.FiniteStepPacketRecovery.cell4_spatial_synthesis_current_parseval",
+          "run": 53165205455
+        },
+        {
+          "rev": "e9790fb49bdc4075f1af374918e24476be59d853",
+          "path": "LeanDirac/FiniteStepPacketRecovery.lean",
+          "line": 352,
+          "declaration": "LeanDirac.FiniteStepPacketRecovery.native_mode_recurrence",
+          "run": 53165205455
+        },
+        {
+          "rev": "e9790fb49bdc4075f1af374918e24476be59d853",
+          "path": "LeanDirac/FiniteStepPacketRecovery.lean",
+          "line": 363,
+          "declaration": "LeanDirac.FiniteStepPacketRecovery.native_phase_finite_step_error",
+          "run": 53165205455
+        },
+        {
+          "rev": "e9790fb49bdc4075f1af374918e24476be59d853",
+          "path": "LeanDirac/FiniteStepPacketRecovery.lean",
+          "line": 377,
+          "declaration": "LeanDirac.FiniteStepPacketRecovery.native_mode_component_error",
+          "run": 53165205455
+        },
+        {
+          "rev": "e9790fb49bdc4075f1af374918e24476be59d853",
+          "path": "LeanDirac/FiniteStepPacketRecovery.lean",
+          "line": 430,
+          "declaration": "LeanDirac.FiniteStepPacketRecovery.periodic_packet_pointwise_error",
+          "run": 53165205455
+        },
+        {
+          "rev": "e9790fb49bdc4075f1af374918e24476be59d853",
+          "path": "LeanDirac/FiniteStepPacketRecovery.lean",
+          "line": 536,
+          "declaration": "LeanDirac.FiniteStepPacketRecovery.periodic_amplitudes_follow_recurrence",
+          "run": 53165205455
+        },
+        {
+          "rev": "e9790fb49bdc4075f1af374918e24476be59d853",
+          "path": "LeanDirac/FiniteStepPacketRecovery.lean",
+          "line": 573,
+          "declaration": "LeanDirac.FiniteStepPacketRecovery.tangent_readout_current_preserved",
+          "run": 53165205455
         }
       ]
     }
