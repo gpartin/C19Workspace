@@ -46,7 +46,7 @@
     "LeanMoshinskyDerivation": "Native finite-aperture and moving Fresnel diffraction with independent C/S function bridge",
     "LeanSuperoscillationDerivation": "v40.5 · free transverse superoscillations at committed ticks with a strict spectrum and normalized intensity bounds",
     "LeanJeansDerivation": "v40.5 · occupied live density ripples, a real growing branch and cold-wave Jeans dispersion",
-    "LeanBogoliubovDerivation": "v40.5 · live acoustic density modes and the near-threshold Bogoliubov dispersion",
+    "LeanBogoliubovDerivation": "v40.5 · two live density-visible acoustic modes and the resolved near-threshold Bogoliubov dispersion",
     "LeanGrossPitaevskiiDerivation": "v40.5 · occupied density frequency shift and the scalar cubic dispersion obstruction",
     "LeanKortewegDeVriesDerivation": "v40.5 · occupied cubic acoustic phase and the live modal forcing test",
     "LeanAiryDerivation": "v40.5 · free transverse Airy lobe and stationary intensity center",
@@ -1891,8 +1891,8 @@
       "note": "LeanPool #1762 accepted. For every positive slow-time duration, two prepared radial modes share one exact quiet weak-source history; each binding-scaled live phase-frequency limit is established, then the second-to-first ratio tends to 1/4. The coupled transverse first variation retains the regulator phase correction. No full hydrogen spectrum, physical absolute frequencies, fixed-strength stationary eigenstates, nonlinear self-binding or empirical validation."
     },
     "LeanMoshinskyDerivation": {
-      "rev": "aee197ad3d3644daf1c0f07f2a841be6f7a9319f",
-      "note": "Owner proof, not a new LeanPool acceptance. Original finite-aperture and moving-front native tick observations now converge to the independently implemented Tau Ceti complex Fresnel C/S functions, with exact oriented integral identity, normalized scale and Gaussian prefactor, and a strictly positive nonzero aperture witness. The fixed preparation works throughout the stated moving window under free transverse first-variation and stable native-step hypotheses. Physical material shutter, nonlinear beam and empirical calibration remain outside scope."
+      "rev": "7f194ba2f81659d082b48e427a6b3307e8358faf",
+      "note": "LeanPool #1809 accepted. The native finite-aperture and moving-front readouts converge to independently implemented pinned Tau Ceti complex Fresnel C/S functions by exact oriented-arc identity, normalized scale and Gaussian prefactor. One strictly positive aperture gives a nonzero comparison. One fixed preparation covers the stated bounded moving window; the separate aperture-widening limit yields quarter intensity. Free transverse first variations and stable native step only, not a material shutter, nonlinear wave, physical calibration or empirical validation."
     },
     "LeanSuperoscillationDerivation": {
       "rev": "0590489012965688c780e7a4092c309e71dbf9a5",
@@ -1903,16 +1903,16 @@
       "note": "Exact polarized live histories on one occupied C19 orbit give a growing long-wave and bounded short-wave density tangent. Lean proves the real growing-mode cutoff and exact root enclosures in the weak-occupation resolved-axis dispersion limit. Nonlinear collapse and all-branch stability are outside scope."
     },
     "LeanBogoliubovDerivation": {
-      "rev": "49bc04b5bfc5b7b417d068f0439aea312151efdf",
-      "note": "Two density-visible acoustic speeds on one prepared occupied orbit. Exact live first variations and principal-phase convergence give the Bogoliubov quadratic-plus-quartic dispersion under joint near-threshold scaling at fixed resolved axis wave number. Nonlinear stability and absolute physical calibration remain open."
+      "rev": "bee7f5d0f3cae8ac9c81e5d6540b81ededb86b5b",
+      "note": "LeanPool #1810 accepted. Two density-visible acoustic branches have disjoint limiting speed intervals on one exact prepared occupied history. A separate near-threshold family with fixed positive resolved axis wave number gives the positive quadratic-plus-quartic principal-phase frequency limit. Conditional admissible threshold uniqueness and existence are proved separately; the owner includes their combined witness. Nonlinear stability, arbitrary-direction continuum convergence, absolute physical calibration and empirical validation remain open."
     },
     "LeanGrossPitaevskiiDerivation": {
-      "rev": "c4dab595c65c6e80eb347b942f9e6dcc6db09d09",
-      "note": "Exact live occupied tracks give the first density derivative and positive threshold frequency curvature. Separate amplitude and phase gradient weights explain why the cubic model fixed by the native readouts matches sound but underpredicts the quartic term. The two-gradient linear law recovers native Bogoliubov dispersion."
+      "rev": "33524ff89b73a29a612d34523403aa634bd8b79f",
+      "note": "Owner-verified, LeanPool #1814 submitted and review pending. Exact live occupied tracks give the first density derivative and positive threshold frequency curvature. Distinct amplitude and phase gradients explain why the scalar cubic model fixed by native density and phase readouts matches the sound term but underpredicts the quartic term under joint refinement at fixed positive resolved axis wave number. The two-gradient linear response recovers both limiting coefficients. No nonlinear convergence, physical many-body calibration or published-preprint claim."
     },
     "LeanKortewegDeVriesDerivation": {
-      "rev": "3cd002aa78d816dd308888ac0a5beabca7ce647e",
-      "note": "Exact V3.7 occupied slow acoustic tangent has a signed cubic phase correction and a cubic slow-time phase limit. The exact moving-profile phase residual derives the packet steepening coefficient, and the frozen live tangent has a forced energy bound. Full nonlinear slow-time KdV convergence remains open."
+      "rev": "5b42ea3a9e1daedccbb44375c7a79a561541055f",
+      "note": "Owner-verified; LeanPool PR #1811 submitted and under review. Prepared occupied slow acoustic tangent gives signed cubic correction, exact moving-profile residual and frozen-tangent forced energy. The new independent pinned Tau Ceti Lax operator commutator comparison verifies the native limiting harmonic's linearized time generator, with a nonzero witness on the strictly negative cubic branch. This is a linearized Lax identity, not nonlinear KdV convergence, isospectrality or empirical validation."
     },
     "LeanAiryDerivation": {
       "rev": "bf381bb7ee779f41684697808569a62f2b7c6e94",
@@ -1923,16 +1923,16 @@
       "note": "LeanPool #1805 accepted. Periodic free transverse tangent two-mode packet: native matter action derivative assumes StableBand h; weighted time-link phase charge versus slow-root-imaginary-part-over-h scaled spatial intensity bound also assumes 0 <= w <= 1. At fixed specimen step 1/1000000, right-cut transfer is negative and regional staggered phase charge grows through sixteen ticks; weights 799/1000 < w < 801/1000 also have negative current through tick 16 and rising regional spatial intensity at the first tick. No nonlinear finite-amplitude, infinite-line backflow, Born-density or empirical claim."
     },
     "LeanGouyDerivation": {
-      "rev": "a6082140987fd584486a8356abcd3ffc55a44de7",
-      "note": "Published free transverse Gaussian packet: the normalized center amplitude has a certified matter-wave Gouy phase and finite-tick error bounds. No interacting particle response is claimed."
+      "rev": "c3575d0d4851de013b227e7c23e6bcc2e58c912f",
+      "note": "Owner-verified, LeanPool #1815 submitted and review pending. The prepared free tangent Gaussian center has a finite-tick error witness and one/two-axis phase endpoints. The new one-axis independent Tau Ceti Schrodinger Gaussian comparison identifies the unique continuous representative of the evolved L2 class; its normalized center and principal phase agree in the specified native limit, with 0 < 4*c*T <= 1 and a nonzero one-spreading witness. This is a prepared central readout, not general L2 convergence, interacting dynamics, calibrated measurement or empirical validation."
     },
     "LeanLandauDerivation": {
       "rev": "83b269dfb5469a6f4aa5e382cad78e07cacc17d2",
       "note": "Exact V3.7 live first-variation modes on one fixed marginal occupied background have native phase speeds with infimum zero in the large-box limit. The jointly prepared family has a separate positive infimum but varies the background with wave number. This does not establish nonlinear stability, physical emission or superfluidity."
     },
     "LeanGoldstoneDerivation": {
-      "rev": "12a55a5de8750fd97420e2425f026f19a5b094ce",
-      "note": "On one prepared occupied V3.7 orbit, the exact first variation has nonzero phase tangents; two finite-pitch acoustic modes are derivatives of exact nonlinear histories and tend to nonzero phase-only directions as native frequency tends to zero. Classical first-variation result, not a quantum particle or thermodynamic symmetry-breaking proof."
+      "rev": "e57581e88807c57e4f5d9735671dd72531716955",
+      "note": "Owner-verified, LeanPool #1813 submitted and review pending. Two distinct prepared classical phase branches are exact-history derivatives and become gapless as native cycles enlarge. For positive spatial symbols below 48, every real temporal root in the scoped occupied four-row tangent has unit centered-step multiplier. Nearby exact occupied histories retain distinct substrate densities, so unrestricted attraction to a seed is excluded. No quantum particle, nonlinear orbital stability, dynamical selection, fixed measured-scale convergence or empirical validation."
     },
     "LeanWardIdentityDerivation": {
       "rev": "fe1d43e2005c407f2e54014bd55f69c2c051907f",
