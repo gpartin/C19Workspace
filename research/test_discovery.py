@@ -367,6 +367,121 @@ end B''')
             self.assertFalse(public["projects"]["LeanDarkMatterDerivation"]["handoffs"][0]["match"])
             overlay.assert_not_called()
 
+    def test_single_goal_index_preserves_fresh_validation_and_reports(self):
+        from contextlib import redirect_stdout, redirect_stderr
+        from io import StringIO
+        from research import cli
+        import leanpool_checkout
+        from copy import deepcopy
+        target, provider = "LeanKleinGordonDerivation", "C19Core"
+        pin = "a"*40
+        projects = {n: {"commit": pin, "lane": "shared"} for n in (target, provider)}
+        need = dict(id="TEST-Q", project=target, question="wave packet convergence",
+                    source="README.md", gap="Need finite packet stability", topics=["waves"],
+                    known=["priorWavePacket"])
+        unrelated = dict(need, id="OTHER-Q", known=["priorWavePacket"])
+        data = {target: {"README.md": "question", "lean-toolchain": "lean-v1",
+                         "Bridge/lake-manifest.json": json.dumps({"packages": [{"name": provider, "rev": pin}]}),
+                         "lake-manifest.json": json.dumps({"packages": [{"name": provider, "rev": pin}]}),
+                         "Goal.lean": "import Waves\ntheorem priorWavePacket : True := by trivial\ntheorem followupWavePacket : True := by trivial"},
+                provider: {"lean-toolchain": "lean-v2", "Waves.lean": "/-- Finite wave packet convergence and stability. -/\ntheorem wave_packet_convergence_finite_stability : True := by trivial\ntheorem wavePacketCounterexample : True := by trivial\nprivate theorem privateWavePacket : True := by trivial"}}
+        published = deepcopy(data)
+        calls = []
+        def snap(n, mode):
+            calls.append((n, mode))
+            corpus = published if mode == "public" else data
+            dirty = {"Waves.lean"} if n == provider and corpus[n] != published[n] else set()
+            return pin, dict(corpus[n]), dirty
+        with TemporaryDirectory() as tmp, patch.object(index, "PROJECTS", projects), \
+                patch.object(index, "EXTRAS", {}), patch.object(cli, "PROJECTS", projects), \
+                patch.object(cli, "EXTRAS", {}), patch.dict(index.BOOK, {"needs": [need, unrelated]}), \
+                patch.object(index, "snapshot", snap), patch.object(compiler, "overlay", return_value={}), \
+                patch.object(index, "LOCAL", Path(tmp)/"local"), patch.object(cli, "LOCAL", Path(tmp)/"local"), \
+                patch.object(cli, "BASE", Path(tmp)/"Workspace"), \
+                patch.object(leanpool_checkout, "configured_pool", side_effect=ValueError("fixture: external source unavailable")), \
+                patch.object(index, "link", side_effect=lambda n, sha, file, dirty=False: ("file:///held/" if dirty else "https://example.test/") + n + "/" + file), \
+                patch.object(index, "APPLICATIONS", {"TEST-Q": ["priorWavePacket", "reviewed native scope", "published limit"]}):
+            workspace = Path(tmp)/"Workspace"
+            workspace.mkdir()
+            (workspace/"projects.json").write_text(json.dumps({"projects": projects, "mathlib": pin}))
+            local = Path(tmp)/"local"
+            local.mkdir()
+            (local/"extra-applications.json").write_text(json.dumps({"TEST-Q": ["followupWavePacket", "local follow-up", "local scope limit"]}))
+            public = index.build("public")
+            index.publish(local/"public.json.gz", index.encode(public))
+            self.assertNotIn("local scope limit", json.dumps(public))
+            provider_row = next(r for r in public["rows"] if r["name"] == "wave_packet_convergence_finite_stability")
+            review = local/"question-review"
+            review.mkdir()
+            (review/"review-keyed.json").write_text(json.dumps({"TEST-Q": ["review", [provider_row["key"]], "exact"]}))
+            (review/"evidence.json").write_text(json.dumps({provider_row["key"]: {"fingerprint": provider_row["fingerprint"]}}))
+            data[provider]["Waves.lean"] += "\ntheorem dirtyWavePacket : True := by trivial"
+            full = index.build("local")
+            calls.clear()
+            with patch.object(index, "rank", wraps=index.rank) as ranked:
+                reduced = index.build("local", before_only=True)
+                ranked.assert_not_called()
+            self.assertEqual(calls, [(n,"local") for n in sorted(projects)])
+            for n in full["needs"]:
+                del n["matches"], n["alerts"]
+            self.assertEqual(full, reduced)
+            self.assertEqual(reduced["needs"][0]["reviewed"], [provider_row["id"]])
+            self.assertEqual(reduced["projects"][provider]["dirty"], ["Waves.lean"])
+            for goal in ("TEST-Q", "wave packet convergence"):
+                with patch.object(cli, "rank", wraps=cli.rank) as ranked:
+                    result = cli.before(reduced, target, goal, 8)
+                    self.assertEqual(ranked.call_count, 2)
+                self.assertEqual(result, cli.before(full, target, goal, 8))
+                self.assertIn("different Lean toolchain", result)
+                self.assertIn("unreleased checkout", result)
+                self.assertNotIn("privateWavePacket", result)
+                self.assertIn("wavePacketCounterexample", result)
+                # Exercise real CLI routing and the actual public-source cross-check.
+                calls.clear()
+                with redirect_stdout(StringIO()):
+                    cli.main(["before", target, goal])
+                report_path = local/"preflight"/(target+".md")
+                actual=report_path.read_bytes()
+                self.assertEqual(calls, [(n,"local") for n in sorted(projects)])
+                self.assertIn(b"Public source cross-check",actual)
+                self.assertNotIn(b"dirtyWavePacket", actual.split(b"Public source cross-check")[1])
+                with patch.object(index, "build", side_effect=lambda mode, **kw: full), redirect_stdout(StringIO()):
+                    cli.main(["before",target,goal])
+                self.assertEqual(actual,report_path.read_bytes())
+            # Changing the reviewed proof invalidates its local evidence in both paths.
+            data[provider]["Waves.lean"] = data[provider]["Waves.lean"].replace(
+                "wave_packet_convergence_finite_stability : True := by trivial",
+                "wave_packet_convergence_finite_stability : True := by exact True.intro")
+            for fast in (False, True):
+                self.assertFalse(index.build(before_only=fast)["needs"][0]["reviewed"])
+            self.assertFalse(index.build("public")["needs"][0]["reviewed"])
+            # Freshness guard must reject cached, public, and pinned preflight.
+            for args in (["--cached"],["--mode","public"],["--mode","pinned"]):
+                with redirect_stderr(StringIO()), self.assertRaises(SystemExit):
+                    cli.main(["before",target,"TEST-Q",*args])
+            for kwargs in ({"mode":"public"},{"mode":"pinned"},{"previous":{}},{"pushed":(provider,pin)}):
+                with self.assertRaisesRegex(ValueError,"fresh local"):
+                    index.build(before_only=True,**kwargs)
+            # A bad unrelated catalog item or companion pin remains fatal even if
+            # the requested goal would not display it.
+            unrelated["known"]=["missingKnown"]
+            for fast in (False,True):
+                with self.assertRaisesRegex(ValueError,"Missing or ambiguous prior result"):
+                    index.build(before_only=fast)
+            unrelated["known"]=["priorWavePacket"]
+            data[target]["Bridge/lake-manifest.json"]=json.dumps({"packages":[{"name":provider,"rev":"main"}]})
+            for fast in (False,True):
+                with self.assertRaisesRegex(ValueError,"Invalid downstream pin"):
+                    index.build(before_only=fast)
+            data[target]["Bridge/lake-manifest.json"]=published[target]["Bridge/lake-manifest.json"]
+            unregistered=Path(tmp)/"Experiments"/"UnknownRepository"
+            unregistered.mkdir(parents=True)
+            (unregistered/"lean-toolchain").write_text("lean-v1")
+            with redirect_stderr(StringIO()) as err, self.assertRaises(SystemExit) as ex:
+                cli.main(["before",target,"TEST-Q"])
+            self.assertEqual(ex.exception.code,2)
+            self.assertIn("Missing projects in registry: UnknownRepository",err.getvalue())
+
     def test_checkout_aliases_do_not_imply_duplicates(self):
         rows = [dict(name="theorem", id=i, kind="theorem", context="", project=n,
                      signature="theorem same : 123456789012345 = 123456789012345")

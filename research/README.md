@@ -112,3 +112,43 @@ When a local proof extends a result already registered for a question, use the s
 Use `research/applications.json` for reviewed owner results. Machine-specific checkouts can keep the same mapping in ignored `local/research/extra-applications.json`. Local additions do not override shared entries or enter public and pinned dashboards. Run the owner's verifier before inspection. Separate `ActionBridge/` consumers may place their compiled modules and pinned comparison dependencies in `.lake/action-bridge`. Inspection reads that directory without modifying the released Lake environment.
 
 The spring result concerns a transverse chi tangent. The two-quadrature comparison is for a single exact carrier. The nonlinear estimate requires finite-interval amplitude bounds. The metric clock uses a known sampling step on a rotating background. The restriction on a vacuum carrier requires three complete chi layers and bounded Psi. Each is a scoped result and leaves more general data open.
+
+
+## Independent external proof discovery
+
+The existing `c19.py before <owner> "<goal>"` keeps its fresh owner registry
+guard and now also records a separate, bounded source comparison across pinned
+Mathlib, TauCeti, and verified cards on exact current official LeanPool main.
+It reads only locally available Git objects: no checkout, fetch, dependency
+installation, Lean execution, or compilation. A read-only official ref query
+checks freshness; if the current object is absent, the source lane is reported
+NOT SEARCHED rather than silently using an old tip. Required library pins must
+match the exact official manifest, existing package checkout and applicable
+owner pins.
+
+Report `local/research/preflight/<owner>-external.json` gives source coverage,
+immutable revision/blob/path/declaration links, exact source signature and
+lexical context, imports, attribution/license and related/incompatible flags.
+The cache is separate from the owner index, keyed by source blob and parser
+version; source revision/card provenance is attached fresh, never inferred
+from a stale cache. Default per-source path and byte limits mean this is a
+partial search: read the count of actually searched files, refine the goal,
+and inspect the complete exact theorem type. Do not automatically import a
+dependency or assert proof equivalence, novelty, or empirical applicability
+from a source match.
+
+For a retrospective, the coordinator can use `python -X utf8 -m
+research.external_retrospective prepare --workspace <existing-workspace>
+--pool <configured-existing-pool> --output <new-isolated-queue.json>` to
+enumerate the exact current registered owner paths and accepted-card metadata.
+`batch --queue <queue> --kind owner|card --target <name-or-slug> --cursor 0
+--files 8 --output <new-isolated-batch.json>` produces source statements,
+lexical declared imports and reference hints for a bounded file batch. Move
+the cursor only after accounting for skipped files. Queue preparation on the
+current official base is metadata-only; no claim of full-corpus completion.
+Already-used imports are kept separate from candidate substitutions. A
+reduction is countable only after its exact imported theorem is applicable
+and the original public statement compiles unchanged in the owner and
+LeanPool comparison. Experimental/unfinished owner lanes are separate from
+accepted-card scope. Refresh the queue if the official base or registry
+advances. No new compiler/cache or source clone is permitted.

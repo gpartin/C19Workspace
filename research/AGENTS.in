@@ -50,6 +50,17 @@ online, then `python -X utf8 c19.py search "<goal>" --mode public`. If offline,
 record the coverage gap. A missing checkout or failed search does not show a
 theorem is absent. Register new repositories and run the check again.
 
+The separate external source report from `before` also checks exact pinned
+Mathlib, TauCeti, and current verified LeanPool source declarations within stated
+coverage. Read `<owner-repository>-external.json` alongside the preflight report;
+record unsearched or incompatible scopes explicitly. Search alternate mathematical
+names and statement shapes, not only the proposed project title. An external
+source candidate does not establish the native result or authorize an import;
+verify exact hypotheses and compile the actual native-to-library bridge.
+When revisiting completed work, distinguish existing imported facts, related
+results, and genuine same-statement proof reductions. Count reductions only
+after exact proof verification, preserving existing public statements.
+
 Before writing a proof, record in the working plan the closest declarations,
 their exact revisions and whether to import, generalize or prove a missing
 implication. Check the action, field types, units, background, quantifiers,

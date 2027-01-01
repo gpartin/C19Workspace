@@ -8,7 +8,7 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
       - run: python3 test_c19.py
-      - run: python3 -m unittest research.test_discovery
+      - run: python3 -m unittest research.test_discovery research.test_external
       - run: python3 audit/test_compare.py
       - run: python3 -m unittest test_leanpool_precheck test_leanpool_review_guard test_leanpool_checkout
       - run: python3 c19.py clone --dry-run
