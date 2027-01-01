@@ -298,6 +298,14 @@
       "commit": "05a74dc6c1625e834cf92087fb8d77d64c744694",
       "lane": "shared"
     },
+    "LeanFluidComponentsDerivation": {
+      "path": "Derivations/LeanFluidComponentsDerivation",
+      "commit": "2a1d7a337c379a872947152558e320828428e17d",
+      "lane": "experimental",
+      "toolchain": "leanprover/lean4:v4.37.0",
+      "mathlib": "b19a33db3379b26e9dd8e640ee93c4f0548fca0a",
+      "core": "0604380407f4bf6806e378802ae226bcc0826383"
+    },
     "C19DeterministicRuntime": {
       "path": "Experiments/C19DeterministicRuntime",
       "commit": "c1af7e4dfadebe1e5d1c2d2f1baf564bd8e9f7b2",
