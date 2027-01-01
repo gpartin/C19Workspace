@@ -959,14 +959,16 @@
         "https://github.com/gpartin/LeanBackflowDerivation/tree/295f968139b947175e52c32c5e420bd67a734324",
         "https://github.com/gpartin/LeanBackflowDerivation/tree/bb8c9853c5214bc9c9c43ec2414ddea0ca211d85"
       ],
-      "leanpool_references": [],
+      "leanpool_references": [
+        "https://github.com/LeanPool/lean-pool/pull/1805"
+      ],
       "file_checksums": {
         "Backflow-v1.1.tex": "md5:c791782ba6b9ccba405a55e398146ec6",
         "Backflow-v1.1.pdf": "md5:70a295a3c94f536deb0c372fbc1186ac",
         "Backflow-illustration.png": "md5:49e487ecfe778bac2d15f9268747e931"
       },
-      "review_status": "owner_verified_not_submitted",
-      "review_note": "Preprint and exact public owner source verified; not submitted to LeanPool at publication. Hosted verification passed https://github.com/gpartin/LeanBackflowDerivation/actions/runs/52615434827/job/162816142323. Version 1.1 extends the exact periodic free transverse two-mode history with conserved specimen spatial-average intensity 41/25, an increasing four-slice spatial intensity at the first committed tick, and an open weight interval 799/1000 < w < 801/1000 in which right-cut current stays negative through tick 16 at h=10^-6. A uniform explicit two-root residual bounds the difference between staggered phase charge and scaled spatial intensity at every site and across the four-slice region. The prior specimen current and charge-transfer results are retained. Neither Born-density identification, nonlinear finite-amplitude backflow nor a continuum backflow bound follows. Exact mathematical proof pin is first; later immutable public owner paper/receipt archive: https://github.com/gpartin/LeanBackflowDerivation/tree/bb8c9853c5214bc9c9c43ec2414ddea0ca211d85/paper.",
+      "review_status": "current",
+      "review_note": "Preprint and exact public owner source verified; not submitted to LeanPool at publication. Hosted verification passed https://github.com/gpartin/LeanBackflowDerivation/actions/runs/52615434827/job/162816142323. Version 1.1 extends the exact periodic free transverse two-mode history with conserved specimen spatial-average intensity 41/25, an increasing four-slice spatial intensity at the first committed tick, and an open weight interval 799/1000 < w < 801/1000 in which right-cut current stays negative through tick 16 at h=10^-6. A uniform explicit two-root residual bounds the difference between staggered phase charge and scaled spatial intensity at every site and across the four-slice region. The prior specimen current and charge-transfer results are retained. Neither Born-density identification, nonlinear finite-amplitude backflow nor a continuum backflow bound follows. Exact mathematical proof pin is first; later immutable public owner paper/receipt archive: https://github.com/gpartin/LeanBackflowDerivation/tree/bb8c9853c5214bc9c9c43ec2414ddea0ca211d85/paper. LeanPool #1805 merged January 1, 2027 at 00:09:25 UTC; accepted merge 50beef3b90bb9e42dc3f5c15256694c21a6e97a2, exact head b33760bd49d94b87887ebb2f670a310a2de01ac4. Exact owner parity #4 signed proof source 1e5c915dce2bcbffa8ea67cf3f7a07f573d7ad5d passed both complete owner proof workflows (8,111 jobs, 10 audited modules) and normal merged 00:21:12 UTC. Original v1.1 source pins, previous DOI, files and checksums remain unchanged; no new edition or journal/empirical claim.",
       "source_pin_status": "verified",
       "prior_versions": [
         {
