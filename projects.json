@@ -48,6 +48,11 @@
       "commit": "4720d3c9e989ef0d6e3d31e24eb5c07d7d486520",
       "lane": "shared"
     },
+    "LeanWeylLawDerivation": {
+      "path": "Derivations/LeanWeylLawDerivation",
+      "commit": "6a2dd9487f0a4c914a9c88b511389ce7dd7140e8",
+      "lane": "shared"
+    },
     "LeanKleinGordonLax": {
       "path": "Submissions/Lax/LeanKleinGordonLax",
       "commit": "d216e639e4f9dfec6806c2cd64fab5bd2a0722c0",
