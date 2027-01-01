@@ -1,6 +1,6 @@
 # Research questions across C19 repositories
 
-Reviewed 61 repositories. The register contains **39 tracked questions** and **60 possible extensions**.
+Reviewed 62 repositories. The register contains **39 tracked questions** and **60 possible extensions**.
 
 **13 answered in scope, 18 partial, 68 without a reviewed application here.** The categories below describe how each question entered the register. The proof links describe progress on the pinned revisions. An entry without a proof link means the review has no linked application. Search results alone never close an item.
 
@@ -67,6 +67,7 @@ Links record the reviewed revisions. The [live workflow](https://github.com/gpar
 | [LeanTunnelingDerivation](#leantunnelingderivation) | 1 | 0 |
 | [LeanWardIdentityDerivation](#leanwardidentityderivation) | 0 | 0 |
 | [LeanWeakForceDerivation](#leanweakforcederivation) | 1 | 0 |
+| [LeanWeylLawDerivation](#leanweyllawderivation) | 0 | 0 |
 | [LeanWignerDerivation](#leanwignerderivation) | 0 | 0 |
 | [LeanYoungInterferenceDerivation](#leanyounginterferencederivation) | 0 | 0 |
 
@@ -694,6 +695,12 @@ Exact periodic C19 action and Hamiltonian inversion symmetry is a control. No na
 
 - [WEAK-CHIRAL](https://github.com/gpartin/LeanWeakForceDerivation/blob/62d31452bd68836d4883915b4651a6700eb5b096/PLAN.md) · Tracked · **Can the unchanged C19 action on one freely evolving occupied background produce a native left/right Dirac-response difference and the charged weak current?**
   The exact full native action is invariant under C19 spatial inversion. The derived chiral readout has not been linked to matched native perturbations on one occupied history. No parity-breaking selected state, weak doublet, charged current, mediator, or physical coupling is derived.
+
+## LeanWeylLawDerivation
+
+[Reviewed revision 927561b51](https://github.com/gpartin/LeanWeylLawDerivation/tree/927561b516f6905988c28f7c471de16c9b948f68)
+
+Source-only V3.7 C19 Weyl-law proof plan. The public scaffold pins C19Core and specifies native Fourier-mode counting, fixed-physical-scale refinement, and the later high-frequency limit. No Weyl asymptotic, operational volume calibration, or LeanPool submission has been proved.
 
 ## LeanWignerDerivation
 
