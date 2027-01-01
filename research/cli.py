@@ -59,7 +59,7 @@ def before(d, target, goal, top=6):
             known.append(r["id"])
         if len(known) >= top:
             break
-    report.extend([card(d, rows[i]) for i in known] or (["No current candidate found; the exact historical proof is linked above."] if historical else ["No candidate found. This is not a nonexistence proof."]))
+    report.extend([card(d, rows[i]) for i in known] or (["No matching declaration in this checkout snapshot; exact verified current owner proof is linked above." if any(item.get("current_sources") for item in historical) else "No current candidate found; the exact historical proof is linked above."] if historical else ["No candidate found. This is not a nonexistence proof."]))
     report.extend(["", "## Other providers and compatibility checks"])
     matches = rank(rows, question, tags, target, top, True, True, gap=gap, idf=idf)
     for hit in matches:
