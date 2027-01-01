@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "checked_utc": "2027-01-01T02:14:48.606937+00:00",
+  "checked_utc": "2027-01-01T02:51:35.917437+00:00",
   "description": "One entry per Zenodo concept DOI family. The latest verified version DOI identifies an immutable preprint edition. Source pins identify the edition only where verified; missing pins are explicit. Review status concerns paper maintenance, not empirical validation or peer review.",
   "papers": [
     {
@@ -1221,6 +1221,33 @@
       },
       "review_status": "current",
       "review_note": "LeanPool #1810 merged January 1 2027 01:20:05 UTC: immutable accepted production source 192c9805bb3d30ad9041fcb54e2734de8dfc7e08. The two live density-visible acoustic modes use one prepared occupied history. A separate near-threshold family approaches the positive quadratic-plus-quartic principal-phase squared-frequency dispersion for each fixed positive resolved axis wave number. The admissibility condition of the critical density uniqueness theorem is explicit; admissibility is proved separately, and the exact owner proof also provides a combined existence-and-uniqueness witness. No general nonlinear continuum limit, physical many-body calibration, journal peer review or empirical validation. Published preprint v1.0 and exact files verified from Zenodo. Owner scope and immutable archive #3 merged 01:37:49 UTC on tested signed source bee7f5d0f3cae8ac9c81e5d6540b81ededb86b5b; both hosted proof gates passed 7,879 jobs. Archive and publication source are distinct, and original source pins remain immutable.",
+      "source_pin_status": "verified",
+      "prior_versions": []
+    },
+    {
+      "repositories": [
+        "LeanGrossPitaevskiiDerivation"
+      ],
+      "title": "A Scalar Gross–Pitaevskii Closure Obstruction in a Reciprocal Cubic Lattice: Density-frequency response and unequal native gradient coefficients in Lean 4",
+      "concept_doi": "10.5281/zenodo.25856776",
+      "version_doi": "10.5281/zenodo.25856777",
+      "version": "1.0",
+      "license": "cc-by-nc-nd-4.0",
+      "publication_date": "2026-12-31",
+      "source_pins": [
+        "https://github.com/gpartin/LeanGrossPitaevskiiDerivation/tree/33524ff89b73a29a612d34523403aa634bd8b79f",
+        "https://github.com/gpartin/LeanGrossPitaevskiiDerivation/tree/7cbe5f11229a5df4557c752c8811c39b2a94b859"
+      ],
+      "leanpool_references": [
+        "https://github.com/LeanPool/lean-pool/pull/1814"
+      ],
+      "file_checksums": {
+        "GrossPitaevskii-v1.pdf": "md5:dd96f2dfc7366848ea0092ef41e2ed87",
+        "GrossPitaevskii-v1.tex": "md5:acb3b1177dd0e1f03b60f6941a3b6b0f",
+        "GrossPitaevskii-illustration.png": "md5:06a685686bd51bb7a97987200fdc3e53"
+      },
+      "review_status": "submitted_not_accepted",
+      "review_note": "Exact owner proof 33524ff89b73a29a612d34523403aa634bd8b79f passed hosted build and declaration audit (run 52918041607). LeanPool #1814 open at publication preparation. Prepared occupied history, distinct native phase and radial gradient responses, shared sound coefficient but strictly larger native quartic coefficient at each fixed positive resolved axis wave number under refinement. The two-gradient effective law is linear; no general nonlinear Gross-Pitaevskii limit, universal no-go theorem, physical calibration, journal peer review or empirical validation. Published immutable v1.0 and checksums verified from Zenodo. Owner archive #2 merged 2027-01-01 02:54:43 UTC on exact signed source 7cbe5f11229a5df4557c752c8811c39b2a94b859 after both protected proof workflows passed. Published file bytes and original proof pin are unchanged.",
       "source_pin_status": "verified",
       "prior_versions": []
     }

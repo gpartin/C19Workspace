@@ -1908,7 +1908,7 @@
     },
     "LeanGrossPitaevskiiDerivation": {
       "rev": "33524ff89b73a29a612d34523403aa634bd8b79f",
-      "note": "Owner-verified, LeanPool #1814 submitted and review pending. Exact live occupied tracks give the first density derivative and positive threshold frequency curvature. Distinct amplitude and phase gradients explain why the scalar cubic model fixed by native density and phase readouts matches the sound term but underpredicts the quartic term under joint refinement at fixed positive resolved axis wave number. The two-gradient linear response recovers both limiting coefficients. No nonlinear convergence, physical many-body calibration or published-preprint claim."
+      "note": "Owner-verified, LeanPool #1814 submitted and review pending. Exact live occupied tracks give the first density derivative and positive threshold frequency curvature. Distinct amplitude and phase gradients explain why the scalar cubic model fixed by native density and phase readouts matches the sound term but underpredicts the quartic term under joint refinement at fixed positive resolved axis wave number. The two-gradient linear response recovers both limiting coefficients. Preprint v1.0 DOI 10.5281/zenodo.25856777 published and verified; scope remains pending downstream review. No nonlinear convergence, physical many-body calibration, journal peer review or empirical validation."
     },
     "LeanKortewegDeVriesDerivation": {
       "rev": "5b42ea3a9e1daedccbb44375c7a79a561541055f",
