@@ -1,6 +1,5 @@
 {
   "families": {
-    "LeanFluidComponentsDerivation": "Experimental component scaffold for fluid balances from V40.5; no compiled or complete Navier-Stokes proof",
     "C19DeterministicRuntime": "Experimental software — prepared native product and exact locality; separate Lean 4.36.0 pin; arbitrary Rust/Lean equivalence and composable native output remain open",
     "LeanEhrenfestDerivation": "v40.5 · free transverse packet motion and quantitative long-wave limit",
     "LeanBellDerivation": "V3.7 · causal cones, separated records and CHSH",
