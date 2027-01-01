@@ -698,9 +698,9 @@ Exact periodic C19 action and Hamiltonian inversion symmetry is a control. No na
 
 ## LeanWeylLawDerivation
 
-[Reviewed revision 9cc5fd61f](https://github.com/gpartin/LeanWeylLawDerivation/tree/9cc5fd61f527949f7681234948b586b7e484e0b1)
+[Reviewed revision c33c27aee](https://github.com/gpartin/LeanWeylLawDerivation/tree/c33c27aee7fdd8d5ac5c77b073d8b9f9c3f19515)
 
-Hosted Lean-verified V3.7 C19 normalized Fourier bond form, fixed-scale symbol error, scalar-difference eigenrelation, principal-coordinate lower bound and unique principal zero. Imports the earlier Dirac finite periodic action Hessian and complete Fourier basis at exact pin; their mixed Core/Dirac pins passed hosted build and axiom audit. Proves the finite distinct-label count equals the action-derived squared-rate gap count. Scaled finite-torus exclusion, fixed-threshold refinement, lattice-point asymptotic, operational clock/ruler scale and LeanPool submission remain open.
+Hosted Lean-verified V3.7 C19 normalized Fourier bond form, fixed-scale symbol error, scalar-difference eigenrelation and principal-coordinate lower bound. Imports the earlier Dirac finite periodic action Hessian and complete Fourier basis at exact pin; their mixed Core/Dirac pins passed hosted build and axiom audit. Proves the finite distinct-label count equals the action-derived squared-rate gap count, the finite zero label is unique, and its scalar zero-gap count is one. Scaled finite-torus exclusion, fixed-threshold refinement, lattice-point asymptotic, operational clock/ruler scale and LeanPool submission remain open.
 
 ## LeanWignerDerivation
 
