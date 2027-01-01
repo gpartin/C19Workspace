@@ -6,6 +6,7 @@ import os
 from pathlib import Path
 import re
 import subprocess
+import sys
 import tempfile
 
 import c19
@@ -117,3 +118,7 @@ def main(argv: list[str]) -> int:
     except (ValueError, KeyError, OSError, subprocess.CalledProcessError) as error:
         print(f"Local research blocked: {error}")
         return 1
+
+
+if __name__ == "__main__":
+    raise SystemExit(main(sys.argv[1:]))
