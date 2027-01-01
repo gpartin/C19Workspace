@@ -1005,14 +1005,16 @@
       "source_pins": [
         "https://github.com/gpartin/LeanGouyDerivation/tree/51259ccc5caf09e91c60e84f6ff1cda6b4120af1"
       ],
-      "leanpool_references": [],
+      "leanpool_references": [
+        "https://github.com/LeanPool/lean-pool/pull/1815"
+      ],
       "file_checksums": {
         "Gouy-v1.pdf": "md5:ab5dbc2d6ed98879ef8c38c4577431d7",
         "Gouy-v1.tex": "md5:6c6ebad69130ced3120bd768d116e3f8",
         "Gouy-illustration.png": "md5:eaef9fbd2b2e2921fcd13de32b585b3f"
       },
-      "review_status": "owner_verified_not_submitted",
-      "review_note": "Public preprint and exact owner source verified December 29, 2026; no LeanPool submission at publication. Hosted owner verification passed: https://github.com/gpartin/LeanGouyDerivation/actions/runs/52594052042/job/162742689398. Prepared anisotropic Gaussian free transverse carrier-relative central amplitude yields one- and two-axis comparison phase, with nonzero amplitude at least 0.49 and phase error at most 0.002 radians over explicit finite tick window. No physical calibration, arbitrary nonlinear dynamics or experimental measurement. Later exact owner proof at c3575d0d4851de013b227e7c23e6bcc2e58c912f (hosted run 53069825229 passed) adds a prepared one-axis center and phase limit to the independent Tau Ceti evolved Gaussian's unique continuous representative. The archived v1.0 proof pin, files and DOI are unchanged; this new result is owner-verified, not submitted to LeanPool.",
+      "review_status": "submitted_not_accepted",
+      "review_note": "Public preprint and exact owner source verified December 29, 2026; no LeanPool submission at publication. Hosted owner verification passed: https://github.com/gpartin/LeanGouyDerivation/actions/runs/52594052042/job/162742689398. Prepared anisotropic Gaussian free transverse carrier-relative central amplitude yields one- and two-axis comparison phase, with nonzero amplitude at least 0.49 and phase error at most 0.002 radians over explicit finite tick window. No physical calibration, arbitrary nonlinear dynamics or experimental measurement. Later exact owner proof at c3575d0d4851de013b227e7c23e6bcc2e58c912f (hosted run 53069825229 passed) adds a prepared one-axis center and phase limit to the independent Tau Ceti evolved Gaussian's unique continuous representative. The archived v1.0 proof pin, files and DOI are unchanged; this new result was owner-verified before downstream submission. LeanPool #1815 was subsequently submitted from exact signed candidate f316f96b798a2b2b5fa881b8d18e4d94aa885d11, owner pin c3575d0d4851de013b227e7c23e6bcc2e58c912f, full strict gate passed; downstream review pending. No acceptance claim or change to archival files, DOI or paper source pins.",
       "source_pin_status": "verified",
       "prior_versions": []
     },
@@ -1081,15 +1083,17 @@
         "https://github.com/gpartin/LeanGoldstoneDerivation/tree/f09d589af3185a4defd0c603f5ddede08e913eb8",
         "https://github.com/gpartin/LeanGoldstoneDerivation/tree/01eee8fffb32436ba5b275b06e58bfea48d452fe"
       ],
-      "leanpool_references": [],
+      "leanpool_references": [
+        "https://github.com/LeanPool/lean-pool/pull/1813"
+      ],
       "file_checksums": {
         "Goldstone-illustration.png": "md5:8fb8064e2576d0dbb812c909a790619f",
         "Goldstone-v1.1.tex": "md5:aab39fda496279ed0314038e29855794",
         "Goldstone-v1.1.pdf": "md5:ca6626bb3dcbeda0dde1ea4e641fd75d",
         "Goldstone-v1.1-stability.png": "md5:19642c5deef76e8b17eebe1feb38e5e4"
       },
-      "review_status": "owner_verified_not_submitted",
-      "review_note": "Preprint and exact owner proof verified; not submitted to LeanPool. Version 1.1 retains the prepared classical gapless phase-mode certificate and proves four separated real roots in the strict unit-multiplier band for 0<k<48 on the prepared four-real-component polarized tangent. Nearby distinct exact occupied densities exclude unrestricted attraction to the seed; the native cycle grows, not fixed measured-scale convergence. Nonlinear orbital stability, quantum Goldstone particles, dynamically selected symmetry breaking and empirical validation are not established. Hosted proof audit: https://github.com/gpartin/LeanGoldstoneDerivation/actions/runs/52654995479. Exact proof pin first; later immutable public archive: https://github.com/gpartin/LeanGoldstoneDerivation/tree/01eee8fffb32436ba5b275b06e58bfea48d452fe/paper.",
+      "review_status": "submitted_not_accepted",
+      "review_note": "Preprint and exact owner proof verified; not submitted to LeanPool. Version 1.1 retains the prepared classical gapless phase-mode certificate and proves four separated real roots in the strict unit-multiplier band for 0<k<48 on the prepared four-real-component polarized tangent. Nearby distinct exact occupied densities exclude unrestricted attraction to the seed; the native cycle grows, not fixed measured-scale convergence. Nonlinear orbital stability, quantum Goldstone particles, dynamically selected symmetry breaking and empirical validation are not established. Hosted proof audit: https://github.com/gpartin/LeanGoldstoneDerivation/actions/runs/52654995479. Exact proof pin first; later immutable public archive: https://github.com/gpartin/LeanGoldstoneDerivation/tree/01eee8fffb32436ba5b275b06e58bfea48d452fe/paper. LeanPool #1813 was subsequently submitted from exact signed candidate 4a462f4a38e2c3e2a1a83f3fd17018d05978b417, owner pin e57581e88807c57e4f5d9735671dd72531716955, full strict gate passed; downstream review pending. No acceptance claim or change to archival files, DOI or paper source pins.",
       "source_pin_status": "verified",
       "prior_versions": [
         {
