@@ -1791,8 +1791,8 @@
       "note": "Submission copy. Follow LeanSchrodingerDerivation for questions."
     },
     "C19Core": {
-      "rev": "256162ba4119650411258c4776638458ad21a481",
-      "note": "Shared definitions and results. Applications are indexed with the derivation that needs them."
+      "rev": "8a93eee2bf11813d8aabc2bec2dac035f96df7a2",
+      "note": "Unchanged V3.7 shared action; audited finite-cube sixth-order Sobolev bound, actual native spring/radial energy estimates and lower-power counterexamples in the sixth-order restoring-well selection extension. Applications remain indexed with the derivation that needs them. The finite-domain results do not force a physical sixth-power selection, prove full infinite-volume completion, or change the published action."
     },
     "LeanMaxwellDerivation": {
       "rev": "880d86a25bf6af6e7746e4ba72f451f371d12b4a",

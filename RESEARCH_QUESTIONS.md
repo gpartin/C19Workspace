@@ -71,9 +71,9 @@ Links record the reviewed revisions. The [live workflow](https://github.com/gpar
 
 ## C19Core
 
-[Reviewed revision 256162ba4](https://github.com/gpartin/C19Core/tree/256162ba4119650411258c4776638458ad21a481)
+[Reviewed revision 8a93eee2b](https://github.com/gpartin/C19Core/tree/8a93eee2bf11813d8aabc2bec2dac035f96df7a2)
 
-Shared definitions and results. Applications are indexed with the derivation that needs them.
+Unchanged V3.7 shared action; audited finite-cube sixth-order Sobolev bound, actual native spring/radial energy estimates and lower-power counterexamples in the sixth-order restoring-well selection extension. Applications remain indexed with the derivation that needs them. The finite-domain results do not force a physical sixth-power selection, prove full infinite-volume completion, or change the published action.
 
 ## C19DeterministicRuntime
 
