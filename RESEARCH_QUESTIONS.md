@@ -316,12 +316,12 @@ Placeholder. No published proof or research plan to index.
 
 ## LeanHuygensDerivation
 
-[Reviewed revision c0dc5f3ae](https://github.com/gpartin/LeanHuygensDerivation/tree/c0dc5f3ae33d86dfdd776c1dd99d0ad0618c60b2)
+[Reviewed revision de0f7262b](https://github.com/gpartin/LeanHuygensDerivation/tree/de0f7262b2c1aba79ab50e8687f7a076ecc31024)
 
-Compiled theorems establish C19 bond locality, the exact massless transverse χ first variation on a uniform empty-matter reference, retarded tangent impulse cone support, an order-ε² fixed-momentum spatial-symbol bound, a nonzero finite-spacing interior tail, and an exact occupied rotating reference with matching transverse clock and force coefficients. No occupied localized kernel, fixed-scale convergence or sharp Huygens support result is yet proved.
+Compiled V3.7 theorems establish a prepared exact occupied background with Ψ density 3/19^8 and χ density 360, plus a closed massless transverse first variation of the full centered update. The other two channels have zero first-order response. The linearized kernel has graph-cone support and a fixed-momentum spatial bound; the background is not dynamically selected, and no nonlinear localized wave, fixed-scale kernel convergence or sharp Huygens theorem is proved.
 
-- [HUYGENS-SHARP](https://github.com/gpartin/LeanHuygensDerivation/blob/c0dc5f3ae33d86dfdd776c1dd99d0ad0618c60b2/PLAN.md) · Tracked · **Does a localized massless sector of the exact V3.7 action converge to the sharp three-dimensional Huygens wavefront at fixed measured scale?**
-  Native locality, vacuum transverse tangent, retarded cone support, fixed-momentum spatial consistency, a finite-spacing interior tail and an exact occupied rotating reference with transverse clock-force match are proved. Occupied localized evolution, full fixed-scale convergence and the sharp continuum shell theorem remain open.
+- [HUYGENS-SHARP](https://github.com/gpartin/LeanHuygensDerivation/blob/de0f7262b2c1aba79ab50e8687f7a076ecc31024/PLAN.md) · Tracked · **Does a localized massless sector of the exact V3.7 action converge to the sharp three-dimensional Huygens wavefront at fixed measured scale?**
+  An exact prepared occupied V3.7 state supports a closed massless transverse first variation, with no first-order transfer to the other two channels. The derived tangent has graph-cone support and a fixed-momentum spatial consistency bound. Dynamic selection of the state, a nonlinear localized wave, fixed-scale kernel convergence and the sharp continuum shell theorem remain open.
 
 ## LeanJeansDerivation
 

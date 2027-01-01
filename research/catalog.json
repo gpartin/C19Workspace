@@ -1694,17 +1694,17 @@
       "id": "HUYGENS-SHARP",
       "project": "LeanHuygensDerivation",
       "question": "Does a localized massless sector of the exact V3.7 action converge to the sharp three-dimensional Huygens wavefront at fixed measured scale?",
-      "gap": "Native locality, vacuum transverse tangent, retarded cone support, fixed-momentum spatial consistency, a finite-spacing interior tail and an exact occupied rotating reference with transverse clock-force match are proved. Occupied localized evolution, full fixed-scale convergence and the sharp continuum shell theorem remain open.",
+      "gap": "An exact prepared occupied V3.7 state supports a closed massless transverse first variation, with no first-order transfer to the other two channels. The derived tangent has graph-cone support and a fixed-momentum spatial consistency bound. Dynamic selection of the state, a nonlinear localized wave, fixed-scale kernel convergence and the sharp continuum shell theorem remain open.",
       "source": "PLAN.md",
       "topics": ["action", "waves", "continuum", "transport"],
-      "known": ["Huygens.linkStencil_eq_bond_sum", "Huygens.vacuum_transverse_native_step_derivative", "Huygens.tangent_no_signal_outside_cone", "Huygens.impulseKernel_outside_cone", "Huygens.fixed_scale_spatial_symbol", "Huygens.infinite_impulse_second_center", "Huygens.occupied_reference_exact", "Huygens.occupied_reference_clock_match"],
+      "known": ["Huygens.linkStencil_eq_bond_sum", "Huygens.vacuum_transverse_native_step_derivative", "Huygens.tangent_no_signal_outside_cone", "Huygens.impulseKernel_outside_cone", "Huygens.fixed_scale_spatial_symbol", "Huygens.infinite_impulse_second_center", "Huygens.occupied_reference_exact", "Huygens.occupied_reference_clock_match", "Huygens.massless_occupied_reference_exact", "Huygens.massless_occupied_reference_at_exact", "Huygens.massless_occupied_native_step_derivative", "Huygens.massless_occupied_other_step_derivatives", "Huygens.occupied_kernel_outside_cone", "Huygens.occupied_fixed_scale_symbol"],
       "kind": "open"
     }
   ],
   "review": {
     "LeanHuygensDerivation": {
-      "rev": "c0dc5f3ae33d86dfdd776c1dd99d0ad0618c60b2",
-      "note": "Compiled theorems establish C19 bond locality, the exact massless transverse χ first variation on a uniform empty-matter reference, retarded tangent impulse cone support, an order-ε² fixed-momentum spatial-symbol bound, a nonzero finite-spacing interior tail, and an exact occupied rotating reference with matching transverse clock and force coefficients. No occupied localized kernel, fixed-scale convergence or sharp Huygens support result is yet proved."
+      "rev": "de0f7262b2c1aba79ab50e8687f7a076ecc31024",
+      "note": "Compiled V3.7 theorems establish a prepared exact occupied background with Ψ density 3/19^8 and χ density 360, plus a closed massless transverse first variation of the full centered update. The other two channels have zero first-order response. The linearized kernel has graph-cone support and a fixed-momentum spatial bound; the background is not dynamically selected, and no nonlinear localized wave, fixed-scale kernel convergence or sharp Huygens theorem is proved."
     },
     "C19DeterministicRuntime": {
       "rev": "c1af7e4dfadebe1e5d1c2d2f1baf564bd8e9f7b2",
