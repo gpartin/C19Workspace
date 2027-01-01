@@ -220,7 +220,7 @@
     },
     "LeanFeynmanKacDerivation": {
       "path": "Derivations/LeanFeynmanKacDerivation",
-      "commit": "66ed47042bc19c9468b8c44aee166a559a15a7b8",
+      "commit": "5bd567e6c142bdd0eca911b4f7ce247c3cb2244d",
       "lane": "shared"
     },
     "LeanTalbotDerivation": {
@@ -240,7 +240,7 @@
     },
     "LeanSuperoscillationDerivation": {
       "path": "Derivations/LeanSuperoscillationDerivation",
-      "commit": "98dc1c80e14029142f40e777a96b95393d572c05",
+      "commit": "36323ac9fb434f7b49a30c01b11ef4904e3a318a",
       "lane": "shared"
     },
     "LeanJeansDerivation": {
@@ -280,7 +280,7 @@
     },
     "LeanLandauDerivation": {
       "path": "Derivations/LeanLandauDerivation",
-      "commit": "e8413e474431562bd5a2bd05f4eacb6b6283ddb1",
+      "commit": "d8f582ba22f471fa69d6b9102d0a976672d0904a",
       "lane": "shared"
     },
     "LeanGoldstoneDerivation": {
@@ -290,7 +290,7 @@
     },
     "LeanWardIdentityDerivation": {
       "path": "Derivations/LeanWardIdentityDerivation",
-      "commit": "fe1d43e2005c407f2e54014bd55f69c2c051907f",
+      "commit": "f49a071383f3e1624d65a6c0f62f0aa3fb6af53b",
       "lane": "shared"
     },
     "LeanBesselDerivation": {
