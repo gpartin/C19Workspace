@@ -240,7 +240,7 @@ Public owner project; no matching LeanPool submission or acceptance located at r
 
 ## LeanFluidComponentsDerivation
 
-[Reviewed revision 4d89e941a](https://github.com/gpartin/LeanFluidComponentsDerivation/tree/4d89e941a4cf5d26def29693f6a7e98b3e895f84)
+[Reviewed revision 1e3ad6de2](https://github.com/gpartin/LeanFluidComponentsDerivation/tree/1e3ad6de20bd709854457f89bf204029ed3e4d13)
 
 Lean 4.37.0 proof of C19 third/fourth moments and isotropic tensor contraction, full-field finite-region phase-charge balance, and exact live full-vector directed bond-current and site-local directional moment increments. Spatial mechanical stress, pressure, viscosity and Navier-Stokes closure remain open.
 
