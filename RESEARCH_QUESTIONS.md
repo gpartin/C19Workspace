@@ -698,9 +698,9 @@ Exact periodic C19 action and Hamiltonian inversion symmetry is a control. No na
 
 ## LeanWeylLawDerivation
 
-[Reviewed revision c33c27aee](https://github.com/gpartin/LeanWeylLawDerivation/tree/c33c27aee7fdd8d5ac5c77b073d8b9f9c3f19515)
+[Reviewed revision 130636296](https://github.com/gpartin/LeanWeylLawDerivation/tree/13063629696e6d0a0c5f9f018037ecb3d1456572)
 
-Hosted Lean-verified V3.7 C19 normalized Fourier bond form, fixed-scale symbol error, scalar-difference eigenrelation and principal-coordinate lower bound. Imports the earlier Dirac finite periodic action Hessian and complete Fourier basis at exact pin; their mixed Core/Dirac pins passed hosted build and axiom audit. Proves the finite distinct-label count equals the action-derived squared-rate gap count, the finite zero label is unique, and its scalar zero-gap count is one. Scaled finite-torus exclusion, fixed-threshold refinement, lattice-point asymptotic, operational clock/ruler scale and LeanPool submission remain open.
+Hosted Lean-verified V3.7 C19 action-derived finite periodic Fourier count, uniform low-mode exclusion, complete fixed-threshold native-to-continuum count equality away from comparison eigenvalues, and full three-dimensional integer-ball asymptotic. The ordered native spatial Weyl theorem gives the 4*pi/3 count/r^3 coefficient after choosing a large off-spectrum radius and then refining the lattice; off-spectrum radii are proved unbounded. This counts one scalar spatial Fourier character per integer label. A simultaneous high-energy/refinement window, physical clock/ruler calibration, measured-frequency law, polarization multiplicity and LeanPool submission remain open.
 
 ## LeanWignerDerivation
 
