@@ -1,5 +1,5 @@
 """Render the reviewed public research register. Never reads private worktrees."""
-from research.index import APPLICATIONS, BOOK, BASE, PROJECTS, validate_needs
+from research.index import APPLICATIONS, BOOK, BASE, PROJECTS, validate_needs, historical_results, historical_report
 import re
 
 
@@ -55,6 +55,11 @@ def render():
                              f"{scope} {limit}"]
             else:
                 sections += ["  " + q["gap"]]
+    historical = historical_results()
+    if historical:
+        sections += ["", "## Historical verified derivations (not current acceptance)",
+                     "These separate immutable records do not alter the current question or proof counts.",
+                     *historical_report(historical)]
     return "\n".join(out + sections) + "\n"
 
 

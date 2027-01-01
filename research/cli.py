@@ -6,7 +6,7 @@ from pathlib import Path
 import re
 
 from research import compiler, relevance
-from research.index import PROOFS, encode, generate, load, publish, rank, topics
+from research.index import PROOFS, encode, generate, load, publish, rank, topics, historical_results, historical_report
 from research.sources import BASE, LOCAL, PROJECTS, EXTRAS, refresh
 
 
@@ -28,7 +28,8 @@ def before(d, target, goal, top=6):
     need = next((n for n in d["needs"] if n["id"].lower() == goal.lower()), None)
     if need and need["project"] != target:
         raise ValueError("This problem belongs to " + need["project"])
-    gap = need["gap"] if need else ""
+    historical = historical_results(goal)
+    gap = need["gap"] if need else "\n".join(item["next"] for item in historical)
     question = need["question"] if need else goal
     tags = need["topics"] if need else topics(question)
     rows = [dict(r) for r in d["rows"]]
@@ -36,7 +37,10 @@ def before(d, target, goal, top=6):
     project = d["projects"].get(target, dict(sha="new project", handoffs=[], lean="", scope="", dependencies={}))
     report = [f"# Proof discovery for {target}", "", question, "",
               f"View: {d['mode']}. {len(d['projects'])} checkouts. Target {project['sha']}.",
-              "Concepts: " + ", ".join(tags), "", "## Existing results in this project"]
+              "Concepts: " + ", ".join(tags)]
+    if historical:
+        report += ["", "## Existing historical proofs — separate from current acceptance", *historical_report(historical)]
+    report += ["", "## Existing results in this project"]
     for hand in project["handoffs"]:
         report.append(f"- {hand['file']} requires {hand['project']} @ {hand['required']}. "
                       + ("Revision present. Check local edits." if hand['match'] else
@@ -55,7 +59,7 @@ def before(d, target, goal, top=6):
             known.append(r["id"])
         if len(known) >= top:
             break
-    report.extend([card(d, rows[i]) for i in known] or ["No candidate found. This is not a nonexistence proof."])
+    report.extend([card(d, rows[i]) for i in known] or (["No current candidate found; the exact historical proof is linked above."] if historical else ["No candidate found. This is not a nonexistence proof."]))
     report.extend(["", "## Other providers and compatibility checks"])
     matches = rank(rows, question, tags, target, top, True, True, gap=gap, idf=idf)
     for hit in matches:
@@ -81,7 +85,7 @@ def before(d, target, goal, top=6):
     negatives = [rows[h["id"]] for h in ranked
                  if rows[h["id"]]["negative"]][:4]
     report.extend([card(d, r) for r in negatives] or ["No indexed obstruction found."])
-    report += ["", "## Missing implication", need["gap"] if need else
+    report += ["", "## Missing implication", gap if gap else
                "Unclassified goal. State exactly which conclusion does not follow from the nearest results.",
                "", "## Required decision before new proof work",
                "Record import, generalize, or prove only the missing implication. Cite the provider revision, "
@@ -230,11 +234,14 @@ def main(argv):
                 print("   ", d["rows"][h["id"]]["name"], h["reason"])
     if command in ("search", "impact"):
         q = " ".join(args.terms)
+        historical = historical_results(q) if command == "search" else []
+        if historical:
+            print("\n".join(historical_report(historical)))
         hits = rank(d["rows"], q, limit=args.limit)
         if command == "impact":
             hits = [h for h in hits if d["rows"][h["id"]]["name"].casefold() == q.casefold()]
         if not hits:
-            print("No matches in", args.mode, "snapshot. Try a fresh scan or c19.py archive.")
+            print("No current source match in", args.mode, "snapshot. Historical evidence is linked above." if historical else "snapshot. Try a fresh scan or c19.py archive.")
         for h in hits:
             r = d["rows"][h["id"]]
             print(card(d, r))

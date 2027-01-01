@@ -34,7 +34,7 @@ class DiscoveryTests(unittest.TestCase):
         name = "C19DeterministicRuntime"
         spec = sources.PROJECTS[name]
         files = {"lean-toolchain": spec["toolchain"], "Proof.lean": "theorem prepared_response : True := by trivial"}
-        with patch.object(index, "PROJECTS", {name: spec}), patch.dict(index.BOOK, {"needs": []}), \
+        with patch.object(index, "PROJECTS", {name: spec}), patch.dict(index.BOOK, {"needs": [], "historical_results": []}), \
                 patch.object(index, "snapshot", return_value=(spec["commit"], files, set())), \
                 patch.object(index, "link", side_effect=lambda *args: "https://example.test/exact"), \
                 patch.object(compiler, "overlay") as overlay:
@@ -193,7 +193,7 @@ end B''')
         def fake(n, mode):
             return "a"*40, dict(data[n]), set()
         with patch.object(index, "PROJECTS", projects), patch.object(index, "EXTRAS", {}), \
-                patch.dict(index.BOOK, {"needs": [need]}), patch.object(index, "snapshot", fake):
+                patch.dict(index.BOOK, {"needs": [need], "historical_results": []}), patch.object(index, "snapshot", fake):
             old = index.build("public")
             data["LeanLensingDerivation"]["Proof.lean"] += "\ntheorem inwardSurvival : True := by trivial"
             current = index.build("public", old)
@@ -340,7 +340,7 @@ end B''')
                 "Bridge/KGBridge.lean":"namespace KGBridge\ntheorem lifted : True := by trivial\nend KGBridge"}
             return "a"*40, files, set()
         with patch.object(index, "PROJECTS", projects), patch.object(index, "snapshot", snapshot), \
-                patch.dict(index.BOOK, {"needs": []}):
+                patch.dict(index.BOOK, {"needs": [], "historical_results": []}):
             d = index.build("public")
             self.assertEqual(d["rows"][0]["module"], "KGBridge")
             self.assertTrue(d["projects"]["LeanKleinGordonDerivation"]["handoffs"][0]["match"])
@@ -360,7 +360,7 @@ end B''')
                            if n == "LeanDarkMatterDerivation" else {}), set()
         with patch.object(index, "PROJECTS", projects), patch.object(index, "snapshot", fake), \
                 patch.dict(index.EXTRAS, {"Unreleased": {"owner": "LeanLensingDerivation"}}), \
-                patch.dict(index.BOOK, {"needs": []}), patch.object(compiler, "overlay") as overlay:
+                patch.dict(index.BOOK, {"needs": [], "historical_results": []}), patch.object(compiler, "overlay") as overlay:
             public = index.build("public")
             self.assertNotIn("Unreleased", visited)
             self.assertNotIn("file://", json.dumps(public))
@@ -394,7 +394,7 @@ end B''')
             return pin, dict(corpus[n]), dirty
         with TemporaryDirectory() as tmp, patch.object(index, "PROJECTS", projects), \
                 patch.object(index, "EXTRAS", {}), patch.object(cli, "PROJECTS", projects), \
-                patch.object(cli, "EXTRAS", {}), patch.dict(index.BOOK, {"needs": [need, unrelated]}), \
+                patch.object(cli, "EXTRAS", {}), patch.dict(index.BOOK, {"needs": [need, unrelated], "historical_results": []}), \
                 patch.object(index, "snapshot", snap), patch.object(compiler, "overlay", return_value={}), \
                 patch.object(index, "LOCAL", Path(tmp)/"local"), patch.object(cli, "LOCAL", Path(tmp)/"local"), \
                 patch.object(cli, "BASE", Path(tmp)/"Workspace"), \
@@ -481,6 +481,34 @@ end B''')
                 cli.main(["before",target,"TEST-Q"])
             self.assertEqual(ex.exception.code,2)
             self.assertIn("Missing projects in registry: UnknownRepository",err.getvalue())
+
+    def test_historical_zitterbewegung_routes_aliases_without_claiming_current(self):
+        from research import cli
+        from contextlib import redirect_stdout
+        from io import StringIO
+        for query in ("Zitterbewegung", "derive zitterbug", "DIRAC-022", "DIRAC-024", "Trembling motion"):
+            entries = index.historical_results(query)
+            self.assertEqual([e["id"] for e in entries], ["DIRAC-ZITTERBEWEGUNG"])
+            self.assertEqual(len(entries[0]["sources"]), 4)
+            snapshot = dict(mode="local", projects={}, needs=[], rows=[])
+            report = cli.before(snapshot, "NEW", query)
+            self.assertIn("fdf2d84c7f28ab6b6233ba13f0c22e3b92569047/LeanDirac/Dirac022.lean#L365", report)
+            self.assertIn("45e9d4cfc86c7697a433573d3f8b672a9abe4793/LeanDirac/Dirac024.lean#L260", report)
+            self.assertIn("current LeanPool acceptance not yet verified", report)
+            self.assertIn("rather than derive from scratch", report)
+            self.assertIn("No current candidate found", report)
+            self.assertNotIn("Unclassified goal", report)
+            with patch.object(cli, "load", return_value=snapshot), redirect_stdout(StringIO()) as result:
+                cli.main(["search", query, "--cached"])
+            self.assertIn("Zitterbewegung", result.getvalue())
+            self.assertIn("historical exact proof run", result.getvalue())
+        self.assertFalse(index.historical_results("zitterbugged unrelated"))
+        self.assertFalse(index.historical_results("gravitational lensing"))
+        bad = dict(index.historical_results()[0])
+        bad["sources"] = [dict(bad["sources"][0], rev="main")]
+        with patch.dict(index.BOOK, {"historical_results": [bad]}):
+            with self.assertRaisesRegex(ValueError, "Invalid historical source"):
+                index.historical_results("zitterbug")
 
     def test_checkout_aliases_do_not_imply_duplicates(self):
         rows = [dict(name="theorem", id=i, kind="theorem", context="", project=n,

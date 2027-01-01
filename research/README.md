@@ -29,6 +29,13 @@ The public view needs no sibling clones. Run `--refresh` when online. Reading th
 
 `scan` regenerates the dashboard, compressed JSON and change report in `local/research/`. The first scan establishes a baseline. Later scans compare named signatures, contexts and proof bodies. Comments and formatting are not a dependable semantic change test. An absent declaration can represent a move or rename. Save a change report before the next scan if it is needed as evidence. `search`, `issues`, `dashboard` and `impact` use a saved snapshot when present. Use `scan` to refresh. The old source search is `c19.py archive`.
 
+The reviewed historical-results register in `research/catalog.json` links exact older proofs and their
+original verification runs separately from current source matches. `search` and `before` display those
+records first when the canonical name, spelling variant, or historical ID matches (for example,
+`Zitterbewegung`, `zitterbug`, or `DIRAC-022`). These records do not mark current acceptance or close
+a current question. Read the recorded scope and revalidate or port the prior result before proposing
+a duplicate derivation. The generated `RESEARCH_QUESTIONS.md` includes the same separate register.
+
 ## Required pre-proof check
 
 1. Start with `before PROJECT "precise mathematical goal"` or a problem ID. It always rescans local sources. It also includes the latest cached public results when available. Review the coverage, commits and any differences. A problem ID selects the recorded gap. A free-text query still needs a human statement of that gap.

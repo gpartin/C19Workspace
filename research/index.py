@@ -33,6 +33,47 @@ def topics(text):
     return sorted(k for k, pattern in PATTERNS.items() if pattern.search(plain))
 
 
+def historical_results(query=None):
+    """Explicit immutable historical proofs, separate from current source and acceptance."""
+    entries = BOOK.get("historical_results", [])
+    found, seen = [], set()
+    for item in entries:
+        required = ("id", "name", "project", "status", "scope", "limit", "next")
+        if not all(isinstance(item.get(k), str) and item[k].strip() for k in required):
+            raise ValueError("Incomplete historical proof result")
+        if not re.fullmatch(r"[A-Za-z0-9-]+", item["id"]) or item["id"] in seen or item["project"] not in PROJECTS:
+            raise ValueError("Invalid historical proof result " + item["id"])
+        seen.add(item["id"])
+        if not isinstance(item.get("aliases"), list) or not all(isinstance(a, str) and words(a) for a in item["aliases"]):
+            raise ValueError("Invalid historical aliases " + item["id"])
+        if not isinstance(item.get("sources"), list) or not item["sources"]:
+            raise ValueError("Missing historical proof links " + item["id"])
+        for source in item["sources"]:
+            if (not re.fullmatch(r"[a-f0-9]{40}", source.get("rev", "")) or
+                not re.fullmatch(r"(?:[A-Za-z0-9_]+/)*[A-Za-z0-9_]+\.lean", source.get("path", "")) or
+                not re.fullmatch(r"[A-Za-z0-9_.]+", source.get("declaration", "")) or
+                type(source.get("line")) is not int or source["line"] < 1 or
+                type(source.get("run")) is not int or source["run"] < 1):
+                raise ValueError("Invalid historical source " + item["id"])
+        aliases = [item["id"], item["name"], *item["aliases"]]
+        if query is None or any(re.search(r"\b" + re.escape(words(a)) + r"\b", words(query)) for a in aliases):
+            found.append(item)
+    return found
+
+
+def historical_report(items):
+    out = []
+    for item in items:
+        root = "https://github.com/gpartin/" + item["project"]
+        out += ["", "### " + item["name"] + " (" + item["id"] + ")", "",
+                "**" + item["status"] + ".**", item["scope"], "", "Scope limit: " + item["limit"]]
+        for source in item["sources"]:
+            url = root + "/blob/" + source["rev"] + "/" + source["path"] + "#L" + str(source["line"])
+            run = root + "/actions/runs/" + str(source["run"])
+            out.append(f"- [`{source['declaration']}`]({url}) | [historical exact proof run]({run})")
+        out += ["", "Required next step: " + item["next"]]
+    return out
+
 def validate_needs(items, registered):
     seen = set()
     for item in items:
@@ -302,6 +343,7 @@ def build(mode="local", previous=None, *, pushed=None, before_only=False):
     """
     if before_only and (mode != "local" or previous is not None or pushed is not None):
         raise ValueError("Single-goal preflight requires a fresh local source index")
+    historical_results()  # validate immutable historical records separately from current proof rows
     rows, modules, projects, register = [], [], {}, {}
     needs = [dict(q) for q in BOOK["needs"]]
     private = LOCAL / "extra-needs.json"

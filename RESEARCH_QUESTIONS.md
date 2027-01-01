@@ -706,3 +706,19 @@ LeanPool #1750 open at review; not yet accepted. Owner reports exact marginals, 
 [Reviewed revision c41089206](https://github.com/gpartin/LeanYoungInterferenceDerivation/tree/c41089206a80e976072b93596f40a4834781598d)
 
 Accepted LeanPool #1700 and verified owner backport: exact first-arrival two-source equal-sign doubling and reversed-sign cancellation, a local time-windowed detector, and separate prepared smooth outgoing pulses with ordered weak-launch, fixed-screen refinement and far-screen cosine-squared/sine-squared laws. Material slits, occupied matter, laboratory photodetection, absolute ruler/clock calibration, uniform finite-strength refinement and empirical validity remain outside scope.
+
+## Historical verified derivations (not current acceptance)
+These separate immutable records do not alter the current question or proof counts.
+
+### Zitterbewegung (DIRAC-ZITTERBEWEGUNG)
+
+**Historical owner proofs verified; current-action port and current LeanPool acceptance not yet verified.**
+Historical free-continuum rest expectation: normalized coherent positive/negative branches give velocity sqrt(12) cos(38t), angular frequency 38, and position antiderivative amplitude sqrt(12)/38. Pure branches and incoherent or same-sign controls have zero current. The historical projective cycle negates the coherent state after one period and returns it after two; density/current/position return after one period.
+
+Scope limit: Not a localized nonlinear electron trajectory, SI measurement, physical spin origin, or proof that time and rotation generators are identical. Historical action DIRAC002_COMPLEX_CHI_BASE_C19_V3 used B=1197, kappa=1/63 and the older quartic well; the exact proof ran on Lean 4.33.1. These results are not automatically current v40.5 or LeanPool results.
+- [`LeanDirac.dirac022_action_derived_zitterbewegung`](https://github.com/gpartin/LeanDiracDerivation/blob/fdf2d84c7f28ab6b6233ba13f0c22e3b92569047/LeanDirac/Dirac022.lean#L365) | [historical exact proof run](https://github.com/gpartin/LeanDiracDerivation/actions/runs/44420970860)
+- [`LeanDirac.coherent_rest_velocity_cross_term`](https://github.com/gpartin/LeanDiracDerivation/blob/fdf2d84c7f28ab6b6233ba13f0c22e3b92569047/LeanDirac/Dirac022.lean#L127) | [historical exact proof run](https://github.com/gpartin/LeanDiracDerivation/actions/runs/44420970860)
+- [`LeanDirac.native_zitter_position_has_velocity_derivative`](https://github.com/gpartin/LeanDiracDerivation/blob/fdf2d84c7f28ab6b6233ba13f0c22e3b92569047/LeanDirac/Dirac022.lean#L192) | [historical exact proof run](https://github.com/gpartin/LeanDiracDerivation/actions/runs/44420970860)
+- [`LeanDirac.dirac024_projective_zitter_spin_cycle`](https://github.com/gpartin/LeanDiracDerivation/blob/45e9d4cfc86c7697a433573d3f8b672a9abe4793/LeanDirac/Dirac024.lean#L260) | [historical exact proof run](https://github.com/gpartin/LeanDiracDerivation/actions/runs/44440748789)
+
+Required next step: Port/revalidate these exact prior certificates against the unchanged current C19Core action, current native free-Dirac readout and Lean 4.37.0, rather than derive from scratch. Only claim current or accepted status after exact verification.
