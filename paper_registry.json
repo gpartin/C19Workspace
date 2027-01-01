@@ -1163,6 +1163,33 @@
       "review_note": "Exact public owner proof and preprint verified December 31, 2026. LeanPool #1806 exact submitted source 8ad35e73e2378d4f6959b2a3f04b053636bf3c17 passed the displayed local and hosted checks; open at manuscript finalization. Lean 4.37.0 hosted owner audit https://github.com/gpartin/LeanMadelungDerivation/actions/runs/52918010773. Exact live native signed phase-current moment balance, smooth weak-envelope polynomial quantum stress and regulator force with reciprocal Poisson source, and one prepared axially boosted Choquard reference with controlled joint field and bond convergence. General differentiated live momentum convergence, measured clock and ruler calibration and empirical validation remain open. Exact archive: https://github.com/gpartin/LeanMadelungDerivation/tree/3673194d754bcb7e626782961af8de2616bb160d/paper. LeanPool #1806 merged December 31, 2026 at 23:12:35 UTC; accepted production source https://github.com/LeanPool/lean-pool/tree/492df4418eef9a6c0ab965fdfb201aa97849171b/LeanPool/MadelungChoquardConvergence. Owner parity #4 normal merged at 23:24:41 UTC; exact signed proof source 3449eec58b281509d9b4384b0c2e47199478b1de passed both complete owner workflows (8,221 jobs, 37 audited modules). All 128 public theorem statement headers are unchanged, with private proof normalization and factoring only. All three published file checksums and historical paper source pins remain unchanged; no new edition.",
       "source_pin_status": "verified",
       "prior_versions": []
+    },
+    {
+      "repositories": [
+        "LeanMoshinskyDerivation"
+      ],
+      "title": "Diffraction in time from a reciprocal cubic lattice: independently defined Fresnel endpoints and uniform moving-aperture readouts in Lean 4",
+      "concept_doi": "10.5281/zenodo.25854728",
+      "version_doi": "10.5281/zenodo.25854729",
+      "version": "1.0",
+      "license": "cc-by-nc-nd-4.0",
+      "publication_date": "2026-12-31",
+      "source_pins": [
+        "https://github.com/gpartin/LeanMoshinskyDerivation/tree/021f80f4ee09cf002152bd35468110eed6839964",
+        "https://github.com/gpartin/LeanMoshinskyDerivation/tree/a4dc2cea0d020c78b0a6786982d92ae32cf3ca8f"
+      ],
+      "leanpool_references": [
+        "https://github.com/LeanPool/lean-pool/pull/1809"
+      ],
+      "file_checksums": {
+        "Moshinsky-v1.pdf": "md5:806491864bc6124b4c690c14ae20c8a2",
+        "Moshinsky-v1.md": "md5:e9efbad23cd83cbf8db7fd6a0ebe584b",
+        "moshinsky-fresnel-aperture.png": "md5:2a5a2e0a3e3490cd69927a3e57c279e7"
+      },
+      "review_status": "submitted_not_accepted",
+      "review_note": "Exact public owner proof verified at 021f80f4ee09cf002152bd35468110eed6839964, hosted run https://github.com/gpartin/LeanMoshinskyDerivation/actions/runs/53057757555 passed. Exact finite-aperture native tick and uniform moving-window readouts converge to independently defined pinned Tau Ceti Fresnel C/S functions via an exact oriented arc identity and normalization; one positive aperture exhibits a nonzero target. The wide-aperture quarter-intensity limit retains its stated assumptions. Scope is a prepared free transverse tangent and stable native step, not a physical material shutter, nonlinear beam or empirical validation. Version 1.0 published December 31, 2026; all public Zenodo file checksums verified. Exact owner archive #4 merged January 1, 2027 at 00:26:29 UTC: https://github.com/gpartin/LeanMoshinskyDerivation/tree/a4dc2cea0d020c78b0a6786982d92ae32cf3ca8f/paper, both owner proof workflows passed. LeanPool #1809 was open and unmerged at publication/registry verification; no journal review claim.",
+      "source_pin_status": "verified",
+      "prior_versions": []
     }
   ]
 }
