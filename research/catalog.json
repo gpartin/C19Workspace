@@ -15,6 +15,7 @@
     "LeanRedShiftDerivation": "Independent redshift release · check root action",
     "LeanKleinGordonDerivation": "v40.5 · transverse branch",
     "LeanWeylLawDerivation": "v40.5 · ordered coordinate spatial Weyl law for the C19 free branch; physical clock and ruler open",
+    "LeanHamiltonJacobiDerivation": "v40.5 · Hamilton–Jacobi/eikonal research; varying-background phase law open",
     "LeanMaxwellDerivation": "v40.5 · prepared radiation",
     "LeanHuygensDerivation": "v40.5 · C19 locality and proposed sharp 3D massless wavefront limit",
     "LeanSchrodingerDerivation": "c40 · conditional mass-shell handoff",
@@ -1721,6 +1722,10 @@
     }
   ],
   "review": {
+    "LeanHamiltonJacobiDerivation": {
+      "rev": "aebe997f8336745f3b76f07878b929f73d66cee8",
+      "note": "The new public owner main contains a native C19 characteristic bound and compiled handoff to the existing Dirac action-Hessian and centered uniform phase provider. Owner PR #1 passed hosted Lean build and axiom audit at its exact head 286629af246f39035a76a71d8625c0bf715a65e8 and merged as aebe997f8336745f3b76f07878b929f73d66cee8. The varying-background eikonal law, Hamilton–Jacobi theorem, ray flow and geodesic result remain open."
+    },
     "LeanWeylLawDerivation": {
       "rev": "13063629696e6d0a0c5f9f018037ecb3d1456572",
       "note": "Hosted Lean-verified V3.7 C19 action-derived finite periodic Fourier count, uniform low-mode exclusion, complete fixed-threshold native-to-continuum count equality away from comparison eigenvalues, and full three-dimensional integer-ball asymptotic. The ordered native spatial Weyl theorem gives the 4*pi/3 count/r^3 coefficient after choosing a large off-spectrum radius and then refining the lattice; off-spectrum radii are proved unbounded. This counts one scalar spatial Fourier character per integer label. A simultaneous high-energy/refinement window, physical clock/ruler calibration, measured-frequency law, polarization multiplicity and LeanPool submission remain open."

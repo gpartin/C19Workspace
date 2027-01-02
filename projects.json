@@ -53,6 +53,11 @@
       "commit": "13063629696e6d0a0c5f9f018037ecb3d1456572",
       "lane": "shared"
     },
+    "LeanHamiltonJacobiDerivation": {
+      "path": "Derivations/LeanHamiltonJacobiDerivation",
+      "commit": "aebe997f8336745f3b76f07878b929f73d66cee8",
+      "lane": "shared"
+    },
     "LeanKleinGordonLax": {
       "path": "Submissions/Lax/LeanKleinGordonLax",
       "commit": "d216e639e4f9dfec6806c2cd64fab5bd2a0722c0",

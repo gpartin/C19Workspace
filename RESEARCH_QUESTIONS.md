@@ -1,6 +1,6 @@
 # Research questions across C19 repositories
 
-Reviewed 62 repositories. The register contains **39 tracked questions** and **60 possible extensions**.
+Reviewed 63 repositories. The register contains **39 tracked questions** and **60 possible extensions**.
 
 **13 answered in scope, 18 partial, 68 without a reviewed application here.** The categories below describe how each question entered the register. The proof links describe progress on the pinned revisions. An entry without a proof link means the review has no linked application. Search results alone never close an item.
 
@@ -28,6 +28,7 @@ Links record the reviewed revisions. The [live workflow](https://github.com/gpar
 | [LeanGouyDerivation](#leangouyderivation) | 0 | 0 |
 | [LeanGravityDerivation](#leangravityderivation) | 0 | 3 |
 | [LeanGrossPitaevskiiDerivation](#leangrosspitaevskiiderivation) | 1 | 0 |
+| [LeanHamiltonJacobiDerivation](#leanhamiltonjacobiderivation) | 0 | 0 |
 | [leanheisenbergderivation](#leanheisenbergderivation) | 1 | 0 |
 | [LeanHiggsDerivation](#leanhiggsderivation) | 1 | 0 |
 | [LeanHiggsSelfCouplingDerivation](#leanhiggsselfcouplingderivation) | 0 | 0 |
@@ -297,6 +298,12 @@ LeanPool #1814 accepted at immutable merge 7d8657defadd309aec9be5ef4c5b75731d47c
 
 - [GP-LIVE-GRADIENT-CLOSURE](https://github.com/gpartin/LeanGrossPitaevskiiDerivation/blob/33524ff89b73a29a612d34523403aa634bd8b79f/DERIVATION.md) · Tracked · **Does a nonlinear slow envelope with the native amplitude and phase gradient responses follow from the exact live V3.7 update?**
   The scalar cubic closure has too little quartic dispersion on the fixed density and phase readout. Derive higher-order spatial and density interactions and bound the live nonlinear error.
+
+## LeanHamiltonJacobiDerivation
+
+[Reviewed revision aebe997f8](https://github.com/gpartin/LeanHamiltonJacobiDerivation/tree/aebe997f8336745f3b76f07878b929f73d66cee8)
+
+The new public owner main contains a native C19 characteristic bound and compiled handoff to the existing Dirac action-Hessian and centered uniform phase provider. Owner PR #1 passed hosted Lean build and axiom audit at its exact head 286629af246f39035a76a71d8625c0bf715a65e8 and merged as aebe997f8336745f3b76f07878b929f73d66cee8. The varying-background eikonal law, Hamilton–Jacobi theorem, ray flow and geodesic result remain open.
 
 ## leanheisenbergderivation
 
