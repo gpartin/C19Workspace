@@ -301,9 +301,9 @@ LeanPool #1814 accepted at immutable merge 7d8657defadd309aec9be5ef4c5b75731d47c
 
 ## LeanHamiltonJacobiDerivation
 
-[Reviewed revision aebe997f8](https://github.com/gpartin/LeanHamiltonJacobiDerivation/tree/aebe997f8336745f3b76f07878b929f73d66cee8)
+[Reviewed revision d8590f8ad](https://github.com/gpartin/LeanHamiltonJacobiDerivation/tree/d8590f8ad22923e7bd46362d0614cd9e829af474)
 
-The new public owner main contains a native C19 characteristic bound and compiled handoff to the existing Dirac action-Hessian and centered uniform phase provider. Owner PR #1 passed hosted Lean build and axiom audit at its exact head 286629af246f39035a76a71d8625c0bf715a65e8 and merged as aebe997f8336745f3b76f07878b929f73d66cee8. The varying-background eikonal law, Hamilton–Jacobi theorem, ray flow and geodesic result remain open.
+The public owner main contains the native C19 characteristic bound, the compiled handoff to the existing Dirac action-Hessian and centered uniform phase provider, and a one-step exact live spatial chi background invariant-sector theorem with zero Psi. Owner PR #2 passed hosted Lean build and axiom audit at 867ee4ff810a635b46103fb5ee6ad54352221df4 and merged as d8590f8ad22923e7bd46362d0614cd9e829af474. A nonzero occupied Psi background, controlled slow variation, variable-background tangent, eikonal residual, Hamilton–Jacobi theorem, ray flow and geodesic result remain open.
 
 ## leanheisenbergderivation
 
