@@ -70,7 +70,7 @@
     },
     "LeanLorentzInvariance": {
       "path": "Derivations/LeanLorentzInvariance",
-      "commit": "912b5d8e186a1c8c1bc644643b2ea4b439b9c597",
+      "commit": "6c9fce7d30f3fd5416afb0c83cbcd71982434ed6",
       "lane": "shared"
     },
     "LeanMetricDerivation": {
@@ -145,7 +145,7 @@
     },
     "LeanNoetherDerivation": {
       "path": "Derivations/LeanNoetherDerivation",
-      "commit": "6ed82a87e2aa2c52260d053ceddfafefcb3e60da",
+      "commit": "079e1a627553ff36d8ffaa9ed8b605b5f40e9961",
       "lane": "shared"
     },
     "LeanStressEnergyDerivation": {
@@ -165,12 +165,12 @@
     },
     "leanheisenbergderivation": {
       "path": "Derivations/leanheisenbergderivation",
-      "commit": "48704dff06ec4d68d14958d55cc5ba6e9f3e2129",
+      "commit": "dd8339599312d7d48ad0ece137c600720df61a17",
       "lane": "shared"
     },
     "LeanPauliDerivation": {
       "path": "Derivations/LeanPauliDerivation",
-      "commit": "4588550ae923ba279131a14f1f2a127bb6ab2d4e",
+      "commit": "5f77cee9424cbc3aed4f1c7bfee113654407b128",
       "lane": "shared"
     },
     "LeanBornRuleDerivation": {
@@ -190,7 +190,7 @@
     },
     "LeanTunnelingDerivation": {
       "path": "Derivations/LeanTunnelingDerivation",
-      "commit": "1bed4b1c7ccda61e948a00f0a8e7e8e23953de65",
+      "commit": "890d82b812b75a545193c1fa40f8384c8ead4ed2",
       "lane": "shared"
     },
     "LeanRadiationPressureDerivation": {
