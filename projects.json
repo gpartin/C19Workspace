@@ -55,7 +55,7 @@
     },
     "LeanHamiltonJacobiDerivation": {
       "path": "Derivations/LeanHamiltonJacobiDerivation",
-      "commit": "aebe997f8336745f3b76f07878b929f73d66cee8",
+      "commit": "d8590f8ad22923e7bd46362d0614cd9e829af474",
       "lane": "shared"
     },
     "LeanKleinGordonLax": {
