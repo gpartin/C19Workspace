@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "checked_utc": "2027-01-02T00:32:47.082193+00:00",
+  "checked_utc": "2027-01-02T00:44:26.718221+00:00",
   "description": "One entry per Zenodo concept DOI family. The latest verified version DOI identifies an immutable preprint edition. Source pins identify the edition only where verified; missing pins are explicit. Review status concerns paper maintenance, not empirical validation or peer review.",
   "papers": [
     {
@@ -1401,6 +1401,32 @@
       },
       "review_status": "current",
       "review_note": "Published immutable v1.0; exact live Zenodo PDF/TeX/original illustration checksums and sizes verified. LeanPool #1808 merged January 1, 2027 at fbf01ce066ec3b7e3ff0f309e87827883aacaa0e, verified card registers prepared_native_ring_J0_profile and prepared_radial_mass_pos; accepted production library also proves positive axial intensity-center travel under StableStep at a positive tick. Prepared free transverse initial profile and finite-width/chart bound only; no later shape persistence, nonlinear propagation, Maxwell identification, journal peer review or empirical validation. The exact reviewed owner source a77e4f92eca3e7e9e5972b2df236b1b31beca8f3 is a verified immutable source reference, not a passed owner build: runs53049866432/53049862109 failed. The owner main archive #4 merged at 2180679a4d056f061475a25b0c18d81e0491bac2 after both protected proofs passed on the older owner-main snapshot; published files and earlier source pin unchanged. Owner parity PR #3 was unmerged at archive preparation. The archive exact direct main proof run https://github.com/gpartin/LeanBesselDerivation/actions/runs/53219251296 passed for the older owner-main proof snapshot, without claiming the newer a77e4f proof built on that snapshot.",
+      "source_pin_status": "verified",
+      "prior_versions": []
+    },
+    {
+      "repositories": [
+        "LeanWeylLawDerivation"
+      ],
+      "title": "An ordered spatial Weyl law for an action-derived reciprocal two-field lattice",
+      "concept_doi": "10.5281/zenodo.25885356",
+      "version_doi": "10.5281/zenodo.25885357",
+      "version": "1.0",
+      "license": "cc-by-nc-nd-4.0",
+      "publication_date": "2027-01-01",
+      "source_pins": [
+        "https://github.com/gpartin/LeanWeylLawDerivation/tree/13063629696e6d0a0c5f9f018037ecb3d1456572",
+        "https://github.com/gpartin/LeanWeylLawDerivation/tree/cc016adc90c99f967997779b58e2ca12b00b9b24"
+      ],
+      "leanpool_references": [
+        "https://github.com/LeanPool/lean-pool/pull/1829"
+      ],
+      "file_checksums": {
+        "Weyl-v1.pdf": "md5:4869de2ae3169be4bcc7a0d438ed732d",
+        "Weyl-v1.tex": "md5:1edafb3dba0da604901b54dfcf536471"
+      },
+      "review_status": "current",
+      "review_note": "Exact owner proof 13063629696e6d0a0c5f9f018037ecb3d1456572 passed Lean 4.37.0 hosted verification and public axiom audit (https://github.com/gpartin/LeanWeylLawDerivation/actions/runs/53206750577). LeanPool #1829 merged January 1, 2027 at 4d9cba1b7e6f082ce5ce293294c238dc36e7ff8e; the ordered native spatial Weyl law and unbounded off-spectrum witness are registered, with exact owner theorem statement parity. For the selected vacuum transverse tangent, at fixed box length b>0, q=12(2π/b)^2 and spacing h=b/L, the complete native scalar Fourier stiffness count at h²qr², divided by r³, approaches 4π/3 after a sufficiently large off-spectrum radius is chosen and L is then refined. One scalar spatial Fourier label per integer triple; no simultaneous high-energy/refinement limit, fixed-lattice unbounded-frequency law, measured-frequency law, photon or polarization multiplicity, interacting spectrum, newly discovered general Weyl theorem, journal review or empirical validation. Published immutable PDF and TeX v1.0 January 1, 2027; both verified current Zenodo checksums and sizes matched the exact owner archive cc016adc90c99f967997779b58e2ca12b00b9b24, whose direct hosted proof run https://github.com/gpartin/LeanWeylLawDerivation/actions/runs/53223944537 passed. Original proof pin and all technical project dependencies remain unchanged.",
       "source_pin_status": "verified",
       "prior_versions": []
     }
